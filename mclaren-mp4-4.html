@@ -1620,7 +1620,8 @@ body{background:#080a0f!important;color:#edf1f7}
  if(!sections.length)return;
  let activeId=sections[0].id,frame=0;
  const setActive=id=>{
-   if(!id||id===activeId)return;
+   if(!id)return;
+   const changed=id!==activeId;
    activeId=id;
    links.forEach(link=>{
      const active=link.dataset.target===id;
@@ -1633,7 +1634,7 @@ body{background:#080a0f!important;color:#edf1f7}
      indicator.style.top=(lr.top-nr.top+lr.height/2-indicator.offsetHeight/2)+'px';
    }
    const mobileActive=mobileLinks.find(link=>link.dataset.target===id);
-   if(mobileActive&&window.innerWidth<=720)mobileActive.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+   if(changed&&mobileActive&&window.innerWidth<=720)mobileActive.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
  };
  const update=()=>{
    frame=0;
