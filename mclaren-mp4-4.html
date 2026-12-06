@@ -862,6 +862,49 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 
 </style>
+
+<style>
+/* McLaren MP4/4 editorial feature — designed around this car and its 1988 campaign */
+.mp44-feature{padding-top:76px}
+.mp44-feature-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.mp44-feature-head .section-title{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.04;letter-spacing:-.085em}
+.mp44-feature-head .section-title span{color:var(--accent)}
+.mp44-edition{min-width:170px;padding:0 0 4px 18px;border-left:1px solid color-mix(in srgb,var(--accent) 55%,transparent);display:flex;flex-direction:column;align-items:flex-start}
+.mp44-edition span,.mp44-edition i{font-size:.53rem;font-style:normal;font-weight:800;letter-spacing:.15em;color:#818a98}
+.mp44-edition strong{font-family:var(--display);font-size:2rem;line-height:1.4;letter-spacing:.04em;color:#f1f3f6}
+.mp44-edition i{color:var(--accent)}
+.mp44-feature-grid{display:grid;grid-template-columns:minmax(210px,.72fr) minmax(0,1.35fr) minmax(250px,.93fr);gap:0;margin-top:24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#151922 0%,#101319 54%,#0d1016 100%)}
+.mp44-record{position:relative;min-height:100%;padding:27px 24px;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 10% 12%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 58%),rgba(255,255,255,.012);border-right:1px solid var(--line)}
+.mp44-record:after{content:"MP4/4";position:absolute;left:12px;bottom:32px;font-family:var(--display);font-size:2.9rem;font-weight:400;letter-spacing:-.08em;color:rgba(255,255,255,.025);pointer-events:none}
+.mp44-record-top,.mp44-story-label,.mp44-engineering-head{display:flex;justify-content:space-between;gap:10px;color:#7e8795;font-size:.52rem;font-weight:800;letter-spacing:.14em}
+.mp44-record-number{display:block;margin:27px 0 10px;font-size:clamp(3.8rem,6vw,5.4rem);line-height:.95;letter-spacing:-.1em;font-weight:800;color:#f5f6f8}
+.mp44-record-number span{font-size:.42em;color:var(--accent);letter-spacing:-.06em}
+.mp44-record p{max-width:230px;color:#9da6b3;font-size:.71rem;line-height:1.8}
+.mp44-record-rule{height:3px;margin-top:26px;background:rgba(255,255,255,.09)}
+.mp44-record-rule span{display:block;width:93.75%;height:100%;background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 50%,transparent)}
+.mp44-record-foot{display:flex;flex-direction:column;gap:4px;margin-top:13px}
+.mp44-record-foot b{font-size:1.15rem;letter-spacing:-.05em;color:#e9ecf1}
+.mp44-record-foot span{font-size:.48rem;font-weight:800;letter-spacing:.1em;color:#7e8795}
+.mp44-story{padding:27px 29px 25px;min-width:0;border-right:1px solid var(--line)}
+.mp44-story-label{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mp44-story h3{margin:21px 0 13px;font-size:1.55rem;line-height:1.16;letter-spacing:-.065em}
+.mp44-story .story-copy{font-size:.75rem;line-height:1.9}
+.mp44-story-note{display:flex;align-items:flex-start;gap:11px;margin-top:22px;padding-top:17px;border-top:1px solid var(--line);color:#c3c9d2;font-size:.68rem;font-weight:700;line-height:1.65}
+.mp44-note-mark{font-family:Georgia,serif;font-size:2.2rem;line-height:.8;color:var(--accent)}
+.mp44-engineering{padding:27px 22px 20px;min-width:0;display:flex;flex-direction:column}
+.mp44-engineering-head{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mp44-engineering .highlight-list{margin-top:0}
+.mp44-engineering .highlight{grid-template-columns:26px 1fr;gap:9px;padding:17px 0}
+.mp44-engineering .highlight strong{font-size:.7rem}
+.mp44-engineering .highlight span{font-size:.62rem;line-height:1.65}
+.mp44-engineering-foot{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:17px;border-top:1px solid var(--line)}
+.mp44-engineering-foot span:first-child{font-family:var(--display);font-size:.72rem;letter-spacing:.1em;color:var(--accent)}
+.mp44-engineering-foot span:last-child{font-size:.49rem;font-weight:800;letter-spacing:.11em;color:#7e8795}
+@media(max-width:1050px){.mp44-feature-grid{grid-template-columns:minmax(190px,.72fr) minmax(0,1.28fr)}.mp44-engineering{grid-column:1/-1;border-top:1px solid var(--line);padding:22px 25px}.mp44-engineering .highlight-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.mp44-engineering .highlight{border-top:0;padding:16px 0 10px}.mp44-engineering-foot{margin-top:12px}}
+@media(max-width:700px){.mp44-feature{padding-top:55px}.mp44-feature-head{align-items:flex-start}.mp44-edition{min-width:120px;padding-left:12px}.mp44-feature-grid{grid-template-columns:1fr}.mp44-record{min-height:260px;border-right:0;border-bottom:1px solid var(--line)}.mp44-record-number{font-size:4.7rem}.mp44-story{border-right:0;border-bottom:1px solid var(--line);padding:24px}.mp44-engineering{grid-column:auto;padding:22px 24px}.mp44-engineering .highlight-list{grid-template-columns:1fr;gap:0}.mp44-engineering .highlight{border-top:1px solid var(--line);padding:13px 0}.mp44-engineering-foot{margin-top:10px}}
+@media(max-width:480px){.mp44-feature-head{display:block}.mp44-edition{margin-top:22px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.mp44-edition span{grid-column:1/-1}.mp44-edition strong{font-size:1.45rem}.mp44-edition i{align-self:center}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -948,22 +991,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
     <a href="#references">REFERENCES</a>
   </nav>
 
-  <section class="content-section" id="overview">
-    <div class="section-heading-row">
-      <div><div class="section-kicker">01 / THE VEHICLE</div><h2 class="section-title">Engineering with a purpose.</h2></div>
-      <p class="section-description">The design, engineering decisions and context behind this machine — presented as a profile that can scale across the ModelMotion collection.</p>
+  <section class="content-section mp44-feature" id="overview">
+    <div class="mp44-feature-head">
+      <div>
+        <div class="section-kicker">01 / INSIDE THE MP4/4</div>
+        <h2 class="section-title">Built to own the final<br><span>turbo era.</span></h2>
+      </div>
+      <div class="mp44-edition"><span>TECHNICAL FEATURE</span><strong>1988</strong><i>HONDA · McLAREN</i></div>
     </div>
-    <div class="overview-grid">
-      <article class="panel">
-        <div class="panel-label">VEHICLE OVERVIEW</div>
-        <h3 class="story-title" id="storyTitle">A defining season in Formula 1</h3>
+    <div class="mp44-feature-grid">
+      <div class="mp44-record">
+        <div class="mp44-record-top"><span>THE 1988 CAMPAIGN</span><span>01 — 16</span></div>
+        <strong class="mp44-record-number">15<span>/16</span></strong>
+        <p>Grand Prix victories. A season defined by a car that made the most of every part of the package.</p>
+        <div class="mp44-record-rule"><span></span></div>
+        <div class="mp44-record-foot"><b>93.75%</b><span>WIN RATE · CONSTRUCTORS’ CHAMPIONSHIP</span></div>
+      </div>
+      <article class="mp44-story">
+        <div class="mp44-story-label"><span>THE THINKING BEHIND THE CAR</span><span>MP4/4 — 001</span></div>
+        <h3 id="storyTitle">A defining season in Formula 1</h3>
         <div class="story-copy" id="vehicleStory"></div>
-        
+        <div class="mp44-story-note"><span class="mp44-note-mark">“</span><span>Low profile. Compact packaging. Honda turbo power. One exceptionally complete machine.</span></div>
       </article>
-      <aside class="panel">
-        <div class="panel-label">ENGINEERING HIGHLIGHTS</div>
-        <h3 class="story-title">What makes it distinctive.</h3>
+      <aside class="mp44-engineering">
+        <div class="mp44-engineering-head"><span>ENGINEERING NOTES</span><span>01—03</span></div>
         <div class="highlight-list" id="vehicleHighlights"></div>
+        <div class="mp44-engineering-foot"><span>RA168E</span><span>1.5 L · 80° V6 · TWIN TURBO</span></div>
       </aside>
     </div>
   </section>
@@ -1364,7 +1417,7 @@ if(stage&&canvas){
         if(fallbackImage)fallbackImage.classList.remove('preview-fallback');
         setLoading('',true);
       },event=>{
-        if(event.total>0)setLoading('LOADING 360° PREVIEW · '+Math.round(event.loaded/event.total*100)+'%');
+        if(event.total>0)setLoading('LOADING 360° PREVIEW · '+Math.min(100,Math.round(event.loaded/event.total*100))+'%');
         else setLoading('LOADING 360° PREVIEW');
       },error=>{
         console.error('ModelMotion 3D preview failed to load:',error);
