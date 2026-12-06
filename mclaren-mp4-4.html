@@ -2302,58 +2302,61 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
 </style>
 <style id="mm-machine-redesign">
-.mm-machine-redesign{position:relative}
-.mm-machine-heading{margin-bottom:28px}
-.mm-machine-heading .dossier-lede{max-width:510px}
-.mm-powerunit-stage{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:12px;align-items:stretch}
-.mm-legend-metal{background:#a9d4e4}.mm-legend-exhaust{background:#e10600}.mm-legend-air{background:#76b8d0}
-.mm-powerunit-spec{display:flex;flex-direction:column;padding:21px 20px 17px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:linear-gradient(155deg,#1b2029,#10151d 72%);min-width:0}
-.mm-powerunit-spec-head{display:flex;justify-content:space-between;align-items:center;color:#8e9aaa;font-size:.45rem;font-weight:800;letter-spacing:.13em}
-.mm-powerunit-spec-head b{color:#e10600}
-.mm-powerunit-name{margin:27px 0 24px;color:#f2f4f7;font-size:1.75rem;font-weight:800;letter-spacing:-.07em;line-height:1}
-.mm-powerunit-name span{display:block;margin-top:8px;color:#8995a4;font-size:.48rem;letter-spacing:.15em}
-.mm-powerunit-output{padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.1)}
-.mm-powerunit-output>span,.mm-powerunit-output>i{display:block;color:#8793a2;font-size:.44rem;font-style:normal;font-weight:800;letter-spacing:.12em}
-.mm-powerunit-output strong{display:block;margin:9px 0 7px;color:#fff;font-size:3.15rem;line-height:.95;letter-spacing:-.09em}
-.mm-powerunit-output strong small{color:#8e9aaa;font-size:.43em;letter-spacing:0}
-.mm-powerunit-spec-row{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075)}
-.mm-powerunit-spec-row span{color:#8390a0;font-size:.43rem;font-weight:800;letter-spacing:.08em}
-.mm-powerunit-spec-row strong{color:#e8edf3;font-size:.57rem;text-align:right}
-.mm-powerunit-spec-foot{margin-top:auto;padding-top:18px;color:#8591a0;font-size:.54rem;line-height:1.7}
-.mm-machine-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.mm-machine-metrics article{position:relative;min-width:0;padding:16px 18px;border:1px solid rgba(255,255,255,.09);border-radius:8px;background:linear-gradient(120deg,#171c25,#10151d)}
-.mm-machine-metrics article:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:#e10600;opacity:.8}
-.mm-machine-metrics article>span,.mm-machine-metrics article>i{display:block;color:#8491a1;font-size:.43rem;font-style:normal;font-weight:800;letter-spacing:.11em}
-.mm-machine-metrics article strong{display:block;margin:8px 0 5px;color:#fff;font-size:1.7rem;line-height:1;letter-spacing:-.07em}
-.mm-machine-metrics article strong small{color:#9aa5b2;font-size:.48em}
-.mm-machine-lower-redesign{margin:12px 0}
-.mm-machine-lower-redesign>.mm-dash-panel{min-width:0;border-radius:9px}
-.mm-machine-redesign .mm-machine-data{margin-top:12px;border-radius:9px}
-.mm-machine-redesign .mm-dash-panel-head{padding:17px 19px}
-@media(max-width:980px){.mm-powerunit-stage{grid-template-columns:minmax(0,1fr) 235px}.mm-powerunit-spec{padding:18px 16px}.mm-powerunit-name{font-size:1.5rem}}
-
-.mm-engine-editorial{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:12px;margin:0 0 16px}
-.mm-engine-editorial-main,.mm-engine-editorial-data{min-width:0;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#111720}
-.mm-engine-editorial-main{position:relative;overflow:hidden;padding:clamp(22px,3.3vw,42px);background:radial-gradient(ellipse at 82% 18%,rgba(225,6,0,.12),transparent 42%),linear-gradient(135deg,#171d27,#0e131b 75%)}
-.mm-engine-editorial-top,.mm-engine-editorial-data-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8e9ba9;font-size:.48rem;font-weight:800;letter-spacing:.14em}
-.mm-engine-editorial-top span:first-child{display:flex;align-items:center;gap:9px}
-.mm-engine-editorial-top i{width:7px;height:7px;border-radius:50%;background:#e10600;box-shadow:0 0 12px rgba(225,6,0,.5)}
-.mm-engine-editorial-title{display:flex;align-items:baseline;gap:clamp(12px,2vw,24px);margin:clamp(28px,4vw,48px) 0 10px;line-height:.9}
-.mm-engine-editorial-title span{color:#aab3bf;font-size:clamp(.85rem,1.4vw,1.2rem);font-weight:800;letter-spacing:.2em}
-.mm-engine-editorial-title strong{color:#f4f5f7;font-size:clamp(3.1rem,8vw,7.3rem);font-weight:800;letter-spacing:-.085em}
-.mm-engine-editorial-baseline{display:flex;flex-wrap:wrap;gap:9px 22px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#e10600;font-size:.55rem;font-weight:800;letter-spacing:.14em}
-.mm-engine-editorial-main>p{max-width:570px;margin:23px 0;color:#aab4c0;font-size:.78rem;line-height:1.85}
-.mm-engine-editorial-main>a{display:inline-flex;align-items:center;gap:12px;color:#f1f3f5;text-decoration:none;font-size:.49rem;font-weight:800;letter-spacing:.12em}
-.mm-engine-editorial-main>a b{color:#e10600;font-size:.9rem}
-.mm-engine-editorial-data{padding:21px 22px;background:linear-gradient(155deg,#1b2029,#10151d 72%)}
-.mm-engine-editorial-data-head{padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.12)}
-.mm-engine-editorial-data-head span:last-child{color:#e10600}
-.mm-engine-editorial-data>div:not(.mm-engine-editorial-data-head){display:flex;flex-direction:column;gap:5px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.mm-engine-editorial-data small{color:#8995a2;font-size:.46rem;font-weight:800;letter-spacing:.12em}
-.mm-engine-editorial-data strong{color:#f3f4f6;font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.045em}
-.mm-engine-editorial-data strong i{color:#929eaa;font-size:.62rem;font-style:normal;letter-spacing:.04em}
-.mm-engine-editorial-data>p{margin:14px 0 0;color:#7f8b98;font-size:.56rem;line-height:1.6}
-@media(max-width:760px){.mm-engine-editorial{grid-template-columns:1fr}.mm-engine-editorial-title strong{font-size:clamp(3rem,15vw,5.5rem)}.mm-engine-editorial-data{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.mm-engine-editorial-data-head,.mm-engine-editorial-data>p{grid-column:1/-1}}
+.mm-machine-redesign{position:relative;color:#f1f3f5}
+.mm-machine-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.75fr);gap:clamp(28px,6vw,88px);align-items:end;margin:0 0 34px;padding:0 0 25px;border-bottom:1px solid rgba(255,255,255,.13)}
+.mm-machine-index,.mm-machine-intro-copy>span,.mm-machine-label,.mm-machine-power-rule,.mm-machine-system-head>div>span,.mm-machine-technical-head>div>span{display:flex;align-items:center;gap:10px;color:#929daa;font-size:.48rem;font-weight:800;letter-spacing:.16em}
+.mm-machine-index{margin-bottom:20px}
+.mm-machine-index i{width:24px;height:1px;background:#e10600}
+.mm-machine-intro-title h2{margin:0;color:#f5f6f7;font-size:clamp(2.7rem,6.3vw,5.8rem);font-weight:800;line-height:.91;letter-spacing:-.085em}
+.mm-machine-intro-title h2 em,.mm-machine-system-head h3 em,.mm-machine-technical-head h3 em{color:#e10600;font-style:normal}
+.mm-machine-intro-copy{max-width:460px;margin-left:auto}
+.mm-machine-intro-copy>span{color:#e10600}
+.mm-machine-intro-copy p{margin:12px 0 0;color:#a6afbb;font-size:.79rem;line-height:1.85}
+.mm-machine-power-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.48fr);min-height:290px;margin-bottom:12px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(112deg,#171c25 0%,#11161e 64%,#171a22 100%);overflow:hidden}
+.mm-machine-power-copy{padding:clamp(23px,3.8vw,42px)}
+.mm-machine-label{justify-content:space-between}
+.mm-machine-label span:last-child{color:#e10600}
+.mm-machine-power-name{display:flex;align-items:baseline;gap:13px;margin:34px 0 18px;line-height:.8}
+.mm-machine-power-name span{color:#8e99a7;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:800;letter-spacing:-.08em}
+.mm-machine-power-name strong{color:#f5f6f7;font-size:clamp(4.2rem,9vw,8.2rem);font-weight:800;letter-spacing:-.1em}
+.mm-machine-power-rule{gap:10px;color:#a3adba;font-size:.45rem}
+.mm-machine-power-rule i{width:25px;height:2px;background:#e10600}
+.mm-machine-power-copy>p{max-width:570px;margin:22px 0 18px;color:#aab3bf;font-size:.75rem;line-height:1.8}
+.mm-machine-power-copy>a{display:inline-flex;align-items:center;gap:12px;color:#f2f4f6;text-decoration:none;font-size:.47rem;font-weight:800;letter-spacing:.12em}
+.mm-machine-power-copy>a b{color:#e10600;font-size:.9rem}
+.mm-machine-power-output{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px clamp(22px,3vw,38px);border-left:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 70% 48%,rgba(225,6,0,.13),transparent 58%)}
+.mm-machine-power-output>span{color:#9aa5b1;font-size:.46rem;font-weight:800;letter-spacing:.13em}
+.mm-machine-power-output>strong{margin:14px 0 -7px;color:#fff;font-size:clamp(5.5rem,10vw,9rem);font-weight:800;line-height:.9;letter-spacing:-.105em}
+.mm-machine-power-output>i{color:#e10600;font-size:1.25rem;font-style:normal;font-weight:800;letter-spacing:.1em}
+.mm-machine-output-foot{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:27px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);width:100%;color:#9ca7b4;font-size:.45rem;font-weight:800;letter-spacing:.11em}
+.mm-machine-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.mm-machine-system{min-width:0;padding:24px 24px 20px;border:1px solid rgba(255,255,255,.1);background:#11161e}
+.mm-machine-system-power{background:linear-gradient(145deg,#171b23,#10151c)}
+.mm-machine-system-head,.mm-machine-technical-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.mm-machine-system-head h3,.mm-machine-technical-head h3{margin:8px 0 0;color:#f3f5f7;font-size:1.6rem;font-weight:800;letter-spacing:-.06em}
+.mm-machine-system-mark{padding:6px 8px;border:1px solid rgba(255,255,255,.12);color:#e10600;font-size:.43rem;font-weight:800;letter-spacing:.12em}
+.mm-machine-system-intro{min-height:44px;margin:16px 0 14px;color:#929eac;font-size:.67rem;line-height:1.65}
+.mm-machine-system-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.mm-machine-system-data>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mm-machine-system-data small{color:#82909f;font-size:.43rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.mm-machine-system-data strong{color:#e9edf2;font-size:.64rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.mm-machine-technical{margin-top:12px;border:1px solid rgba(255,255,255,.12);background:#0e131a}
+.mm-machine-technical-head{align-items:center;padding:22px 24px 18px}
+.mm-machine-technical-head h3{font-size:1.8rem}
+.mm-machine-count{color:#e10600;font-size:.48rem;font-weight:800;letter-spacing:.12em}
+.mm-machine-filter{display:flex;gap:5px;flex-wrap:wrap;padding:0 24px 17px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mm-machine-filter button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid transparent;background:transparent;color:#929eac;font:800 .48rem inherit;letter-spacing:.06em;cursor:pointer}
+.mm-machine-filter button.active{border-color:rgba(225,6,0,.42);background:rgba(225,6,0,.1);color:#f4f5f6}
+.mm-machine-filter button i{color:#e10600;font-size:.44rem;font-style:normal}
+.mm-machine-record-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;padding:0 24px}
+.mm-machine-record-list .mm-dash-data-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075)}
+.mm-machine-record-list .mm-data-row-index{color:#e10600;font-size:.44rem;font-weight:800}
+.mm-machine-record-list .mm-data-row-label{color:#a1acb9;font-size:.58rem}
+.mm-machine-record-list .mm-dash-data-row strong{color:#f0f2f5;font-size:.58rem;text-align:right}
+.mm-machine-footnote{margin:0;padding:14px 24px 17px;border-top:1px solid rgba(255,255,255,.08);color:#778391;font-size:.53rem;line-height:1.6}
+@media(max-width:850px){.mm-machine-intro{grid-template-columns:1fr;gap:18px}.mm-machine-intro-copy{margin-left:0}.mm-machine-power-feature{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:680px){.mm-machine-power-feature{grid-template-columns:1fr}.mm-machine-power-output{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px}.mm-machine-power-output>strong{font-size:6rem}.mm-machine-system-grid{grid-template-columns:1fr}.mm-machine-system-intro{min-height:0}.mm-machine-record-list{grid-template-columns:1fr;padding:0 17px}.mm-machine-technical-head{padding:19px 17px}.mm-machine-filter{padding:0 17px 14px}.mm-machine-footnote{padding:13px 17px}.mm-machine-system{padding:21px 18px}}
+@media(max-width:420px){.mm-machine-power-name strong{font-size:4rem}.mm-machine-power-output>strong{font-size:5.2rem}.mm-machine-system-data{column-gap:12px}.mm-machine-system-data strong{font-size:.59rem}.mm-machine-filter button{padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -2471,42 +2474,66 @@ document.addEventListener('DOMContentLoaded',()=>{
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
   <section class="content-section mm-machine-section mm-machine-redesign" id="machine">
-  <div class="dossier-heading mm-machine-heading">
-    <div><div class="section-kicker">02 / THE MACHINE</div><h2 class="section-title">Engineering<br><span>without excess.</span></h2></div>
-    <p class="dossier-lede">The MP4/4 paired a low, compact carbon-fibre chassis with Honda’s final-generation 1.5-litre turbo V6. Explore the power unit first, then the chassis and the numbers behind the package.</p>
-  </div>
-
-  <div class="mm-engine-editorial">
-    <div class="mm-engine-editorial-main">
-      <div class="mm-engine-editorial-top"><span><i></i> HONDA RACING / POWER UNIT</span><span>1988 · FINAL TURBO ERA</span></div>
-      <div class="mm-engine-editorial-title"><span>HONDA</span><strong>RA168E</strong></div>
-      <div class="mm-engine-editorial-baseline"><span>1.5-LITRE</span><span>80° V6</span><span>TWIN TURBOCHARGED</span></div>
-      <p>Compact, responsive and built around the 1988 boost regulations. Honda’s RA168E gave the MP4/4 its defining power delivery — a final evolution of the turbocharged V6 before Formula 1 moved into a new era.</p>
-      <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">EXPLORE HONDA’S RA168E TECHNICAL HISTORY <b>↗</b></a>
+  <header class="mm-machine-intro">
+    <div class="mm-machine-intro-title">
+      <span class="mm-machine-index">02 <i></i> ENGINEERING DOSSIER</span>
+      <h2>Built around<br><em>one idea.</em></h2>
     </div>
-    <aside class="mm-engine-editorial-data">
-      <div class="mm-engine-editorial-data-head"><span>POWER UNIT DATA</span><span>01 — 04</span></div>
-      <div><small>MAXIMUM OUTPUT</small><strong>685 <i>hp</i></strong></div>
-      <div><small>DISPLACEMENT</small><strong>1,494 <i>cc</i></strong></div>
-      <div><small>ENGINE MASS</small><strong>146 <i>kg</i></strong></div>
-      <div><small>MAXIMUM ENGINE SPEED</small><strong>12,300 <i>rpm</i></strong></div>
-      <p>Figures are reported specifications; output varied with operating conditions.</p>
-    </aside>
+    <div class="mm-machine-intro-copy">
+      <span>THE MP4/4 / 1988</span>
+      <p>A low-line carbon-fibre monocoque, a compact turbocharged V6 and a package shaped by the regulations. The machine was not one breakthrough — it was the way every part worked together.</p>
+    </div>
+  </header>
+
+  <div class="mm-machine-power-feature">
+    <div class="mm-machine-power-copy">
+      <div class="mm-machine-label"><span>POWER UNIT / 01</span><span>HONDA RACING</span></div>
+      <div class="mm-machine-power-name"><span>RA</span><strong>168E</strong></div>
+      <div class="mm-machine-power-rule"><i></i><span>THE HEART OF THE MP4/4</span></div>
+      <p>Honda’s 1.5-litre, 80-degree V6 was developed for the final season of the original turbo era. Twin turbocharging and electronic fuel injection formed the core of a tightly integrated package.</p>
+      <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">HONDA / RA168E TECHNICAL HISTORY <b>↗</b></a>
+    </div>
+    <div class="mm-machine-power-output">
+      <span>REPORTED MAXIMUM OUTPUT</span>
+      <strong>685</strong><i>HP</i>
+      <div class="mm-machine-output-foot"><span>1,494 CC</span><span>80° V6</span><span>TWIN TURBO</span></div>
+    </div>
   </div>
 
-  <div class="mm-machine-metrics">
-    <article><span>01 / OUTPUT</span><strong>685 <small>hp</small></strong><i>HONDA RA168E</i></article>
-    <article><span>02 / BOOST REGULATION</span><strong>2.5 <small>bar</small></strong><i>1988 MAXIMUM LIMIT</i></article>
-    <article><span>03 / CAR WEIGHT</span><strong>540 <small>kg</small></strong><i>MP4/4 SPECIFICATION</i></article>
+  <div class="mm-machine-system-grid">
+    <article class="mm-machine-system">
+      <div class="mm-machine-system-head">
+        <div><span>02 / STRUCTURE</span><h3>The <em>chassis</em></h3></div>
+        <span class="mm-machine-system-mark">MP4/4</span>
+      </div>
+      <p class="mm-machine-system-intro">A compact carbon-fibre monocoque designed around low mass, stiffness and the car’s overall packaging.</p>
+      <div class="mm-machine-system-data" id="machineChassisSpecs"></div>
+    </article>
+    <article class="mm-machine-system mm-machine-system-power">
+      <div class="mm-machine-system-head">
+        <div><span>03 / PROPULSION</span><h3>The <em>power unit</em></h3></div>
+        <span class="mm-machine-system-mark">RA168E</span>
+      </div>
+      <p class="mm-machine-system-intro">The engine specification, from its V-angle and capacity to the systems that delivered its power.</p>
+      <div class="mm-machine-system-data" id="machinePowerSpecs"></div>
+    </article>
   </div>
 
-  <div class="mm-machine-lower mm-machine-lower-redesign">
-    <article class="mm-dash-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">CHASSIS / GEOMETRY</span><h3>Dimensions &amp; <em>architecture</em></h3></div><span class="mm-dash-tag">MP4/4</span></div><div class="mm-dimension-feature"><span>WHEELBASE</span><strong>2,875 <small>mm</small></strong><div class="mm-dimension-line"><i style="width:82%"></i></div></div><div class="mm-dimension-pair"><div><span>FRONT TRACK</span><strong>1,824 <small>mm</small></strong></div><div><span>REAR TRACK</span><strong>1,670 <small>mm</small></strong></div></div><div class="mm-spec-grid" id="machineChassisSpecs"></div></article>
-    <article class="mm-dash-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">POWER UNIT / DETAIL</span><h3>Honda <em>RA168E</em></h3></div><span class="mm-dash-tag">1988</span></div><div class="mm-engine-main"><div><strong>80°</strong><span>V ANGLE</span></div><div><strong>2</strong><span>TURBOS</span></div><div><strong>146 <small>kg</small></strong><span>ENGINE WEIGHT</span></div></div><div class="mm-spec-grid" id="machinePowerSpecs"></div></article>
+  <div class="mm-machine-technical">
+    <div class="mm-machine-technical-head">
+      <div><span>04 / REFERENCE DATA</span><h3>Technical <em>record</em></h3></div>
+      <span class="mm-machine-count" id="machineTableCount">18 SPECIFICATIONS</span>
+    </div>
+    <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications">
+      <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data <i>18</i></button>
+      <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
+      <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
+      <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
+    </div>
+    <div class="mm-machine-record-list" id="machineChart"></div>
+    <p class="mm-machine-footnote">Where a figure is not published in the cited technical summary, it is identified rather than estimated. Regulatory limits are labelled separately from measured vehicle specifications.</p>
   </div>
-  <div class="mm-dash-panel mm-machine-data"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">ENGINEERING RECORD</span><h3>Technical <em>specification</em></h3></div><span class="mm-dash-count" id="machineTableCount">18 specifications</span></div><div class="mm-dash-tabs" role="group" aria-label="Filter technical specifications"><button type="button" class="active" data-machine-filter="All" aria-pressed="true">All systems</button><button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button><button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button><button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button></div><div class="mm-dash-data-list" id="machineChart"></div><p class="mm-dash-note">Maximum torque is not stated in Honda’s published RA168E technical summary, so no estimate is shown.</p></div>
 </section>
-
   <section class="content-section mm-driver-section" id="drivers">
   <div class="dossier-heading"><div><div class="section-kicker">03 / THE DRIVERS</div><h2 class="section-title">One garage.<br><span>Two title contenders.</span></h2></div><p class="dossier-lede">Follow the McLaren teammates across all sixteen rounds, then compare their final season statistics side by side.</p></div>
   <div class="mm-driver-dashboard">
