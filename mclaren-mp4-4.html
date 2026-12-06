@@ -1897,6 +1897,67 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:720px){.mm-table-heading{align-items:flex-start;flex-direction:column;gap:8px;margin-top:35px}.mm-table-heading>p{max-width:none}.mm-driver-bios{grid-template-columns:1fr}.mm-driver-card{padding:20px}.mm-table-toolbar{align-items:flex-start;flex-direction:column}.mm-table-count{align-self:flex-end}.mm-table-foot{align-items:flex-start;flex-direction:column;gap:4px}.mm-season-toolbar .mm-filter-tabs{width:100%}.mm-season-toolbar .mm-filter-tabs button{flex:1;padding:0 7px;font-size:.5rem}}
 </style>
 
+
+<style id="mm-connected-dot-charts">
+/* Connected-dot data visualisations */
+.mm-chart-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:36px 0 16px;padding-bottom:15px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mm-chart-heading h3{margin-top:8px;font-size:clamp(1.45rem,2.7vw,2rem);letter-spacing:-.06em}
+.mm-chart-heading>p{max-width:390px;color:#929eae;font-size:.68rem;line-height:1.8}
+.mm-chart-shell{border-top:1px solid rgba(177,190,211,.16);border-bottom:1px solid rgba(177,190,211,.16);background:linear-gradient(110deg,rgba(17,22,30,.82),rgba(10,14,20,.62))}
+.mm-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid rgba(177,190,211,.12)}
+.mm-chart-count,.mm-chart-context{color:#8e9bac;font-size:.49rem;font-weight:800;letter-spacing:.13em;white-space:nowrap}
+.mm-chart-foot{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid rgba(177,190,211,.12);color:#6e7a8b;font-size:.43rem;font-weight:800;letter-spacing:.12em}
+.mm-chart-shell .mm-filter-tabs{display:flex;flex-wrap:wrap;gap:5px}
+.mm-chart-shell .mm-filter-tabs button{padding:8px 11px;border:1px solid rgba(177,190,211,.14);border-radius:3px;background:transparent;color:#8996a7;font-size:.49rem;font-weight:800;letter-spacing:.08em;cursor:pointer}
+.mm-chart-shell .mm-filter-tabs button.active{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}
+.mm-machine-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:24px 8px 28px}
+.mm-machine-group-label{margin-bottom:13px;color:var(--accent);font-size:.52rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.mm-machine-nodes{position:relative;padding-left:17px}
+.mm-machine-nodes:before{content:"";position:absolute;left:4px;top:7px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--accent),rgba(177,190,211,.18))}
+.mm-machine-node{position:relative;display:flex;align-items:center;min-height:45px;padding:5px 0 8px}
+.mm-node-marker{position:absolute;left:-17px;top:14px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:#111720;box-shadow:0 0 11px color-mix(in srgb,var(--accent) 38%,transparent)}
+.mm-node-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mm-node-copy small{color:#8390a1;font-size:.51rem;font-weight:700}
+.mm-node-copy strong{color:#e8edf4;font-size:.68rem;font-weight:800;line-height:1.4}
+.mm-driver-legend{display:flex;gap:20px;padding:17px 3px 4px;color:#9aa6b5;font-size:.48rem;font-weight:800;letter-spacing:.1em}
+.mm-driver-legend span{display:flex;align-items:center;gap:8px}
+.mm-driver-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mm-dot-senna{background:var(--accent);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 50%,transparent)}
+.mm-dot-prost{background:#e8edf4}
+.mm-driver-chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:19px 0 25px}
+.mm-driver-metric{min-width:0;padding:9px 17px;border-right:1px solid rgba(177,190,211,.12)}
+.mm-driver-metric:last-child{border:0}
+.mm-driver-metric-label{min-height:34px;color:#9ca8b8;font-size:.56rem;font-weight:800;line-height:1.45}
+.mm-driver-track{position:relative;height:34px;margin-top:8px}
+.mm-driver-track:before{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:rgba(177,190,211,.17)}
+.mm-driver-track-line{position:absolute;left:0;right:0;top:16px;height:1px;background:rgba(177,190,211,.1)}
+.mm-driver-point{position:absolute;top:10px;width:13px;height:13px;border:2px solid #111720;border-radius:50%;transform:translateX(-50%);z-index:2}
+.mm-driver-point.senna{background:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 12px color-mix(in srgb,var(--accent) 55%,transparent)}
+.mm-driver-point.prost{background:#e8edf4;box-shadow:0 0 0 1px #e8edf4}
+.mm-driver-values{display:grid;gap:5px;margin-top:5px;color:#8592a3;font-size:.44rem;font-weight:800;letter-spacing:.08em}
+.mm-driver-values span{display:flex;justify-content:space-between;gap:5px}
+.mm-driver-values b{color:#f1f3f6;font-size:.75rem;letter-spacing:0}
+.mm-season-axis{display:flex;justify-content:space-between;margin:19px 7px 8px 50px;color:#6f7d8f;font-size:.44rem;font-weight:800;letter-spacing:.12em}
+.mm-season-chart{padding:0 0 16px}
+.mm-season-row{display:grid;grid-template-columns:34px minmax(155px,220px) minmax(90px,1fr) 42px;align-items:center;gap:12px;min-height:39px;padding:4px 8px;border-bottom:1px solid rgba(177,190,211,.065)}
+.mm-season-row.featured{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.mm-season-rank{color:#728094;font-family:var(--display);font-size:.49rem;text-align:right}
+.mm-season-name{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mm-season-name strong{overflow:hidden;color:#dce2eb;font-size:.58rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+.mm-season-row.featured .mm-season-name strong{color:#fff}
+.mm-season-name small{overflow:hidden;color:#778598;font-size:.45rem;text-overflow:ellipsis;white-space:nowrap}
+.mm-season-track{position:relative;height:16px}
+.mm-season-track:before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:rgba(177,190,211,.14)}
+.mm-season-track span{position:absolute;left:0;top:7px;height:1px;background:color-mix(in srgb,var(--accent) 52%,#8995a5)}
+.mm-season-track i{position:absolute;top:3px;width:9px;height:9px;border:2px solid #111720;border-radius:50%;background:#b4bfce;transform:translateX(-50%);box-shadow:0 0 0 1px #b4bfce}
+.mm-season-row.featured .mm-season-track i{background:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 10px color-mix(in srgb,var(--accent) 45%,transparent)}
+.mm-season-points{color:#e6ebf2;font-size:.64rem;text-align:right;font-variant-numeric:tabular-nums}
+.mm-season-row.featured .mm-season-points{color:var(--accent)}
+@media(max-width:900px){.mm-machine-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-driver-chart{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:15px}.mm-driver-metric:nth-child(3){border-right:0}}
+@media(max-width:650px){.mm-chart-heading{display:block}.mm-chart-heading>p{margin-top:10px}.mm-chart-toolbar{align-items:flex-start;flex-direction:column}.mm-machine-timeline{grid-template-columns:1fr;gap:18px;padding:20px 4px}.mm-driver-chart{grid-template-columns:1fr;padding:12px 0}.mm-driver-metric,.mm-driver-metric:nth-child(3){display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;padding:10px 2px;border-right:0;border-bottom:1px solid rgba(177,190,211,.1)}.mm-driver-metric-label{min-height:0}.mm-driver-track{margin:0}.mm-driver-values{margin:0}.mm-season-row{grid-template-columns:25px minmax(105px,1fr) minmax(50px,.85fr) 30px;gap:7px;padding:4px 3px}.mm-season-name strong{font-size:.53rem}.mm-season-name small{font-size:.4rem}.mm-chart-foot{font-size:.37rem;letter-spacing:.07em}.mm-chart-shell .mm-filter-tabs button{padding:8px 9px;font-size:.45rem}}
+@media(prefers-reduced-motion:no-preference){.mm-node-marker,.mm-driver-point,.mm-season-track i{transition:box-shadow .2s,transform .2s}.mm-machine-node:hover .mm-node-marker,.mm-season-row:hover .mm-season-track i{transform:scale(1.25)}.mm-season-row:hover{background:rgba(255,255,255,.025)}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -2020,25 +2081,24 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="machine-engineering"><div class="machine-engineering-head"><span>DESIGN PRINCIPLES</span><span>01 — 03</span></div><div class="highlight-list" id="vehicleHighlights"></div><div class="machine-engineering-foot"><span>RA168E</span><span>1,494 CC · V6 · TWIN TURBO</span></div></div>
     </div>
 
-    <div class="mm-table-heading">
-      <div><div class="section-kicker">TECHNICAL RECORD / 1988</div><h3>Machine data</h3></div>
-      <p>Published specifications and regulation limits. Select a system to narrow the table, or sort by any column.</p>
+    <div class="mm-chart-heading">
+      <div><div class="section-kicker">TECHNICAL RECORD / 1988</div><h3>Engineering data</h3></div>
+      <p>Follow the MP4/4’s key systems through a connected technical record. Choose a system to focus the data.</p>
     </div>
-    <div class="mm-data-shell">
-      <div class="mm-table-toolbar">
+    <div class="mm-chart-shell mm-machine-chart-shell">
+      <div class="mm-chart-toolbar">
         <div class="mm-filter-tabs" role="group" aria-label="Filter machine data">
-          <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button>
+          <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All systems</button>
           <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
           <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
           <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
         </div>
-        <span class="mm-table-count" id="machineTableCount">18 specifications</span>
+        <span class="mm-chart-count" id="machineTableCount">18 data points</span>
       </div>
-      <div class="mm-table-scroll"><table class="mm-data-table" id="machineDataTable"><thead><tr><th><button type="button" data-sort="system">SYSTEM <span>↕</span></button></th><th><button type="button" data-sort="spec">SPECIFICATION <span>↕</span></button></th><th><button type="button" data-sort="value">VALUE <span>↕</span></button></th></tr></thead><tbody></tbody></table></div>
-      <div class="mm-table-foot"><span>HONDA RA168E · MP4/4</span><span>UNPUBLISHED FIGURES ARE MARKED CLEARLY</span></div>
+      <div class="mm-machine-timeline" id="machineChart"></div>
+      <div class="mm-chart-foot"><span>HONDA RA168E · MP4/4</span><span>DOTS MARK EACH RECORDED SPECIFICATION</span></div>
     </div>
-    <p class="mm-data-note">Torque: Honda’s published RA168E technical summary lists maximum output and maximum engine speed, but does not state a torque figure. The table therefore leaves torque unpublished rather than estimating it.</p>
-  </section>
+    <p class="mm-data-note">Torque: Honda’s published RA168E technical summary lists maximum output and maximum engine speed, but does not state a torque figure. It remains unpublished rather than estimated.</p>  </section>
 
   <section class="content-section mm-driver-section" id="drivers">
     <div class="dossier-heading"><div><div class="section-kicker">03 / THE DRIVERS</div><h2 class="section-title">Two approaches.<br><span>One team.</span></h2></div><p class="dossier-lede">Ayrton Senna and Alain Prost brought contrasting strengths to McLaren’s 1988 title campaign.</p></div>
@@ -2056,34 +2116,36 @@ document.addEventListener('DOMContentLoaded',()=>{
         <div class="mm-driver-highlight"><strong>RUNNER-UP</strong><span>1988 · 87 POINTS</span></div>
       </article>
     </div>
-    <div class="mm-table-heading">
-      <div><div class="section-kicker">SEASON PERFORMANCE / 1988</div><h3>Driver statistics</h3></div>
-      <p>Compare both McLaren drivers. Sort the table by championship position, starts, wins, podiums, poles or points.</p>
+    <div class="mm-chart-heading">
+      <div><div class="section-kicker">SEASON PERFORMANCE / 1988</div><h3>Senna vs Prost</h3></div>
+      <p>Each line compares the two drivers on the same measure. The dots mark their season totals.</p>
     </div>
-    <div class="mm-data-shell">
-      <div class="mm-table-toolbar"><span class="mm-table-context">MCLAREN · HONDA · MP4/4</span><span class="mm-table-count">2 drivers</span></div>
-      <div class="mm-table-scroll"><table class="mm-data-table" id="driverDataTable"><thead><tr><th><button type="button" data-sort="position">POS. <span>↕</span></button></th><th><button type="button" data-sort="driver">DRIVER <span>↕</span></button></th><th><button type="button" data-sort="starts">STARTS <span>↕</span></button></th><th><button type="button" data-sort="wins">WINS <span>↕</span></button></th><th><button type="button" data-sort="podiums">PODIUMS <span>↕</span></button></th><th><button type="button" data-sort="poles">POLES <span>↕</span></button></th><th><button type="button" data-sort="points">POINTS <span>↕</span></button></th></tr></thead><tbody></tbody></table></div>
-      <div class="mm-table-foot"><span>1988 WORLD DRIVERS’ CHAMPIONSHIP</span><span>OFFICIAL COUNTED POINTS</span></div>
+    <div class="mm-chart-shell mm-driver-chart-shell">
+      <div class="mm-chart-toolbar"><span class="mm-chart-context">MCLAREN · HONDA · MP4/4</span><span class="mm-chart-count">16 starts each</span></div>
+      <div class="mm-driver-legend"><span><i class="mm-dot-senna"></i> AYRTON SENNA</span><span><i class="mm-dot-prost"></i> ALAIN PROST</span></div>
+      <div class="mm-driver-chart" id="driverChart"></div>
+      <div class="mm-chart-foot"><span>1988 WORLD DRIVERS’ CHAMPIONSHIP</span><span>OFFICIAL COUNTED POINTS</span></div>
     </div>
   </section>
 
   <section class="content-section campaign-section mm-season-section" id="season">
     <div class="campaign-header"><div><div class="section-kicker">04 / THE 1988 SEASON</div><h2 class="section-title">The full field.<br><span>The final order.</span></h2></div><div class="campaign-stamp"><span>FORMULA 1</span><strong>88</strong><span>16 ROUNDS</span></div></div>
     <div class="campaign-panel"><div class="campaign-panel-heading"><span>THE SEASON AT A GLANCE</span><span>MOTORSPORT · FORMULA 1</span></div><div class="season-content" id="seasonStats"></div></div>
-    <div class="mm-table-heading">
+    <div class="mm-chart-heading">
       <div><div class="section-kicker">CHAMPIONSHIP CLASSIFICATION</div><h3 id="seasonTableTitle">Drivers’ championship</h3></div>
       <p id="seasonTableDescription">Every driver entered in the 1988 World Championship, including those who scored no points.</p>
     </div>
-    <div class="mm-data-shell">
-      <div class="mm-table-toolbar mm-season-toolbar">
-        <div class="mm-filter-tabs" role="group" aria-label="Choose championship table">
-          <button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers’ championship</button>
-          <button type="button" data-season-mode="constructors" aria-pressed="false">Constructors’ championship</button>
+    <div class="mm-chart-shell mm-season-chart-shell">
+      <div class="mm-chart-toolbar mm-season-toolbar">
+        <div class="mm-filter-tabs" role="group" aria-label="Choose championship">
+          <button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button>
+          <button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button>
         </div>
-        <span class="mm-table-count" id="seasonTableCount">36 drivers</span>
+        <span class="mm-chart-count" id="seasonTableCount">36 drivers</span>
       </div>
-      <div class="mm-table-scroll"><table class="mm-data-table" id="seasonDataTable"><thead></thead><tbody></tbody></table></div>
-      <div class="mm-table-foot"><span>1988 FIA FORMULA ONE WORLD CHAMPIONSHIP</span><span>FINAL CLASSIFICATION</span></div>
+      <div class="mm-season-axis"><span>0</span><span id="seasonAxisMax">90 POINTS</span></div>
+      <div class="mm-season-chart" id="seasonChart"></div>
+      <div class="mm-chart-foot"><span>1988 FIA FORMULA ONE WORLD CHAMPIONSHIP</span><span>FINAL CLASSIFICATION · POINTS</span></div>
     </div>
     <p class="mm-data-note">The 1988 Drivers’ Championship counted each driver’s best eleven results. Constructors’ points counted across all rounds, so the two totals follow different scoring rules.</p>
   </section>
@@ -2237,7 +2299,7 @@ if(vehicle){
     '<div class="not-found"><div class="eyebrow">MODEL NOT FOUND</div><h1>Vehicle unavailable</h1><p>This vehicle is not currently part of the ModelMotion collection.</p><a class="btn-primary" href="library.html">Return to Library</a></div>';
 }
 
-/* MP4/4 interactive engineering, driver and championship tables */
+/* MP4/4 connected-dot engineering, driver and championship visualisations */
 const machineRows=[
   {system:'Power unit',spec:'Engine',value:'Honda RA168E'},
   {system:'Power unit',spec:'Configuration',value:'80° V6 · twin turbo'},
@@ -2284,97 +2346,68 @@ const seasonConstructors=[
   [13,'AGS','Ford',0,0],[14,'Coloni','Ford',0,0],[15,'Ligier','Judd',0,0],[16,'Osella','Alfa Romeo',0,0],
   [17,'EuroBrun','Ford',0,0],[18,'Zakspeed','Zakspeed',0,0]
 ].map(r=>({position:r[0],constructor:r[1],engine:r[2],points:r[3],wins:r[4]}));
-function makeSortTable(table,rows,columns,initialKey,initialDirection='asc',rowClass=()=>false){
-  if(!table)return;
-  const body=table.querySelector('tbody');
-  const buttons=[...table.querySelectorAll('thead button[data-sort]')];
-  let sortKey=initialKey,direction=initialDirection;
-  const draw=()=>{
-    const sorted=[...rows].sort((a,b)=>{
-      const av=a[sortKey],bv=b[sortKey];
-      const cmp=typeof av==='number'&&typeof bv==='number'?av-bv:String(av??'').localeCompare(String(bv??''));
-      return cmp*direction;
-    });
-    body.innerHTML=sorted.map(row=>'<tr class="'+(rowClass(row)?'mm-highlight-row':'')+'">'+columns.map(col=>'<td>'+ (col.render?col.render(row):escapeHTML(row[col.key]??'—'))+'</td>').join('')+'</tr>').join('');
-    buttons.forEach(button=>{
-      const active=button.dataset.sort===sortKey;
-      button.setAttribute('aria-sort',active?(direction===1?'ascending':'descending'):'none');
-      const marker=button.querySelector('span');if(marker)marker.textContent=active?(direction===1?'↑':'↓'):'↕';
-    });
-  };
-  buttons.forEach(button=>button.addEventListener('click',()=>{
-    const key=button.dataset.sort;
-    if(sortKey===key)direction*=-1;else{sortKey=key;direction=typeof rows[0]?.[key]==='number'?-1:1;}
-    draw();
-  }));
-  draw();
-}
 let machineFilter='All';
-let machineSort={key:'spec',direction:1};
-const machineTable=document.getElementById('machineDataTable');
-function drawMachineTable(){
-  const rows=machineRows.filter(row=>machineFilter==='All'||row.system===machineFilter).sort((a,b)=>{
-    const cmp=String(a[machineSort.key]).localeCompare(String(b[machineSort.key]));
-    return cmp*machineSort.direction;
-  });
-  machineTable.querySelector('tbody').innerHTML=rows.map(row=>'<tr><td>'+escapeHTML(row.system)+'</td><td><strong>'+escapeHTML(row.spec)+'</strong></td><td>'+escapeHTML(row.value)+'</td></tr>').join('');
-  document.getElementById('machineTableCount').textContent=rows.length+' specifications';
-  machineTable.querySelectorAll('thead button').forEach(button=>{
-    const active=button.dataset.sort===machineSort.key;
-    button.setAttribute('aria-sort',active?(machineSort.direction===1?'ascending':'descending'):'none');
-    button.querySelector('span').textContent=active?(machineSort.direction===1?'↑':'↓'):'↕';
-    button.onclick=()=>{const key=button.dataset.sort;if(machineSort.key===key)machineSort.direction*=-1;else{machineSort.key=key;machineSort.direction=1;}drawMachineTable();};
-  });
+const machineChart=document.getElementById('machineChart');
+function drawMachineChart(){
+  const rows=machineRows.filter(row=>machineFilter==='All'||row.system===machineFilter);
+  const groups=[...new Set(rows.map(row=>row.system))];
+  machineChart.innerHTML=groups.map(group=>{
+    const items=rows.filter(row=>row.system===group);
+    return '<section class="mm-machine-group"><div class="mm-machine-group-label">'+escapeHTML(group)+'</div><div class="mm-machine-nodes">'+items.map(row=>
+      '<article class="mm-machine-node"><span class="mm-node-marker" aria-hidden="true"></span><div class="mm-node-copy"><small>'+escapeHTML(row.spec)+'</small><strong>'+escapeHTML(row.value)+'</strong></div></article>'
+    ).join('')+'</div></section>';
+  }).join('');
+  document.getElementById('machineTableCount').textContent=rows.length+' data points';
 }
 document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEventListener('click',()=>{
   machineFilter=button.dataset.machineFilter;
   document.querySelectorAll('[data-machine-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  drawMachineTable();
+  drawMachineChart();
 }));
-drawMachineTable();
-makeSortTable(document.getElementById('driverDataTable'),driverRows,[
-  {key:'position'},{key:'driver',render:r=>'<strong>'+escapeHTML(r.driver)+'</strong>'},{key:'starts'},
-  {key:'wins'},{key:'podiums'},{key:'poles'},{key:'points',render:r=>'<strong>'+r.points+'</strong>'}
-],'position',1,r=>r.driver==='Ayrton Senna');
+drawMachineChart();
+
+const driverChart=document.getElementById('driverChart');
+const driverMetrics=[
+  {key:'starts',label:'Race starts',max:16},
+  {key:'wins',label:'Grand Prix wins',max:16},
+  {key:'podiums',label:'Podium finishes',max:16},
+  {key:'poles',label:'Pole positions',max:16},
+  {key:'points',label:'Championship points',max:100}
+];
+function drawDriverChart(){
+  driverChart.innerHTML=driverMetrics.map(metric=>{
+    const senna=driverRows[0][metric.key],prost=driverRows[1][metric.key];
+    const left=senna/metric.max*100,right=prost/metric.max*100;
+    return '<article class="mm-driver-metric"><div class="mm-driver-metric-label">'+metric.label+'</div><div class="mm-driver-track" role="img" aria-label="'+metric.label+': Ayrton Senna '+senna+', Alain Prost '+prost+'"><span class="mm-driver-track-line"></span><i class="mm-driver-point senna" style="left:'+left+'%"></i><i class="mm-driver-point prost" style="left:'+right+'%"></i></div><div class="mm-driver-values"><span><b>'+senna+'</b> SENNA</span><span><b>'+prost+'</b> PROST</span></div></article>';
+  }).join('');
+}
+drawDriverChart();
 
 let seasonMode='drivers';
-let seasonSort={key:'points',direction:-1};
-const seasonTable=document.getElementById('seasonDataTable');
-function drawSeasonTable(){
+const seasonChart=document.getElementById('seasonChart');
+function drawSeasonChart(){
   const drivers=seasonMode==='drivers';
-  const columns=drivers?[
-    {key:'position',label:'POS.'},{key:'driver',label:'DRIVER'},{key:'team',label:'CONSTRUCTOR'},{key:'points',label:'POINTS'}
-  ]:[
-    {key:'position',label:'POS.'},{key:'constructor',label:'CONSTRUCTOR'},{key:'engine',label:'ENGINE'},{key:'wins',label:'WINS'},{key:'points',label:'POINTS'}
-  ];
-  const rows=(drivers?seasonDrivers:seasonConstructors).slice().sort((a,b)=>{
-    const av=a[seasonSort.key],bv=b[seasonSort.key];
-    if(av==null&&bv==null)return a.entryOrder-b.entryOrder;
-    if(av==null)return 1;if(bv==null)return -1;
-    const cmp=typeof av==='number'&&typeof bv==='number'?av-bv:String(av).localeCompare(String(bv));
-    return cmp*seasonSort.direction;
-  });
-  seasonTable.querySelector('thead').innerHTML='<tr>'+columns.map(col=>'<th><button type="button" data-sort="'+col.key+'">'+col.label+' <span>'+(seasonSort.key===col.key?(seasonSort.direction===1?'↑':'↓'):'↕')+'</span></button></th>').join('')+'</tr>';
-  seasonTable.querySelector('tbody').innerHTML=rows.map(row=>{
-    const pos=row.position==null?'—':row.position;
-    const name=drivers?row.driver:row.constructor;
-    const team=drivers?row.team:row.engine;
-    return '<tr class="'+(drivers&&row.driver==='Ayrton Senna'||!drivers&&row.constructor==='McLaren'?'mm-highlight-row':'')+'"><td>'+pos+'</td><td><strong>'+escapeHTML(name)+'</strong></td><td>'+escapeHTML(team)+'</td>'+(drivers?'':'<td>'+row.wins+'</td>')+'<td><strong>'+row.points+'</strong></td></tr>';
-  }).join('');
-  seasonTable.querySelectorAll('thead button').forEach(button=>button.addEventListener('click',()=>{
-    const key=button.dataset.sort;if(seasonSort.key===key)seasonSort.direction*=-1;else{seasonSort.key=key;seasonSort.direction=(key==='position'||key==='points'||key==='wins')?-1:1;}drawSeasonTable();
-  }));
+  const rows=(drivers?seasonDrivers:seasonConstructors).slice().sort((a,b)=>b.points-a.points||(a.position??99)-(b.position??99));
+  const max=drivers?90:199;
+  const maxLabel=drivers?'90 POINTS':'199 POINTS';
   document.getElementById('seasonTableTitle').textContent=drivers?'Drivers’ championship':'Constructors’ championship';
-  document.getElementById('seasonTableDescription').textContent=drivers?'Every driver entered in the 1988 World Championship, including those who scored no points.':'All 18 constructors entered in the 1988 World Championship, including teams that finished without points.';
+  document.getElementById('seasonTableDescription').textContent=drivers?'All 36 drivers entered in the 1988 World Championship, including those who scored no points.':'All 18 constructors entered in the 1988 World Championship, including teams that finished without points.';
   document.getElementById('seasonTableCount').textContent=drivers?'36 drivers':'18 constructors';
+  document.getElementById('seasonAxisMax').textContent=maxLabel;
   document.querySelectorAll('[data-season-mode]').forEach(button=>{const active=button.dataset.seasonMode===seasonMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+  seasonChart.innerHTML=rows.map((row,index)=>{
+    const name=drivers?row.driver:row.constructor;
+    const sub=drivers?row.team:row.engine;
+    const pct=Math.max(0,Math.min(100,row.points/max*100));
+    const highlighted=drivers?row.driver==='Ayrton Senna':row.constructor==='McLaren';
+    return '<article class="mm-season-row'+(highlighted?' featured':'')+'"><div class="mm-season-rank">'+(row.position??'—')+'</div><div class="mm-season-name"><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(sub)+'</small></div><div class="mm-season-track" role="img" aria-label="'+escapeHTML(name)+': '+row.points+' points"><span style="width:'+pct+'%"></span><i style="left:'+pct+'%"></i></div><strong class="mm-season-points">'+row.points+'</strong></article>';
+  }).join('');
 }
 document.querySelectorAll('[data-season-mode]').forEach(button=>button.addEventListener('click',()=>{
   seasonMode=button.dataset.seasonMode;
-  seasonSort={key:'points',direction:-1};
-  drawSeasonTable();
+  drawSeasonChart();
 }));
-drawSeasonTable();
+drawSeasonChart();
 
 /* Header search — the same detail-page route convention used across ModelMotion. */
 const modelCatalog=Object.values(vehicles).map(item=>({
