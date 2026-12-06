@@ -1059,6 +1059,10 @@ document.documentElement.dataset.theme=mode;
    MODEL CATALOGUE AND HEADER SEARCH
 ------------------------------------------------------- */
 
+function modelPageUrl(modelId) {
+  return `${encodeURIComponent(modelId)}.html`;
+}
+
 const modelCatalog = [
 {
 name:'McLaren MP4/4',
@@ -1108,7 +1112,7 @@ searchPopup.querySelectorAll('.search-result-item').forEach(item=>{
 item.addEventListener('click',()=>{
 const modelId=item.dataset.model;
 if(!modelCatalog.some(model=>model.file===modelId))return;
-window.location.href=`model.html?model=${encodeURIComponent(modelId)}`;
+window.location.href=modelPageUrl(modelId);
 });
 });
 searchPopup.style.display='block';
@@ -1119,7 +1123,7 @@ if(searchInput&&searchPopup){
 searchInput.addEventListener('input',event=>{updateSearchClear();showSearchResults(event.target.value);});
 searchInput.addEventListener('focus',()=>{if(searchInput.value.trim())showSearchResults(searchInput.value);});
 searchInput.addEventListener('keydown',event=>{
-if(event.key==='Enter'){const matches=getSearchMatches(searchInput.value);if(matches.length){event.preventDefault();window.location.href=`model.html?model=${encodeURIComponent(matches[0].file)}`;}}
+if(event.key==='Enter'){const matches=getSearchMatches(searchInput.value);if(matches.length){event.preventDefault();window.location.href=modelPageUrl(matches[0].file);}}
 if(event.key==='Escape'){closeSearch();searchInput.blur();}
 });
 searchClear?.addEventListener('click',()=>{searchInput.value='';updateSearchClear();closeSearch();searchPopup.replaceChildren();searchInput.focus();});
@@ -2420,6 +2424,7 @@ canvas.addEventListener('click',handleCanvasClick);
 
 const urlParams=new URLSearchParams(window.location.search);
 const modelParam=urlParams.get('model');
+const autoLaunch=urlParams.get('autostart')==='1';
 
 let requestedCatalogModel=modelParam
 ?modelCatalog.find(model=>model.file===modelParam)||null
@@ -2625,6 +2630,11 @@ setCurrentLoadedModel(null);
 showError(error);
 openModelPicker('The model could not be loaded. Select it again or choose another model.');
 }
+}
+
+if(autoLaunch && requestedCatalogModel && initialModelUrl){
+  closeModelPicker();
+  loadModel(initialModelUrl);
 }
 
 /* -------------------------------------------------------
