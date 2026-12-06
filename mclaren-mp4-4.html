@@ -1143,7 +1143,7 @@ if(stage&&canvas){
         const model=gltf.scene;
         model.traverse(object=>{
           const objectName=(object.name||'').trim();
-          if(/^R(?:0[1-9]|[12]\d|3[01])\s*\//i.test(objectName)||/^Floorboard\s*\//i.test(objectName)||/^(framework|temporary.?framework|support.?framework|display.?stand)$/i.test(objectName)){
+          if(/^R(?:0[1-9]|[12]\d|3[01])\s*\//i.test(objectName)||/^Floorboard\s*\//i.test(objectName)||/framework|temporary.?support|display.?stand/i.test(objectName)){
             object.visible=false;
             return;
           }
