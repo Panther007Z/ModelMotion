@@ -2238,381 +2238,111 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
-<style id="mm-final-precision-fixes">
-/* Sidebar CTA uses the same dimensions, type and treatment as the hero Explore button. */
-.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:clamp(22px,2.7vw,38px)!important}
-.profile-scroll-sidebar{padding-right:8px!important}
-.profile-side-bottom{padding-left:0!important}
-.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:47px;margin-top:9px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:11px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;font-size:.73rem;font-weight:800;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)}
-.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)}
-.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
-@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
-/* Keep all four hero facts in one balanced row. */
-#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
-#quickFacts .fact{min-width:0;padding:16px clamp(8px,1.15vw,18px)!important}
-#quickFacts .fact:not(:last-child):after{display:block;top:20%;bottom:20%}
-#quickFacts .fact-label{font-size:clamp(.42rem,.53vw,.58rem);letter-spacing:.11em;white-space:nowrap}
-#quickFacts .fact-value{font-size:clamp(.9rem,1.42vw,1.55rem)!important;line-height:1.05;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
-#quickFacts .fact-note{font-size:clamp(.43rem,.55vw,.62rem);line-height:1.3;white-space:normal}
-@media(max-width:720px){#quickFacts .fact{padding:13px 6px!important}#quickFacts .fact-value{font-size:clamp(.82rem,2.8vw,1.15rem)!important}#quickFacts .fact-label{font-size:.39rem;letter-spacing:.06em}#quickFacts .fact-note{font-size:.4rem}}
-/* 1988 must sit completely inside the circular season seal. */
-.campaign-stamp{overflow:hidden}
-.campaign-stamp strong{display:block;width:100%;padding:0 5px;box-sizing:border-box;text-align:center;white-space:nowrap;font-family:var(--font);font-size:1.72rem!important;line-height:1;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.campaign-stamp strong{font-size:1.55rem!important}}
-/* Clean blueprint presentation: no forced cropping or image-like gradients over the drawing. */
-.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:4px}
-.ra168e-blueprint .ra-line,.ra168e-blueprint .ra-fine,.ra168e-blueprint .ra-heavy,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
-/* Dot positions are delayed by their actual cumulative path distance, matching the line's linear draw. */
-.mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1;transition:stroke-dashoffset 1.65s linear!important;transition-delay:0ms!important}
-.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0}
-.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
-.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmPointAppear .015s linear var(--point-delay,0s) both!important}
-@keyframes mmPointAppear{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
-</style>
-<style id="mm-dossier-final-pass">
-.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:26px!important}
-.profile-side-bottom{width:100%;min-width:0}
-.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:10px 0 0;padding:13px 15px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:11px!important;border:1px solid var(--accent)!important;border-radius:7px!important;background:var(--accent)!important;color:#fff!important;font-size:.73rem!important;font-weight:800!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)!important}
-.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)!important}
-.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
-@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
-/* Compact single-row overview metrics, aligned to the content column rather than stretched apart. */
-#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box;overflow:hidden}
-#quickFacts .fact{min-width:0;padding:13px 11px!important;position:relative}
-#quickFacts .fact:not(:last-child):after{display:block;top:17%;bottom:17%;right:0}
-#quickFacts .fact:before{display:none!important}
-#quickFacts .fact-label{font-size:.49rem;letter-spacing:.1em;line-height:1.25;white-space:nowrap}
-#quickFacts .fact-value{margin-top:6px;font-size:clamp(1rem,1.35vw,1.48rem)!important;line-height:1.05;letter-spacing:-.05em;white-space:nowrap;overflow:visible}
-#quickFacts .fact-note{margin-top:5px;font-size:.54rem;line-height:1.35;white-space:normal}
-@media(max-width:720px){#quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}#quickFacts .fact{padding:12px 10px!important}#quickFacts .fact-value{font-size:clamp(1rem,3vw,1.25rem)!important}}
-/* Year seal: use the actual display face but constrain the numeral to the circle's inner width. */
-.campaign-stamp{overflow:hidden}
-.campaign-stamp strong{font-family:var(--display);font-size:2.05rem!important;line-height:1!important;letter-spacing:-.075em!important;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.campaign-stamp{width:112px;height:112px}.campaign-stamp strong{font-size:1.8rem!important}}
-/* Technical drawing: crisp linework, no fake 3D gradients, and no forced height. */
-.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:2px}
-.ra168e-blueprint .ra-outline,.ra168e-blueprint .ra-edge,.ra168e-blueprint .ra-detail,.ra168e-blueprint .ra-bright,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
-/* The chart path and its dots share one linear 4.8-second timeline. */
-.mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 1.65s linear!important;transition-delay:0ms!important}
-.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
-.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
-.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
-@keyframes mmDossierDot{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
-</style>
-<style id="mm-machine-redesign">
-.mm-machine-redesign{position:relative;color:#f1f3f5}
-.mm-machine-intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(270px,.75fr);gap:clamp(28px,6vw,88px);align-items:end;margin:0 0 34px;padding:0 0 25px;border-bottom:1px solid rgba(255,255,255,.13)}
-.mm-machine-index,.mm-machine-intro-copy>span,.mm-machine-label,.mm-machine-power-rule,.mm-machine-system-head>div>span,.mm-machine-technical-head>div>span{display:flex;align-items:center;gap:10px;color:#929daa;font-size:.48rem;font-weight:800;letter-spacing:.16em}
-.mm-machine-index{margin-bottom:20px}
-.mm-machine-index i{width:24px;height:1px;background:#e10600}
-.mm-machine-intro-title h2{margin:0;color:#f5f6f7;font-size:clamp(2.7rem,6.3vw,5.8rem);font-weight:800;line-height:.91;letter-spacing:-.085em}
-.mm-machine-intro-title h2 em,.mm-machine-system-head h3 em,.mm-machine-technical-head h3 em{color:#e10600;font-style:normal}
-.mm-machine-intro-copy{max-width:460px;margin-left:auto}
-.mm-machine-intro-copy>span{color:#e10600}
-.mm-machine-intro-copy p{margin:12px 0 0;color:#a6afbb;font-size:.79rem;line-height:1.85}
-.mm-machine-power-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.48fr);min-height:290px;margin-bottom:12px;border:1px solid rgba(255,255,255,.11);background:linear-gradient(112deg,#171c25 0%,#11161e 64%,#171a22 100%);overflow:hidden}
-.mm-machine-power-copy{padding:clamp(23px,3.8vw,42px)}
-.mm-machine-label{justify-content:space-between}
-.mm-machine-label span:last-child{color:#e10600}
-.mm-machine-power-name{display:flex;align-items:baseline;gap:13px;margin:34px 0 18px;line-height:.8}
-.mm-machine-power-name span{color:#8e99a7;font-size:clamp(1.4rem,3vw,2.4rem);font-weight:800;letter-spacing:-.08em}
-.mm-machine-power-name strong{color:#f5f6f7;font-size:clamp(4.2rem,9vw,8.2rem);font-weight:800;letter-spacing:-.1em}
-.mm-machine-power-rule{gap:10px;color:#a3adba;font-size:.45rem}
-.mm-machine-power-rule i{width:25px;height:2px;background:#e10600}
-.mm-machine-power-copy>p{max-width:570px;margin:22px 0 18px;color:#aab3bf;font-size:.75rem;line-height:1.8}
-.mm-machine-power-copy>a{display:inline-flex;align-items:center;gap:12px;color:#f2f4f6;text-decoration:none;font-size:.47rem;font-weight:800;letter-spacing:.12em}
-.mm-machine-power-copy>a b{color:#e10600;font-size:.9rem}
-.mm-machine-power-output{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px clamp(22px,3vw,38px);border-left:1px solid rgba(255,255,255,.1);background:radial-gradient(ellipse at 70% 48%,rgba(225,6,0,.13),transparent 58%)}
-.mm-machine-power-output>span{color:#9aa5b1;font-size:.46rem;font-weight:800;letter-spacing:.13em}
-.mm-machine-power-output>strong{margin:14px 0 -7px;color:#fff;font-size:clamp(5.5rem,10vw,9rem);font-weight:800;line-height:.9;letter-spacing:-.105em}
-.mm-machine-power-output>i{color:#e10600;font-size:1.25rem;font-style:normal;font-weight:800;letter-spacing:.1em}
-.mm-machine-output-foot{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:27px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);width:100%;color:#9ca7b4;font-size:.45rem;font-weight:800;letter-spacing:.11em}
-.mm-machine-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
-.mm-machine-system{min-width:0;padding:24px 24px 20px;border:1px solid rgba(255,255,255,.1);background:#11161e}
-.mm-machine-system-power{background:linear-gradient(145deg,#171b23,#10151c)}
-.mm-machine-system-head,.mm-machine-technical-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
-.mm-machine-system-head h3,.mm-machine-technical-head h3{margin:8px 0 0;color:#f3f5f7;font-size:1.6rem;font-weight:800;letter-spacing:-.06em}
-.mm-machine-system-mark{padding:6px 8px;border:1px solid rgba(255,255,255,.12);color:#e10600;font-size:.43rem;font-weight:800;letter-spacing:.12em}
-.mm-machine-system-intro{min-height:44px;margin:16px 0 14px;color:#929eac;font-size:.67rem;line-height:1.65}
-.mm-machine-system-data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
-.mm-machine-system-data>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
-.mm-machine-system-data small{color:#82909f;font-size:.43rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
-.mm-machine-system-data strong{color:#e9edf2;font-size:.64rem;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
-.mm-machine-technical{margin-top:12px;border:1px solid rgba(255,255,255,.12);background:#0e131a}
-.mm-machine-technical-head{align-items:center;padding:22px 24px 18px}
-.mm-machine-technical-head h3{font-size:1.8rem}
-.mm-machine-count{color:#e10600;font-size:.48rem;font-weight:800;letter-spacing:.12em}
-.mm-machine-filter{display:flex;gap:5px;flex-wrap:wrap;padding:0 24px 17px;border-bottom:1px solid rgba(255,255,255,.1)}
-.mm-machine-filter button{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid transparent;background:transparent;color:#929eac;font-family:inherit;font-size:.48rem;font-weight:800;letter-spacing:.06em;cursor:pointer}
-.mm-machine-filter button.active{border-color:rgba(225,6,0,.42);background:rgba(225,6,0,.1);color:#f4f5f6}
-.mm-machine-filter button i{color:#e10600;font-size:.44rem;font-style:normal}
-.mm-machine-record-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;padding:0 24px}
-.mm-machine-record-list .mm-dash-data-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.075)}
-.mm-machine-record-list .mm-data-row-index{color:#e10600;font-size:.44rem;font-weight:800}
-.mm-machine-record-list .mm-data-row-label{color:#a1acb9;font-size:.58rem}
-.mm-machine-record-list .mm-dash-data-row strong{color:#f0f2f5;font-size:.58rem;text-align:right}
-.mm-machine-footnote{margin:0;padding:14px 24px 17px;border-top:1px solid rgba(255,255,255,.08);color:#778391;font-size:.53rem;line-height:1.6}
-@media(max-width:850px){.mm-machine-intro{grid-template-columns:1fr;gap:18px}.mm-machine-intro-copy{margin-left:0}.mm-machine-power-feature{grid-template-columns:minmax(0,1fr) 230px}}
-@media(max-width:680px){.mm-machine-power-feature{grid-template-columns:1fr}.mm-machine-power-output{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px}.mm-machine-power-output>strong{font-size:6rem}.mm-machine-system-grid{grid-template-columns:1fr}.mm-machine-system-intro{min-height:0}.mm-machine-record-list{grid-template-columns:1fr;padding:0 17px}.mm-machine-technical-head{padding:19px 17px}.mm-machine-filter{padding:0 17px 14px}.mm-machine-footnote{padding:13px 17px}.mm-machine-system{padding:21px 18px}}
-@media(max-width:420px){.mm-machine-power-name strong{font-size:4rem}.mm-machine-power-output>strong{font-size:5.2rem}.mm-machine-system-data{column-gap:12px}.mm-machine-system-data strong{font-size:.59rem}.mm-machine-filter button{padding:8px 9px}}
-</style>
-
-<style id="mm-profile-slim-pass">
-/* A lighter editorial profile: align section rhythm with the index and library. */
-.page-wrap{padding-top:24px;padding-bottom:54px}
-.breadcrumb{margin-bottom:18px}
-.profile-meta{padding-bottom:10px;margin-bottom:12px}
-.profile-lower-shell{grid-template-columns:154px minmax(0,1fr);gap:clamp(20px,2.6vw,36px);margin-top:22px}
-.profile-scroll-sidebar{padding-right:12px}
-.profile-side-group{padding-top:15px}
-.profile-side-link{padding:8px 7px}
-.profile-side-model{padding:10px 8px}
-.content-section{padding-top:44px;scroll-margin-top:125px}
-.profile-lower-content .content-section:first-child{padding-top:0}
-.dossier-heading,.campaign-header,.references-heading{margin-bottom:17px}
-.dossier-heading .section-title,.campaign-header .section-title,.references-heading .section-title{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.08em}
-.dossier-lede{max-width:330px;font-size:.72rem;line-height:1.72}
-.section-kicker{font-size:.54rem;letter-spacing:.15em}
-.mm-machine-intro{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:30px;margin-bottom:20px;padding-bottom:17px}
-.mm-machine-index{margin-bottom:12px}
-.mm-machine-intro-title h2{font-size:clamp(2.35rem,4.6vw,4.25rem)}
-.mm-machine-intro-copy p{font-size:.72rem;line-height:1.72}
-.mm-machine-power-feature{grid-template-columns:minmax(0,1fr) 205px;min-height:0;margin:0 0 18px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
-.mm-machine-power-copy{padding:19px 18px 19px 0}
-.mm-machine-power-name{margin:22px 0 13px}
-.mm-machine-power-name strong{font-size:clamp(3.6rem,6.6vw,6.1rem)}
-.mm-machine-power-copy>p{margin:15px 0 12px;font-size:.7rem;line-height:1.7}
-.mm-machine-power-output{padding:18px 12px 18px 22px;border-left:1px solid var(--line);background:transparent}
-.mm-machine-power-output>strong{font-size:clamp(4.5rem,7vw,6.5rem)}
-.mm-machine-output-foot{margin-top:17px;padding-top:12px}
-.mm-machine-system-grid{gap:28px;margin:0 0 22px}
-.mm-machine-system,.mm-machine-system-power{padding:17px 0 12px;border:0;border-top:1px solid var(--line);background:transparent}
-.mm-machine-system-head h3{font-size:1.35rem}
-.mm-machine-system-intro{min-height:0;margin:10px 0 8px;font-size:.64rem}
-.mm-machine-system-data{column-gap:22px}
-.mm-machine-system-data>div{padding:9px 0}
-.mm-machine-technical{margin-top:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
-.mm-machine-technical-head{padding:16px 0 12px}
-.mm-machine-technical-head h3{font-size:1.5rem}
-.mm-machine-filter{padding:0 0 11px}
-.mm-machine-filter button{padding:7px 10px}
-.mm-machine-record-list{column-gap:26px;padding:0}
-.mm-machine-record-list .mm-dash-data-row{padding:10px 0}
-.mm-machine-footnote{padding:11px 0 13px}
-.mm-driver-dashboard{gap:26px;margin-bottom:18px}
-.mm-driver-profile{padding:15px 0 13px;border:0;border-top:2px solid var(--line);border-radius:0;background:transparent}
-.mm-driver-senna{border-top-color:var(--accent)}
-.mm-driver-prost{border-top-color:#aeb8c6}
-.mm-driver-profile-main{margin-top:14px}
-.mm-driver-stat-strip{margin-top:14px;padding:10px 0}
-.mm-driver-bio{margin-top:9px}
-.mm-dash-panel{overflow:visible;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
-.mm-dash-panel-head{padding:14px 0 11px;border-bottom:1px solid var(--line)}
-.mm-chart-intro{padding:0!important;margin:10px 0 0!important}
-.mm-line-chart{padding:12px 0 2px}
-.mm-dash-panel .mm-chart-foot,.mm-dash-panel .mm-dash-foot{padding:10px 0;border-top:1px solid var(--line)}
-.mm-season-kpis{gap:22px;margin-bottom:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mm-season-kpi,.mm-dash-kpi{padding:13px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-.mm-season-kpis .mm-dash-kpi+ .mm-dash-kpi{border-left:1px solid var(--line)!important;padding-left:17px!important}
-.mm-season-panel{border-bottom:1px solid var(--line)}
-.mm-season-toolbar{padding:10px 0}
-.mm-season-chart-legend{padding-left:0!important;padding-right:0!important}
-.dossier-references{padding-top:50px}
-.dossier-references .source-list{gap:0}
-.dossier-references .source-list>*{border-radius:0}
-.closing-cta{margin-top:38px;padding:24px 26px;border-radius:8px}
-@media(max-width:980px){
- .profile-lower-shell{grid-template-columns:140px minmax(0,1fr);gap:18px}
- .mm-machine-intro{gap:22px}
- .mm-machine-system-grid{gap:20px}
- .mm-season-kpis{gap:12px}
-}
-@media(max-width:720px){
- .page-wrap{padding:18px 18px 42px}
- .profile-lower-shell{margin-top:15px}
- .content-section{padding-top:36px}
- .profile-lower-content .content-section:first-child{padding-top:28px}
- .mm-machine-intro{grid-template-columns:1fr;gap:12px}
- .mm-machine-power-feature{grid-template-columns:1fr}
- .mm-machine-power-copy{padding:16px 0}
- .mm-machine-power-output{padding:15px 0;border-left:0;border-top:1px solid var(--line)}
- .mm-machine-system-grid{grid-template-columns:1fr;gap:12px}
- .mm-driver-dashboard{grid-template-columns:1fr;gap:8px}
- .mm-season-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
- .mm-season-kpis .mm-dash-kpi+ .mm-dash-kpi{padding-left:0!important;border-left:0!important}
- .mm-season-kpis .mm-dash-kpi:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line)!important}
- .mm-season-kpis .mm-dash-kpi:nth-child(n+3){border-top:1px solid var(--line)!important}
-}
-@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important}}
-</style>
 
 
-<style id="mm-true-editorial-layout">
-/* Structural redesign: open editorial columns and data-led rows, retaining the existing brand palette. */
-.mm-editorial-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.mm-editorial-heading .section-title{max-width:760px;font-size:clamp(2.15rem,4.7vw,4.1rem);letter-spacing:-.085em;line-height:.98}
-.mm-editorial-heading .section-title span{color:var(--accent)}
-.mm-editorial-lede{max-width:350px;padding-bottom:3px;color:#929ba8;font-size:.75rem;line-height:1.8}
-.mm-machine-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:38px;align-items:center;padding:22px 0 25px;border-bottom:1px solid var(--line)}
-.mm-editorial-index{color:var(--accent);font-size:.52rem;font-weight:800;letter-spacing:.16em}
-.mm-machine-lead-copy h3{margin:12px 0 8px;font-size:clamp(3.2rem,7vw,6.6rem);line-height:.88;letter-spacing:-.095em}
-.mm-machine-lead-copy h3 span{color:var(--accent)}
-.mm-machine-lead-copy p{max-width:550px;color:#9aa4b2;font-size:.76rem;line-height:1.8}
-.mm-machine-lead-copy>a{display:inline-flex;gap:9px;margin-top:15px;color:#c3cad4;font-size:.58rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.mm-machine-lead-copy>a b{color:var(--accent)}
-.mm-machine-lead-number{position:relative;display:grid;grid-template-columns:auto auto;align-items:end;justify-content:start;column-gap:8px;padding:8px 0 8px 28px;border-left:1px solid var(--line)}
-.mm-machine-lead-number>span,.mm-machine-lead-number>small{grid-column:1/-1;color:#8591a1;font-size:.49rem;font-weight:800;letter-spacing:.12em}
-.mm-machine-lead-number>strong{font-size:clamp(4.5rem,8vw,7.2rem);line-height:.9;letter-spacing:-.09em}
-.mm-machine-lead-number>em{padding-bottom:7px;color:var(--accent);font-size:1.05rem;font-style:normal;font-weight:900}
-.mm-machine-lead-number>small{margin-top:13px;font-size:.48rem}
-.mm-machine-facts{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:23px 0 26px}
-.mm-machine-facts>div+div{padding-left:30px;border-left:1px solid var(--line)}
-.mm-machine-facts>div>span{color:var(--accent);font-size:.5rem;font-weight:800;letter-spacing:.13em}
-.mm-machine-facts h3{margin:10px 0 7px;font-size:1.45rem;letter-spacing:-.06em}
-.mm-machine-facts h3 i,.mm-editorial-chart-head h3 i{color:var(--accent);font-style:normal}
-.mm-machine-facts p{max-width:480px;color:#909baa;font-size:.69rem;line-height:1.7}
-.mm-machine-inline-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;margin-top:12px}
-.mm-machine-inline-specs>div{padding:7px 0;border-top:1px solid var(--line)}
-.mm-technical-record{padding:19px 0 0;border-top:1px solid var(--line)}
-.mm-technical-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:12px}
-.mm-technical-heading h3{margin-top:6px;font-size:1.6rem;letter-spacing:-.06em}
-.mm-technical-heading>span,.mm-season-total{color:#7f8a99;font-size:.5rem;font-weight:800;letter-spacing:.1em}
-.mm-machine-filter{padding:0 0 12px;border-bottom:1px solid var(--line)}
-.mm-machine-record-list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.mm-machine-record-list .mm-dash-data-row{padding:10px 0;border-bottom:1px solid var(--line)}
-.mm-editorial-footnote{margin-top:13px;color:#758294;font-size:.57rem;line-height:1.7}
-.mm-driver-pair{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:0 0 28px}
-.mm-driver-editorial{min-width:0;padding:13px 0 16px;border-top:2px solid var(--line)}
-.mm-driver-editorial.mm-driver-senna{border-top-color:var(--accent)}
-.mm-driver-editorial-top{display:flex;justify-content:space-between;gap:12px;color:#7e8a9a;font-size:.49rem;font-weight:800;letter-spacing:.1em}
-.mm-driver-editorial-top b{color:#b4bdc9}
-.mm-driver-editorial-name{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:25px 0 12px}
-.mm-driver-editorial-name h3{font-size:clamp(2rem,4vw,3.55rem);line-height:.95;letter-spacing:-.085em}
-.mm-driver-editorial-name h3 em{color:var(--accent);font-style:normal}
-.mm-driver-editorial-name>strong{font-size:2.9rem;line-height:.85;letter-spacing:-.08em}
-.mm-driver-editorial-name>strong small{margin-left:5px;color:#8793a2;font-size:.45rem;letter-spacing:.1em}
-.mm-driver-editorial>p{max-width:470px;color:#9aa4b2;font-size:.7rem;line-height:1.75}
-.mm-driver-editorial-stats{display:flex;gap:25px;margin-top:19px;padding-top:12px;border-top:1px solid var(--line)}
-.mm-driver-editorial-stats span{display:flex;align-items:baseline;gap:6px;color:#7e8a99;font-size:.48rem;font-weight:800;letter-spacing:.08em}
-.mm-driver-editorial-stats b{color:#f1f3f6;font-size:1.25rem;letter-spacing:-.05em}
-.mm-editorial-chart{padding:20px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mm-editorial-chart-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:10px}
-.mm-editorial-chart-head h3{margin-top:6px;font-size:1.55rem;letter-spacing:-.06em}
-.mm-editorial-chart-head h3 em{color:var(--accent);font-style:normal}
-.mm-editorial-chart-head>p{max-width:390px;color:#8e99a8;font-size:.63rem;line-height:1.7}
-.mm-editorial-chart .mm-line-chart{padding:8px 0 0}
-.mm-editorial-chart .mm-chart-foot{padding:10px 0 0;border-top:1px solid var(--line)}
-.mm-driver-record{margin-top:26px}
-.mm-driver-record .mm-compare-table{margin-top:12px;border-top:1px solid var(--line)}
-.mm-driver-record .mm-compare-row{min-height:39px;border-bottom:1px solid var(--line)}
-.mm-driver-record .mm-compare-head{color:#8490a0}
-.mm-season-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.mm-season-summary>div{display:flex;flex-direction:column;gap:8px;padding:17px 18px 17px 0}
-.mm-season-summary>div+div{padding-left:18px;border-left:1px solid var(--line)}
-.mm-season-summary strong{font-size:clamp(2.3rem,4vw,3.7rem);line-height:.9;letter-spacing:-.08em}
-.mm-season-summary strong small{margin-left:3px;color:#8994a2;font-size:.4em;letter-spacing:0}
-.mm-season-summary span{color:#8994a2;font-size:.47rem;font-weight:800;letter-spacing:.1em}
-.mm-season-editorial-chart{padding-top:18px}
-.mm-season-editorial-chart .mm-season-toolbar{padding:12px 0;border-bottom:1px solid var(--line)}
-.mm-season-editorial-chart .mm-season-toolbar p{color:#8793a2;font-size:.6rem}
-.mm-season-editorial-chart .mm-line-chart{padding:12px 0 3px}
-.mm-season-editorial-chart .mm-season-chart-legend{padding:12px 0 0}
-.mm-season-editorial-chart .mm-dash-foot{padding:11px 0 0;border-top:1px solid var(--line)}
-@media(max-width:850px){
- .mm-editorial-heading{align-items:flex-start;flex-direction:column;gap:10px}
- .mm-editorial-lede{max-width:600px}
- .mm-machine-lead{gap:20px}
- .mm-driver-pair{gap:22px}
-}
-@media(max-width:620px){
- .mm-machine-lead{grid-template-columns:1fr;gap:18px}
- .mm-machine-lead-number{padding:16px 0 5px;border-left:0;border-top:1px solid var(--line)}
- .mm-machine-facts,.mm-driver-pair{grid-template-columns:1fr;gap:18px}
- .mm-machine-facts>div+div{padding:17px 0 0;border-left:0;border-top:1px solid var(--line)}
- .mm-machine-record-list{grid-template-columns:1fr}
- .mm-driver-editorial-name{margin:17px 0 10px}
- .mm-editorial-chart-head{align-items:flex-start;flex-direction:column;gap:7px}
- .mm-season-summary{grid-template-columns:1fr 1fr}
- .mm-season-summary>div{padding:14px 10px 14px 0}
- .mm-season-summary>div+div{padding-left:12px}
- .mm-season-summary>div:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line)}
- .mm-season-summary>div:nth-child(4){border-top:1px solid var(--line)}
- .mm-driver-editorial-stats{gap:15px}
-}
-</style>
 
 
-<style id="mm-full-lower-redesign">
-.profile-lower-content>.mm-redesign{margin-top:0}
-.mm-redesign{padding-top:68px!important}
-.mm-redesign-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:27px;padding-bottom:19px;border-bottom:1px solid var(--line)}
-.mm-redesign-heading .section-kicker{display:block;margin-bottom:9px}
-.mm-redesign-heading h2{font-size:clamp(2rem,3.8vw,3rem);font-weight:800;font-style:italic;line-height:1.02;letter-spacing:-.07em}
-.mm-redesign-heading h2 em{color:var(--accent);font-style:normal}
-.mm-redesign-heading>p{max-width:365px;color:#929baa;font-size:.73rem;line-height:1.75}
-.mm-machine-leadline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;padding:21px 0 24px;border-bottom:1px solid var(--line)}
-.mm-machine-leadword{display:flex;flex-direction:column;gap:4px}.mm-machine-leadword>span{color:#8793a2;font-size:.5rem;font-weight:800;letter-spacing:.14em}.mm-machine-leadword strong{font-size:2.55rem;font-weight:800;letter-spacing:-.09em;line-height:.9}.mm-machine-leadword strong span{color:var(--accent)}
-.mm-machine-leadline>p{max-width:560px;color:#a0a9b7;font-size:.73rem;line-height:1.75}.mm-machine-lead-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;color:#7f8a99;font-size:.5rem;font-weight:800;letter-spacing:.12em;white-space:nowrap}.mm-machine-lead-meta span:first-child{color:#f0f2f5;font-size:1.3rem;letter-spacing:-.05em}
-.mm-machine-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:3px}.mm-machine-index article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:19px 19px 15px 0;margin-right:18px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.mm-machine-index article:last-child{border-right:0;margin-right:0}.mm-machine-index article>span{color:#8793a2;font-size:.5rem;font-weight:800;letter-spacing:.12em}.mm-machine-index h3{margin-top:21px;font-size:1.05rem;font-weight:800;line-height:1.18;letter-spacing:-.04em}.mm-machine-index h3 em{color:var(--accent);font-style:normal}.mm-machine-index article>p{margin-top:9px;color:#8994a2;font-size:.65rem;line-height:1.7}.mm-machine-index-foot{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:20px}.mm-machine-index-foot b{color:#e9edf3;font-size:.82rem;letter-spacing:-.02em}.mm-machine-index-foot small{color:#7d8998;font-size:.47rem;font-weight:800;letter-spacing:.1em}
-.mm-machine-powerline{display:flex;align-items:center;gap:clamp(12px,3vw,34px);flex-wrap:wrap;padding:16px 0 20px;border-bottom:1px solid var(--line)}.mm-machine-powerline>span{margin-right:auto;color:#8793a2;font-size:.5rem;font-weight:800;letter-spacing:.12em}.mm-machine-powerline>strong{color:#edf0f4;font-size:.76rem;letter-spacing:-.02em}.mm-machine-powerline>a{color:var(--accent);font-size:.52rem;font-weight:800;letter-spacing:.1em}
-.mm-data-disclosure{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.mm-data-disclosure summary{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;cursor:pointer;list-style:none}.mm-data-disclosure summary::-webkit-details-marker{display:none}.mm-data-disclosure summary>span{display:flex;flex-direction:column;gap:4px}.mm-data-disclosure summary small{color:#8793a2;font-size:.48rem;font-weight:800;letter-spacing:.12em}.mm-data-disclosure summary strong{font-size:.9rem;font-weight:800}.mm-data-disclosure summary>b{display:flex;align-items:center;gap:12px;color:#8793a2;font-size:.5rem;letter-spacing:.1em}.mm-data-disclosure summary>b i{color:var(--accent);font-size:1rem;font-style:normal}.mm-data-disclosure[open] summary>b i{transform:rotate(45deg)}.mm-data-disclosure-body{padding:10px 0 18px}
-.mm-machine-spec-summary{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:17px}.mm-machine-spec-summary>div>span{color:#8793a2;font-size:.49rem;font-weight:800;letter-spacing:.11em}.mm-machine-spec-summary>div>div{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}.mm-machine-spec-summary>div>div>div{padding:8px 0;border-bottom:1px solid var(--line)}.mm-machine-spec-summary small{display:block;color:#8793a2;font-size:.51rem}.mm-machine-spec-summary strong{display:block;margin-top:3px;color:#e8ebf0;font-size:.62rem}
-.mm-machine-filter{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}.mm-machine-filter button{padding:7px 11px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.025);color:#929baa;font-size:.58rem;font-weight:700;cursor:pointer}.mm-machine-filter button.active{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}.mm-machine-filter button.active:before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;border-radius:50%;background:var(--accent)}
-.mm-machine-record-list{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.mm-compact-spec{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line)}.mm-compact-spec>span{color:#788494;font-size:.5rem}.mm-compact-spec>b{color:#aab3c0;font-size:.59rem;font-weight:600}.mm-compact-spec>strong{color:#edf0f4;font-size:.61rem;text-align:right}.mm-machine-data-note{margin-top:12px;color:#788494;font-size:.55rem;line-height:1.7}
-.mm-driver-duel{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr);align-items:stretch;gap:18px;padding:7px 0 27px;border-bottom:1px solid var(--line)}.mm-driver-profile{position:relative;min-width:0;padding:15px 0 0;border-top:2px solid var(--line)}.mm-driver-profile.mm-driver-senna{border-top-color:var(--accent)}.mm-driver-meta{display:flex;justify-content:space-between;gap:8px;color:#8994a2;font-size:.48rem;font-weight:800;letter-spacing:.1em}.mm-driver-profile h3{margin-top:26px;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:800;font-style:italic;line-height:.92;letter-spacing:-.08em}.mm-driver-profile h3 em{color:var(--accent);font-style:normal}.mm-driver-score{display:flex;align-items:center;gap:10px;margin-top:17px}.mm-driver-score strong{font-size:2.3rem;line-height:.9;font-weight:800;letter-spacing:-.08em}.mm-driver-score span{color:#8793a2;font-size:.48rem;font-weight:800;line-height:1.4;letter-spacing:.08em}.mm-driver-profile>p{max-width:460px;margin-top:14px;color:#929baa;font-size:.68rem;line-height:1.75}.mm-driver-metrics{display:flex;gap:25px;margin-top:19px;padding-top:12px;border-top:1px solid var(--line)}.mm-driver-metrics>div{display:flex;align-items:baseline;gap:6px}.mm-driver-metrics b{color:#f0f2f5;font-size:1.1rem}.mm-driver-metrics span{color:#8793a2;font-size:.47rem;font-weight:800;letter-spacing:.09em}
-.mm-duel-divider{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}.mm-duel-divider span{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:50%;color:#e3e7ed;font-size:.62rem;font-weight:800}.mm-duel-divider i{width:1px;flex:1;background:linear-gradient(transparent,var(--line-strong),transparent)}.mm-duel-divider small{color:var(--accent);font-size:.48rem;font-weight:800;letter-spacing:.1em;white-space:nowrap}
-.mm-chart-section{padding:25px 0 17px;border-bottom:1px solid var(--line)}.mm-chart-title{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:10px}.mm-chart-title .section-kicker{color:#8793a2;font-size:.49rem;font-weight:800;letter-spacing:.12em}.mm-chart-title h3{margin-top:6px;font-size:1.35rem;font-weight:800;letter-spacing:-.055em}.mm-chart-title h3 em{color:var(--accent);font-style:normal}.mm-chart-title>p{max-width:350px;color:#8793a2;font-size:.59rem;line-height:1.6;text-align:right}
-.mm-chart-key{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:11px 0 0;border-top:1px solid var(--line);color:#8793a2;font-size:.47rem;font-weight:800;letter-spacing:.1em}.mm-chart-key>span{display:inline-flex;align-items:center;gap:7px}.mm-chart-key i{width:7px;height:7px;border-radius:50%;background:var(--accent)}.mm-chart-key i.prost{background:#d8e0eb}
-.mm-driver-note{display:flex;gap:16px;padding-top:17px}.mm-driver-note>span{flex:none;color:var(--accent);font-size:.49rem;font-weight:800;letter-spacing:.1em}.mm-driver-note>p{max-width:750px;color:#8793a2;font-size:.59rem;line-height:1.7}
-.mm-season-ledger{display:grid;grid-template-columns:1.25fr repeat(3,1fr);align-items:center;margin:0 0 27px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.mm-season-ledger>div{display:flex;flex-direction:column;gap:6px;padding:0 16px;border-left:1px solid var(--line)}.mm-season-ledger>div:first-child{padding-left:0;border-left:0}.mm-season-ledger strong{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;line-height:1;letter-spacing:-.08em}.mm-season-ledger strong span{color:var(--accent);font-size:.52em}.mm-season-ledger small{color:#8793a2;font-size:.47rem;font-weight:800;letter-spacing:.09em}
-.mm-season-chart-block{padding:20px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.mm-season-chart-block .mm-chart-title{margin-bottom:13px}.mm-season-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.mm-season-toolbar .mm-dash-tabs{display:flex;gap:6px}.mm-season-toolbar .mm-dash-tabs button{padding:7px 12px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.025);color:#929baa;font-size:.59rem;font-weight:700;cursor:pointer}.mm-season-toolbar .mm-dash-tabs button.active{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}.mm-season-toolbar>p{color:#8793a2;font-size:.55rem;text-align:right}.mm-season-total{color:#8793a2;font-size:.48rem;font-weight:800;letter-spacing:.1em}
-.mm-season-chart-legend{display:flex;gap:6px 13px;flex-wrap:wrap;padding:10px 0}.mm-season-chart-legend .mm-legend-toggle{display:inline-flex;align-items:center;gap:6px;padding:5px 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:#929baa;font-size:.53rem;cursor:pointer}.mm-season-chart-legend .mm-legend-toggle i{width:6px;height:6px;border-radius:50%;background:var(--legend-color)}.mm-season-chart-legend .mm-legend-toggle.muted,.mm-season-chart-legend .mm-legend-toggle[aria-pressed=false]{opacity:.35}
-.mm-season-finish{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}.mm-season-finish>div{display:flex;flex-direction:column;gap:5px;padding:13px 0;border-bottom:1px solid var(--line)}.mm-season-finish span{color:#8793a2;font-size:.48rem;font-weight:800;letter-spacing:.11em}.mm-season-finish strong{font-size:1.1rem;letter-spacing:-.04em}.mm-season-finish strong em{margin-left:7px;color:var(--accent);font-style:normal}.mm-season-finish small{color:#8793a2;font-size:.57rem}.mm-season-footnote{margin-top:12px;color:#788494;font-size:.55rem;line-height:1.7}
-.mm-sources-redesign .mm-source-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;border-top:1px solid var(--line)}.mm-sources-redesign .mm-source-list a,.mm-sources-redesign .mm-source-list>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line);color:#dfe3e9;font-size:.67rem}.mm-sources-redesign .mm-source-list a:hover{color:var(--accent)}.mm-source-footer{display:flex;justify-content:space-between;gap:15px;margin-top:14px;color:#788494;font-size:.48rem;font-weight:800;letter-spacing:.1em}
-.mm-redesign-cta{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:70px;padding:27px 28px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:linear-gradient(110deg,#171b24,#101319 70%);overflow:hidden}.mm-redesign-cta:after{content:"MP4/4";position:absolute;right:22%;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.025);font-size:clamp(4rem,10vw,8rem);font-weight:900;letter-spacing:-.1em;pointer-events:none}.mm-redesign-cta>div,.mm-redesign-cta>a{position:relative;z-index:1}.mm-redesign-cta .section-kicker{color:#8793a2;font-size:.49rem;font-weight:800;letter-spacing:.12em}.mm-redesign-cta h2{margin-top:8px;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;font-style:italic;line-height:1.02;letter-spacing:-.06em}.mm-redesign-cta h2 em{color:var(--accent);font-style:normal}.mm-redesign-cta p{margin-top:8px;color:#8793a2;font-size:.64rem}.mm-redesign-cta .btn-primary{flex:none;min-height:42px;padding:0 16px;border-radius:6px;font-size:.62rem}
-.mm-line-chart,.mm-line-chart-season,.mm-line-chart-driver{min-height:0!important;height:auto;padding:8px 0 2px!important;overflow:visible}.mm-line-svg{display:block;width:100%;min-width:0!important;height:auto;max-height:340px;overflow:visible}.mm-svg-xlabel{font-size:12px!important;fill:#8793a2}.mm-svg-grid text{font-size:12px;fill:#7f8a99}.mm-series-line{stroke-width:3}.mm-series-point{r:3.3}
-@media(max-width:850px){.mm-redesign-heading{align-items:flex-start;flex-direction:column;gap:9px}.mm-redesign-heading>p{max-width:650px}.mm-machine-index{grid-template-columns:1fr 1fr}.mm-machine-index article:nth-child(2){border-right:0;margin-right:0}.mm-machine-index article:nth-child(3){padding-top:20px}.mm-driver-duel{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);gap:10px}.mm-season-ledger{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:620px){.mm-redesign{padding-top:49px!important}.mm-machine-leadline{grid-template-columns:1fr auto;gap:13px}.mm-machine-leadline>p{grid-column:1/-1;grid-row:2}.mm-machine-index{grid-template-columns:1fr 1fr}.mm-machine-index article{padding-right:12px;margin-right:12px}.mm-machine-index article:nth-child(2){padding-right:0;margin-right:0}.mm-machine-index h3{font-size:.94rem}.mm-machine-powerline{gap:12px}.mm-machine-powerline>span{width:100%}.mm-machine-spec-summary{grid-template-columns:1fr;gap:15px}.mm-machine-record-list{grid-template-columns:1fr}.mm-driver-duel{grid-template-columns:1fr;gap:15px}.mm-duel-divider{flex-direction:row;justify-content:flex-start}.mm-duel-divider i{height:1px;width:auto;flex:1;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}.mm-duel-divider small{margin-left:4px}.mm-driver-profile h3{margin-top:18px}.mm-driver-metrics{gap:16px}.mm-chart-title{align-items:flex-start;flex-direction:column;gap:7px}.mm-chart-title>p{text-align:left}.mm-season-ledger{grid-template-columns:1fr 1fr;gap:0}.mm-season-ledger>div{padding:12px 10px;border-left:0;border-bottom:1px solid var(--line)}.mm-season-ledger>div:nth-child(odd){padding-left:0}.mm-season-ledger>div:nth-child(even){border-left:1px solid var(--line)}.mm-season-ledger>div:nth-child(n+3){border-bottom:0}.mm-season-toolbar{align-items:flex-start;flex-direction:column}.mm-season-toolbar>p{text-align:left}.mm-season-finish{grid-template-columns:1fr;gap:8px}.mm-sources-redesign .mm-source-list{grid-template-columns:1fr}.mm-source-footer{font-size:.42rem}.mm-redesign-cta{align-items:flex-start;flex-direction:column;padding:23px 20px}.mm-redesign-cta .btn-primary{width:100%;justify-content:center}.mm-line-svg{min-width:620px!important}.mm-line-chart{overflow-x:auto;overflow-y:hidden}.mm-data-disclosure summary>b{font-size:.43rem}}
-@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important}.mm-series-point{animation:none!important}}
-</style>
-<style id="mm-ra168e-blueprint-redesign">
-.ra168e-blueprint-section{margin:38px 0 32px;padding-top:27px;border-top:1px solid rgba(255,255,255,.11)}
-.ra168e-blueprint-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:19px}
-.ra168e-blueprint-heading .section-kicker{display:block;margin-bottom:10px}
-.ra168e-blueprint-heading h3{color:#f3f5f7;font-size:clamp(1.7rem,3.3vw,2.55rem);font-weight:800;letter-spacing:-.07em}
-.ra168e-blueprint-heading h3 em{color:var(--accent);font-style:normal}
-.ra168e-blueprint-heading p{max-width:620px;margin-top:8px;color:#8f9aa8;font-size:.69rem;line-height:1.65}
-.ra168e-blueprint-number{display:flex;align-items:center;gap:10px;color:#8994a1;font-size:.46rem;font-weight:800;letter-spacing:.13em}
-.ra168e-blueprint-number strong{color:var(--accent);font-size:2rem;letter-spacing:-.08em}
-.ra168e-blueprint-board{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.68fr);overflow:hidden;border:1px solid rgba(139,190,211,.2);border-radius:12px;background:#0b121b}
-.ra168e-blueprint-canvas{min-width:0;padding:16px 18px 13px;background:#091a28;border-right:1px solid rgba(139,190,211,.17)}
-.ra168e-blueprint-topline{display:flex;justify-content:space-between;gap:12px;padding:1px 3px 12px;color:#82aec1;font-size:.45rem;font-weight:800;letter-spacing:.13em}
-.ra168e-blueprint-canvas svg{display:block;width:100%;height:auto}
-.ra168e-blueprint-legend{display:flex;flex-wrap:wrap;gap:17px;padding:10px 3px 0;border-top:1px solid rgba(139,190,211,.14);color:#829daf;font-size:.42rem;font-weight:800;letter-spacing:.1em}
-.ra168e-blueprint-legend span{display:flex;align-items:center;gap:7px}
-.ra168e-blueprint-legend i{width:7px;height:7px;border-radius:50%;background:#b9dce8}
-.ra168e-blueprint-legend i.hot{background:#e10600}.ra168e-blueprint-legend i.axis{background:#78b8cf}
-.ra168e-blueprint-info{display:flex;flex-direction:column;align-items:flex-start;padding:23px;background:linear-gradient(155deg,#171d27,#0e131b)}
-.ra168e-blueprint-info-head{display:flex;justify-content:space-between;width:100%;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.1);color:#8d98a6;font-size:.45rem;font-weight:800;letter-spacing:.12em}
-.ra168e-blueprint-info-head b{color:var(--accent)}
-.ra168e-blueprint-label{margin-top:24px;color:#8d98a6;font-size:.45rem;font-weight:800;letter-spacing:.15em}
-.ra168e-blueprint-info h4{margin-top:11px;color:#f2f4f7;font-size:clamp(1.65rem,2.5vw,2.3rem);font-weight:800;line-height:1.04;letter-spacing:-.07em}
-.ra168e-blueprint-info h4 em{color:var(--accent);font-style:normal}
-.ra168e-blueprint-info>p{margin-top:14px;color:#929eac;font-size:.64rem;line-height:1.75}
-.ra168e-blueprint-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:auto;padding-top:20px}
-.ra168e-blueprint-metrics div{display:flex;flex-direction:column;gap:5px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
-.ra168e-blueprint-metrics strong{color:#f1f3f6;font-size:1.2rem;letter-spacing:-.06em;white-space:nowrap}
-.ra168e-blueprint-metrics strong i{color:#8e9aaa;font-size:.6em;font-style:normal}
-.ra168e-blueprint-metrics small{color:#85909e;font-size:.39rem;font-weight:800;letter-spacing:.1em}
-.ra168e-blueprint-info>a{display:flex;justify-content:space-between;width:100%;margin-top:18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);color:#e5e9ef;font-size:.45rem;font-weight:800;letter-spacing:.1em;text-decoration:none}
-.ra168e-blueprint-info>a b{color:var(--accent)}
-.ra168e-blueprint-footnote{margin-top:10px;color:#737f8d;font-size:.51rem;line-height:1.6}
-@media(max-width:850px){.ra168e-blueprint-board{grid-template-columns:1fr}.ra168e-blueprint-canvas{border-right:0;border-bottom:1px solid rgba(139,190,211,.17)}.ra168e-blueprint-info{padding:20px}.ra168e-blueprint-label{margin-top:18px}.ra168e-blueprint-metrics{margin-top:19px}}
-@media(max-width:560px){.ra168e-blueprint-section{margin:30px 0 24px;padding-top:21px}.ra168e-blueprint-heading{align-items:flex-start}.ra168e-blueprint-number{gap:6px}.ra168e-blueprint-number strong{font-size:1.55rem}.ra168e-blueprint-canvas{padding:12px 9px}.ra168e-blueprint-topline{font-size:.37rem}.ra168e-blueprint-legend{gap:10px;font-size:.36rem}.ra168e-blueprint-info{padding:17px}}
-</style>
 
+
+
+
+
+
+
+
+
+<style id="mm-car-dossier-redesign">
+/* A vehicle-first engineering dossier: the MP4/4 is the subject, not just its engine. */
+.mm-car-dossier{padding-top:76px!important}
+.mm-car-heading{display:grid;grid-template-columns:145px minmax(0,1fr);gap:30px;align-items:start;padding:0 0 25px;border-bottom:1px solid var(--line)}
+.mm-car-heading-index{display:flex;align-items:center;gap:10px;padding-top:10px;color:#7f8a99;font-size:.55rem;font-weight:800;letter-spacing:.13em}
+.mm-car-heading-index>span{font-family:var(--display);font-size:1.35rem;color:var(--accent)}
+.mm-car-heading-index>i{width:26px;height:1px;background:var(--accent)}
+.mm-car-heading-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.62fr);gap:36px;align-items:end}
+.mm-car-heading-main h2{font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95;letter-spacing:-.09em}
+.mm-car-heading-main h2 em,.mm-car-dimensions h3 em,.mm-car-system h3 em,.mm-car-technical-heading h3 em{color:var(--accent);font-style:normal}
+.mm-car-heading-main p{max-width:390px;color:#9aa4b2;font-size:.72rem;line-height:1.85}
+.mm-car-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:0;margin:25px 0 0;background:#10141b;border:1px solid var(--line)}
+.mm-car-image{position:relative;min-height:360px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(225,6,0,.12),transparent 58%),linear-gradient(145deg,#1b2029,#0d1016)}
+.mm-car-image:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
+.mm-car-image img{position:relative;z-index:1;width:94%;height:330px;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}
+.mm-car-image-label{position:absolute;z-index:2;left:20px;bottom:17px;display:flex;align-items:center;gap:12px}
+.mm-car-image-label b{font-family:var(--display);font-size:.65rem;letter-spacing:.12em}
+.mm-car-image-label i{color:#8e99a8;font-size:.48rem;font-style:normal;font-weight:800;letter-spacing:.12em}
+.mm-car-dimensions{padding:30px 28px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
+.mm-car-overline,.mm-car-technical-heading>div>span{color:var(--accent);font-size:.5rem;font-weight:800;letter-spacing:.16em}
+.mm-car-dimensions h3{margin-top:16px;font-size:clamp(2rem,3.3vw,3.1rem);line-height:1;letter-spacing:-.075em}
+.mm-car-dimensions>p{margin-top:13px;color:#929dab;font-size:.68rem;line-height:1.8}
+.mm-dimension-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:22px;border-top:1px solid var(--line)}
+.mm-dimension-grid>div{padding:13px 0;border-bottom:1px solid var(--line)}
+.mm-dimension-grid small{display:block;color:#788595;font-size:.45rem;font-weight:800;letter-spacing:.12em}
+.mm-dimension-grid strong{display:block;margin-top:5px;font-size:1.05rem;letter-spacing:-.04em}
+.mm-dimension-grid strong i{color:#8994a2;font-size:.52em;font-style:normal;letter-spacing:0}
+.mm-car-systems{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.mm-car-system{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;min-width:0;padding:24px 23px 25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mm-car-system-wide{grid-column:1/-1}
+.mm-car-system-number{padding-top:2px;color:var(--accent);font-family:var(--display);font-size:.62rem}
+.mm-car-system-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8994a2;font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-car-system-top b{color:#b4bdc9;font-size:.43rem}
+.mm-car-system h3{margin:12px 0 8px;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.05;letter-spacing:-.065em}
+.mm-car-system-content>p{max-width:540px;color:#929dab;font-size:.66rem;line-height:1.8}
+.mm-car-spec-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;margin-top:15px}
+.mm-car-spec-inline>div{padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.mm-car-spec-inline small{display:block;color:#7f8a99;font-size:.46rem;font-weight:700}
+.mm-car-spec-inline strong{display:block;margin-top:3px;color:#e5e9ef;font-size:.59rem;line-height:1.5}
+.mm-car-system-note{margin-top:15px;padding-top:11px;border-top:1px solid var(--line);color:#aab3c0;font-size:.46rem;font-weight:800;letter-spacing:.08em;line-height:1.8}
+.mm-car-system-note i{padding:0 4px;color:var(--accent);font-style:normal}
+.mm-car-source-link{display:inline-flex;gap:8px;margin-top:14px;color:#c5ccd6;font-size:.52rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mm-car-source-link b{color:var(--accent)}
+.mm-car-technical{margin-top:36px;padding-top:23px;border-top:1px solid var(--line)}
+.mm-car-technical-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:16px}
+.mm-car-technical-heading h3{margin-top:7px;font-size:2rem;letter-spacing:-.07em}
+.mm-car-technical-heading>p{max-width:360px;color:#8994a2;font-size:.63rem;line-height:1.75}
+.mm-car-technical .mm-machine-filter{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.mm-car-technical .mm-machine-filter button{padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:transparent;color:#929dab;font-size:.53rem;font-weight:800;cursor:pointer}
+.mm-car-technical .mm-machine-filter button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}
+.mm-car-technical .mm-machine-filter button i{margin-left:5px;color:var(--accent);font-style:normal}
+.mm-car-technical .mm-machine-record-list{display:grid;grid-template-columns:1fr 1fr;column-gap:35px}
+.mm-car-technical .mm-machine-record-list .mm-dash-data-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.mm-car-technical .mm-data-row-index{color:#697687;font-family:var(--display);font-size:.45rem}
+.mm-car-technical .mm-data-row-label{color:#929dab;font-size:.59rem}
+.mm-car-technical .mm-machine-record-list strong{color:#e7ebf1;font-size:.61rem;text-align:right}
+.mm-car-footnote{display:flex;gap:15px;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.mm-car-footnote span{flex:none;color:var(--accent);font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-car-footnote p{color:#788595;font-size:.56rem;line-height:1.7}
+@media(max-width:850px){.mm-car-heading{grid-template-columns:1fr;gap:12px}.mm-car-heading-main{grid-template-columns:1fr;gap:12px}.mm-car-overview{grid-template-columns:1fr}.mm-car-dimensions{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:620px){.mm-car-dossier{padding-top:55px!important}.mm-car-image{min-height:250px}.mm-car-image img{height:230px}.mm-car-dimensions{padding:23px 19px}.mm-car-systems{grid-template-columns:1fr}.mm-car-system-wide{grid-column:auto}.mm-car-system{padding:20px 16px}.mm-car-technical-heading{align-items:flex-start;flex-direction:column;gap:8px}.mm-car-technical .mm-machine-record-list{grid-template-columns:1fr}.mm-car-technical .mm-machine-record-list .mm-dash-data-row{grid-template-columns:24px minmax(0,1fr) auto}.mm-dimension-grid{gap:0 12px}}
+</style>
+<style id="mm-compact-editorial-finish">
+/* Earlier editorial layout, with compact technical reference and no supplementary imagery. */
+.mm-car-dossier .mm-car-overview-no-image{display:block;margin-top:22px;border-radius:12px;overflow:hidden;background:linear-gradient(120deg,#151922 0%,#101319 65%,#0d1016 100%)}
+.mm-car-dossier .mm-car-overview-no-image .mm-car-dimensions{padding:27px 30px;border:0}
+.mm-car-dossier .mm-car-dimensions h3{font-size:clamp(1.9rem,3.2vw,2.7rem)}
+.mm-machine-data-details{border:1px solid var(--line);border-radius:10px;background:rgba(16,18,24,.7);overflow:hidden}
+.mm-machine-data-details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;cursor:pointer}
+.mm-machine-data-details>summary::-webkit-details-marker{display:none}
+.mm-machine-data-details>summary>span{display:flex;flex-direction:column;gap:3px}
+.mm-machine-data-details>summary small{color:var(--accent);font-size:.48rem;font-weight:800;letter-spacing:.14em}
+.mm-machine-data-details>summary strong{color:#f0f2f5;font-size:.78rem}
+.mm-machine-data-details>summary>b{color:#929ba8;font-size:.5rem;font-weight:800;letter-spacing:.1em}
+.mm-machine-data-details>summary i{padding-left:7px;color:var(--accent);font-size:.9rem;font-style:normal}
+.mm-machine-data-details[open]>summary{border-bottom:1px solid var(--line)}
+.mm-machine-data-content{padding:15px 18px 17px}
+.mm-machine-data-content .mm-machine-filter{margin-bottom:10px}
+.mm-machine-data-content .mm-car-footnote{margin-top:12px}
+.mm-driver-record{margin-top:24px}
+.mm-compare-table{border-radius:9px;overflow:hidden;border:1px solid var(--line);background:rgba(16,18,24,.58)}
+.mm-compare-row{min-height:37px;padding:8px 14px;grid-template-columns:1.35fr 1fr 1fr;gap:10px}
+.mm-compare-head{min-height:33px;padding-top:7px;padding-bottom:7px}
+.mm-compare-row>span,.mm-compare-row>strong{font-size:.62rem}
+.mm-compare-head>span{font-size:.48rem;letter-spacing:.1em}
+.mm-editorial-chart{padding:21px 22px;border-radius:11px}
+.mm-editorial-chart-head{margin-bottom:15px}
+.mm-season-summary{margin:22px 0}
+.mm-season-summary>div{padding:17px 19px}
+.mm-season-summary strong{font-size:1.75rem}
+@media(max-width:620px){.mm-car-dossier .mm-car-overview-no-image .mm-car-dimensions{padding:22px 18px}.mm-machine-data-details>summary{padding:13px 14px}.mm-machine-data-content{padding:12px}.mm-compare-row{grid-template-columns:1.15fr 1fr 1fr;padding:8px 10px}.mm-compare-row>span,.mm-compare-row>strong{font-size:.56rem}.mm-editorial-chart{padding:15px 12px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2728,71 +2458,110 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
-  <section class="content-section mm-machine-section mm-redesign" id="machine">
-  <header class="mm-redesign-heading"><div><span class="section-kicker">02 / ENGINEERING FILE</span><h2>Designed as <em>one system.</em></h2></div><p>Chassis, aerodynamics, suspension and powertrain — the MP4/4’s defining feature was how its components worked together.</p></header>
-  <div class="mm-machine-leadline"><div class="mm-machine-leadword"><span>THE CAR</span><strong>MP4/4<span>.</span></strong></div><p>A compact carbon-fibre monocoque and low-line body, built around Honda’s 1.5-litre turbo V6. No single specification explains the car; its engineering lies in the package.</p><div class="mm-machine-lead-meta"><span>1988</span><span>McLAREN / HONDA</span></div></div>
-  <div class="mm-machine-index">
-    <article><span>01 / STRUCTURE</span><h3>Carbon-fibre <em>monocoque</em></h3><p>The central safety cell formed the backbone of the car, with the suspension and power unit integrated around it.</p><div class="mm-machine-index-foot"><b>2,875 mm</b><small>WHEELBASE</small></div></article>
-    <article><span>02 / AERODYNAMICS</span><h3>Low-line <em>bodywork</em></h3><p>A low nose, compact sidepods and front and rear wings formed one aerodynamic package around the mechanical layout.</p><div class="mm-machine-index-foot"><b>1,824 / 1,670 mm</b><small>FRONT / REAR TRACK</small></div></article>
-    <article><span>03 / RUNNING GEAR</span><h3>Suspension & <em>transmission</em></h3><p>Double wishbones at both ends, with front pull-rod and rear push-rod actuation. A six-speed gearbox drove the rear wheels.</p><div class="mm-machine-index-foot"><b>6-speed</b><small>McLAREN GEARBOX</small></div></article>
-    <article><span>04 / POWER UNIT</span><h3>Honda <em>RA168E</em></h3><p>An 80-degree V6 with twin turbochargers and electronic fuel injection, developed for the final season of the original turbo era.</p><div class="mm-machine-index-foot"><b>1,494 cc</b><small>V6 TWIN-TURBO</small></div></article>
-  </div>
-  <div class="mm-machine-powerline"><span>POWER UNIT / HONDA RA168E</span><strong>80° V6</strong><strong>2 × TURBO</strong><strong>146 kg</strong><a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">ENGINE HISTORY ↗</a></div>
-  <section class="ra168e-blueprint-section" aria-labelledby="ra168eBlueprintHeading">
-    <header class="ra168e-blueprint-heading"><div><span class="section-kicker">POWER UNIT / ENGINE ARCHITECTURE</span><h3 id="ra168eBlueprintHeading">Honda RA168E <em>in blueprint.</em></h3><p>A simplified engineering layout of the 1.5-litre twin-turbo V6 — focused on the major systems, not invented internal detail.</p></div><div class="ra168e-blueprint-number"><strong>01</strong><span>POWER UNIT<br>DRAWING</span></div></header>
-    <div class="ra168e-blueprint-board">
-      <div class="ra168e-blueprint-canvas">
-        <div class="ra168e-blueprint-topline"><span>RA168E / 1988</span><span>ARCHITECTURE VIEW · NTS</span></div>
-        <svg viewBox="0 0 760 470" role="img" aria-labelledby="ra168eBlueprintTitle ra168eBlueprintDesc" xmlns="http://www.w3.org/2000/svg">
-          <title id="ra168eBlueprintTitle">Honda RA168E V6 twin-turbo engine blueprint</title>
-          <desc id="ra168eBlueprintDesc">Simplified architectural plan showing two three-cylinder banks arranged at an 80-degree V, a central crankcase, intake plenum and twin turbocharger units.</desc>
-          <defs><pattern id="ra168eBpGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#9bc9da" stroke-opacity=".09"/></pattern><pattern id="ra168eBpGridMajor" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#9bc9da" stroke-opacity=".15"/></pattern></defs>
-          <rect width="760" height="470" fill="#081725"/><rect width="760" height="470" fill="url(#ra168eBpGrid)"/><rect width="760" height="470" fill="url(#ra168eBpGridMajor)"/>
-          <path d="M380 35V430M40 235H720" stroke="#8abbd0" stroke-opacity=".24" stroke-dasharray="5 7"/>
-          <text x="24" y="25" fill="#82aec1" font-size="9" letter-spacing="2">HONDA R&amp;D / POWER UNIT STUDY</text><text x="736" y="25" text-anchor="end" fill="#82aec1" font-size="9" letter-spacing="2">DRAWING 01</text>
-          <path d="M315 55Q380 34 445 55L457 93Q380 110 303 93Z" fill="#12364a" stroke="#b9dce8" stroke-width="2"/><path d="M328 69H432M320 83H440" fill="none" stroke="#78b8cf" stroke-width="1.5"/><text x="380" y="48" text-anchor="middle" fill="#b9dce8" font-size="10" font-weight="700" letter-spacing="1.5">INTAKE PLENUM</text>
-          <g transform="rotate(-40 300 220)"><path d="M220 125H385V300H220Z" fill="#102f43" stroke="#b9dce8" stroke-width="2.5"/><g fill="#0b2030" stroke="#b9dce8" stroke-width="2"><rect x="239" y="151" width="39" height="122" rx="18"/><rect x="283" y="151" width="39" height="122" rx="18"/><rect x="327" y="151" width="39" height="122" rx="18"/></g><g stroke="#78b8cf" stroke-width="1.4"><path d="M258 163V260M302 163V260M346 163V260"/></g></g>
-          <g transform="rotate(40 460 220)"><path d="M375 125H540V300H375Z" fill="#102f43" stroke="#b9dce8" stroke-width="2.5"/><g fill="#0b2030" stroke="#b9dce8" stroke-width="2"><rect x="394" y="151" width="39" height="122" rx="18"/><rect x="438" y="151" width="39" height="122" rx="18"/><rect x="482" y="151" width="39" height="122" rx="18"/></g><g stroke="#78b8cf" stroke-width="1.4"><path d="M413 163V260M457 163V260M501 163V260"/></g></g>
-          <path d="M324 219L350 195H410L436 219L448 302L415 352H345L312 302Z" fill="#163b50" stroke="#b9dce8" stroke-width="2.5"/><path d="M340 231L358 215H402L420 231L428 294L405 333H355L332 294Z" fill="none" stroke="#78b8cf" stroke-width="1.5"/><ellipse cx="380" cy="274" rx="25" ry="36" fill="none" stroke="#b9dce8" stroke-width="2"/><path d="M380 239V309M355 274H405" stroke="#78b8cf" stroke-width="1.5"/>
-          <g fill="none" stroke="#e10600" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M270 286C238 320 205 323 183 352S157 378 130 378"/><path d="M490 286C522 320 555 323 577 352S603 378 630 378"/></g>
-          <g transform="translate(105 378)"><circle r="38" fill="#102f43" stroke="#b9dce8" stroke-width="2.5"/><circle r="24" fill="none" stroke="#78b8cf" stroke-width="1.5"/><circle r="7" fill="none" stroke="#b9dce8" stroke-width="2"/><path d="M0 -23L5 -6L22 -11L9 2L21 14L4 9L-3 25L-8 8L-23 13L-10 0L-22 -13L-5 -8Z" fill="none" stroke="#78b8cf" stroke-width="1.4"/></g>
-          <g transform="translate(655 378)"><circle r="38" fill="#102f43" stroke="#b9dce8" stroke-width="2.5"/><circle r="24" fill="none" stroke="#78b8cf" stroke-width="1.5"/><circle r="7" fill="none" stroke="#b9dce8" stroke-width="2"/><path d="M0 -23L5 -6L22 -11L9 2L21 14L4 9L-3 25L-8 8L-23 13L-10 0L-22 -13L-5 -8Z" fill="none" stroke="#78b8cf" stroke-width="1.4"/></g>
-          <g fill="none" stroke="#78b8cf" stroke-width="1.2" stroke-dasharray="3 4"><path d="M228 132L166 90H55"/><path d="M532 132L594 90H705"/><path d="M380 274V408"/><path d="M105 378L67 431H24"/><path d="M655 378L693 431H736"/></g>
-          <g fill="#b9dce8" font-size="10" font-weight="700" letter-spacing="1.2"><text x="55" y="78">CYLINDER BANK A</text><text x="705" y="78" text-anchor="end">CYLINDER BANK B</text><text x="380" y="426" text-anchor="middle">CENTRAL CRANKCASE</text><text x="24" y="448">TURBO A</text><text x="736" y="448" text-anchor="end">TURBO B</text></g>
-          <g fill="#e10600"><circle cx="228" cy="132" r="3"/><circle cx="532" cy="132" r="3"/><circle cx="380" cy="274" r="3"/></g>
-          <text x="380" y="459" text-anchor="middle" fill="#7299ad" font-size="8" letter-spacing="1.8">80° V6 · TWIN TURBOCHARGED · 1,494 CC</text>
-        </svg>
-        <div class="ra168e-blueprint-legend"><span><i></i> ENGINE STRUCTURE</span><span><i class="hot"></i> EXHAUST ROUTING</span><span><i class="axis"></i> CENTRELINE</span></div>
+  <section class="content-section mm-machine-section mm-car-dossier" id="machine">
+  <header class="mm-car-heading">
+    <div class="mm-car-heading-index"><span>02</span><i></i><small>ENGINEERING DOSSIER</small></div>
+    <div class="mm-car-heading-main"><h2>The car, <em>as a system.</em></h2><p>The MP4/4 was more than its Honda engine. Chassis, aerodynamics, suspension, transmission and power unit were packaged together around one low, compact Formula 1 car.</p></div>
+  </header>
+
+  <div class="mm-car-overview mm-car-overview-no-image">
+    <div class="mm-car-dimensions">
+      <span class="mm-car-overline">THE COMPLETE PACKAGE / 1988</span>
+      <h3>Built around<br><em>the whole car.</em></h3>
+      <p>Its defining advantage came from how the components worked together: a compact carbon-fibre structure, carefully integrated mechanical systems and Honda turbo power.</p>
+      <div class="mm-dimension-grid">
+        <div><small>WHEELBASE</small><strong>2,875 <i>mm</i></strong></div>
+        <div><small>VEHICLE WEIGHT</small><strong>540 <i>kg</i></strong></div>
+        <div><small>FRONT / REAR TRACK</small><strong>1,824 / 1,670 <i>mm</i></strong></div>
+        <div><small>TRANSMISSION</small><strong>6 <i>speeds</i></strong></div>
       </div>
-      <aside class="ra168e-blueprint-info"><div class="ra168e-blueprint-info-head"><span>HONDA / 1988</span><b>RA168E</b></div><span class="ra168e-blueprint-label">ENGINE CONFIGURATION</span><h4>Six cylinders.<br><em>Two turbos.</em><br>One compact unit.</h4><p>The 80-degree V6 placed three cylinders in each bank around a shared crankcase. Twin turbochargers supplied pressurised intake air, while electronic fuel injection managed delivery to the six cylinders.</p><div class="ra168e-blueprint-metrics"><div><strong>80°</strong><small>V ANGLE</small></div><div><strong>2</strong><small>TURBOS</small></div><div><strong>146 <i>kg</i></strong><small>ENGINE MASS</small></div></div><a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">HONDA TECHNICAL HISTORY <b>↗</b></a></aside>
     </div>
-    <p class="ra168e-blueprint-footnote">Conceptual architecture drawing based on Honda’s published engine specifications. It is not a dimensioned manufacturing drawing, and does not claim exact internal component placement.</p>
-  </section>
-  <details class="mm-data-disclosure"><summary><span><small>TECHNICAL REFERENCE</small><strong>Full specification</strong></span><b>18 DATA POINTS <i>＋</i></b></summary><div class="mm-data-disclosure-body">
-    <div class="mm-machine-spec-summary"><div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div><div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div></div>
-    <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications"><button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button><button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button><button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button><button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button></div>
-    <div class="mm-machine-record-list" id="machineChart"></div><p class="mm-machine-data-note">Turbo boost and fuel capacity are 1988 regulatory limits, not measured outputs. Published performance figures can vary with operating specification and source.</p>
-  </div></details>
-</section>
-<section class="content-section mm-redesign mm-drivers-redesign" id="drivers">
-  <header class="mm-redesign-heading"><div><span class="section-kicker">03 / THE DRIVERS</span><h2>One garage. <em>Two champions.</em></h2></div><p>Senna and Prost turned McLaren’s advantage into an internal title contest that lasted all season.</p></header>
-  <div class="mm-driver-duel">
-    <article class="mm-driver-profile mm-driver-senna"><div class="mm-driver-meta"><span>CAR 12</span><span>1988 WORLD CHAMPION</span></div><h3>Ayrton <em>Senna</em></h3><div class="mm-driver-score"><strong>90</strong><span>COUNTED<br>POINTS</span></div><p>Eight victories and thirteen pole positions secured Senna’s first Drivers’ Championship, decided by the best-eleven scoring rule.</p><div class="mm-driver-metrics"><div><b>8</b><span>WINS</span></div><div><b>13</b><span>POLES</span></div><div><b>11</b><span>PODIUMS</span></div></div></article>
-    <div class="mm-duel-divider"><span>VS</span><i></i><small>3 POINTS</small></div>
-    <article class="mm-driver-profile mm-driver-prost"><div class="mm-driver-meta"><span>CAR 11</span><span>WORLD CHAMPIONSHIP RUNNER-UP</span></div><h3>Alain <em>Prost</em></h3><div class="mm-driver-score"><strong>87</strong><span>COUNTED<br>POINTS</span></div><p>Seven wins and fourteen podiums left Prost just three counted points behind his teammate in one of the closest team-mate contests in F1 history.</p><div class="mm-driver-metrics"><div><b>7</b><span>WINS</span></div><div><b>2</b><span>POLES</span></div><div><b>14</b><span>PODIUMS</span></div></div></article>
   </div>
-  <div class="mm-chart-section"><div class="mm-chart-title"><div><span class="section-kicker">THE TITLE FIGHT / 16 ROUNDS</span><h3>Momentum <em>across the season.</em></h3></div><p>Cumulative race points after each Grand Prix. Select a point to inspect a driver’s result.</p></div><div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver"></div><div class="mm-chart-key"><span><i class="senna"></i> AYRTON SENNA</span><span><i class="prost"></i> ALAIN PROST</span><span>ROUND 01 — 16</span></div></div>
-  <div class="mm-driver-note"><span>THE SCORING RULE</span><p>The 1988 Drivers’ Championship counted each driver’s best eleven results. Senna therefore won the title with 90 counted points, while Prost scored 87.</p></div>
-</section>
-<section class="content-section mm-redesign mm-season-redesign" id="season">
-  <header class="mm-redesign-heading"><div><span class="section-kicker">04 / THE 1988 SEASON</span><h2>A record-setting <em>campaign.</em></h2></div><p>McLaren won fifteen of sixteen Grands Prix, took both championships and set a benchmark for team dominance.</p></header>
-  <div class="mm-season-ledger"><div class="mm-season-ledger-main"><strong>15<span>/16</span></strong><small>GRAND PRIX VICTORIES</small></div><div><strong>199</strong><small>CONSTRUCTORS’ POINTS</small></div><div><strong>15</strong><small>POLE POSITIONS</small></div><div><strong>1–2</strong><small>DRIVERS’ CHAMPIONSHIP</small></div></div>
-  <div class="mm-season-chart-block"><div class="mm-chart-title"><div><span class="section-kicker">CHAMPIONSHIP PROGRESSION</span><h3 id="seasonTableTitle">Drivers’ <em>championship.</em></h3></div><span class="mm-season-total" id="seasonTableCount">TOP 10 DRIVERS</span></div>
-    <div class="mm-season-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Cumulative points after each Grand Prix.</p></div>
-    <div class="mm-line-chart mm-line-chart-season" id="seasonChart"></div><div class="mm-season-chart-legend" id="seasonLegend"></div><div class="mm-chart-key"><span>ROUND 01 / BRAZIL</span><span>ROUND 16 / AUSTRALIA</span></div>
+
+  <div class="mm-car-systems">
+    <article class="mm-car-system mm-car-system-wide">
+      <div class="mm-car-system-number">01</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>STRUCTURE & PACKAGING</span><b>THE FOUNDATION</b></div>
+        <h3>Carbon-fibre <em>monocoque.</em></h3>
+        <p>The chassis formed the car’s structural core. Its compact layout brought the driver, fuel, suspension pick-up points and powertrain together in a tightly integrated package.</p>
+        <div id="machineChassisSpecs" class="mm-car-spec-inline"></div>
+      </div>
+    </article>
+    <article class="mm-car-system">
+      <div class="mm-car-system-number">02</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>AERODYNAMICS</span><b>BODY & AIRFLOW</b></div>
+        <h3>A low, <em>coherent profile.</em></h3>
+        <p>The low nose, sculpted bodywork and front and rear wings formed one aerodynamic package. The shape was designed around the car’s mechanical layout, not as a separate styling exercise.</p>
+        <div class="mm-car-system-note">LOW-SLUNG BODYWORK <i>·</i> FRONT & REAR WINGS <i>·</i> COMPACT PACKAGING</div>
+      </div>
+    </article>
+    <article class="mm-car-system">
+      <div class="mm-car-system-number">03</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>SUSPENSION & TRANSMISSION</span><b>MECHANICAL SYSTEMS</b></div>
+        <h3>Control at <em>every corner.</em></h3>
+        <p>Double-wishbone suspension was used at both ends, with different operating layouts front and rear. Power reached the rear wheels through McLaren’s six-speed gearbox.</p>
+        <div class="mm-car-system-note">FRONT: PULL-ROD <i>·</i> REAR: PUSH-ROD <i>·</i> 6-SPEED GEARBOX</div>
+      </div>
+    </article>
+    <article class="mm-car-system mm-car-power-system">
+      <div class="mm-car-system-number">04</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>POWER UNIT / HONDA</span><b>RA168E</b></div>
+        <h3>Turbocharged <em>V6.</em></h3>
+        <p>Honda’s 80-degree, 1.5-litre V6 used twin turbochargers and electronic fuel injection. It was a central part of the MP4/4 package, but only one part of the complete car.</p>
+        <div id="machinePowerSpecs" class="mm-car-spec-inline"></div>
+        <a class="mm-car-source-link" href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">Honda · RA168E technical history <b>↗</b></a>
+      </div>
+    </article>
   </div>
-  <div class="mm-season-finish"><div><span>DRIVERS’ TITLE</span><strong>Senna <em>90</em></strong><small>Prost · 87 points</small></div><div><span>CONSTRUCTORS’ TITLE</span><strong>McLaren <em>199</em></strong><small>Ferrari · 65 points</small></div></div>
-  <p class="mm-season-footnote">Drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all sixteen rounds. Progression curves show cumulative points after each Grand Prix.</p>
+
+  <div class="mm-car-technical"><details class="mm-machine-data-details"><summary><span><small>TECHNICAL REFERENCE</small><strong>Full specification</strong></span><b>18 DATA POINTS <i>＋</i></b></summary><div class="mm-machine-data-content">
+    <div class="mm-car-technical-heading"><div><span>REFERENCE DATA / MP4/4</span><h3>Technical <em>record.</em></h3></div><p>Filter the published specifications by system. Regulatory limits are kept separate from vehicle measurements.</p></div>
+    <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications">
+      <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data <i>18</i></button>
+      <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
+      <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
+      <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
+    </div>
+    <div class="mm-machine-record-list" id="machineChart"></div>
+    <div class="mm-car-footnote"><span>DATA NOTE</span><p>Published figures can vary by source and operating specification. Turbo boost and fuel capacity shown here are 1988 regulatory limits, not measured car outputs.</p></div>
+  </div></details></div></section>
+<section class="content-section mm-editorial-drivers" id="drivers">
+  <header class="mm-editorial-heading">
+    <div><span class="section-kicker">03 / THE DRIVERS</span><h2 class="section-title">Two sides of <span>the same garage.</span></h2></div>
+    <p class="mm-editorial-lede">The 1988 title fight was an internal McLaren contest. Senna and Prost won fifteen races between them.</p>
+  </header>
+  <div class="mm-driver-pair">
+    <article class="mm-driver-editorial mm-driver-senna"><div class="mm-driver-editorial-top"><span>CAR 12 / BRAZIL</span><b>WORLD CHAMPION</b></div><div class="mm-driver-editorial-name"><h3>Ayrton <em>Senna</em></h3><strong>90<small>PTS</small></strong></div><p>Eight victories and thirteen poles secured Senna’s first Drivers’ Championship in his debut season with McLaren.</p><div class="mm-driver-editorial-stats"><span><b>8</b> WINS</span><span><b>13</b> POLES</span><span><b>11</b> PODIUMS</span></div></article>
+    <article class="mm-driver-editorial mm-driver-prost"><div class="mm-driver-editorial-top"><span>CAR 11 / FRANCE</span><b>RUNNER-UP</b></div><div class="mm-driver-editorial-name"><h3>Alain <em>Prost</em></h3><strong>87<small>PTS</small></strong></div><p>Seven wins and fourteen podiums put Prost just three counted points behind his teammate.</p><div class="mm-driver-editorial-stats"><span><b>7</b> WINS</span><span><b>2</b> POLES</span><span><b>14</b> PODIUMS</span></div></article>
+  </div>
+  <div class="mm-editorial-chart">
+    <div class="mm-editorial-chart-head"><div><span class="section-kicker">THE TITLE FIGHT / ROUND BY ROUND</span><h3>Senna <i>vs</i> Prost</h3></div><p>Cumulative race points after each Grand Prix. Hover a point to see the finishing position or status. The final championship used each driver’s best eleven results.</p></div>
+    <div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver"></div>
+    <div class="mm-chart-foot"><span><i class="mm-legend-dot senna"></i> AYRTON SENNA</span><span><i class="mm-legend-dot prost"></i> ALAIN PROST</span><span>1988 · 16 ROUNDS</span></div>
+  </div>
+  <div class="mm-driver-record">
+    <div class="mm-editorial-chart-head"><div><span class="section-kicker">SEASON STATISTICS</span><h3>Head to <i>head</i></h3></div><p>Official season totals. Drivers’ championship points reflect the best-eleven scoring rule.</p></div>
+    <div class="mm-compare-table"><div class="mm-compare-row mm-compare-head"><span>STATISTIC</span><span>AYRTON SENNA</span><span>ALAIN PROST</span></div><div class="mm-compare-row"><span>Race starts</span><strong>16</strong><strong>16</strong></div><div class="mm-compare-row"><span>Wins</span><strong class="senna-text">8</strong><strong>7</strong></div><div class="mm-compare-row"><span>Podiums</span><strong>11</strong><strong class="prost-text">14</strong></div><div class="mm-compare-row"><span>Pole positions</span><strong class="senna-text">13</strong><strong>2</strong></div><div class="mm-compare-row"><span>Counted points</span><strong class="senna-text">90</strong><strong>87</strong></div></div>
+  </div>
+</section>
+<section class="content-section mm-editorial-season" id="season">
+  <header class="mm-editorial-heading">
+    <div><span class="section-kicker">04 / THE 1988 SEASON</span><h2 class="section-title">A season <span>apart.</span></h2></div>
+    <p class="mm-editorial-lede">Sixteen rounds. Fifteen McLaren victories. A Constructors’ Championship secured by a team that set the pace from the opening race.</p>
+  </header>
+  <div class="mm-season-summary">
+    <div><strong>15<small>/16</small></strong><span>GRAND PRIX WINS</span></div>
+    <div><strong>199</strong><span>CONSTRUCTORS’ POINTS</span></div>
+    <div><strong>1–2</strong><span>DRIVERS’ CHAMPIONSHIP</span></div>
+    <div><strong>15</strong><span>POLE POSITIONS</span></div>
+  </div>
+  <div class="mm-editorial-chart mm-season-editorial-chart">
+    <div class="mm-editorial-chart-head"><div><span class="section-kicker">CHAMPIONSHIP PROGRESSION / 1988</span><h3 id="seasonTableTitle">Drivers’ <em>championship</em></h3></div><span class="mm-season-total" id="seasonTableCount">TOP 10 DRIVERS</span></div>
+    <div class="mm-season-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Points after each Grand Prix · top ten classified drivers.</p></div>
+    <div class="mm-line-chart mm-line-chart-season" id="seasonChart"></div><div class="mm-season-chart-legend" id="seasonLegend"></div>
+    <div class="mm-dash-foot"><span>CUMULATIVE POINTS AFTER EACH GRAND PRIX</span><span>SELECT A LEGEND ITEM TO FOCUS A LINE</span></div>
+  </div>
+  <p class="mm-editorial-footnote">1988 drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all rounds. The progression lines show championship totals after each round.</p>
 </section>
 <section class="content-section mm-redesign mm-sources-redesign" id="references">
   <header class="mm-redesign-heading"><div><span class="section-kicker">05 / SOURCES & REFERENCES</span><h2>Every detail has <em>a source.</em></h2></div><p>Manufacturer documentation and championship records behind the technical and historical information on this page.</p></header>
