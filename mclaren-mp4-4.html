@@ -907,6 +907,168 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:480px){.mp44-feature-head{display:block}.mp44-edition{margin-top:22px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.mp44-edition span{grid-column:1/-1}.mp44-edition strong{font-size:1.45rem}.mp44-edition i{align-self:center}}
 </style>
 
+
+<style>
+/* Shared identity: wordmark matches the homepage; account control matches Library/Account. */
+.brand-wordmark{font-family:var(--font);font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.02em;color:#fff}
+.brand-wordmark span{color:var(--accent)}
+.icon-circle-btn#accountTriggerBtn{width:40px;height:40px;min-width:40px;flex:0 0 40px;padding:0;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);color:var(--muted);box-shadow:none;font-family:var(--font);font-size:.75rem;font-weight:800;line-height:1;letter-spacing:0;text-decoration:none;transition:all .2s}
+#accountTriggerBtn svg{display:block;width:18px;height:18px;flex:none}
+#accountTriggerBtn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.35);color:#fff;box-shadow:none}
+#accountTriggerBtn.active-account{background:rgba(255,255,255,.045)!important;border:1.5px solid var(--accent)!important;color:var(--accent)!important;box-shadow:none!important}
+#accountTriggerBtn.active-account:hover{background:rgba(255,255,255,.09)!important;border-color:var(--accent)!important;color:var(--accent)!important}
+
+/* MP4/4 archive — a bespoke editorial system, not a stack of generic cards. */
+.archive-rail{position:sticky;top:70px;z-index:50;display:flex;align-items:center;gap:clamp(16px,2.7vw,34px);margin-top:42px;padding:0 0 14px;border-bottom:1px solid var(--line);background:rgba(8,9,12,.91);backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none}
+.archive-rail::-webkit-scrollbar{display:none}
+.archive-rail-id{margin-right:auto;flex-shrink:0;color:#6d7785;font-family:var(--display);font-size:.48rem;letter-spacing:.13em}
+.archive-rail a{display:flex;align-items:center;gap:8px;flex-shrink:0;color:#858e9b;font-size:.58rem;font-weight:800;letter-spacing:.1em;transition:color .2s}
+.archive-rail a:hover{color:#fff}
+.archive-rail a b{color:var(--accent);font-family:var(--display);font-size:.52rem}
+.archive-opening,.archive-engineering,.archive-season,.archive-references{padding-top:92px;scroll-margin-top:145px}
+.archive-section-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.archive-index,.archive-date{color:#7d8795;font-size:.53rem;font-weight:800;letter-spacing:.15em}
+.archive-index{color:var(--accent)}
+.archive-opening-head,.archive-engineering-head,.archive-reference-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.55fr);align-items:end;gap:50px;padding:36px 0 31px}
+.archive-kicker{color:var(--accent);font-size:.56rem;font-weight:800;letter-spacing:.18em}
+.archive-display{margin-top:15px;font-size:clamp(3rem,6.6vw,6.2rem);font-weight:800;line-height:.91;letter-spacing:-.09em}
+.archive-display em{color:var(--accent);font-style:normal}
+.archive-intro,.archive-engineering-head>p,.archive-reference-head>p{max-width:380px;padding-bottom:7px;color:#a0a9b6;font-size:.78rem;line-height:1.95}
+.archive-story-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.6fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.archive-narrative{min-width:0;padding:24px 42px 25px 0;border-right:1px solid var(--line)}
+.archive-narrative-label,.archive-result-head,.archive-principles-head,.archive-sheet-head,.archive-sheet-foot,.archive-power-top,.archive-season-label{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#7e8896;font-size:.51rem;font-weight:800;letter-spacing:.13em}
+.archive-narrative-label span:first-child,.archive-principles-head span:first-child{color:#e4e7ec}
+.archive-narrative h3{max-width:600px;margin:37px 0 15px;font-size:clamp(1.55rem,2.6vw,2.35rem);line-height:1.1;letter-spacing:-.065em}
+.archive-narrative .story-copy{max-width:700px;color:#a5aebb;font-size:.78rem;line-height:2}
+.archive-narrative .story-copy p+p{margin-top:15px}
+.archive-signoff{display:flex;align-items:center;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line);color:#aab2bd;font-size:.52rem;font-weight:800;letter-spacing:.14em}
+.archive-signoff i{width:23px;height:2px;background:var(--accent)}
+.archive-signoff-year{margin-left:auto;color:var(--accent);font-family:var(--display);font-size:.62rem}
+.archive-result{position:relative;isolation:isolate;overflow:hidden;padding:25px 28px 22px;background:radial-gradient(ellipse at 30% 42%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 66%)}
+.archive-result-number{margin:42px 0 13px;font-size:clamp(5rem,9vw,8.5rem);font-weight:800;line-height:.78;letter-spacing:-.12em}
+.archive-result-number span{color:var(--accent);font-size:.42em;letter-spacing:-.08em}
+.archive-result>p{max-width:250px;color:#a0a9b6;font-size:.7rem;line-height:1.85}
+.archive-result-track{height:3px;margin-top:27px;background:rgba(255,255,255,.12)}
+.archive-result-track i{display:block;width:93.75%;height:100%;background:var(--accent);box-shadow:0 0 15px color-mix(in srgb,var(--accent) 48%,transparent)}
+.archive-result-foot{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.archive-result-foot strong{font-size:1.3rem;letter-spacing:-.06em}
+.archive-result-foot span{color:#7d8795;font-size:.48rem;font-weight:800;letter-spacing:.12em}
+.archive-result-ghost{position:absolute;z-index:-1;right:-8px;bottom:-45px;color:rgba(255,255,255,.035);font-family:var(--display);font-size:10rem;line-height:1}
+.archive-principles{padding-top:25px}
+.archive-principles-head{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.archive-principles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.archive-principles-grid .highlight{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0;padding:20px 20px 20px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.archive-principles-grid .highlight:not(:last-child){border-right:1px solid var(--line);margin-right:20px}
+.archive-principles-grid .highlight:hover{transform:none;background:transparent;border-color:var(--line)}
+.archive-principles-grid .highlight-number{font-family:var(--display);font-size:.57rem}
+.archive-principles-grid .highlight strong{font-size:.72rem}
+.archive-principles-grid .highlight span{font-size:.63rem;line-height:1.75}
+.archive-engineering-head{padding-bottom:30px}
+.archive-engineering-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:15px}
+.archive-spec-sheet{min-width:0;padding:25px 29px;border:1px solid var(--line);background:linear-gradient(145deg,#151a23,#0d1016)}
+.archive-sheet-head{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.archive-sheet-head b{color:var(--accent);font-family:var(--display);font-size:.52rem;letter-spacing:.1em}
+.archive-spec-sheet .spec-grid{margin-top:7px;column-gap:35px}
+.archive-spec-sheet .spec-row{padding:15px 0;font-size:.68rem}
+.archive-spec-sheet .spec-row strong{max-width:60%;font-size:.68rem}
+.archive-sheet-foot{padding-top:17px;border-top:1px solid var(--line);font-size:.46rem}
+.archive-power-unit{position:relative;isolation:isolate;overflow:hidden;padding:27px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,#171a22),#0e1117 72%)}
+.archive-power-top{color:#929ba8}
+.archive-power-top span:last-child{color:var(--accent)}
+.archive-power-title{margin-top:40px;font-size:clamp(2.8rem,5vw,4.6rem);font-weight:800;line-height:.9;letter-spacing:-.1em}
+.archive-power-title span{color:var(--accent)}
+.archive-power-config{margin-top:12px;color:#a0a9b6;font-size:.51rem;font-weight:800;letter-spacing:.1em}
+.archive-power-rule{height:1px;margin:25px 0 17px;background:var(--line-strong)}
+.archive-power-copy{max-width:300px;color:#a0a9b6;font-size:.7rem;line-height:1.9}
+.archive-power-output{display:flex;align-items:center;gap:13px;margin-top:26px}
+.archive-power-output strong{font-size:2.7rem;line-height:1;letter-spacing:-.09em}
+.archive-power-output span{color:#929ba8;font-size:.47rem;font-weight:800;letter-spacing:.1em;line-height:1.7}
+.archive-power-unit>a{position:relative;z-index:1;display:flex;justify-content:space-between;margin-top:23px;padding-top:15px;border-top:1px solid var(--line);color:#e7eaf0;font-size:.53rem;font-weight:800;letter-spacing:.12em}
+.archive-power-unit>a b{color:var(--accent);font-size:.9rem}
+.archive-power-watermark{position:absolute;z-index:-1;right:-9px;top:72px;color:rgba(255,255,255,.035);font-family:var(--display);font-size:8rem;line-height:1}
+.archive-season-layout{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:45px;padding:34px 0 0}
+.archive-season-lead{position:relative;min-height:320px;overflow:hidden}
+.archive-season-lead .archive-display{font-size:clamp(2.8rem,5.5vw,5.1rem)}
+.archive-season-mark{position:absolute;left:-12px;bottom:-75px;color:rgba(255,255,255,.035);font-family:var(--display);font-size:18rem;line-height:1}
+.archive-season-data{min-width:0;padding-top:5px}
+.archive-season-label{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.archive-season-data .season-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border-bottom:1px solid var(--line)}
+.archive-season-data .season-stat{min-height:0;padding:24px 14px 23px 0;background:transparent;border:0;border-radius:0}
+.archive-season-data .season-stat:not(:last-child){margin-right:14px;border-right:1px solid var(--line)}
+.archive-season-data .season-stat strong{font-size:clamp(2.2rem,4vw,3.5rem)}
+.archive-season-data .season-stat span{font-size:.49rem;line-height:1.6}
+.archive-driver-line{display:grid;grid-template-columns:130px 1fr;align-items:start;gap:14px;padding-top:20px}
+.archive-driver-label{padding-top:9px;color:#7f8996;font-size:.49rem;font-weight:800;letter-spacing:.12em}
+.archive-driver-line .driver-row{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.archive-driver-line .driver-chip{min-width:130px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.025)}
+.archive-driver-line .driver-chip strong{font-size:.66rem}
+.archive-driver-line .driver-chip span{font-size:.54rem}
+.archive-reference-head{padding-bottom:26px}
+.archive-reference-head .archive-display{font-size:clamp(2.7rem,5.5vw,5rem)}
+.archive-references .source-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.archive-references .source-link{position:relative;min-height:82px;padding:27px 15px 14px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(145deg,rgba(23,28,37,.8),rgba(13,16,22,.86));font-size:.65rem;line-height:1.5}
+.archive-references .source-link:before{content:"PRIMARY SOURCE";position:absolute;top:9px;left:15px;color:#727d8b;font-size:.43rem;font-weight:800;letter-spacing:.13em}
+.archive-references .source-link:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 8%,#171c26),#10131a)}
+.archive-references .source-link span{color:var(--accent)}
+.archive-cta{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:30px;min-height:220px;margin-top:100px;padding:38px 42px;border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));background:radial-gradient(ellipse at 90% 50%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 40%),linear-gradient(110deg,#171c26,#0c0f15 75%)}
+.archive-cta:before{content:"";position:absolute;z-index:-1;right:18%;top:-120px;width:300px;height:300px;border:1px solid rgba(255,255,255,.05);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.018),0 0 0 62px rgba(255,255,255,.012)}
+.archive-cta-index{display:flex;flex-direction:column;gap:9px;padding-right:24px;border-right:1px solid var(--line)}
+.archive-cta-index span{color:#8993a0;font-size:.45rem;font-weight:800;letter-spacing:.13em}
+.archive-cta-index strong{color:var(--accent);font-family:var(--display);font-size:.83rem;letter-spacing:.06em}
+.archive-cta-copy{position:relative;z-index:1}
+.archive-cta-copy h2{margin-top:10px;font-size:clamp(2rem,4vw,3.6rem);line-height:.98;letter-spacing:-.085em}
+.archive-cta-copy>p:last-child{margin-top:12px;color:#a0a9b6;font-size:.7rem;line-height:1.8}
+.archive-cta .btn-primary{position:relative;z-index:1;min-height:48px;white-space:nowrap;border-radius:4px;font-size:.6rem;letter-spacing:.08em}
+.archive-cta-watermark{position:absolute;z-index:-1;right:22%;bottom:-48px;color:rgba(255,255,255,.025);font-family:var(--display);font-size:8rem;letter-spacing:-.1em}
+.site-footer{padding-top:27px;padding-bottom:35px}
+@media(max-width:950px){
+ .archive-opening,.archive-engineering,.archive-season,.archive-references{padding-top:72px}
+ .archive-opening-head,.archive-engineering-head,.archive-reference-head{gap:28px}
+ .archive-story-grid{grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr)}
+ .archive-principles-grid .highlight:not(:last-child){margin-right:12px}
+ .archive-engineering-grid{grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr)}
+ .archive-season-layout{gap:25px}
+ .archive-cta{grid-template-columns:130px minmax(0,1fr);gap:24px}
+ .archive-cta .btn-primary{grid-column:2;justify-self:start}
+}
+@media(max-width:720px){
+ .archive-rail{top:64px;gap:18px;margin-top:30px}
+ .archive-rail-id{display:none}
+ .archive-opening,.archive-engineering,.archive-season,.archive-references{padding-top:60px}
+ .archive-opening-head,.archive-engineering-head,.archive-reference-head{grid-template-columns:1fr;gap:18px;padding-top:27px}
+ .archive-display{font-size:clamp(3.2rem,11vw,5rem)}
+ .archive-intro,.archive-engineering-head>p,.archive-reference-head>p{max-width:540px}
+ .archive-story-grid{grid-template-columns:1fr}
+ .archive-narrative{padding:22px 0 25px;border-right:0;border-bottom:1px solid var(--line)}
+ .archive-narrative h3{margin-top:28px}
+ .archive-result{min-height:290px;padding:24px}
+ .archive-result-number{margin-top:35px;font-size:6.5rem}
+ .archive-principles-grid{grid-template-columns:1fr}
+ .archive-principles-grid .highlight,.archive-principles-grid .highlight:not(:last-child){margin:0;padding:15px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .archive-engineering-grid,.archive-season-layout{grid-template-columns:1fr}
+ .archive-power-unit{min-height:350px}
+ .archive-season-lead{min-height:230px}
+ .archive-season-mark{font-size:13rem;bottom:-55px}
+ .archive-references .source-list{grid-template-columns:1fr}
+ .archive-cta{grid-template-columns:1fr;gap:19px;margin-top:65px;padding:27px 23px}
+ .archive-cta-index{flex-direction:row;align-items:center;gap:14px;padding:0 0 13px;border-right:0;border-bottom:1px solid var(--line)}
+ .archive-cta .btn-primary{grid-column:1;width:100%;justify-content:center}
+}
+@media(max-width:520px){
+ .archive-section-top{align-items:flex-start;flex-direction:column;gap:8px}
+ .archive-date{font-size:.46rem}
+ .archive-spec-sheet,.archive-power-unit{padding:21px 18px}
+ .archive-spec-sheet .spec-grid{grid-template-columns:1fr}
+ .archive-season-data .season-stat{padding-right:8px}
+ .archive-season-data .season-stat:not(:last-child){margin-right:8px}
+ .archive-season-data .season-stat strong{font-size:2rem}
+ .archive-season-data .season-stat span{font-size:.43rem}
+ .archive-driver-line{grid-template-columns:1fr;gap:9px}
+ .archive-driver-line .driver-chip{flex:1}
+ .archive-cta-copy h2{font-size:2.3rem}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -986,32 +1148,120 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
-  <nav class="section-nav dossier-nav" aria-label="Vehicle profile sections">
-    <span class="dossier-nav-label">MP4/4 / TECHNICAL DOSSIER</span>
-    <a href="#overview"><b>01</b> THE MACHINE</a><a href="#specifications"><b>02</b> ENGINEERING</a><a href="#season"><b>03</b> THE 1988 CAMPAIGN</a><a href="#references"><b>04</b> SOURCES</a>
+  <nav class="archive-rail" aria-label="Vehicle profile sections">
+    <span class="archive-rail-id">MM / ARCHIVE 001</span>
+    <a href="#overview"><b>01</b> THE STORY</a>
+    <a href="#specifications"><b>02</b> THE ENGINEERING</a>
+    <a href="#season"><b>03</b> THE SEASON</a>
+    <a href="#references"><b>04</b> THE RECORD</a>
   </nav>
-  <section class="content-section dossier-intro" id="overview">
-    <div class="dossier-heading"><div><div class="section-kicker">01 / THE MACHINE</div><h2 class="section-title">A season built<br>around <span>one idea.</span></h2></div><p class="dossier-lede">Not just a winning car. A complete engineering package, shaped by the final chapter of Formula 1’s turbo era.</p></div>
-    <div class="machine-layout">
-      <article class="machine-story"><div class="machine-story-top"><span>THE MP4/4 FILE</span><span>WOKING · 1988</span></div><div class="machine-story-main"><div class="machine-story-index">001<span> / 004</span></div><h3 id="storyTitle">A defining season in Formula 1</h3><div class="story-copy" id="vehicleStory"></div></div><div class="machine-story-bottom"><span>McLAREN × HONDA</span><span>LOW PROFILE. HIGH PRECISION.</span></div></article>
-      <aside class="machine-record"><div class="machine-record-top"><span>SEASON RESULT</span><span>1988</span></div><div class="machine-record-number">15<span>/16</span></div><p>Grand Prix victories across a sixteen-race championship.</p><div class="machine-record-meter"><i></i></div><div class="machine-record-foot"><strong>93.75%</strong><span>RACE WIN RATE</span></div><div class="machine-record-watermark">MP4/4</div></aside>
-      <div class="machine-engineering"><div class="machine-engineering-head"><span>DESIGN PRINCIPLES</span><span>01 — 03</span></div><div class="highlight-list" id="vehicleHighlights"></div><div class="machine-engineering-foot"><span>RA168E</span><span>1,494 CC · V6 · TWIN TURBO</span></div></div>
+
+  <section class="archive-opening" id="overview">
+    <div class="archive-section-top">
+      <span class="archive-index">01 — VEHICLE ARCHIVE</span>
+      <span class="archive-date">WOKING, ENGLAND · 1988</span>
+    </div>
+    <div class="archive-opening-head">
+      <div>
+        <p class="archive-kicker">A DIFFERENT KIND OF DOMINANCE</p>
+        <h2 class="archive-display">The year<br>the limits <em>moved.</em></h2>
+      </div>
+      <p class="archive-intro">The MP4/4 was more than a fast car. It was the result of a tightly integrated design, a new Honda power unit and a team that made the most of a changing Formula 1 landscape.</p>
+    </div>
+    <div class="archive-story-grid">
+      <article class="archive-narrative">
+        <div class="archive-narrative-label"><span>THE STORY</span><span>FILE 001 / 1988</span></div>
+        <h3 id="storyTitle">A defining season in Formula 1</h3>
+        <div class="story-copy" id="vehicleStory"></div>
+        <div class="archive-signoff"><span>McLAREN</span><i></i><span>HONDA</span><span class="archive-signoff-year">1988</span></div>
+      </article>
+      <aside class="archive-result">
+        <div class="archive-result-head"><span>THE SEASON, SUMMARISED</span><span>01 / 16</span></div>
+        <div class="archive-result-number">15<span>/16</span></div>
+        <p>Grand Prix victories. A season defined by consistency, speed and an exceptionally complete package.</p>
+        <div class="archive-result-track"><i></i></div>
+        <div class="archive-result-foot"><strong>93.75%</strong><span>WIN CONVERSION</span></div>
+        <div class="archive-result-ghost">15</div>
+      </aside>
+    </div>
+    <div class="archive-principles">
+      <div class="archive-principles-head"><span>THREE IDEAS, ONE MACHINE</span><span>DESIGN NOTES / 01—03</span></div>
+      <div class="archive-principles-grid" id="vehicleHighlights"></div>
     </div>
   </section>
-  <section class="content-section engineering-section" id="specifications">
-    <div class="dossier-heading engineering-heading"><div><div class="section-kicker">02 / ENGINEERING DATA</div><h2 class="section-title">Every detail<br>has a <span>purpose.</span></h2></div><p class="dossier-lede">The core architecture behind the MP4/4, from its carbon-fibre structure to the Honda power unit.</p></div>
-    <div class="engineering-layout"><article class="engineering-data"><div class="engineering-data-head"><span>VEHICLE SPECIFICATION</span><span>MP4/4 · 1988</span></div><div class="spec-grid" id="vehicleSpecs"></div><div class="engineering-data-foot"><span>TECHNICAL RECORD</span><span>ALL DIMENSIONS AS PUBLISHED</span></div></article>
-      <aside class="power-unit-card"><div class="power-unit-label"><span>POWER UNIT</span><span>HONDA</span></div><div class="power-unit-name">RA<span>168E</span></div><div class="power-unit-type">1.5 LITRE · 80° V6 · TWIN TURBO</div><div class="power-unit-rule"></div><p>The compact turbocharged V6 sat at the heart of the MP4/4 package, developed for the final season under the 1.5-litre turbo regulations.</p><div class="power-unit-output"><strong>685</strong><span>HP · PUBLISHED MAXIMUM OUTPUT</span></div><a class="power-unit-link" id="specViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">INSPECT THE MODEL <b>↗</b></a></aside>
+
+  <section class="archive-engineering" id="specifications">
+    <div class="archive-section-top">
+      <span class="archive-index">02 — ENGINEERING RECORD</span>
+      <span class="archive-date">CHASSIS / POWERTRAIN / DIMENSIONS</span>
+    </div>
+    <div class="archive-engineering-head">
+      <h2 class="archive-display">Built around<br><em>the details.</em></h2>
+      <p>Every part of the MP4/4 had a job to do. This is the technical record behind the 1988 package.</p>
+    </div>
+    <div class="archive-engineering-grid">
+      <article class="archive-spec-sheet">
+        <div class="archive-sheet-head"><span>TECHNICAL SPECIFICATION</span><b>MP4/4 — 1988</b></div>
+        <div class="spec-grid" id="vehicleSpecs"></div>
+        <div class="archive-sheet-foot"><span>MODEL MOTION / TECHNICAL ARCHIVE</span><span>01 OF 01</span></div>
+      </article>
+      <aside class="archive-power-unit">
+        <div class="archive-power-top"><span>POWER UNIT / HONDA</span><span>RA SERIES</span></div>
+        <div class="archive-power-title">RA<span>168E</span></div>
+        <p class="archive-power-config">1.5 LITRE&nbsp; / &nbsp;80° V6&nbsp; / &nbsp;TWIN TURBO</p>
+        <div class="archive-power-rule"></div>
+        <p class="archive-power-copy">Honda’s compact turbocharged V6 was developed for the final season under the 1.5-litre turbo regulations, forming the heart of the MP4/4 package.</p>
+        <div class="archive-power-output"><strong>685</strong><span>HP<br>PUBLISHED MAXIMUM OUTPUT</span></div>
+        <a id="specViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">VIEW THE MODEL <b>↗</b></a>
+        <div class="archive-power-watermark">V6</div>
+      </aside>
     </div>
   </section>
-  <section class="content-section campaign-section" id="season">
-    <div class="campaign-header"><div><div class="section-kicker">03 / THE 1988 CAMPAIGN</div><h2 class="section-title">A record written<br>in <span>numbers.</span></h2></div><div class="campaign-stamp"><span>FORMULA 1</span><strong>88</strong><span>WORLD CHAMPIONS</span></div></div>
-    <div class="campaign-panel"><div class="campaign-panel-heading"><span>THE SEASON AT A GLANCE</span><span>MCLAREN · HONDA</span></div><div class="season-content" id="seasonStats"></div><div class="campaign-bottom"><div class="campaign-drivers-label"><span>THE DRIVER LINE-UP</span><span>01 / 02</span></div><div class="driver-row" id="vehicleDrivers"></div></div></div>
+
+  <section class="archive-season" id="season">
+    <div class="archive-section-top">
+      <span class="archive-index">03 — THE 1988 CAMPAIGN</span>
+      <span class="archive-date">FORMULA 1 WORLD CHAMPIONSHIP</span>
+    </div>
+    <div class="archive-season-layout">
+      <div class="archive-season-lead">
+        <p class="archive-kicker">A RECORD THAT STILL STANDS OUT</p>
+        <h2 class="archive-display">Sixteen races.<br><em>One benchmark.</em></h2>
+        <div class="archive-season-mark">88</div>
+      </div>
+      <div class="archive-season-data">
+        <div class="archive-season-label"><span>THE CAMPAIGN IN NUMBERS</span><span>MCLAREN × HONDA</span></div>
+        <div class="season-content" id="seasonStats"></div>
+        <div class="archive-driver-line">
+          <div class="archive-driver-label">BEHIND THE WHEEL</div>
+          <div class="driver-row" id="vehicleDrivers"></div>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="content-section references-section dossier-references" id="references">
-    <div class="references-heading"><div><div class="section-kicker">04 / RESEARCH & REFERENCES</div><h2 class="section-title">Backed by <span>the source.</span></h2></div><p class="dossier-lede">Explore the original manufacturer material behind this vehicle profile.</p></div><div class="source-list" id="vehicleSources"></div>
+
+  <section class="archive-references" id="references">
+    <div class="archive-section-top">
+      <span class="archive-index">04 — SOURCE MATERIAL</span>
+      <span class="archive-date">PRIMARY MANUFACTURER REFERENCES</span>
+    </div>
+    <div class="archive-reference-head">
+      <h2 class="archive-display">The record,<br><em>on record.</em></h2>
+      <p>Manufacturer documentation used to ground the facts and technical details in this vehicle profile.</p>
+    </div>
+    <div class="source-list" id="vehicleSources"></div>
   </section>
-  <section class="closing-cta dossier-cta"><div class="cta-background-mark">MP4/4</div><div class="cta-index"><span>MODELMOTION / 001</span><strong>THE NEXT STEP</strong></div><div class="closing-copy"><div class="section-kicker">BEYOND THE SPEC SHEET</div><h2>Get closer to<br>every component.</h2><p>Explore the MP4/4 as an interactive 3D model.</p></div><a class="btn-primary" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">OPEN THE 3D VIEWER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></section>
+
+  <section class="archive-cta">
+    <div class="archive-cta-index"><span>MODELMOTION / VEHICLE 001</span><strong>END OF FILE</strong></div>
+    <div class="archive-cta-copy">
+      <p class="archive-kicker">THE ARCHIVE IS ONLY THE START</p>
+      <h2>Now get closer<br>to the machine.</h2>
+      <p>Move from the historical record to a fully interactive 3D inspection.</p>
+    </div>
+    <a class="btn-primary" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">OPEN THE 3D VIEWER <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    <div class="archive-cta-watermark">MP4/4</div>
+  </section>
 </main>
 
 <footer class="site-footer">
