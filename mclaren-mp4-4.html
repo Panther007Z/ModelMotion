@@ -1368,7 +1368,7 @@ if(stage&&canvas){
           const isFrameworkPart=
             /framework|temporarysupport|displaystand|structuralsupport|supportframe/.test(normalizedName)||
             /^r(?:0?[1-9]|[12]\d|3[01])/.test(normalizedName)||
-            /^floorboard(?:\/|$)/.test(normalizedName);
+            /^floorboard/.test(normalizedName)
           if(isFrameworkPart){
             object.visible=false;
             object.traverse(child=>{child.visible=false;});
