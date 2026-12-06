@@ -818,6 +818,14 @@ min-height:36px;
   .model-picker-coming-copy>span:last-child{font-size:8px;line-height:1.5;}
 }
 
+
+/* Final picker refinements: lift the full car image and remove the decorative footer stripe. */
+.model-picker-image img{object-position:center 42%;transform:translateY(-9px);}
+.model-picker-coming-rule{display:none!important;}
+@media(max-width:640px){
+  .model-picker-image img{transform:translateY(-6px);}
+}
+
 </style>
 
 <script>
@@ -2500,7 +2508,6 @@ function renderModelPicker(){
         <strong>More models.<br>More to explore.</strong>
         <span>New vehicles and engineering models are in development.</span>
       </div>
-      <div class="model-picker-coming-rule"></div>
     </div>`;
   modelPickerGrid.querySelectorAll('[data-picker-model]').forEach(card=>{
     card.addEventListener('click',()=>{
