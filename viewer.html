@@ -754,6 +754,17 @@ min-height:36px;
 .model-picker-description{font-size:12px;color:var(--muted);margin-top:9px;max-width:560px}
 .model-picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:27px}
 .model-picker-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);color:var(--text);cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.model-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model-picker-coming-card{min-width:0;min-height:218px;display:flex;flex-direction:column;justify-content:space-between;padding:13px;border:1px dashed color-mix(in srgb,var(--red) 38%,var(--line));border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--red) 6%,transparent),rgba(255,255,255,.018) 58%);overflow:hidden}
+.model-picker-coming-visual{height:94px;position:relative;display:grid;place-items:center;border-radius:7px;background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--red) 13%,transparent),transparent 68%),rgba(0,0,0,.12);overflow:hidden}
+.coming-grid-line{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:18px 18px;mask-image:linear-gradient(to bottom,transparent,#000)}
+.coming-plus{width:42px;height:42px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--red) 55%,var(--line));border-radius:50%;color:var(--red);font-size:27px;font-weight:400;line-height:1}
+.coming-orbit{position:absolute;width:110px;height:38px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:50%;transform:rotate(-25deg)}
+.model-picker-coming-copy{display:flex;flex-direction:column;gap:7px;padding:12px 2px 1px}
+.model-picker-coming-tag{font-size:8px;font-weight:900;letter-spacing:.18em;color:var(--red)}
+.model-picker-coming-copy strong{font-size:15px;line-height:1.2;letter-spacing:-.035em}
+.model-picker-coming-copy>span:last-child{max-width:290px;font-size:9px;line-height:1.55;color:var(--muted)}
+@media(max-width:640px){.model-picker-grid{grid-template-columns:1fr}.model-picker-coming-card{min-height:unset;flex-direction:row;align-items:center;gap:13px;padding:9px}.model-picker-coming-visual{width:112px;height:76px;flex:0 0 112px}.model-picker-coming-copy{flex:1;padding:0;gap:5px}.model-picker-coming-copy strong{font-size:13px}}
 .model-picker-card:hover{border-color:color-mix(in srgb,var(--red) 48%,var(--line));transform:translateY(-2px)}
 .model-picker-card.selected{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 28%,transparent) inset}
 .model-picker-image{height:142px;display:grid;place-items:center;border-radius:7px;background:radial-gradient(circle at center,color-mix(in srgb,var(--red) 9%,transparent),transparent 72%),rgba(0,0,0,.14);overflow:hidden}
@@ -867,11 +878,23 @@ document.documentElement.dataset.theme=mode;
 <div class="model-picker open" id="modelPicker" role="dialog" aria-modal="true" aria-labelledby="modelPickerTitle">
   <div class="model-picker-shell">
     <div class="model-picker-kicker">MODELMOTION · 3D VIEWER</div>
-    <h1 id="modelPickerTitle">Choose a vehicle</h1>
+    <h1 id="modelPickerTitle">Choose a model</h1>
     <p class="model-picker-description">Select a model from the collection to load it into the engineering viewer.</p>
     <div class="model-picker-grid" id="modelPickerGrid"></div>
+    <div class="model-picker-coming-card" aria-label="More models coming soon">
+      <div class="model-picker-coming-visual" aria-hidden="true">
+        <span class="coming-grid-line"></span>
+        <span class="coming-plus">+</span>
+        <span class="coming-orbit"></span>
+      </div>
+      <div class="model-picker-coming-copy">
+        <span class="model-picker-coming-tag">COLLECTION EXPANDING</span>
+        <strong>More models<br>coming soon.</strong>
+        <span>New vehicles and engineering models will be added to the collection.</span>
+      </div>
+    </div>
     <div class="model-picker-footer">
-      <span class="model-picker-hint" id="modelPickerHint">Select a vehicle to continue.</span>
+      <span class="model-picker-hint" id="modelPickerHint">Select a model to continue.</span>
       <div class="model-picker-actions">
         <button type="button" class="model-picker-custom" id="modelPickerCustom">Choose custom GLB</button>
         <input type="file" id="pickerFile" accept=".glb,model/gltf-binary" hidden>
@@ -2458,7 +2481,7 @@ function renderModelPicker(){
   $('modelPickerLoad').disabled=!selectedPickerModel;
   $('modelPickerHint').textContent=selectedPickerModel
     ?selectedPickerModel.name+' selected. Load it to enter the viewer.'
-    :'Select a vehicle to continue.';
+    :'Select a model to continue.';
 }
 
 function openModelPicker(message){
