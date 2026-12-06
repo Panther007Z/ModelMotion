@@ -2298,15 +2298,25 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
 </style>
 
-<style id="mm-ra168e-original-source">
+<style id="mm-ra168e-blueprint">
 .mm-machine-visual{min-width:0}
-.ra168e-source-figure{position:relative;width:100%;height:440px;margin:12px auto 0;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:5px;background:#f4f3ef}
-.ra168e-source-figure iframe{display:block;width:100%;height:100%;border:0;background:#f4f3ef}
-.ra168e-source-caption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 13px;background:rgba(9,14,20,.94);color:#c4ced7;font-size:.44rem;font-weight:800;letter-spacing:.1em}
-.ra168e-source-caption a{color:var(--accent);text-decoration:none;white-space:nowrap}
-.ra168e-source-caption a:hover{color:#fff}
+.ra168e-blueprint{position:relative;width:100%;margin:12px auto 0;overflow:hidden;border:1px solid rgba(117,190,218,.22);border-radius:6px;background:#081725}
+.ra168e-blueprint svg{display:block;width:100%;height:auto;min-height:290px}
+.ra168e-blueprint .bp-grid{stroke:#8cc9df;stroke-opacity:.09;stroke-width:1}
+.ra168e-blueprint .bp-major{stroke:#8cc9df;stroke-opacity:.16;stroke-width:1}
+.ra168e-blueprint .bp-line{fill:none;stroke:#b8e4f2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ra168e-blueprint .bp-detail{fill:none;stroke:#78b9d1;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ra168e-blueprint .bp-accent{fill:none;stroke:#e10600;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ra168e-blueprint .bp-fill{fill:#123149;stroke:#b8e4f2;stroke-width:2.5;stroke-linejoin:round}
+.ra168e-blueprint .bp-label{fill:#b8d7e5;font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.6px}
+.ra168e-blueprint .bp-small{fill:#709db2;font:600 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.2px}
+.ra168e-blueprint .bp-callout{fill:none;stroke:#6ca9c1;stroke-width:1.2;stroke-dasharray:3 4}
+.ra168e-blueprint .bp-dot{fill:#e10600}
+.ra168e-blueprint-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 13px;border-top:1px solid rgba(117,190,218,.18);color:#7fa5b8;font-size:.44rem;font-weight:800;letter-spacing:.12em}
+.ra168e-blueprint-footer a{color:#e10600;white-space:nowrap}
+.ra168e-blueprint-footer a:hover{color:#fff}
 .ra168e-source-note{display:block;margin:10px 0 0;color:#8492a1;font-size:.53rem;line-height:1.55;letter-spacing:0;font-weight:500}
-@media(max-width:700px){.ra168e-source-figure{height:360px}.ra168e-source-caption{font-size:.39rem;padding:9px}}
+@media(max-width:700px){.ra168e-blueprint svg{min-height:230px}.ra168e-blueprint-footer{font-size:.39rem;padding:9px}}
 </style>
 </head>
 <body>
@@ -2433,12 +2443,89 @@ document.addEventListener('DOMContentLoaded',()=>{
   </div>
   <div class="mm-machine-feature">
     <div class="mm-machine-visual">
-      <div class="mm-machine-visual-head"><span>HONDA SOURCE DRAWING / FIG. 1</span><span>RA168E · 1988</span></div>
-      <div class="ra168e-source-figure" role="group" aria-label="Original Honda RA168E cross-section from Honda R&D Technical Review, 1989, Figure 1">
-  <iframe title="Original Honda RA168E engine cross-section, Figure 1" src="https://www.jstage.jst.go.jp/article/hondatechnicalreview/1/0/1_1989_1_1/_pdf/-char/en#page=2&zoom=145,0,520" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <div class="ra168e-source-caption"><span>FIG. 1 / ORIGINAL HONDA TECHNICAL DRAWING</span><a href="https://www.jstage.jst.go.jp/article/hondatechnicalreview/1/0/1_1989_1_1/_pdf/-char/en#page=2" target="_blank" rel="noopener noreferrer">OPEN SOURCE PAPER ↗</a></div>
-</div>
-      <p class="mm-engine-callouts ra168e-source-note">Original cross-section published by Honda R&amp;D in 1989. No reconstructed geometry or invented component details.</p>
+      <div class="mm-machine-visual-head"><span>ENGINE ARCHITECTURE / SCHEMATIC</span><span>RA168E · 1988</span></div>
+      <div class="ra168e-blueprint" role="img" aria-label="Simplified blueprint-style schematic of the Honda RA168E 80-degree V6 twin-turbo engine, showing two cylinder banks, central crankcase, intake chamber and twin turbochargers">
+        <svg viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ra168eBpTitle ra168eBpDesc">
+          <title id="ra168eBpTitle">Honda RA168E — engine architecture</title>
+          <desc id="ra168eBpDesc">A simplified technical schematic based on Honda's published 1989 cross-section. Two angled cylinder banks meet at a central crankcase, with twin turbochargers shown outboard.</desc>
+          <defs>
+            <pattern id="ra168eGrid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" class="bp-grid" fill="none"/></pattern>
+            <pattern id="ra168eGridMajor" width="125" height="125" patternUnits="userSpaceOnUse"><path d="M125 0H0V125" class="bp-major" fill="none"/></pattern>
+          </defs>
+          <rect width="900" height="500" fill="#081725"/>
+          <rect width="900" height="500" fill="url(#ra168eGrid)"/>
+          <rect width="900" height="500" fill="url(#ra168eGridMajor)"/>
+          <path d="M450 35V465M70 250H830" class="bp-major" stroke-dasharray="5 7"/>
+          <text x="30" y="34" class="bp-small">HONDA R&amp;D · POWER UNIT STUDY</text>
+          <text x="870" y="34" class="bp-small" text-anchor="end">FIG. A / NOT TO SCALE</text>
+          <!-- intake chamber and central feed -->
+          <path d="M382 62Q450 35 518 62L535 100Q450 118 365 100Z" class="bp-fill"/>
+          <path d="M405 75H495M390 91H510" class="bp-detail"/>
+          <path d="M450 100V145" class="bp-line"/>
+          <path d="M425 125H475L488 148H412Z" class="bp-fill"/>
+          <text x="450" y="55" class="bp-label" text-anchor="middle">INTAKE CHAMBER</text>
+          <!-- left bank -->
+          <g transform="rotate(-39 380 250)">
+            <path d="M305 157Q380 140 455 157L468 314Q380 331 292 314Z" class="bp-fill"/>
+            <path d="M318 177H448M312 215H454M308 253H458M304 291H462" class="bp-detail"/>
+            <rect x="320" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <rect x="365" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <rect x="410" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <path d="M330 185V285M375 185V285M420 185V285" class="bp-line" opacity=".55"/>
+            <path d="M300 150L285 130H470L455 150" class="bp-line"/>
+          </g>
+          <!-- right bank -->
+          <g transform="rotate(39 520 250)">
+            <path d="M445 157Q520 140 595 157L608 314Q520 331 432 314Z" class="bp-fill"/>
+            <path d="M458 177H588M452 215H594M448 253H598M444 291H602" class="bp-detail"/>
+            <rect x="460" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <rect x="505" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <rect x="550" y="165" width="35" height="135" rx="14" class="bp-detail"/>
+            <path d="M470 185V285M515 185V285M560 185V285" class="bp-line" opacity=".55"/>
+            <path d="M440 150L425 130H610L595 150" class="bp-line"/>
+          </g>
+          <!-- valley / crankcase -->
+          <path d="M365 270L405 248H495L535 270L552 354L515 410H385L348 354Z" class="bp-fill"/>
+          <path d="M380 290L405 273H495L520 290L528 348L500 385H400L372 348Z" class="bp-detail"/>
+          <path d="M390 322H510M400 350H500M420 385V403M480 385V403" class="bp-line"/>
+          <circle cx="450" cy="337" r="36" class="bp-detail"/>
+          <circle cx="450" cy="337" r="17" class="bp-line"/>
+          <path d="M450 301V373M414 337H486" class="bp-detail"/>
+          <!-- exhaust / turbo paths -->
+          <path d="M330 310C290 330 275 348 260 366S235 384 215 384" class="bp-accent"/>
+          <path d="M570 310C610 330 625 348 640 366S665 384 685 384" class="bp-accent"/>
+          <path d="M325 327C292 346 285 370 267 385" class="bp-detail"/>
+          <path d="M575 327C608 346 615 370 633 385" class="bp-detail"/>
+          <!-- left turbo -->
+          <g transform="translate(165 385)">
+            <path d="M-50 -35Q-70 0 -48 35Q-15 58 26 36Q53 12 37 -28Q8 -62 -30 -48Z" class="bp-fill"/>
+            <circle r="35" class="bp-line"/><circle r="9" class="bp-detail"/>
+            <path d="M0 -29L6 -8L27 -17L11 -1L31 11L7 9L0 30L-7 9L-29 17L-11 0L-30 -12L-7 -9Z" class="bp-detail"/>
+            <path d="M-45 0H-64M0 -45V-60" class="bp-detail"/>
+          </g>
+          <!-- right turbo -->
+          <g transform="translate(735 385)">
+            <path d="M-50 -35Q-70 0 -48 35Q-15 58 26 36Q53 12 37 -28Q8 -62 -30 -48Z" class="bp-fill"/>
+            <circle r="35" class="bp-line"/><circle r="9" class="bp-detail"/>
+            <path d="M0 -29L6 -8L27 -17L11 -1L31 11L7 9L0 30L-7 9L-29 17L-11 0L-30 -12L-7 -9Z" class="bp-detail"/>
+            <path d="M45 0H64M0 -45V-60" class="bp-detail"/>
+          </g>
+          <!-- leader labels -->
+          <path d="M255 118L190 85H95" class="bp-callout"/><circle cx="255" cy="118" r="3" class="bp-dot"/>
+          <text x="95" y="76" class="bp-label">CYLINDER BANK</text><text x="95" y="91" class="bp-small">3 CYLINDERS / BANK</text>
+          <path d="M640 118L705 85H805" class="bp-callout"/><circle cx="640" cy="118" r="3" class="bp-dot"/>
+          <text x="805" y="76" class="bp-label" text-anchor="end">80° V CONFIGURATION</text>
+          <path d="M450 337L450 438" class="bp-callout"/><circle cx="450" cy="337" r="3" class="bp-dot"/>
+          <text x="450" y="456" class="bp-label" text-anchor="middle">CENTRAL CRANKCASE</text>
+          <path d="M165 385L120 445H65" class="bp-callout"/><circle cx="165" cy="385" r="3" class="bp-dot"/>
+          <text x="65" y="463" class="bp-label">TURBOCHARGER</text>
+          <path d="M735 385L780 445H835" class="bp-callout"/><circle cx="735" cy="385" r="3" class="bp-dot"/>
+          <text x="835" y="463" class="bp-label" text-anchor="end">TURBOCHARGER</text>
+          <text x="450" y="487" class="bp-small" text-anchor="middle">RA168E · 1.5 LITRE · TWIN TURBO</text>
+        </svg>
+        <div class="ra168e-blueprint-footer"><span>SIMPLIFIED ENGINE LAYOUT · SCHEMATIC ONLY</span><a href="https://www.jstage.jst.go.jp/article/hondatechnicalreview/1/0/1_1989_1_1/_pdf/-char/en#page=2" target="_blank" rel="noopener noreferrer">HONDA TECHNICAL SOURCE ↗</a></div>
+      </div>
+      <p class="mm-engine-callouts ra168e-source-note">A clean architectural overview based on Honda’s published RA168E cross-section — simplified for readability, not a dimensioned or fully detailed mechanical drawing.</p>
     </div>
     <div class="mm-machine-readouts">
       <div class="mm-machine-readout"><span>POWER-TO-WEIGHT CONTEXT</span><strong>1.27 <small>hp / kg</small></strong><p>Calculated from published maximum output and stated vehicle weight; not a measured on-track figure.</p></div>
