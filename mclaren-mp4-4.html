@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelMotion · McLaren MP4/4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    document.documentElement.style.setProperty('--accent',localStorage.getItem('mm_global_theme')||'#e10600');
+  }catch(error){}
+})();
+</script>
+<style>
+:root{color-scheme:dark;--bg:#08090c;--panel:#101218;--card:#12151c;--line:rgba(255,255,255,.085);--muted:#9299a7;--text:#f4f5f7;--accent:#e10600;--font:'Plus Jakarta Sans',sans-serif;--display:'Michroma',sans-serif;--text-main:var(--text);--text-muted:var(--muted)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 75% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 38%),var(--bg);color:var(--text);font-family:var(--font);line-height:1.55}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+header{height:70px;border-bottom:1px solid var(--line);background:rgba(8,9,12,.88);backdrop-filter:blur(16px);display:flex;align-items:center}
+.nav-container{width:min(1440px,100%);margin:auto;padding:0 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand svg{width:34px;height:36px}
+.brand-wordmark{font-size:1.3rem;font-weight:800;font-style:italic;letter-spacing:-.05em}
+.brand-wordmark span,.footer-brand span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-item{font-size:11px;font-weight:700;color:var(--muted);transition:color .2s}
+.nav-item:hover,.nav-item.active{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.account-link{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.2s}
+.account-link:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:1440px;margin:auto;padding:46px 36px 70px}
+.breadcrumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.04em;margin-bottom:24px}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb span{color:#596170}
+.hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:34px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(18,21,28,.96),rgba(10,12,17,.88));overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:480px;height:480px;border-radius:50%;right:3%;top:50%;transform:translateY(-50%);background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent),transparent 68%);pointer-events:none}
+.hero-copy,.hero-visual{position:relative;z-index:1}
+.kicker,.section-kicker{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(2.4rem,5vw,4.7rem);font-weight:800;letter-spacing:-.075em;line-height:.98;margin:16px 0 14px}
+h1 span{display:block;color:var(--accent)}
+.subtitle{color:var(--muted);font-size:14px;font-weight:600}
+.intro{max-width:520px;color:#b1b7c2;font-size:13px;line-height:1.85;margin-top:22px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.tag{border:1px solid var(--line);border-radius:5px;padding:5px 8px;color:#b7bdc8;font-size:8px;font-weight:800;letter-spacing:.12em}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.primary-btn,.secondary-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:43px;padding:0 17px;border-radius:7px;font-size:10px;font-weight:800;transition:.2s}
+.primary-btn{background:var(--accent);border:1px solid var(--accent);color:white;box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 20%,transparent)}
+.primary-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#c6cbd4}
+.secondary-btn:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--text)}
+.primary-btn svg{width:15px;height:15px}
+.hero-visual{min-height:300px;display:grid;place-items:center}
+.hero-visual img{width:100%;max-height:430px;object-fit:contain;filter:drop-shadow(0 22px 40px rgba(0,0,0,.4))}
+.hero-visual .image-caption{position:absolute;right:4px;bottom:0;color:#6f7785;font-size:8px;letter-spacing:.13em;font-weight:800}
+.quick-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.fact{padding:17px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(18,21,28,.78)}
+.fact-label{font-size:8px;color:var(--muted);letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.fact-value{font-size:20px;font-weight:800;letter-spacing:-.04em;margin-top:6px}
+.fact-note{font-size:9px;color:#788190;margin-top:2px}
+.content-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:15px;margin-top:54px}
+.content-panel{border:1px solid var(--line);border-radius:12px;background:rgba(16,18,24,.82);padding:25px}
+.section-title{font-size:22px;letter-spacing:-.055em;font-weight:800;margin:8px 0 14px}
+.body-copy{font-size:12px;color:#aab1bd;line-height:1.9}
+.body-copy+p{margin-top:12px}
+.spec-list{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:8px}
+.spec{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:10px}
+.spec span:first-child{color:var(--muted)}
+.spec strong{text-align:right;font-weight:800;color:#e4e7ed}
+.record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.record{padding:14px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025)}
+.record strong{display:block;font-size:25px;letter-spacing:-.06em}
+.record span{display:block;margin-top:4px;font-size:8px;color:var(--muted);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.drivers{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.driver{padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);font-size:10px;font-weight:800}
+.driver small{display:block;color:var(--muted);font-size:8px;font-weight:600;margin-top:2px}
+.source-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.source-list a{color:var(--accent);font-size:10px;font-weight:800}
+.source-list a:hover{text-decoration:underline}
+.bottom-cta{margin-top:18px;padding:23px 26px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));border-radius:11px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 9%,transparent),rgba(255,255,255,.018));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.bottom-cta h2{font-size:18px;letter-spacing:-.04em}
+.bottom-cta p{color:var(--muted);font-size:10px;margin-top:4px}
+footer{max-width:1440px;margin:0 auto;padding:20px 36px 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:14px;color:#747c89;font-size:9px}
+.footer-brand{font-weight:800;font-style:italic;letter-spacing:-.04em;color:#a0a6b1}
+.footer-description{text-align:center}
+.footer-slogan{text-align:right;color:#a0a6b1;font-weight:700}
+.not-found{max-width:700px;margin:100px auto;text-align:center;padding:40px}
+.not-found h1{font-size:32px}
+.not-found p{color:var(--muted);font-size:13px;margin:12px 0 24px}
+@media(max-width:900px){main{padding:32px 22px 55px}.hero{padding:25px;gap:15px}.content-grid{grid-template-columns:1fr}.hero-visual{min-height:240px}}
+@media(max-width:640px){header{height:64px}.nav-container{padding:0 16px}.nav-links{gap:14px}.nav-item{font-size:9px}.brand{gap:7px}.brand svg{width:29px;height:30px}.brand-wordmark{font-size:1.05rem}.account-link{width:34px;height:34px}main{padding:25px 15px 40px}.hero{grid-template-columns:1fr;padding:22px;gap:0}.hero-visual{min-height:190px;grid-row:1}.hero-visual img{max-height:250px}.hero-copy{padding-top:12px}h1{font-size:3rem}.intro{font-size:12px;margin-top:15px}.quick-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fact{padding:13px}.fact-value{font-size:18px}.content-panel{padding:19px}.spec-list{grid-template-columns:1fr}.record-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.record{padding:11px}.record strong{font-size:21px}.bottom-cta{align-items:flex-start;flex-direction:column;padding:19px}.bottom-cta .primary-btn{width:100%}footer{margin:0 15px;padding:17px 0 23px;display:flex;flex-direction:column;gap:6px;text-align:center}footer>*{text-align:center!important}}
+
+/* Shared ModelMotion navigation — aligned with Home and Library */
+/* NAVIGATION */
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:100;
+      background:rgba(8,9,12,.88);
+      backdrop-filter:blur(18px);
+      border-bottom:1px solid rgba(255,255,255,.065);
+    }
+    .nav-container{
+      max-width:1440px;
+      margin:0 auto;
+      padding:0 36px;
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand-wordmark{
+      font-weight:800;
+      font-style:italic;
+      font-size:1.35rem;
+      letter-spacing:-.04em;
+      color:#fff;
+    }
+    .brand-wordmark span,.footer-brand span{color:var(--accent)}
+    .nav-links{display:flex;align-items:center;gap:32px}
+    .nav-item{
+      position:relative;
+      font-size:.88rem;
+      font-weight:600;
+      color:var(--text-muted);
+      padding:22px 0;
+      transition:color .2s;
+    }
+    .nav-item:hover,.nav-item.active{color:#fff}
+    .nav-item.active::after{
+      content:"";
+      position:absolute;
+      left:0;right:0;bottom:14px;
+      height:2px;
+      background:var(--accent);
+      border-radius:2px;
+      box-shadow:0 0 12px color-mix(in srgb,var(--accent) 70%,transparent);
+    }
+    .nav-actions{display:flex;align-items:center;gap:12px;position:relative}
+
+    /* SEARCH */
+
+    .search-pill{
+      position:relative;
+      display:flex;
+      align-items:center;
+      gap:11px;
+      width:275px;
+      height:43px;
+      padding:0 15px;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.09);
+      border-radius:999px;
+      transition:border-color .2s,background .2s,box-shadow .2s;
+    }
+    .search-pill:hover{
+      background:rgba(255,255,255,.065);
+      border-color:rgba(255,255,255,.15);
+    }
+    .search-pill:focus-within{
+      background:#11141b;
+      border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+      box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+    }
+    .search-icon{
+      width:17px;height:17px;
+      color:#9299a7;
+      flex-shrink:0;
+      transition:color .2s;
+    }
+    .search-pill:focus-within .search-icon{color:var(--accent)}
+    .search-pill input{
+      background:transparent;
+      border:none;
+      outline:none;
+      color:var(--text-main);
+      font-size:.79rem;
+      font-weight:600;
+      width:100%;
+      min-width:0;
+    }
+    .search-pill input::placeholder{color:#737b89;font-weight:500}
+    .search-clear{
+      width:25px;height:25px;
+      flex-shrink:0;
+      display:none;
+      place-items:center;
+      border:none;
+      border-radius:50%;
+      background:rgba(255,255,255,.07);
+      color:#aab0bb;
+      cursor:pointer;
+      transition:background .2s,color .2s;
+    }
+    .search-clear.visible{display:grid}
+    .search-clear:hover{color:#fff;background:rgba(255,255,255,.14)}
+    .search-clear svg{width:13px;height:13px}
+
+    .search-results-popup{
+      position:absolute;
+      top:calc(100% + 12px);
+      right:52px;
+      width:325px;
+      padding:8px;
+      background:rgba(17,20,27,.97);
+      backdrop-filter:blur(20px);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:17px;
+      box-shadow:0 22px 55px rgba(0,0,0,.7);
+      z-index:150;
+      max-height:390px;
+      overflow-y:auto;
+      display:none;
+      animation:searchPopupIn .16s ease-out;
+    }
+    @keyframes searchPopupIn{
+      from{opacity:0;transform:translateY(-5px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .search-popup-heading{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:9px 10px 11px;
+      color:#737b89;
+      font-size:.61rem;
+      font-weight:800;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .search-popup-count{color:var(--accent);letter-spacing:.04em}
+    .search-result-item{
+      width:100%;
+      padding:11px;
+      border:1px solid transparent;
+      border-radius:11px;
+      background:transparent;
+      color:var(--text-main);
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-align:left;
+      transition:background .2s,border-color .2s;
+    }
+    .search-result-item:hover,.search-result-item:focus-visible{
+      outline:none;
+      background:color-mix(in srgb,var(--accent) 9%,transparent);
+      border-color:color-mix(in srgb,var(--accent) 22%,transparent);
+    }
+    .search-result-thumb{
+      width:70px;height:49px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      border-radius:8px;
+      background:
+        radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 13%,transparent),transparent 75%),
+        #191d26;
+    }
+    .search-result-thumb img{width:100%;height:100%;padding:4px;object-fit:contain}
+    .search-result-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px}
+    .search-result-name{font-size:.78rem;font-weight:800;color:#f4f5f7}
+    .search-result-category{color:#858d9a;font-size:.66rem;font-weight:600}
+    .search-result-arrow{
+      width:28px;height:28px;
+      flex-shrink:0;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:50%;
+      color:#9299a7;
+      transition:all .2s;
+    }
+    .search-result-item:hover .search-result-arrow,
+    .search-result-item:focus-visible .search-result-arrow{
+      color:#fff;border-color:var(--accent);background:var(--accent);
+    }
+    .search-result-arrow svg{width:13px;height:13px}
+    .search-no-results{padding:20px 12px;text-align:center}
+    .search-no-results strong{
+      display:block;color:#e5e7eb;font-size:.78rem;margin-bottom:4px;
+    }
+    .search-no-results span{color:#858d9a;font-size:.69rem}
+    .search-popup-footer{
+      display:flex;align-items:center;gap:9px;
+      margin:8px 3px 1px;
+      padding:11px 9px 5px;
+      border-top:1px solid rgba(255,255,255,.075);
+      color:#858d9a;font-size:.67rem;font-weight:600;
+    }
+    .search-popup-footer-icon{
+      width:23px;height:23px;
+      flex-shrink:0;
+      display:grid;place-items:center;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.1);
+      color:var(--accent);
+    }
+    .search-popup-footer-icon svg{width:12px;height:12px;stroke:currentColor;fill:none}
+
+    /* ACCOUNT */
+
+    .icon-circle-btn{
+      width:40px;height:40px;
+      border-radius:50%;
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--text-muted);
+      display:grid;place-items:center;
+      cursor:pointer;
+      transition:all .2s;
+      text-decoration:none;
+    }
+    .icon-circle-btn:hover{
+      border-color:rgba(255,255,255,.35);
+      background:rgba(255,255,255,.09);
+      color:#fff;
+      transform:translateY(-1px);
+    }
+    .icon-circle-btn.active-account{
+      background:rgba(255,255,255,.045)!important;
+      border:1.5px solid var(--accent)!important;
+      color:var(--accent)!important;
+      box-shadow:none!important;
+      font-weight:800;
+      font-size:.75rem;
+    }
+    .icon-circle-btn.active-account:hover{
+      background:rgba(255,255,255,.09)!important;
+      border-color:var(--accent)!important;
+      color:var(--accent)!important;
+    }
+
+    
+.brand svg{width:34px;height:34px}
+@media(max-width:760px){
+  .nav-container{padding:0 20px}
+  .nav-links{gap:18px}
+  .search-pill{width:205px}
+  .search-results-popup{right:52px}
+}
+@media(max-width:640px){
+  .nav-container{height:64px}
+  .nav-links,.search-pill{display:none}
+  .brand-wordmark{font-size:1.18rem}
+  .icon-circle-btn{width:36px;height:36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav-container">
+
+    <a href="index.html" class="brand">
+      <svg width="34" height="34" viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
+        <path d="M50 32L37 25L25 31L50 44V32Z" fill="var(--logo-light-secondary, #D1D5DB)"/>
+        <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--accent)"/>
+        <path d="M50 32L63 25L75 31L50 44V32Z" fill="color-mix(in srgb,var(--accent) 70%,black)"/>
+        <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
+        <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--accent)"/>
+      </svg>
+      <div class="brand-wordmark">Model<span>Motion</span></div>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html" class="nav-item">Home</a>
+      <a href="library.html" class="nav-item active">Library</a>
+      <a href="viewer.html" class="nav-item">Viewer</a>
+    </nav>
+
+    <div class="nav-actions">
+
+      <form action="library.html" method="GET" class="search-pill" id="headerSearchForm">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+
+        <input
+          type="text"
+          name="q"
+          id="headerSearchInput"
+          placeholder="Find a model..."
+          autocomplete="off"
+          aria-label="Search models"
+          aria-controls="headerSearchPopup"
+          aria-expanded="false"
+        />
+
+        <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="m18 6-12 12M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="search-results-popup" id="headerSearchPopup" role="listbox" aria-label="Search results"></div>
+
+      <a href="account.html" class="icon-circle-btn" id="accountTriggerBtn" aria-label="Account Settings" title="Account Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+</header>
+<main id="modelPage">
+  <div class="breadcrumb"><a href="library.html">LIBRARY</a><span>/</span><span id="breadcrumbName">VEHICLE</span></div>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker" id="vehicleKicker">MODEL DETAILS · MOTORSPORT</div>
+      <h1 id="vehicleName">McLaren <span>MP4/4</span></h1>
+      <div class="subtitle" id="vehicleSubtitle">Formula 1 · 1988</div>
+      <p class="intro" id="vehicleIntro"></p>
+      <div class="hero-tags" id="vehicleTags"></div>
+      <div class="actions">
+        <a class="primary-btn" id="openViewer" href="viewer.html?model=mclaren-mp4-4">Launch 3D Viewer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="secondary-btn" href="library.html">Back to Library</a>
+      </div>
+    </div>
+    <div class="hero-visual"><img id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><span class="image-caption">MODEL PREVIEW</span></div>
+  </section>
+  <section class="quick-facts" id="quickFacts"></section>
+  <section class="content-grid">
+    <article class="content-panel">
+      <div class="section-kicker">THE STORY</div>
+      <h2 class="section-title">A defining season in Formula 1</h2>
+      <div class="body-copy" id="vehicleStory"></div>
+      <div class="record-grid" id="seasonRecords"></div>
+      <div class="drivers" id="vehicleDrivers"></div>
+    </article>
+    <article class="content-panel">
+      <div class="section-kicker">TECHNICAL DATA</div>
+      <h2 class="section-title">Engineering specifications</h2>
+      <div class="spec-list" id="vehicleSpecs"></div>
+    </article>
+  </section>
+  <section class="bottom-cta">
+    <div><h2>Ready to explore the engineering?</h2><p>Open the interactive model and inspect its components in 3D.</p></div>
+    <a class="primary-btn" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4">Launch 3D Viewer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+  </section>
+  <section class="content-panel" style="margin-top:15px">
+    <div class="section-kicker">FURTHER READING</div>
+    <h2 class="section-title" style="font-size:16px;margin-bottom:4px">Sources and references</h2>
+    <p class="body-copy">Vehicle history and technical specifications are based on manufacturer heritage material.</p>
+    <div class="source-list" id="vehicleSources"></div>
+  </section>
+</main>
+<footer>
+  <span class="footer-brand">Model<span>Motion</span></span>
+  <span class="footer-description">An interactive 3D model exploration platform.</span>
+  <span class="footer-slogan">Explore beyond the surface.</span>
+</footer>
+<script>
+const vehicles={
+  'mclaren-mp4-4':{
+    name:'McLaren MP4/4',year:'1988',category:'Motorsport',subtitle:'Formula 1 · 1988',image:'mp4-4-car.png',
+    intro:'One of Formula 1’s most successful cars, the MP4/4 combined a remarkably low chassis with Honda turbo power to dominate the 1988 World Championship.',
+    tags:['FORMULA 1','1988 SEASON','McLAREN · HONDA'],
+    facts:[['15','Race wins','From 16 Grands Prix'],['1,494 cc','Engine','Honda RA168E'],['685 hp','Maximum output','Honda published figure'],['540 kg','Weight','Published chassis specification']],
+    story:'<p>The McLaren MP4/4 was built for the 1988 Formula 1 season, the final year of the 1.5-litre turbo era. Its low-slung design and close integration with Honda’s RA168E engine made it an exceptionally effective package under the season’s strict fuel and turbo regulations.</p><p>Driven by Alain Prost and Ayrton Senna, the MP4/4 won 15 of the 16 Grands Prix. Senna secured his first Drivers’ Championship, while McLaren won the Constructors’ Championship with 199 points.</p>',
+    records:[['15/16','Grand Prix wins'],['15','Pole positions'],['199','Constructors’ points']],
+    drivers:[['Ayrton Senna','1988 World Champion'],['Alain Prost','Seven race victories']],
+    specs:[['Chassis','Carbon-fibre monocoque'],['Engine','Honda RA168E'],['Configuration','80° V6 twin-turbo'],['Displacement','1,494 cc'],['Maximum output','685 hp'],['Transmission','McLaren 6-speed'],['Wheelbase','2,875 mm'],['Weight','540 kg'],['Front suspension','Double wishbone · pull-rod'],['Rear suspension','Double wishbone · push-rod']],
+    sources:[['McLaren Racing · MP4/4 Heritage','https://www.mclaren.com/racing/heritage/formula-1/cars/1988-formula-1-mclaren-mp4-4/'],['Honda Global · 1988 MP4/4','https://global.honda/en/F1/machine/1988_McLarenHondaMP44/'],['Honda Global · RA168E engine','https://global.honda/en/POWEREDbyHONDA/1988_ra168e/']]
+  }
+};
+const vehicle=vehicles['mclaren-mp4-4'];
+const page=document.getElementById('modelPage');
+if(!vehicle){
+  page.innerHTML='<div class="not-found"><div class="kicker">MODEL NOT FOUND</div><h1>Vehicle unavailable</h1><p>This vehicle is not currently part of the ModelMotion collection.</p><a class="primary-btn" href="library.html">Return to Library</a></div>';
+}else{
+  document.title='ModelMotion · '+vehicle.name;
+  document.getElementById('breadcrumbName').textContent=vehicle.name.toUpperCase();
+  document.getElementById('vehicleKicker').textContent='MODEL DETAILS · '+vehicle.category.toUpperCase();
+  document.getElementById('vehicleName').innerHTML=vehicle.name.replace(' ',' <span>')+'</span>';
+  document.getElementById('vehicleSubtitle').textContent=vehicle.subtitle;
+  document.getElementById('vehicleIntro').textContent=vehicle.intro;
+  document.getElementById('vehicleImage').src=vehicle.image;
+  document.getElementById('vehicleImage').alt=vehicle.name+' vehicle preview';
+  document.getElementById('vehicleTags').innerHTML=vehicle.tags.map(tag=>'<span class="tag">'+tag+'</span>').join('');
+  document.getElementById('quickFacts').innerHTML=vehicle.facts.map(f=>'<div class="fact"><div class="fact-label">'+f[1]+'</div><div class="fact-value">'+f[0]+'</div><div class="fact-note">'+f[2]+'</div></div>').join('');
+  document.getElementById('vehicleStory').innerHTML=vehicle.story;
+  document.getElementById('seasonRecords').innerHTML=vehicle.records.map(r=>'<div class="record"><strong>'+r[0]+'</strong><span>'+r[1]+'</span></div>').join('');
+  document.getElementById('vehicleDrivers').innerHTML=vehicle.drivers.map(d=>'<div class="driver">'+d[0]+'<small>'+d[1]+'</small></div>').join('');
+  document.getElementById('vehicleSpecs').innerHTML=vehicle.specs.map(s=>'<div class="spec"><span>'+s[0]+'</span><strong>'+s[1]+'</strong></div>').join('');
+  document.getElementById('vehicleSources').innerHTML=vehicle.sources.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+s[0]+' ↗</a>').join('');
+  const viewerUrl='viewer.html?model=mclaren-mp4-4&autostart=1';
+  document.getElementById('openViewer').href=viewerUrl;
+  document.getElementById('bottomViewerLink').href=viewerUrl;
+}
+
+/* Header search — uses the same catalogue route convention as Home and Library. */
+const modelCatalog=[{
+  name:'McLaren MP4/4',
+  category:'Motorsport',
+  subtitle:'Formula 1 · 1988',
+  file:'mclaren-mp4-4',
+  image:'mp4-4-car.png'
+}];
+function modelPageUrl(modelId){return `${encodeURIComponent(modelId)}.html`;}
+const headerSearchInput=document.getElementById('headerSearchInput');
+const headerSearchPopup=document.getElementById('headerSearchPopup');
+const searchClearBtn=document.getElementById('searchClearBtn');
+function closeHeaderSearch(){
+  if(!headerSearchPopup||!headerSearchInput)return;
+  headerSearchPopup.style.display='none';
+  headerSearchInput.setAttribute('aria-expanded','false');
+}
+function getHeaderMatches(query){
+  const q=query.trim().toLowerCase();
+  if(!q)return [];
+  return modelCatalog.filter(item=>
+    item.name.toLowerCase().includes(q)||
+    item.category.toLowerCase().includes(q)||
+    item.subtitle.toLowerCase().includes(q)
+  );
+}
+function renderHeaderSearch(){
+  if(!headerSearchInput||!headerSearchPopup)return;
+  const query=headerSearchInput.value.trim();
+  if(!query){closeHeaderSearch();headerSearchPopup.replaceChildren();return;}
+  const matches=getHeaderMatches(query);
+  headerSearchPopup.innerHTML=matches.length
+    ?'<div class="search-popup-heading"><span>Matching models</span><span class="search-popup-count">'+matches.length+' result'+(matches.length===1?'':'s')+'</span></div>'+
+      matches.map(item=>'<button type="button" class="search-result-item" data-header-model="'+item.file+'"><span class="search-result-thumb"><img src="'+item.image+'" alt=""></span><span class="search-result-copy"><span class="search-result-name">'+item.name+'</span><span class="search-result-category">'+item.category+' · '+item.subtitle+'</span></span><span class="search-result-arrow" aria-hidden="true">→</span></button>').join('')
+    :'<div class="search-no-results"><strong>No matching models</strong><span>Try another vehicle or search term.</span></div>';
+  headerSearchPopup.style.display='block';
+  headerSearchInput.setAttribute('aria-expanded','true');
+  headerSearchPopup.querySelectorAll('[data-header-model]').forEach(button=>{
+    button.addEventListener('click',()=>window.location.href=modelPageUrl(button.dataset.headerModel));
+  });
+}
+if(headerSearchInput){
+  headerSearchInput.addEventListener('input',()=>{
+    if(searchClearBtn)searchClearBtn.classList.toggle('visible',headerSearchInput.value.length>0);
+    renderHeaderSearch();
+  });
+  headerSearchInput.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){closeHeaderSearch();headerSearchInput.blur();}
+  });
+  document.getElementById('headerSearchForm')?.addEventListener('submit',event=>{
+    const matches=getHeaderMatches(headerSearchInput.value);
+    if(matches.length){event.preventDefault();window.location.href=modelPageUrl(matches[0].file);}
+  });
+}
+searchClearBtn?.addEventListener('click',()=>{
+  headerSearchInput.value='';
+  searchClearBtn.classList.remove('visible');
+  closeHeaderSearch();
+  headerSearchInput.focus();
+});
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.nav-actions'))closeHeaderSearch();
+});
+
+window.addEventListener('storage',event=>{
+  if(event.key==='mm_global_theme'&&event.newValue)document.documentElement.style.setProperty('--accent',event.newValue);
+});
+</script>
+<script type="module" src="./auth.js"></script>
+<script type="module" src="./analytics.js"></script>
+</body>
+</html>
