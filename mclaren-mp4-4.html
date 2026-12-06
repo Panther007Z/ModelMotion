@@ -627,6 +627,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .closing-cta .btn-primary{width:100%}
 }
 
+
+.preview-load-btn{position:absolute;left:50%;bottom:61px;z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:18px;padding:11px 15px;border:1px solid color-mix(in srgb,var(--accent) 56%,rgba(255,255,255,.15));border-radius:5px;background:rgba(10,13,19,.88);color:#fff;font:800 .61rem var(--font);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(10px);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.preview-load-btn:hover{background:color-mix(in srgb,var(--accent) 25%,#10141c);border-color:var(--accent);transform:translate(-50%,-2px)}
+.preview-load-btn span{color:var(--accent);font-size:.85rem}
+.preview-load-btn[hidden]{display:none!important}
+@media(max-width:580px){.preview-load-btn{bottom:52px;padding:9px 12px;font-size:.55rem}}
+
 </style>
 </head>
 <body>
@@ -698,7 +705,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="stage-grid"></div>
       <div class="stage-glow"></div>
       <div class="stage-index"><strong id="stageModelNumber">001 / MM</strong><span>VEHICLE PREVIEW</span></div>
-      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
+      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
+      <div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
       <div class="stage-floor"></div>
       <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><span class="caption-right"><i class="caption-line"></i> LIVE 3D PREVIEW</span></div>
     </div>
@@ -994,9 +1002,12 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const stage=document.querySelector('.hero-stage');
 const canvas=document.getElementById('vehiclePreviewCanvas');
 const loading=document.getElementById('previewLoading');
+const loadButton=document.getElementById('previewLoadButton');
 if(stage&&canvas){
   let renderer,scene,camera,controls,frameId,started=false,paused=false;
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+  const lowBandwidth=!!(connection&&(connection.saveData||connection.effectiveType==='slow-2g'||connection.effectiveType==='2g'));
   const setLoading=(message,loaded=false)=>{
     if(!loading)return;
     loading.textContent=message;
@@ -1011,9 +1022,10 @@ if(stage&&canvas){
   const startPreview=()=>{
     if(started)return;
     started=true;
+    if(loadButton)loadButton.hidden=true;
     try{
       renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.3));
       renderer.setClearColor(0x000000,0);
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -1060,13 +1072,13 @@ if(stage&&canvas){
             materials.forEach(material=>{
               if(!material)return;
               material.side=THREE.DoubleSide;
-              if(object.name.toLowerCase().includes('windscreen')){
+              if(object.name.toLowerCase().includes('windscreen')&&material.name==='light_glass_cover_3'){
                 material.transparent=true;
-                material.opacity=material.name==='light_glass_cover_3'?.16:.92;
-                material.depthWrite=material.opacity>.5;
-                material.roughness=material.name==='light_glass_cover_3'?.08:material.roughness;
-                material.metalness=material.name==='light_glass_cover_3'?.02:material.metalness;
-                if('transmission' in material&&material.name==='light_glass_cover_3'){
+                material.opacity=.16;
+                material.depthWrite=false;
+                material.roughness=.08;
+                material.metalness=.02;
+                if('transmission' in material){
                   material.transmission=.48;
                   material.ior=1.46;
                   material.thickness=.035;
@@ -1077,7 +1089,10 @@ if(stage&&canvas){
           }
         });
         model.updateMatrixWorld(true);
-        const bounds=new THREE.Box3().setFromObject(model);
+        const bounds=new THREE.Box3();
+        model.traverse(object=>{
+          if(object.isMesh&&object.visible)bounds.union(new THREE.Box3().setFromObject(object));
+        });
         const center=bounds.getCenter(new THREE.Vector3());
         const size=bounds.getSize(new THREE.Vector3());
         const maxDimension=Math.max(size.x,size.y,size.z)||1;
@@ -1115,16 +1130,24 @@ if(stage&&canvas){
       showFallback();
     }
   };
-  const startWhenReady=()=>{
-    const schedule=()=>{if('requestIdleCallback' in window)requestIdleCallback(()=>startPreview(),{timeout:2800});else setTimeout(startPreview,1100);};
+  if(loadButton){
+    loadButton.addEventListener('click',startPreview);
+    if(lowBandwidth)loadButton.hidden=false;
+  }
+  if(lowBandwidth){
+    setLoading('360° PREVIEW AVAILABLE ON REQUEST',true);
+  }else{
+    const schedule=()=>{
+      if('requestIdleCallback' in window)requestIdleCallback(()=>startPreview(),{timeout:2800});
+      else setTimeout(startPreview,1100);
+    };
     if('IntersectionObserver' in window){
       const intersection=new IntersectionObserver(entries=>{
         if(entries.some(entry=>entry.isIntersecting)){intersection.disconnect();schedule();}
       },{rootMargin:'60px'});
       intersection.observe(stage);
     }else schedule();
-  };
-  startWhenReady();
+  }
 }
 </script>
 <script type="module" src="./auth.js"></script>
