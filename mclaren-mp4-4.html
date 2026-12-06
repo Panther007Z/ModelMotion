@@ -2160,6 +2160,24 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:700px){.mm-machine-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-machine-lower{grid-template-columns:1fr}.mm-machine-readouts{grid-template-columns:1fr}.mm-line-chart{padding:5px 2px 0}.mm-svg-xlabel{font-size:11px}.mm-series-line{stroke-width:3.8}.mm-chart-foot{justify-content:flex-start;padding:4px 12px 14px}.mm-compare-row{grid-template-columns:minmax(105px,1fr) .8fr .8fr;gap:6px}.mm-compare-row>span:first-child{font-size:.54rem}.mm-compare-row>strong{font-size:.65rem}.mm-compare-row.mm-compare-head{font-size:.36rem}.mm-season-toolbar{align-items:flex-start;flex-direction:column}.mm-season-toolbar p{text-align:left}.mm-season-chart-legend{gap:3px 6px;padding:4px 10px 14px}.mm-legend-toggle{font-size:.46rem;padding:4px}}
 @media(prefers-reduced-motion:reduce){.mm-series-point{animation:none!important}}
 </style>
+<style id="mm-dashboard-interaction-refinements">
+.profile-side-launch.btn-secondary{width:100%;min-height:47px;margin-top:9px;padding:0 12px;justify-content:center;gap:8px;border:1px solid var(--line-strong);border-radius:7px;background:rgba(255,255,255,.035);color:#c2c8d2;font-size:.73rem;font-weight:800;letter-spacing:0;white-space:nowrap;box-shadow:none}
+.profile-side-launch.btn-secondary:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:#fff;background:rgba(255,255,255,.06)}
+.profile-side-launch.btn-secondary svg{width:15px;height:15px;flex:none}.profile-side-launch-icon{display:none!important}
+#openViewer.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 9px 28px color-mix(in srgb,var(--accent) 36%,transparent)}
+#openViewer.btn-primary:hover{filter:brightness(1.13);box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 44%,transparent)}
+.facts-strip{border-color:color-mix(in srgb,var(--accent) 25%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 7%,#171b24),rgba(14,17,23,.98));box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.fact{padding:23px 24px}.fact:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55}
+.fact-label{color:#a1adbd}.fact-value{color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--accent) 18%,transparent);font-size:clamp(1.45rem,2.2vw,2rem)}.fact-note{color:#a0a9b7}
+.mm-line-chart{position:relative;min-height:560px;padding:12px 12px 0;overflow-x:auto;overflow-y:visible;scrollbar-color:rgba(255,255,255,.2) transparent;scrollbar-width:thin}
+.mm-line-chart-season,.mm-line-chart-driver{min-height:560px}.mm-line-svg{display:block;min-width:760px;width:100%;height:auto;overflow:visible}
+.mm-chart-tooltip{position:absolute;z-index:20;display:none;min-width:164px;max-width:210px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 40%,rgba(255,255,255,.15));border-radius:7px;background:rgba(9,12,17,.96);box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;backdrop-filter:blur(12px)}
+.mm-chart-tooltip.visible{display:grid;gap:3px}.mm-chart-tooltip strong{color:#fff;font-size:.68rem}.mm-chart-tooltip span{color:#8995a5;font-size:.55rem}.mm-chart-tooltip b{color:var(--accent);font-size:.62rem}
+.mm-series-line{stroke-width:3.6}.mm-series-point{stroke-width:2.6;transition:r .15s,filter .15s}
+.mm-series-point:hover,.mm-series-point:focus{r:7;filter:drop-shadow(0 0 6px var(--series-color))}
+@media(max-width:700px){.mm-line-chart{min-height:500px}.mm-line-chart-season,.mm-line-chart-driver{min-height:500px}.mm-line-svg{min-width:820px}.fact{padding:17px 15px}.fact-value{font-size:1.35rem}.profile-side-launch.btn-secondary{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important}.mm-series-point{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2211,7 +2229,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div class="profile-meta-left">
       <span class="profile-id" id="profileNumber">MODEL 001</span>
       <span class="meta-divider"></span>
-      <span class="meta-label" id="profileCategory">MOTORSPORT / FORMULA 1</span>
+      <span class="meta-label" id="profileCategory">MOTORSPORT · FORMULA 1 · 1988</span>
     </div>
     <div class="profile-meta-right">
       <span class="availability"><i class="availability-dot"></i> AVAILABLE IN 3D VIEWER</span>
@@ -2235,7 +2253,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       </nav>
       <div class="profile-side-bottom">
         <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
-        <a class="profile-side-launch" href="viewer.html?model=mclaren-mp4-4&autostart=1"><span class="profile-side-launch-icon">↗</span><span>OPEN 3D VIEWER<small>INTERACTIVE MODEL</small></span></a>
+        <a class="profile-side-launch btn-secondary" href="viewer.html?model=mclaren-mp4-4&autostart=1"><span>Open 3D viewer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </aside>
     <div class="profile-lower-content">
@@ -2247,7 +2265,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <p class="hero-description" id="vehicleIntro"></p>
       <div class="hero-tags" id="vehicleTags"></div>
       <div class="hero-actions">
-        <a class="btn-secondary" id="openViewer" href="viewer.html?model=mclaren-mp4-4&autostart=1">
+        <a class="btn-primary" id="openViewer" href="viewer.html?model=mclaren-mp4-4&autostart=1">
           Explore in 3D
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -2262,7 +2280,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
       <div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
       <div class="stage-floor"></div>
-      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATE</span><strong data-rotation-state>OFF</strong></button></div>
+      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · MODEL PREVIEW</span><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATE</span><strong data-rotation-state>OFF</strong></button></div>
     </div>
     <aside class="hero-intel-rail" aria-label="1988 season snapshot">
       <div class="intel-rail-head"><span>SEASON FILE</span><i></i><span>1988</span></div>
@@ -2286,23 +2304,22 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="mm-machine-feature">
     <div class="mm-machine-visual">
       <div class="mm-machine-visual-head"><span>POWER UNIT / TECHNICAL OVERVIEW</span><span>RA168E · 1988</span></div>
-      <svg class="mm-engine-illustration" viewBox="0 0 760 330" role="img" aria-label="Stylised technical illustration of a twin-turbo V6 engine with two turbochargers">
-        <defs><linearGradient id="engMetal" x1="0" x2="1"><stop stop-color="#657180"/><stop offset=".48" stop-color="#d5dce5"/><stop offset="1" stop-color="#586372"/></linearGradient><linearGradient id="engRed" x1="0" x2="1"><stop stop-color="#8f1716"/><stop offset="1" stop-color="#f0443d"/></linearGradient></defs>
-        <g fill="none" stroke="#667384" stroke-width="2" opacity=".35"><path d="M25 42H735M25 285H735M90 25V305M670 25V305"/></g>
-        <g stroke="url(#engMetal)" stroke-width="3" fill="#222a35">
-          <path d="M270 100L355 65L435 100L410 214L295 214Z"/><path d="M300 92L250 55L220 75L275 143Z"/><path d="M405 92L455 55L485 75L430 143Z"/>
-          <path d="M310 140L350 120L380 120L420 140L405 218L325 218Z" fill="#303a47"/>
-        </g>
-        <g fill="#121821" stroke="#aab5c2" stroke-width="2">
-          <rect x="300" y="106" width="31" height="70" rx="8" transform="rotate(-27 315 141)"/><rect x="339" y="88" width="31" height="78" rx="8" transform="rotate(-9 354 127)"/><rect x="385" y="88" width="31" height="78" rx="8" transform="rotate(9 400 127)"/><rect x="423" y="106" width="31" height="70" rx="8" transform="rotate(27 438 141)"/>
-          <rect x="330" y="170" width="31" height="65" rx="8"/><rect x="399" y="170" width="31" height="65" rx="8"/>
-        </g>
-        <g fill="none" stroke="url(#engRed)" stroke-width="9" stroke-linecap="round"><path d="M300 105C245 105 232 130 195 130"/><path d="M460 105C515 105 528 130 565 130"/><path d="M195 130C155 130 150 85 120 85"/><path d="M565 130C605 130 610 85 640 85"/></g>
-        <g fill="#151b24" stroke="#d7dee7" stroke-width="3"><circle cx="112" cy="85" r="36"/><circle cx="648" cy="85" r="36"/><circle cx="112" cy="85" r="20" stroke="#e10600"/><circle cx="648" cy="85" r="20" stroke="#e10600"/></g>
-        <g stroke="#e10600" stroke-width="2" fill="none"><path d="M112 65V105M92 85H132M648 65V105M628 85H668"/></g>
-        <g fill="#aeb8c5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5"><text x="50" y="145">TURBO 01</text><text x="595" y="145">TURBO 02</text><text x="380" y="260" text-anchor="middle">80° V6 CYLINDER BANK</text><text x="380" y="281" text-anchor="middle" fill="#788596" font-size="10">SCHEMATIC — NOT A DIMENSIONAL DRAWING</text></g>
-        <g fill="none" stroke="#e10600" stroke-width="1.5" opacity=".8"><path d="M112 122V170H220"/><path d="M648 122V170H540"/><path d="M380 235V246"/></g>
-      </svg>
+      <svg class="mm-engine-illustration" viewBox="0 0 900 390" role="img" aria-label="Detailed schematic of Honda RA168E 80-degree V6 twin-turbo engine, showing cylinder banks, intake plenum, turbochargers and exhaust routing">
+<defs><linearGradient id="engAlloy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0e5eb"/><stop offset=".38" stop-color="#778392"/><stop offset=".7" stop-color="#303b49"/><stop offset="1" stop-color="#9aa5b2"/></linearGradient><linearGradient id="engBlock" x1="0" x2="1"><stop stop-color="#354252"/><stop offset=".5" stop-color="#9ba8b7"/><stop offset="1" stop-color="#293442"/></linearGradient><linearGradient id="engHot" x1="0" x2="1"><stop stop-color="#8f1716"/><stop offset=".5" stop-color="#f04a3f"/><stop offset="1" stop-color="#7e1d1b"/></linearGradient><radialGradient id="engTurbo"><stop stop-color="#bfc9d5"/><stop offset=".55" stop-color="#647282"/><stop offset="1" stop-color="#202a36"/></radialGradient></defs>
+<g fill="none" stroke="#667384" stroke-width="1" opacity=".27"><path d="M28 42H872M28 330H872M70 24V354M830 24V354"/><path d="M28 185H872" stroke-dasharray="4 7"/></g>
+<g stroke="#c1cad5" stroke-width="3"><circle cx="142" cy="145" r="57" fill="url(#engTurbo)"/><circle cx="758" cy="145" r="57" fill="url(#engTurbo)"/><circle cx="142" cy="145" r="37" fill="#141c26" stroke="#8794a4"/><circle cx="758" cy="145" r="37" fill="#141c26" stroke="#8794a4"/><circle cx="142" cy="145" r="11" fill="#b9c3cf"/><circle cx="758" cy="145" r="11" fill="#b9c3cf"/></g>
+<g stroke="#e10600" stroke-width="2" fill="none"><path d="M142 97V193M94 145H190M758 97V193M710 145H806"/></g>
+<g fill="none" stroke="url(#engHot)" stroke-width="10" stroke-linecap="round"><path d="M320 135C275 125 270 95 226 95S196 120 190 135"/><path d="M335 159C275 160 270 185 220 185S194 165 190 155"/><path d="M580 135C625 125 630 95 674 95S704 120 710 135"/><path d="M565 159C625 160 630 185 680 185S706 165 710 155"/></g>
+<g stroke="#c2ccd8" stroke-width="2.5" fill="url(#engBlock)"><path d="M302 82L414 55L450 82L420 210L330 220L280 155Z"/><path d="M598 82L486 55L450 82L480 210L570 220L620 155Z"/><path d="M345 195L450 175L555 195L536 270L450 292L364 270Z" fill="#303b49"/></g>
+<g fill="#202a36" stroke="#d0d7e0" stroke-width="2"><path d="M310 85L407 62L433 88L409 151L331 174L286 139Z"/><path d="M590 85L493 62L467 88L491 151L569 174L614 139Z"/></g>
+<g fill="#9ba8b7"><path d="M327 94L403 76L413 88L395 102L319 122Z"/><path d="M573 94L497 76L487 88L505 102L581 122Z"/></g>
+<g fill="#111923" stroke="#aab5c2" stroke-width="2"><path d="M350 115L367 108L379 165L362 170Z"/><path d="M385 105L402 101L410 160L393 164Z"/><path d="M420 99L437 98L439 157L422 158Z"/><path d="M550 115L533 108L521 165L538 170Z"/><path d="M515 105L498 101L490 160L507 164Z"/><path d="M480 99L463 98L461 157L478 158Z"/></g>
+<path d="M350 104Q450 54 550 104L540 128Q450 91 360 128Z" fill="url(#engAlloy)" stroke="#d6dee7" stroke-width="2"/><path d="M365 119Q450 87 535 119" fill="none" stroke="#e10600" stroke-width="3"/>
+<path d="M365 210L450 192L535 210L520 282L450 308L380 282Z" fill="url(#engBlock)" stroke="#d5dde7" stroke-width="2.5"/><path d="M394 280L450 300L506 280L496 318L450 336L404 318Z" fill="#202a36" stroke="#8593a3" stroke-width="2"/>
+<g stroke="#d5dde7" stroke-width="2" opacity=".85"><path d="M395 227L505 227M390 244L510 244M405 263L495 263M450 205V292"/></g>
+<g fill="none" stroke="#d3dce6" stroke-width="8" stroke-linecap="round"><path d="M190 145C238 220 250 235 292 235"/><path d="M710 145C662 220 650 235 608 235"/></g><g fill="none" stroke="#e10600" stroke-width="2.5"><path d="M190 145C238 220 250 235 292 235"/><path d="M710 145C662 220 650 235 608 235"/></g>
+<g fill="none" stroke="#e10600" stroke-width="1.5"><path d="M142 88V45H78"/><path d="M758 88V45H822"/><path d="M450 65V30"/><path d="M450 310V365"/><path d="M310 166L258 245H215"/><path d="M590 166L642 245H685"/></g>
+<g fill="#dbe2eb" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" letter-spacing="1.5"><text x="78" y="34">TURBOCHARGER A</text><text x="822" y="34" text-anchor="end">TURBOCHARGER B</text><text x="450" y="20" text-anchor="middle">INTAKE PLENUM</text><text x="215" y="260" text-anchor="middle">CYLINDER BANK</text><text x="685" y="260" text-anchor="middle">CYLINDER BANK</text><text x="450" y="383" text-anchor="middle">CRANKCASE / SUMP</text></g><text x="450" y="350" text-anchor="middle" fill="#8390a0" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">RA168E · 80° V6 · TWIN TURBO</text></svg>
       <div class="mm-engine-callouts"><span><i></i> TWIN TURBOCHARGERS</span><span><i></i> 80° V6 CONFIGURATION</span><span><i></i> 1,494 CC DISPLACEMENT</span></div>
     </div>
     <div class="mm-machine-readouts">
@@ -2379,7 +2396,7 @@ const vehicles={
     subtitle:'Formula 1 · 1988',
     image:'mp4-4-car.png',
     intro:'One of Formula 1’s most successful cars, the MP4/4 combined a remarkably low chassis with Honda turbo power to dominate the 1988 World Championship.',
-    tags:['FORMULA 1','1988 SEASON','McLAREN · HONDA'],
+    tags:['MOTORSPORT','FORMULA 1','1988'],
     facts:[
       ['15/16','Grand Prix wins','Across the 1988 season'],
       ['1,494 cc','Engine','Honda RA168E'],
@@ -2508,17 +2525,18 @@ document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEve
 drawMachineChart();
 
 const rounds=['BRA','SMR','MON','MEX','CAN','DET','FRA','GBR','GER','HUN','BEL','ITA','POR','ESP','JPN','AUS'];
+const roundNames=['Brazilian GP','San Marino GP','Monaco GP','Mexican GP','Canadian GP','Detroit GP','French GP','British GP','German GP','Hungarian GP','Belgian GP','Italian GP','Portuguese GP','Spanish GP','Japanese GP','Australian GP'];
 const driverSeries=[
- {name:'Ayrton Senna',color:'#e10600',values:[0,9,9,15,24,33,39,48,57,66,75,75,76,79,87,90]},
- {name:'Alain Prost',color:'#d8e0eb',values:[9,15,24,33,39,45,54,54,60,66,72,72,81,84,84,87]},
- {name:'Gerhard Berger',color:'#f5a623',values:[6,8,14,18,18,18,21,21,25,28,28,37,37,38,41,41]},
- {name:'Thierry Boutsen',color:'#45b7a5',values:[0,3,3,3,7,11,11,11,12,16,16,17,21,21,25,27]},
- {name:'Michele Alboreto',color:'#a78bfa',values:[2,2,6,9,9,9,13,13,16,16,16,22,24,24,24,24]},
- {name:'Nelson Piquet',color:'#60a5fa',values:[4,8,8,8,11,11,13,15,15,15,18,18,18,18,18,22]},
- {name:'Ivan Capelli',color:'#f472b6',values:[0,0,0,0,2,2,2,2,4,4,8,10,16,16,16,17]},
- {name:'Derek Warwick',color:'#a3b18a',values:[3,3,6,8,8,8,8,9,9,9,11,14,17,17,17,17]},
- {name:'Nigel Mansell',color:'#fb923c',values:[0,0,0,0,0,0,0,6,6,6,6,6,6,12,12,12]},
- {name:'Alessandro Nannini',color:'#c084fc',values:[0,1,1,1,1,1,2,6,6,6,6,6,6,10,12,12]}
+ {name:'Ayrton Senna',color:'#e10600',values:[0,9,9,15,24,33,39,48,57,66,75,75,76,79,88,94],results:['DSQ','P1','Ret','P2','P1','P1','P2','P1','P1','P1','P1','P10','P6','P4','P1','P2']},
+ {name:'Alain Prost',color:'#d8e0eb',values:[9,15,24,33,39,45,54,54,60,66,72,72,81,90,96,105],results:['P1','P2','P1','P1','P2','P2','P1','Ret','P2','P2','P2','Ret','P1','P1','P2','P1']},
+ {name:'Gerhard Berger',color:'#f5a623',values:[6,8,14,18,18,18,21,21,25,28,28,37,37,38,41,41],results:['P2','P5','P2','P3','Ret','Ret','P4','P9','P3','P4','Ret','P1','Ret','P6','P4','Ret']},
+ {name:'Thierry Boutsen',color:'#45b7a5',values:[0,3,3,3,7,11,11,11,12,16,16,17,21,21,25,27],results:['P7','P4','P8','P8','P3','P3','Ret','Ret','P6','P3','DSQ','P6','P3','P9','P3','P5']},
+ {name:'Michele Alboreto',color:'#a78bfa',values:[2,2,6,9,9,9,13,13,16,16,16,22,24,24,24,24],results:['P5','P18','P3','P4','Ret','Ret','P3','P17','P4','Ret','Ret','P2','P5','Ret','P11','Ret']},
+ {name:'Nelson Piquet',color:'#60a5fa',values:[4,8,8,8,11,11,13,15,15,15,18,18,18,18,18,22],results:['P3','P3','Ret','Ret','P4','Ret','P5','P5','Ret','P8','P4','Ret','Ret','P8','Ret','P3']},
+ {name:'Ivan Capelli',color:'#f472b6',values:[0,0,0,0,2,2,2,2,4,4,8,10,16,16,16,17],results:['Ret','Ret','P10','P16','P5','DNS','P9','Ret','P5','Ret','P3','P5','P2','Ret','Ret','P6']},
+ {name:'Derek Warwick',color:'#a3b18a',values:[3,3,6,8,8,8,8,9,9,9,11,14,17,17,17,17],results:['P4','P9','P4','P5','P7','Ret','Ret','P6','P7','Ret','P5','P4','P4','Ret','Ret','Ret']},
+ {name:'Nigel Mansell',color:'#fb923c',values:[0,0,0,0,0,0,0,6,6,6,6,6,6,12,12,12],results:['Ret','Ret','Ret','Ret','Ret','Ret','Ret','P2','Ret','Ret','Ret','—','Ret','P2','Ret','Ret']},
+ {name:'Alessandro Nannini',color:'#c084fc',values:[0,1,1,1,1,1,2,6,6,6,6,6,6,10,12,12],results:['Ret','P6','Ret','P7','Ret','Ret','P6','P3','P18','Ret','DSQ','P9','Ret','P3','P5','Ret']}
 ];
 const constructorSeries=[
  {name:'McLaren',color:'#e10600',values:[9,24,33,48,63,78,93,102,117,132,147,147,157,169,184,199]},
@@ -2534,17 +2552,45 @@ const constructorSeries=[
 ];
 const sennaProstSeries=driverSeries.slice(0,2);
 function lineChartMarkup(series,options={}){
- const width=1000,height=430,left=66,right=24,top=28,bottom=82,plotW=width-left-right,plotH=height-top-bottom;
+ const width=1000,height=560,left=70,right=28,top=32,bottom=100,plotW=width-left-right,plotH=height-top-bottom;
  const max=options.max||Math.ceil(Math.max(...series.flatMap(s=>s.values))/10)*10;
  const x=i=>left+(plotW*i/15),y=v=>top+plotH-(v/max)*plotH;
  const ticks=options.ticks||[0,max/4,max/2,max*.75,max];
  const grid=ticks.map(t=>'<g class="mm-svg-grid"><line x1="'+left+'" y1="'+y(t)+'" x2="'+(width-right)+'" y2="'+y(t)+'"/><text x="'+(left-14)+'" y="'+(y(t)+4)+'" text-anchor="end">'+Math.round(t)+'</text></g>').join('');
- const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-39)+'" text-anchor="middle">'+r+'</text>').join('');
- const paths=series.map((s,si)=>{const d=s.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" d="'+d+'"/>'+s.values.map((v,i)=>'<circle class="mm-series-point" cx="'+x(i)+'" cy="'+y(v)+'" r="3.3" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="img" aria-label="'+escapeHTML(s.name)+' after '+rounds[i]+': '+v+' points"><title>'+escapeHTML(s.name)+' · '+rounds[i]+' · '+v+' points</title></circle>').join('')+'</g>';}).join('');
+ const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-47)+'" text-anchor="middle">'+r+'</text>').join('');
+ const paths=series.map((s,si)=>{const d=s.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" d="'+d+'"/>'+s.values.map((v,i)=>'<circle class="mm-series-point" cx="'+x(i)+'" cy="'+y(v).toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('')+'</g>';}).join('');
  return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'">'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/>'+labels+paths+'</svg>';
 }
-function activateLineAnimation(container){if(!container)return;const svg=container.querySelector('svg');if(!svg)return;const paths=[...svg.querySelectorAll('.mm-series-line')];paths.forEach(path=>{const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;});const reveal=()=>{svg.classList.add('is-visible');paths.forEach((path,index)=>{path.style.transitionDelay=(index*45)+'ms';path.style.strokeDashoffset='0';});};if(container.dataset.revealed==='true'){reveal();return;}if(!('IntersectionObserver'in window)){container.dataset.revealed='true';reveal();return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){container.dataset.revealed='true';reveal();observer.disconnect();}},{threshold:.2});observer.observe(container);}
-function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:100,ticks:[0,20,40,60,80,100],label:'Senna and Prost championship points after each 1988 Grand Prix'});activateLineAnimation(el);}
+function attachChartTooltips(container,series){
+ if(!container)return;
+ let tip=container.querySelector('.mm-chart-tooltip');
+ if(!tip){tip=document.createElement('div');tip.className='mm-chart-tooltip';tip.setAttribute('role','status');tip.setAttribute('aria-live','polite');container.appendChild(tip);}
+ const show=point=>{
+  const group=point.closest('.mm-series'),item=series[Number(group?.dataset.series)],round=Number(point.dataset.round);
+  if(!item)return;
+  const result=item.results?.[round];
+  tip.innerHTML='<strong>'+escapeHTML(item.name)+'</strong><span>'+roundNames[round]+'</span><b>'+(result?escapeHTML(result)+' · ':'')+Number(point.dataset.value)+' points</b>';
+  const cr=container.getBoundingClientRect(),pr=point.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(cr.width-190,pr.left-cr.left+pr.width/2-85))+'px';
+  tip.style.top=Math.max(8,pr.top-cr.top-82)+'px';tip.classList.add('visible');
+ };
+ container.querySelectorAll('.mm-series-point').forEach(point=>{
+  point.addEventListener('pointerenter',()=>show(point));point.addEventListener('pointermove',()=>show(point));
+  point.addEventListener('pointerleave',()=>tip.classList.remove('visible'));
+  point.addEventListener('focus',()=>show(point));point.addEventListener('blur',()=>tip.classList.remove('visible'));
+ });
+}
+function activateLineAnimation(container){
+ if(!container)return;const svg=container.querySelector('svg');if(!svg)return;
+ const paths=[...svg.querySelectorAll('.mm-series-line')];
+ paths.forEach(path=>{const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;});
+ const reveal=()=>{svg.classList.add('is-visible');paths.forEach((path,index)=>{path.style.transitionDelay=(index*55)+'ms';path.style.strokeDashoffset='0';});};
+ if(container.dataset.revealed==='true'){reveal();return;}
+ if(!('IntersectionObserver'in window)){container.dataset.revealed='true';reveal();return;}
+ const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.9)){container.dataset.revealed='true';reveal();observer.disconnect();}},{threshold:[.9,1],rootMargin:'0px'});
+ observer.observe(container);
+}
+function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:100,ticks:[0,20,40,60,80,100],label:'Senna and Prost championship points after each 1988 Grand Prix'});attachChartTooltips(el,sennaProstSeries);activateLineAnimation(el);}
 drawDriverProgression();
 
 let seasonMode='drivers';
@@ -2558,6 +2604,7 @@ function drawSeasonChart(){
  document.querySelectorAll('[data-season-mode]').forEach(button=>{const active=button.dataset.seasonMode===seasonMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  seasonChart.innerHTML=lineChartMarkup(series,{max,ticks:drivers?[0,20,40,60,80,100]:[0,40,80,120,160,200],label:drivers?'Top ten 1988 Formula One drivers points progression':'Top ten 1988 Formula One constructors points progression'});
  if(seasonLegend)seasonLegend.innerHTML=series.map((s,i)=>'<button type="button" class="mm-legend-toggle'+(i<2&&drivers?' emphasized':'')+'" data-legend-index="'+i+'" aria-pressed="true"><i style="--legend-color:'+s.color+'"></i>'+escapeHTML(s.name)+'</button>').join('');
+ attachChartTooltips(seasonChart,series);
  activateLineAnimation(seasonChart);
  seasonLegend?.querySelectorAll('[data-legend-index]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.legendIndex),hidden=button.getAttribute('aria-pressed')==='false';button.setAttribute('aria-pressed',String(hidden));button.classList.toggle('muted',!hidden);const line=seasonChart.querySelector('[data-series="'+index+'"]');if(line)line.classList.toggle('muted',!hidden);}));
 }
