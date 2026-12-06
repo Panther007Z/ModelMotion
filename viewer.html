@@ -874,6 +874,7 @@ document.documentElement.dataset.theme=mode;
       <span class="model-picker-hint" id="modelPickerHint">Select a vehicle to continue.</span>
       <div class="model-picker-actions">
         <button type="button" class="model-picker-custom" id="modelPickerCustom">Choose custom GLB</button>
+        <input type="file" id="pickerFile" accept=".glb,model/gltf-binary" hidden>
         <button type="button" class="model-picker-load" id="modelPickerLoad" disabled>Load selected model <span aria-hidden="true">→</span></button>
       </div>
     </div>
@@ -882,7 +883,7 @@ document.documentElement.dataset.theme=mode;
 
 <aside class="panel left">
 <div class="eyebrow">Model Structure</div>
-<div class="modelname" id="modelTitle">McLaren MP4/4</div>
+<div class="modelname" id="modelTitle">Select a model</div>
 
 <div class="section">
 <h3>Assembly Hierarchy</h3>
@@ -2485,7 +2486,12 @@ $('modelPickerLoad').addEventListener('click',()=>{
   closeModelPicker();
   loadModel(initialModelUrl);
 });
-$('modelPickerCustom').addEventListener('click',()=>$('file').click());
+$('modelPickerCustom').addEventListener('click',()=>$('pickerFile').click());
+$('pickerFile').addEventListener('change',event=>{
+  const file=event.target.files?.[0];
+  if(file){closeModelPicker();loadModel(file);}
+  event.target.value='';
+});
 
 async function loadModel(modelFileOrUrl){
 setLoading(true);
