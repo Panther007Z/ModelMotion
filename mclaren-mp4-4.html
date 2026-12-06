@@ -1771,6 +1771,33 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:720px){.profile-lower-shell{display:block;margin-top:14px}.profile-scroll-sidebar{position:relative;top:auto;height:auto;min-height:0;max-height:none;display:block;padding:0 0 9px;border-right:0;border-bottom:1px solid var(--line)}.profile-side-heading{padding:0 1px 7px}.profile-side-nav{margin-top:8px}.profile-side-track,.profile-side-progress,.profile-side-indicator,.profile-side-bottom{display:none}.profile-side-group{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.profile-side-group::-webkit-scrollbar{display:none}.profile-side-link{flex:none;min-height:29px;padding:6px 8px;font-size:8px}.profile-side-link span{width:auto}.profile-lower-content .content-section:first-child{padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.profile-side-indicator,.profile-side-progress,.profile-side-link{transition:none!important}}
 </style>
+<style id="mm-sidebar-cleanup">
+/* Keep the vehicle navigation focused: no duplicate vehicle card or season rail */
+.hero-intel-rail{display:none!important}
+.profile-side-bottom{margin-top:auto;padding-top:12px}
+.profile-side-model{display:none!important}
+.profile-side-launch{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:44px;margin-top:0;padding:9px 10px 9px 12px;
+  border:1px solid color-mix(in srgb,var(--accent) 62%,transparent);
+  border-radius:3px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 18%,#11151d),rgba(255,255,255,.025));
+  color:#f5f6f8;font-size:8px;font-weight:900;letter-spacing:.1em;
+  transition:background .22s,border-color .22s,transform .22s,box-shadow .22s;
+}
+.profile-side-launch:hover{
+  transform:translateX(3px);border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 22%,#11151d);
+  box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.profile-side-launch-icon{
+  order:2;width:24px;height:24px;flex:none;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 60%,#ffffff35);
+  border-radius:2px;color:#fff;font-size:13px;transition:transform .22s,background .22s;
+}
+.profile-side-launch:hover .profile-side-launch-icon{transform:translate(2px,-2px);background:var(--accent)}
+.profile-side-launch small{display:block;margin-top:3px;color:#8993a2;font-size:6px;letter-spacing:.12em}
+@media(max-width:720px){.profile-side-launch{display:none}}
+</style>
 </head>
 <body>
 <header class="site-header">
