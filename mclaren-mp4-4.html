@@ -2313,6 +2313,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     </div>
   </div>
+  <div hidden aria-hidden="true">
+    <div id="vehicleStory"></div>
+    <div id="vehicleHighlights"></div>
+    <div id="seasonStats"></div>
+  </div>
   <span id="seasonSubtitle" hidden>McLaren · Formula 1 World Championship · 1988</span>
 </main>
 
@@ -2475,6 +2480,16 @@ const machineRows=[
   {system:'Regulations',spec:'Maximum turbo boost',value:'2.5 bar · regulation limit'},
   {system:'Regulations',spec:'Maximum fuel capacity',value:'150 L · regulation limit'}
 ];
+const powerSpecs=document.getElementById('machinePowerSpecs');
+const chassisSpecs=document.getElementById('machineChassisSpecs');
+function fillMachineSummary(target,system){
+  if(!target)return;
+  target.innerHTML=machineRows.filter(row=>row.system===system&&row.spec!=='Maximum torque').map(row=>
+    '<div><small>'+escapeHTML(row.spec)+'</small><strong>'+escapeHTML(row.value)+'</strong></div>'
+  ).join('');
+}
+fillMachineSummary(powerSpecs,'Power unit');
+fillMachineSummary(chassisSpecs,'Chassis');
 const machineChart=document.getElementById('machineChart');
 function drawMachineChart(){
   if(!machineChart)return;
