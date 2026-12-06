@@ -1606,56 +1606,6 @@ body{background:#080a0f!important;color:#edf1f7}
  .profile-lower-content .content-section:first-child{padding-top:34px}
 }
 </style>
-<style id="mm-full-page-sidebar">
-/* Compact navigation spanning the complete vehicle profile */
-.profile-lower-shell{display:grid;grid-template-columns:126px minmax(0,1fr);gap:clamp(22px,2.5vw,36px);align-items:stretch;margin-top:22px}
-.profile-scroll-sidebar{position:sticky;top:92px;align-self:start;height:calc(100vh - 116px);min-height:360px;max-height:650px;display:flex;flex-direction:column;padding:8px 12px 12px 0;border-right:1px solid var(--line)}
-.profile-side-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 12px;border-bottom:1px solid var(--line);color:#788392;font-size:8px;font-weight:800;letter-spacing:.13em}
-.profile-side-heading strong{color:#cbd1da;font-family:var(--display);font-size:8px;letter-spacing:.04em}
-.profile-side-nav{position:relative;margin-top:18px;padding:0 0 0 0}
-.profile-side-track,.profile-side-progress{position:absolute;left:2px;top:8px;width:1px;height:calc(100% - 16px);background:rgba(255,255,255,.12)}
-.profile-side-progress{height:0;background:var(--accent);transition:height .18s linear}
-.profile-side-indicator{position:absolute;left:-1px;top:0;width:3px;height:30px;border-radius:4px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent);transition:top .46s cubic-bezier(.22,.85,.25,1)}
-.profile-side-group{position:relative;display:grid;gap:5px}
-.profile-side-link{min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:3px;color:#85909e;font-size:9px;font-weight:700;white-space:nowrap;transition:color .2s,background .2s,transform .2s}
-.profile-side-link span{width:15px;flex:none;color:#596575;font-family:var(--display);font-size:7px;transition:color .2s}
-.profile-side-link b{font-weight:700}
-.profile-side-link:hover,.profile-side-link.active{color:#fff;background:color-mix(in srgb,var(--accent) 8%,transparent)}
-.profile-side-link.active{transform:translateX(2px)}
-.profile-side-link.active span{color:var(--accent)}
-.profile-side-bottom{margin-top:auto;padding-top:14px}
-.profile-side-model{padding:9px 7px;border:1px solid var(--line);background:rgba(255,255,255,.018);border-radius:3px}
-.profile-side-model span,.profile-side-model small{display:block;color:#69788b;font-size:6px;font-weight:800;letter-spacing:.09em;line-height:1.5}
-.profile-side-model b{display:block;margin:5px 0 2px;color:#eef2f8;font-size:9px;line-height:1.35}
-.profile-side-launch{display:flex;align-items:center;gap:6px;margin-top:7px;padding:8px 6px;background:var(--accent);border-radius:3px;color:#fff;font-size:7px;font-weight:900;letter-spacing:.04em;line-height:1.3}
-.profile-side-launch-icon{width:20px;height:20px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:2px;font-size:11px}
-.profile-side-launch small{display:block;margin-top:2px;color:#ffffffb8;font-size:6px}
-.profile-lower-content{min-width:0}
-.profile-lower-content>.hero{margin-top:0}
-.profile-lower-content>.facts-strip{margin-bottom:0}
-.profile-lower-content .content-section:first-child{padding-top:48px}
-@media(max-width:980px){
- .profile-lower-shell{grid-template-columns:112px minmax(0,1fr);gap:18px}
- .profile-scroll-sidebar{top:86px;padding-right:9px}
- .profile-side-link{font-size:8px;gap:6px;padding-left:9px}
- .profile-side-model b{font-size:8px}
-}
-@media(max-width:720px){
- .profile-lower-shell{display:block;margin-top:14px}
- .profile-scroll-sidebar{position:relative;top:auto;height:auto;min-height:0;max-height:none;display:block;padding:0 0 9px;border-right:0;border-bottom:1px solid var(--line)}
- .profile-side-heading{padding:0 1px 7px}
- .profile-side-nav{margin-top:8px}
- .profile-side-track,.profile-side-progress,.profile-side-indicator,.profile-side-bottom{display:none}
- .profile-side-group{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
- .profile-side-group::-webkit-scrollbar{display:none}
- .profile-side-link{flex:none;min-height:29px;padding:6px 8px;font-size:8px}
- .profile-side-link span{width:auto}
- .profile-lower-content .content-section:first-child{padding-top:30px}
-}
-@media(prefers-reduced-motion:reduce){
- .profile-side-indicator,.profile-side-progress,.profile-side-link{transition:none!important}
-}
-</style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
  const desktopLinks=[...document.querySelectorAll('.profile-side-link')];
@@ -1791,6 +1741,36 @@ document.addEventListener('DOMContentLoaded',()=>{
 }
 @media(prefers-reduced-motion:reduce){.profile-side-indicator,.profile-side-progress,.profile-side-link,.profile-side-link span,.profile-side-link b,.profile-mobile-nav a,.profile-mobile-progress i{transition:none!important}}
 </style>
+<style id="mm-full-page-sidebar">
+.profile-lower-shell{display:grid;grid-template-columns:126px minmax(0,1fr);gap:clamp(22px,2.5vw,36px);align-items:stretch;margin-top:22px}
+.profile-scroll-sidebar{position:sticky;top:92px;align-self:start;height:calc(100vh - 116px);min-height:360px;max-height:650px;display:flex;flex-direction:column;padding:8px 12px 12px 0;border-right:1px solid var(--line)}
+.profile-side-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 12px;border-bottom:1px solid var(--line);color:#788392;font-size:8px;font-weight:800;letter-spacing:.13em}
+.profile-side-heading strong{color:#cbd1da;font-family:var(--display);font-size:8px;letter-spacing:.04em}
+.profile-side-nav{position:relative;margin-top:18px;padding:0}
+.profile-side-track,.profile-side-progress{position:absolute;left:2px;top:8px;width:1px;height:calc(100% - 16px);background:rgba(255,255,255,.12)}
+.profile-side-progress{height:0;background:var(--accent);transition:height .18s linear}
+.profile-side-indicator{position:absolute;left:-1px;top:0;width:3px;height:30px;border-radius:4px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent);transition:top .46s cubic-bezier(.22,.85,.25,1)}
+.profile-side-group{position:relative;display:grid;gap:5px}
+.profile-side-link{min-height:32px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border-radius:3px;color:#85909e;font-size:9px;font-weight:700;white-space:nowrap;transition:color .2s,background .2s,transform .2s}
+.profile-side-link span{width:15px;flex:none;color:#596575;font-family:var(--display);font-size:7px;transition:color .2s}
+.profile-side-link b{font-weight:700}
+.profile-side-link:hover,.profile-side-link.active{color:#fff;background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.profile-side-link.active{transform:translateX(2px)}
+.profile-side-link.active span{color:var(--accent)}
+.profile-side-bottom{margin-top:auto;padding-top:14px}
+.profile-side-model{padding:9px 7px;border:1px solid var(--line);background:rgba(255,255,255,.018);border-radius:3px}
+.profile-side-model span,.profile-side-model small{display:block;color:#69788b;font-size:6px;font-weight:800;letter-spacing:.09em;line-height:1.5}
+.profile-side-model b{display:block;margin:5px 0 2px;color:#eef2f8;font-size:9px;line-height:1.35}
+.profile-side-launch{display:flex;align-items:center;gap:6px;margin-top:7px;padding:8px 6px;background:var(--accent);border-radius:3px;color:#fff;font-size:7px;font-weight:900;letter-spacing:.04em;line-height:1.3}
+.profile-side-launch-icon{width:20px;height:20px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:2px;font-size:11px}
+.profile-side-launch small{display:block;margin-top:2px;color:#ffffffb8;font-size:6px}
+.profile-lower-content{min-width:0}
+.profile-lower-content>.hero{margin-top:0}
+.profile-lower-content .content-section:first-child{padding-top:48px}
+@media(max-width:980px){.profile-lower-shell{grid-template-columns:112px minmax(0,1fr);gap:18px}.profile-scroll-sidebar{top:86px;padding-right:9px}.profile-side-link{font-size:8px;gap:6px;padding-left:9px}.profile-side-model b{font-size:8px}}
+@media(max-width:720px){.profile-lower-shell{display:block;margin-top:14px}.profile-scroll-sidebar{position:relative;top:auto;height:auto;min-height:0;max-height:none;display:block;padding:0 0 9px;border-right:0;border-bottom:1px solid var(--line)}.profile-side-heading{padding:0 1px 7px}.profile-side-nav{margin-top:8px}.profile-side-track,.profile-side-progress,.profile-side-indicator,.profile-side-bottom{display:none}.profile-side-group{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}.profile-side-group::-webkit-scrollbar{display:none}.profile-side-link{flex:none;min-height:29px;padding:6px 8px;font-size:8px}.profile-side-link span{width:auto}.profile-lower-content .content-section:first-child{padding-top:30px}}
+@media(prefers-reduced-motion:reduce){.profile-side-indicator,.profile-side-progress,.profile-side-link{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -1849,6 +1829,60 @@ document.addEventListener('DOMContentLoaded',()=>{
       <span class="meta-label" id="profileYear">1988 SEASON</span>
     </div>
   </div>
+
+  <div class="profile-lower-shell">
+    <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
+      <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
+      <nav class="profile-side-nav" id="profile-side-nav">
+        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span><span class="profile-side-indicator" id="profile-side-indicator"></span>
+        <div class="profile-side-group">
+          <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>The machine</b></a>
+          <a class="profile-side-link" href="#specifications" data-target="specifications"><span>02</span><b>Engineering</b></a>
+          <a class="profile-side-link" href="#season" data-target="season"><span>03</span><b>Season data</b></a>
+          <a class="profile-side-link" href="#references" data-target="references"><span>04</span><b>Sources</b></a>
+        </div>
+      </nav>
+      <div class="profile-side-bottom">
+        <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
+        <a class="profile-side-launch" href="viewer.html?model=mclaren-mp4-4&autostart=1"><span class="profile-side-launch-icon">↗</span><span>OPEN 3D VIEWER<small>INTERACTIVE MODEL</small></span></a>
+      </div>
+    </aside>
+    <div class="profile-lower-content">
+  <section class="hero" aria-labelledby="vehicleName">
+    <div class="hero-copy">
+      <div class="eyebrow" id="vehicleKicker">VEHICLE PROFILE · MOTORSPORT</div>
+      <h1 id="vehicleName">McLaren <span>MP4/4</span></h1>
+      <div class="hero-subtitle" id="vehicleSubtitle">Formula 1 · 1988</div>
+      <p class="hero-description" id="vehicleIntro"></p>
+      <div class="hero-tags" id="vehicleTags"></div>
+      <div class="hero-actions">
+        <a class="btn-primary" id="openViewer" href="viewer.html?model=mclaren-mp4-4&autostart=1">
+          Explore in 3D
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn-secondary" href="library.html">Back to collection</a>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage-grid"></div>
+      <div class="stage-glow"></div>
+      <div class="stage-index"><strong id="stageModelNumber">001 / MM</strong><span>VEHICLE PREVIEW</span></div>
+      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
+      <div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
+      <div class="stage-floor"></div>
+      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATE</span><strong data-rotation-state>OFF</strong></button></div>
+    </div>
+    <aside class="hero-intel-rail" aria-label="1988 season snapshot">
+      <div class="intel-rail-head"><span>SEASON FILE</span><i></i><span>1988</span></div>
+      <div class="intel-rail-stat"><span>RACE WINS</span><strong>15<small>/16</small></strong><div class="intel-rail-track"><i></i></div></div>
+      <div class="intel-rail-stat"><span>POLE POSITIONS</span><strong>15</strong><em>OF 16 ROUNDS</em></div>
+      <div class="intel-rail-stat"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><em>CHAMPIONSHIP TOTAL</em></div>
+      <a class="intel-rail-link" href="#season">EXPLORE CAMPAIGN <b>↘</b></a>
+    </aside>
+  </section>
+
+  <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
   <section class="content-section dossier-intro" id="overview">
     <div class="dossier-heading"><div><div class="section-kicker">01 / THE MACHINE</div><h2 class="section-title">A season built<br>around <span>one idea.</span></h2></div><p class="dossier-lede">Not just a winning car. A complete engineering package, shaped by the final chapter of Formula 1’s turbo era.</p></div>
