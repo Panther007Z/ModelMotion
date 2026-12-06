@@ -14,7 +14,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 70% 0%,rgba(225,6,0,
 a{color:inherit;text-decoration:none}
 button,select{font:inherit}
 .topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1380px)/2));background:rgba(8,9,12,.88);backdrop-filter:blur(16px)}
-.brand{font-size:20px;font-weight:800;font-style:italic;letter-spacing:-.7px}.brand span{color:var(--red)}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.brand svg{width:34px;height:36px;display:block;flex-shrink:0}.brand-wordmark{font-family:var(--font);font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.04em;color:#fff;line-height:1}.brand-wordmark span{color:var(--red)}
 .topbar-right{display:flex;align-items:center;gap:12px}
 .back-link,.refresh-btn{border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d8dce4;padding:9px 13px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
 .back-link:hover,.refresh-btn:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.07)}
@@ -22,7 +22,7 @@ main{max-width:1380px;margin:0 auto;padding:42px 28px 70px}
 .page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
 .kicker{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--red);margin-bottom:9px}
 h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.12}
-.heading-sub{color:var(--muted);font-size:13px;margin-top:9px}
+.heading-sub{color:var(--muted);font-size:13px;margin-top:9px;max-width:620px}.heading-accent{color:#fff}.page-heading{padding-bottom:22px;border-bottom:1px solid var(--line)}
 .controls{display:flex;gap:8px;align-items:center}
 select{appearance:none;min-width:132px;padding:10px 32px 10px 12px;border:1px solid var(--line);border-radius:7px;background:#12151c;color:var(--text);font-size:11px;font-weight:700}
 .status{display:none;margin-bottom:20px;padding:13px 15px;border:1px solid rgba(225,6,0,.25);border-radius:8px;background:rgba(225,6,0,.07);color:#ffb4b1;font-size:12px}
@@ -60,15 +60,25 @@ select{appearance:none;min-width:132px;padding:10px 32px 10px 12px;border:1px so
 .activity-table td:first-child{color:#f0f1f4;font-weight:700}
 .activity-table td:last-child{white-space:nowrap;color:#89919e}
 .empty{padding:22px 10px;text-align:center;color:#747d8b;font-size:11px}
-.footer-note{color:#6e7684;font-size:10px;margin-top:18px;line-height:1.7}
+.footer-note{color:#6e7684;font-size:10px;margin-top:18px;line-height:1.7;max-width:980px}.admin-footer{max-width:1380px;margin:0 auto;padding:22px 28px 30px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#707885;font-size:10px}.admin-footer-brand{font-weight:800;font-style:italic;letter-spacing:-.04em;color:#9299a7}.admin-footer-brand span{color:var(--red)}.admin-footer-description{color:#747c89}.admin-footer-slogan{color:#a1a7b2;font-weight:700;letter-spacing:.01em}.footer-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 #loading{padding:35px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:1100px){.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){main{padding:30px 16px 55px}.topbar{padding:0 16px}.page-heading{align-items:flex-start;flex-direction:column}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-value{font-size:25px}.panel{padding:16px}.activity-table{font-size:9px}.activity-table th,.activity-table td{padding-left:5px;padding-right:5px}}
+@media(max-width:760px){main{padding:30px 16px 45px}.topbar{padding:0 16px}.page-heading{align-items:flex-start;flex-direction:column}.dashboard-grid,.lower-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-value{font-size:25px}.panel{padding:16px}.activity-table{font-size:9px}.activity-table th,.activity-table td{padding-left:5px;padding-right:5px}.admin-footer{margin:0 16px;padding:18px 0 24px;align-items:flex-start;flex-direction:column;gap:7px}.admin-footer-slogan{margin-top:3px}}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">Model<span>Motion</span></a>
+  <a class="brand" href="index.html" aria-label="ModelMotion home">
+    <svg viewBox="0 0 100 106" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M50 4L12 24L25 31L50 18V4Z" fill="currentColor"/>
+      <path d="M50 32L37 25L25 31L50 44V32Z" fill="#D1D5DB"/>
+      <path d="M50 4L88 24L75 31L50 18V4Z" fill="var(--red)"/>
+      <path d="M50 32L63 25L75 31L50 44V32Z" fill="#9D0805"/>
+      <path d="M10 29L48 49V98L37 92V63L29 73L21 55V83L10 77V29Z" fill="currentColor"/>
+      <path d="M90 29L52 49V98L63 92V63L71 73L79 55V83L90 77V29Z" fill="var(--red)"/>
+    </svg>
+    <span class="brand-wordmark">Model<span>Motion</span></span>
+  </a>
   <div class="topbar-right">
     <a class="back-link" href="account.html">← Account</a>
     <button class="refresh-btn" id="refreshBtn" type="button">Refresh data ↻</button>
@@ -77,9 +87,9 @@ select{appearance:none;min-width:132px;padding:10px 32px 10px 12px;border:1px so
 <main>
   <section class="page-heading">
     <div>
-      <p class="kicker">PLATFORM OVERVIEW / ADMINISTRATION</p>
-      <h1>Analytics &amp; insights.</h1>
-      <p class="heading-sub">Understand how visitors discover and use ModelMotion.</p>
+      <p class="kicker">MODELMOTION / CONTROL CENTRE</p>
+      <h1>Platform <span class="heading-accent">Analytics.</span></h1>
+      <p class="heading-sub">A clear view of platform activity, model engagement and visitor behaviour.</p>
     </div>
     <div class="controls">
       <select id="periodSelect" aria-label="Analytics period">
@@ -133,6 +143,13 @@ select{appearance:none;min-width:132px;padding:10px 32px 10px 12px;border:1px so
     <p class="footer-note">Analytics include only visitors who allow optional analytics. Counts are therefore an estimate of consenting visitors, not necessarily every person who visits the site. No names, email addresses or IP addresses are included in these event records. Viewer duration is recorded when the page is closed or navigated away from.</p>
   </section>
 </main>
+<footer class="admin-footer">
+  <div class="footer-left">
+    <span class="admin-footer-brand">Model<span>Motion</span></span>
+    <span class="admin-footer-description">An interactive 3D model exploration platform.</span>
+  </div>
+  <span class="admin-footer-slogan">Explore beyond the surface.</span>
+</footer>
 
 <script type="module">
 import { supabase } from './auth.js';
@@ -286,7 +303,7 @@ async function loadAnalytics() {
   $('loading').hidden = true;
 
   if (error) {
-    showStatus('Admin access or analytics setup is not ready. Run analytics-setup.sql in the Supabase SQL Editor, replace YOUR_ACCOUNT_EMAIL with your account email, and run it again. Details: ' + error.message);
+    showStatus('Analytics could not be loaded. Check that your account has admin access and that the Supabase analytics setup has been completed. Details: ' + error.message);
     return;
   }
 
