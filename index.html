@@ -1326,7 +1326,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
       <p class="hero-desc" id="slideDesc">Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect individual components, examine its construction and discover how the complete model fits together.</p>
       <div class="hero-cta-row">
         <a href="mclaren-mp4-4.html" id="slideActionBtn" class="btn-primary">Launch 3D Viewer &rarr;</a>
-        <a href="library.html" class="btn-secondary">Browse library</a>
+        <a href="library.html" id="heroSecondaryBtn" class="btn-secondary">Browse library</a>
       </div>
       <div class="hero-meta" id="slideMeta"><span class="hero-meta-dot"></span> AVAILABLE NOW <span class="hero-meta-divider"></span> 3D MODEL EXPERIENCE</div>
     </div>
@@ -1334,7 +1334,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
     <div class="hero-visual showroom-visual" aria-label="Featured ModelMotion showroom slideshow">
       <div class="hero-visual-glow"></div>
       <div class="showroom-slides">
-        <div class="showroom-slide active-slide" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 · Formula 1 · 1988" data-desc="Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect its components, examine its construction and discover how the complete model fits together." data-btn-text="Launch 3D Viewer →" data-btn-link="mclaren-mp4-4.html" data-meta="AVAILABLE NOW|3D MODEL EXPERIENCE">
+        <div class="showroom-slide active-slide" data-eyebrow="FEATURED SHOWROOM" data-title="Explore beyond<br>the <span>surface.</span>" data-sub="McLaren MP4/4 · Formula 1 · 1988" data-desc="Explore a detailed 3D reconstruction of an iconic Formula 1 car. Inspect its components, examine its construction and discover how the complete model fits together." data-btn-text="Find Out More →" data-btn-link="mclaren-mp4-4.html" data-meta="AVAILABLE NOW|3D MODEL EXPERIENCE">
           <a class="hero-image-frame" href="mclaren-mp4-4.html" aria-label="Open McLaren MP4/4 in the 3D viewer"><img src="mp4-4-car.png" alt="McLaren MP4/4 3D model preview"></a>
           <div class="hero-visual-caption"><span><strong>McLaren MP4/4</strong><small>1988 · Formula 1</small></span><a class="hero-visual-arrow" href="mclaren-mp4-4.html" aria-label="Open model">→</a></div>
         </div>
@@ -1382,7 +1382,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
       <p class="feature-subtitle">1988 Formula 1 · Motorsport</p>
       <p class="feature-description">Explore a detailed reconstruction of one of Formula 1’s most recognisable cars. Move beyond the exterior to inspect individual components, examine the framework and understand how the complete assembly comes together.</p>
       <div class="feature-actions">
-        <a href="mclaren-mp4-4.html" class="feature-primary">Open 3D viewer <span>↗</span></a>
+        <a href="mclaren-mp4-4.html" class="feature-primary">Find Out More <span>↗</span></a>
         <a href="library.html" class="feature-secondary">Browse library</a>
       </div>
       <div class="feature-facts">
@@ -1391,7 +1391,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
         <div><strong>1988</strong><span>Model year</span></div>
       </div>
     </div>
-    <a class="featured-model-visual" href="mclaren-mp4-4.html" aria-label="Open McLaren MP4/4 viewer">
+    <a class="featured-model-visual" href="mclaren-mp4-4.html" aria-label="Find out more about the McLaren MP4/4">
       <div class="visual-grid"></div>
       <div class="visual-glow"></div>
       <img src="mp4-4-car.png" alt="McLaren MP4/4 3D model">
@@ -1845,6 +1845,10 @@ const modelCatalog = [
         if(slideActionBtn){
           slideActionBtn.textContent=active.dataset.btnText||'Explore';
           slideActionBtn.href=active.dataset.btnLink||'library.html';
+        }
+        const heroSecondaryBtn=document.getElementById('heroSecondaryBtn');
+        if(heroSecondaryBtn){
+          heroSecondaryBtn.hidden=currentSlide===1;
         }
         if(slideMeta){
           const parts=(active.dataset.meta||'').split('|');
