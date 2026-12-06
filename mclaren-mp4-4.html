@@ -2293,7 +2293,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
 .mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
 .mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
-.mm-line-svg.is-visible .mm-series-point{opacity:0!important;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
+.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
 @keyframes mmDossierDot{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
 </style>
