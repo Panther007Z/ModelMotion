@@ -795,34 +795,27 @@ min-height:36px;
 
 
 
-/* Final model-picker sizing and coming-soon card refinement */
-.model-picker-grid{align-items:stretch;}
-.model-picker-card{height:100%;min-height:360px;}
-.model-picker-image{height:270px;min-height:270px;aspect-ratio:auto;padding:8px;}
+/* Refined model picker proportions */
+.model-picker-grid{align-items:stretch;gap:14px;}
+.model-picker-card{height:100%;min-height:300px;}
+.model-picker-image{height:205px;min-height:205px;aspect-ratio:auto;padding:7px;}
 .model-picker-image img{width:100%;height:100%;object-fit:contain;object-position:center;}
-.model-picker-coming-card{height:100%;min-height:360px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 58%,color-mix(in srgb,var(--red) 5%,transparent));border-color:color-mix(in srgb,var(--red) 20%,var(--line));}
-.model-picker-coming-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.model-picker-coming-tag{font-size:9px;font-weight:900;letter-spacing:.2em;color:var(--muted);}
-.model-picker-coming-status{font-size:8px;letter-spacing:.11em;padding:6px 8px;}
-.model-picker-coming-copy{display:flex;flex-direction:column;gap:13px;padding:0;max-width:330px;}
-.model-picker-coming-copy strong{font-size:clamp(23px,3vw,32px);line-height:1.08;letter-spacing:-.055em;font-weight:800;}
-.model-picker-coming-copy>span:last-child{font-size:11px;line-height:1.7;max-width:275px;color:var(--muted);}
-.model-picker-coming-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:5px;}
-.model-picker-coming-index{font-size:clamp(48px,6vw,68px);font-weight:800;letter-spacing:-.1em;line-height:.8;color:color-mix(in srgb,var(--text) 17%,transparent);}
-.model-picker-coming-label{font-size:8px;font-weight:800;letter-spacing:.14em;line-height:1.6;text-align:right;color:var(--muted);}
-.model-picker-coming-rule{height:3px;background:var(--line);border-radius:3px;overflow:hidden;}
-.model-picker-coming-rule span{width:34%;background:var(--red);box-shadow:0 0 12px color-mix(in srgb,var(--red) 45%,transparent);}
+.model-picker-coming-card{height:100%;min-height:300px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 72%);overflow:hidden;}
+.model-picker-coming-tag{display:inline-flex;align-items:center;padding:6px 8px;border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:4px;color:var(--red);font-size:8px;font-weight:900;letter-spacing:.16em;}
+.model-picker-coming-copy{display:flex;flex-direction:column;gap:12px;padding:0;max-width:320px;}
+.model-picker-coming-copy strong{font-size:clamp(21px,2.7vw,29px);line-height:1.12;letter-spacing:-.055em;font-weight:800;}
+.model-picker-coming-copy>span:last-child{max-width:260px;font-size:10px;line-height:1.65;color:var(--muted);}
+.model-picker-coming-rule{width:100%;height:2px;background:linear-gradient(90deg,var(--red) 0 24%,var(--line) 24% 100%);border-radius:2px;}
 @media(max-width:640px){
+  .model-picker-grid{gap:8px;}
   .model-picker-card{min-height:0;}
-  .model-picker-image{height:clamp(170px,42vw,215px);min-height:clamp(170px,42vw,215px);padding:5px;}
-  .model-picker-card-copy{padding:10px 2px 2px;}
-  .model-picker-coming-card{min-height:100%;padding:12px;gap:12px;}
-  .model-picker-coming-copy{gap:9px;}
-  .model-picker-coming-copy strong{font-size:clamp(15px,3.2vw,20px);}
-  .model-picker-coming-copy>span:last-child{font-size:9px;line-height:1.5;}
-  .model-picker-coming-index{font-size:42px;}
-  .model-picker-coming-label{font-size:6px;}
-  .model-picker-coming-status{font-size:6px;padding:5px 6px;}
+  .model-picker-image{height:clamp(135px,36vw,170px);min-height:clamp(135px,36vw,170px);padding:4px;}
+  .model-picker-card-copy{padding:9px 2px 2px;}
+  .model-picker-coming-card{min-height:clamp(190px,52vw,230px);padding:11px;gap:10px;}
+  .model-picker-coming-tag{font-size:6px;padding:5px 6px;}
+  .model-picker-coming-copy{gap:8px;}
+  .model-picker-coming-copy strong{font-size:clamp(14px,3.5vw,19px);}
+  .model-picker-coming-copy>span:last-child{font-size:8px;line-height:1.5;}
 }
 
 </style>
@@ -2502,19 +2495,12 @@ function renderModelPicker(){
     </button>
   `).join('')+`
     <div class="model-picker-coming-card" aria-label="More models coming soon">
-      <div class="model-picker-coming-top">
-        <span class="model-picker-coming-tag">UP NEXT</span>
-        <span class="model-picker-coming-status"><span></span> IN DEVELOPMENT</span>
-      </div>
+      <span class="model-picker-coming-tag">COMING SOON</span>
       <div class="model-picker-coming-copy">
-        <strong>The collection<br>is growing.</strong>
-        <span>More vehicles and detailed engineering models are on the way.</span>
+        <strong>More models.<br>More to explore.</strong>
+        <span>New vehicles and engineering models are in development.</span>
       </div>
-      <div class="model-picker-coming-bottom">
-        <span class="model-picker-coming-index">02</span>
-        <span class="model-picker-coming-label">NEXT ADDITIONS<br>COMING SOON</span>
-      </div>
-      <div class="model-picker-coming-rule"><span></span></div>
+      <div class="model-picker-coming-rule"></div>
     </div>`;
   modelPickerGrid.querySelectorAll('[data-picker-model]').forEach(card=>{
     card.addEventListener('click',()=>{
