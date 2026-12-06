@@ -1531,6 +1531,41 @@ body{background:#080a0f!important;color:#edf1f7}
  .closing-cta{padding:23px 18px}
 }
 </style>
+<style id="mm-compact-side-intel">
+/* Compact right-hand data rail: restores the dashboard character without crowding the vehicle. */
+.hero{grid-template-columns:minmax(285px,.76fr) minmax(0,1.42fr) minmax(158px,.42fr);gap:clamp(16px,2vw,28px)}
+.hero-intel-rail{align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:17px 0 15px 18px;border-left:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 4%,transparent),transparent 90%)}
+.intel-rail-head{display:flex;align-items:center;gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line);color:#87909e;font-size:.48rem;font-weight:800;letter-spacing:.14em}
+.intel-rail-head i{width:4px;height:4px;border-radius:50%;background:#61c98d;box-shadow:0 0 8px #61c98d}
+.intel-rail-head span:last-child{margin-left:auto;color:var(--accent)}
+.intel-rail-stat{padding:17px 0 15px;border-bottom:1px solid var(--line)}
+.intel-rail-stat>span{display:block;color:#87909e;font-size:.46rem;font-weight:800;letter-spacing:.12em;line-height:1.5}
+.intel-rail-stat strong{display:block;margin-top:5px;color:var(--text);font-size:clamp(1.7rem,2.4vw,2.35rem);font-weight:800;line-height:1;letter-spacing:-.08em}
+.intel-rail-stat strong small{color:#77808e;font-size:.48em;letter-spacing:-.03em}
+.intel-rail-stat em{display:block;margin-top:6px;color:#727c8a;font-size:.43rem;font-style:normal;font-weight:800;letter-spacing:.1em}
+.intel-rail-track{height:3px;margin-top:10px;background:rgba(255,255,255,.09)}
+.intel-rail-track i{display:block;width:93.75%;height:100%;background:var(--accent)}
+.intel-rail-link{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:17px;color:#c5cbd4;font-size:.46rem;font-weight:800;letter-spacing:.1em}
+.intel-rail-link b{color:var(--accent);font-size:.9rem}
+@media(max-width:1120px){
+ .hero{grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr)}
+ .hero-intel-rail{grid-column:1/-1;display:grid;grid-template-columns:1.05fr repeat(3,minmax(0,1fr)) auto;align-items:center;gap:14px;padding:12px 0;border-left:0;border-top:1px solid var(--line);background:transparent}
+ .intel-rail-head{padding:0;border:0}
+ .intel-rail-stat{padding:2px 0;border:0}
+ .intel-rail-stat strong{font-size:1.55rem}
+ .intel-rail-track{max-width:90px}
+ .intel-rail-link{margin:0;padding:0;white-space:nowrap}
+}
+@media(max-width:720px){
+ .hero{grid-template-columns:1fr}
+ .hero-intel-rail{grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 0}
+ .intel-rail-head{grid-column:1/-1;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .intel-rail-stat{padding:3px 0}
+ .intel-rail-stat>span{font-size:.4rem}
+ .intel-rail-stat strong{font-size:1.45rem}
+ .intel-rail-link{grid-column:1/-1;padding-top:8px;border-top:1px solid var(--line)}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -1606,6 +1641,13 @@ body{background:#080a0f!important;color:#edf1f7}
       <div class="stage-floor"></div>
       <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATE</span><strong data-rotation-state>OFF</strong></button></div>
     </div>
+    <aside class="hero-intel-rail" aria-label="1988 season snapshot">
+      <div class="intel-rail-head"><span>SEASON FILE</span><i></i><span>1988</span></div>
+      <div class="intel-rail-stat"><span>RACE WINS</span><strong>15<small>/16</small></strong><div class="intel-rail-track"><i></i></div></div>
+      <div class="intel-rail-stat"><span>POLE POSITIONS</span><strong>15</strong><em>OF 16 ROUNDS</em></div>
+      <div class="intel-rail-stat"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><em>CHAMPIONSHIP TOTAL</em></div>
+      <a class="intel-rail-link" href="#season">EXPLORE CAMPAIGN <b>↘</b></a>
+    </aside>
   </section>
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
