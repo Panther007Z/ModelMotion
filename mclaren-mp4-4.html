@@ -2234,108 +2234,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 .campaign-stamp strong{font-size:2.05rem;letter-spacing:-.055em}
 @media(max-width:420px){.campaign-stamp{width:104px;height:104px}.campaign-stamp strong{font-size:1.7rem}}
 </style>
-<style id="mm-final-precision-fixes">
-/* Sidebar CTA uses the same dimensions, type and treatment as the hero Explore button. */
-.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:clamp(22px,2.7vw,38px)!important}
-.profile-scroll-sidebar{padding-right:8px!important}
-.profile-side-bottom{padding-left:0!important}
-.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:47px;margin-top:9px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:11px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;font-size:.73rem;font-weight:800;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)}
-.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)}
-.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
-@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
-/* Keep all four hero facts in one balanced row. */
-#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
-#quickFacts .fact{min-width:0;padding:16px clamp(8px,1.15vw,18px)!important}
-#quickFacts .fact:not(:last-child):after{display:block;top:20%;bottom:20%}
-#quickFacts .fact-label{font-size:clamp(.42rem,.53vw,.58rem);letter-spacing:.11em;white-space:nowrap}
-#quickFacts .fact-value{font-size:clamp(.9rem,1.42vw,1.55rem)!important;line-height:1.05;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
-#quickFacts .fact-note{font-size:clamp(.43rem,.55vw,.62rem);line-height:1.3;white-space:normal}
-@media(max-width:720px){#quickFacts .fact{padding:13px 6px!important}#quickFacts .fact-value{font-size:clamp(.82rem,2.8vw,1.15rem)!important}#quickFacts .fact-label{font-size:.39rem;letter-spacing:.06em}#quickFacts .fact-note{font-size:.4rem}}
-/* 1988 must sit completely inside the circular season seal. */
-.campaign-stamp{overflow:hidden}
-.campaign-stamp strong{display:block;width:100%;padding:0 5px;box-sizing:border-box;text-align:center;white-space:nowrap;font-family:var(--font);font-size:1.72rem!important;line-height:1;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.campaign-stamp strong{font-size:1.55rem!important}}
-/* Clean blueprint presentation: no forced cropping or image-like gradients over the drawing. */
-.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:4px}
-.ra168e-blueprint .ra-line,.ra168e-blueprint .ra-fine,.ra168e-blueprint .ra-heavy,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
-/* Dot positions are delayed by their actual cumulative path distance, matching the line's linear draw. */
-.mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
-.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0}
-.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
-.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmPointAppear .015s linear var(--point-delay,0s) both!important}
-@keyframes mmPointAppear{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
-</style>
-<style id="mm-dossier-final-pass">
-.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:26px!important}
-.profile-side-bottom{width:100%;min-width:0}
-.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:10px 0 0;padding:13px 15px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:11px!important;border:1px solid var(--accent)!important;border-radius:7px!important;background:var(--accent)!important;color:#fff!important;font-size:.73rem!important;font-weight:800!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)!important}
-.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)!important}
-.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
-@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
-/* Compact single-row overview metrics, aligned to the content column rather than stretched apart. */
-#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box;overflow:hidden}
-#quickFacts .fact{min-width:0;padding:13px 11px!important;position:relative}
-#quickFacts .fact:not(:last-child):after{display:block;top:17%;bottom:17%;right:0}
-#quickFacts .fact:before{display:none!important}
-#quickFacts .fact-label{font-size:.49rem;letter-spacing:.1em;line-height:1.25;white-space:nowrap}
-#quickFacts .fact-value{margin-top:6px;font-size:clamp(1rem,1.35vw,1.48rem)!important;line-height:1.05;letter-spacing:-.05em;white-space:nowrap;overflow:visible}
-#quickFacts .fact-note{margin-top:5px;font-size:.54rem;line-height:1.35;white-space:normal}
-@media(max-width:720px){#quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}#quickFacts .fact{padding:12px 10px!important}#quickFacts .fact-value{font-size:clamp(1rem,3vw,1.25rem)!important}}
-/* Year seal: use the actual display face but constrain the numeral to the circle's inner width. */
-.campaign-stamp{overflow:hidden}
-.campaign-stamp strong{font-family:var(--display);font-size:2.05rem!important;line-height:1!important;letter-spacing:-.075em!important;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
-@media(max-width:420px){.campaign-stamp{width:112px;height:112px}.campaign-stamp strong{font-size:1.8rem!important}}
-/* Technical drawing: crisp linework, no fake 3D gradients, and no forced height. */
-.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:2px}
-.ra168e-blueprint .ra-outline,.ra168e-blueprint .ra-edge,.ra168e-blueprint .ra-detail,.ra168e-blueprint .ra-bright,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
-/* The chart path and its dots share one linear 4.8-second timeline. */
-.mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
-.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
-.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
-.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
-@keyframes mmDossierDot{to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
-</style>
 
-<style id="mm-ra168e-blueprint">
-.mm-machine-visual{min-width:0}
-.ra168e-blueprint{position:relative;width:100%;margin:12px auto 0;overflow:hidden;border:1px solid rgba(117,190,218,.22);border-radius:6px;background:#081725}
-.ra168e-blueprint svg{display:block;width:100%;height:auto;min-height:290px}
-.ra168e-blueprint .bp-grid{stroke:#8cc9df;stroke-opacity:.09;stroke-width:1}
-.ra168e-blueprint .bp-major{stroke:#8cc9df;stroke-opacity:.16;stroke-width:1}
-.ra168e-blueprint .bp-line{fill:none;stroke:#b8e4f2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.ra168e-blueprint .bp-detail{fill:none;stroke:#78b9d1;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.ra168e-blueprint .bp-accent{fill:none;stroke:#e10600;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.ra168e-blueprint .bp-fill{fill:#123149;stroke:#b8e4f2;stroke-width:2.5;stroke-linejoin:round}
-.ra168e-blueprint .bp-label{fill:#b8d7e5;font:700 12px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.6px}
-.ra168e-blueprint .bp-small{fill:#709db2;font:600 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.2px}
-.ra168e-blueprint .bp-callout{fill:none;stroke:#6ca9c1;stroke-width:1.2;stroke-dasharray:3 4}
-.ra168e-blueprint .bp-dot{fill:#e10600}
-.ra168e-blueprint-footer{display:flex;justify-content:space-between;gap:12px;padding:10px 13px;border-top:1px solid rgba(117,190,218,.18);color:#7fa5b8;font-size:.44rem;font-weight:800;letter-spacing:.12em}
-.ra168e-blueprint-footer a{color:#e10600;white-space:nowrap}
-.ra168e-blueprint-footer a:hover{color:#fff}
-.ra168e-source-note{display:block;margin:10px 0 0;color:#8492a1;font-size:.53rem;line-height:1.55;letter-spacing:0;font-weight:500}
-@media(max-width:700px){.ra168e-blueprint svg{min-height:230px}.ra168e-blueprint-footer{font-size:.39rem;padding:9px}}
-</style>
+
+
+
 <style id="mm-machine-redesign">
 .mm-machine-redesign{position:relative}
 .mm-machine-heading{margin-bottom:28px}
 .mm-machine-heading .dossier-lede{max-width:510px}
 .mm-powerunit-stage{display:grid;grid-template-columns:minmax(0,1fr) 265px;gap:12px;align-items:stretch}
-.mm-blueprint-panel{min-width:0;overflow:hidden;border:1px solid rgba(126,180,201,.23);border-radius:11px;background:#081522;box-shadow:0 20px 55px rgba(0,0,0,.2)}
-.mm-blueprint-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid rgba(126,180,201,.18);color:#89a9b8;font-size:.48rem;font-weight:800;letter-spacing:.14em}
-.mm-blueprint-topline>span:first-child{display:flex;align-items:center;gap:9px}
-.mm-blueprint-topline i{width:7px;height:7px;border-radius:50%;background:#e10600;box-shadow:0 0 12px rgba(225,6,0,.55)}
-.mm-blueprint-topline b{color:#e10600}
-.mm-blueprint-canvas{padding:7px 10px 0;background:#071522}
-.mm-blueprint-canvas svg{display:block;width:100%;height:auto}
-.mm-blueprint-legend{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:13px 17px;border-top:1px solid rgba(126,180,201,.18);color:#829eae;font-size:.43rem;font-weight:800;letter-spacing:.1em}
-.mm-blueprint-legend span{display:flex;align-items:center;gap:7px}
-.mm-blueprint-legend i{width:7px;height:7px;display:inline-block;border-radius:2px}
 .mm-legend-metal{background:#a9d4e4}.mm-legend-exhaust{background:#e10600}.mm-legend-air{background:#76b8d0}
-.mm-blueprint-legend a{margin-left:auto;color:#e10600;text-decoration:none}
-.mm-blueprint-legend a:hover{color:#fff}
 .mm-powerunit-spec{display:flex;flex-direction:column;padding:21px 20px 17px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:linear-gradient(155deg,#1b2029,#10151d 72%);min-width:0}
 .mm-powerunit-spec-head{display:flex;justify-content:space-between;align-items:center;color:#8e9aaa;font-size:.45rem;font-weight:800;letter-spacing:.13em}
 .mm-powerunit-spec-head b{color:#e10600}
@@ -2360,8 +2268,29 @@ document.addEventListener('DOMContentLoaded',()=>{
 .mm-machine-redesign .mm-machine-data{margin-top:12px;border-radius:9px}
 .mm-machine-redesign .mm-dash-panel-head{padding:17px 19px}
 @media(max-width:980px){.mm-powerunit-stage{grid-template-columns:minmax(0,1fr) 235px}.mm-powerunit-spec{padding:18px 16px}.mm-powerunit-name{font-size:1.5rem}}
-@media(max-width:760px){.mm-powerunit-stage{grid-template-columns:1fr}.mm-powerunit-spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.mm-powerunit-spec-head,.mm-powerunit-name,.mm-powerunit-output,.mm-powerunit-spec-foot{grid-column:1/-1}.mm-powerunit-name{margin:18px 0}.mm-powerunit-output{padding-bottom:17px}.mm-powerunit-spec-row{padding:11px 0}.mm-powerunit-spec-foot{margin-top:4px}.mm-blueprint-topline{font-size:.41rem}.mm-blueprint-legend{gap:10px;padding:11px 12px}.mm-blueprint-legend a{margin-left:0}}
-@media(max-width:520px){.mm-machine-heading{margin-bottom:20px}.mm-blueprint-canvas{padding:4px 3px 0}.mm-blueprint-topline{padding:12px 11px;font-size:.36rem;letter-spacing:.09em}.mm-blueprint-legend{font-size:.38rem}.mm-machine-metrics{grid-template-columns:1fr;gap:7px}.mm-machine-metrics article{padding:13px 16px}.mm-machine-metrics article strong{font-size:1.5rem}.mm-powerunit-spec-row span{font-size:.39rem}.mm-powerunit-spec-row strong{font-size:.52rem}}
+
+.mm-engine-editorial{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:12px;margin:0 0 16px}
+.mm-engine-editorial-main,.mm-engine-editorial-data{min-width:0;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:#111720}
+.mm-engine-editorial-main{position:relative;overflow:hidden;padding:clamp(22px,3.3vw,42px);background:radial-gradient(ellipse at 82% 18%,rgba(225,6,0,.12),transparent 42%),linear-gradient(135deg,#171d27,#0e131b 75%)}
+.mm-engine-editorial-top,.mm-engine-editorial-data-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#8e9ba9;font-size:.48rem;font-weight:800;letter-spacing:.14em}
+.mm-engine-editorial-top span:first-child{display:flex;align-items:center;gap:9px}
+.mm-engine-editorial-top i{width:7px;height:7px;border-radius:50%;background:#e10600;box-shadow:0 0 12px rgba(225,6,0,.5)}
+.mm-engine-editorial-title{display:flex;align-items:baseline;gap:clamp(12px,2vw,24px);margin:clamp(28px,4vw,48px) 0 10px;line-height:.9}
+.mm-engine-editorial-title span{color:#aab3bf;font-size:clamp(.85rem,1.4vw,1.2rem);font-weight:800;letter-spacing:.2em}
+.mm-engine-editorial-title strong{color:#f4f5f7;font-size:clamp(3.1rem,8vw,7.3rem);font-weight:800;letter-spacing:-.085em}
+.mm-engine-editorial-baseline{display:flex;flex-wrap:wrap;gap:9px 22px;padding:17px 0;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#e10600;font-size:.55rem;font-weight:800;letter-spacing:.14em}
+.mm-engine-editorial-main>p{max-width:570px;margin:23px 0;color:#aab4c0;font-size:.78rem;line-height:1.85}
+.mm-engine-editorial-main>a{display:inline-flex;align-items:center;gap:12px;color:#f1f3f5;text-decoration:none;font-size:.49rem;font-weight:800;letter-spacing:.12em}
+.mm-engine-editorial-main>a b{color:#e10600;font-size:.9rem}
+.mm-engine-editorial-data{padding:21px 22px;background:linear-gradient(155deg,#1b2029,#10151d 72%)}
+.mm-engine-editorial-data-head{padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.12)}
+.mm-engine-editorial-data-head span:last-child{color:#e10600}
+.mm-engine-editorial-data>div:not(.mm-engine-editorial-data-head){display:flex;flex-direction:column;gap:5px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.mm-engine-editorial-data small{color:#8995a2;font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-engine-editorial-data strong{color:#f3f4f6;font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.045em}
+.mm-engine-editorial-data strong i{color:#929eaa;font-size:.62rem;font-style:normal;letter-spacing:.04em}
+.mm-engine-editorial-data>p{margin:14px 0 0;color:#7f8b98;font-size:.56rem;line-height:1.6}
+@media(max-width:760px){.mm-engine-editorial{grid-template-columns:1fr}.mm-engine-editorial-title strong{font-size:clamp(3rem,15vw,5.5rem)}.mm-engine-editorial-data{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.mm-engine-editorial-data-head,.mm-engine-editorial-data>p{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -2484,114 +2413,21 @@ document.addEventListener('DOMContentLoaded',()=>{
     <p class="dossier-lede">The MP4/4 paired a low, compact carbon-fibre chassis with Honda’s final-generation 1.5-litre turbo V6. Explore the power unit first, then the chassis and the numbers behind the package.</p>
   </div>
 
-  <div class="mm-powerunit-stage">
-    <div class="mm-blueprint-panel">
-      <div class="mm-blueprint-topline"><span><i></i> POWER UNIT / TECHNICAL SCHEMATIC</span><span>HONDA RA168E <b>·</b> 1988</span></div>
-      <div class="mm-blueprint-canvas" role="img" aria-label="Simplified top-view engineering schematic of the Honda RA168E 80-degree V6 twin-turbo power unit. Six cylinders are arranged in two banks around the crankcase, with an intake plenum in the V and two turbochargers outboard.">
-        <svg viewBox="0 0 1000 570" xmlns="http://www.w3.org/2000/svg" aria-labelledby="ra168eDrawingTitle ra168eDrawingDesc">
-          <title id="ra168eDrawingTitle">Honda RA168E — V6 twin-turbo layout</title>
-          <desc id="ra168eDrawingDesc">Conceptual plan schematic showing two three-cylinder banks, central crankcase, intake plenum, exhaust manifolds and twin turbocharger units. Not to scale.</desc>
-          <defs>
-            <pattern id="ra168eFineGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#8ac4d8" stroke-opacity=".075" stroke-width="1"/></pattern>
-            <pattern id="ra168eBoldGrid" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#8ac4d8" stroke-opacity=".13" stroke-width="1"/></pattern>
-            <linearGradient id="ra168eMetal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#173a50"/><stop offset="1" stop-color="#0b2233"/></linearGradient>
-          </defs>
-          <rect width="1000" height="570" fill="#071522"/>
-          <rect width="1000" height="570" fill="url(#ra168eFineGrid)"/><rect width="1000" height="570" fill="url(#ra168eBoldGrid)"/>
-          <path d="M500 54V514M70 285H930" stroke="#79abc0" stroke-opacity=".22" stroke-dasharray="5 8"/>
-          <text x="34" y="34" fill="#7197aa" font-size="11" font-weight="700" letter-spacing="2.2">HONDA MOTOR CO. / ENGINEERING STUDY</text>
-          <text x="966" y="34" fill="#7197aa" font-size="11" font-weight="700" text-anchor="end" letter-spacing="2">LAYOUT VIEW · NTS</text>
-
-          <!-- V-bank castings: six cylinders in two three-cylinder banks -->
-          <path d="M270 118L438 210L420 247L250 154Z" fill="url(#ra168eMetal)" stroke="#b8dce9" stroke-width="2.5"/>
-          <path d="M730 118L562 210L580 247L750 154Z" fill="url(#ra168eMetal)" stroke="#b8dce9" stroke-width="2.5"/>
-          <path d="M284 132L424 209M264 151L408 231M716 132L576 209M736 151L592 231" fill="none" stroke="#77b4cb" stroke-width="1.5"/>
-          <g fill="#0b1b29" stroke="#c4e5ef" stroke-width="2.5">
-            <ellipse cx="314" cy="145" rx="27" ry="17" transform="rotate(29 314 145)"/>
-            <ellipse cx="365" cy="174" rx="27" ry="17" transform="rotate(29 365 174)"/>
-            <ellipse cx="416" cy="203" rx="27" ry="17" transform="rotate(29 416 203)"/>
-            <ellipse cx="686" cy="145" rx="27" ry="17" transform="rotate(-29 686 145)"/>
-            <ellipse cx="635" cy="174" rx="27" ry="17" transform="rotate(-29 635 174)"/>
-            <ellipse cx="584" cy="203" rx="27" ry="17" transform="rotate(-29 584 203)"/>
-          </g>
-          <g fill="#e10600">
-            <circle cx="314" cy="145" r="4"/><circle cx="365" cy="174" r="4"/><circle cx="416" cy="203" r="4"/>
-            <circle cx="686" cy="145" r="4"/><circle cx="635" cy="174" r="4"/><circle cx="584" cy="203" r="4"/>
-          </g>
-          <!-- intake plenum within the V -->
-          <path d="M427 116Q500 83 573 116L552 188Q500 209 448 188Z" fill="#102d40" stroke="#a9d4e4" stroke-width="2.5"/>
-          <path d="M448 129Q500 105 552 129M441 151Q500 128 559 151M447 173Q500 152 553 173" fill="none" stroke="#70b0c9" stroke-width="1.5"/>
-          <path d="M500 116V77" stroke="#b8dce9" stroke-width="2.2"/>
-          <path d="M482 77H518L529 61H471Z" fill="#12364b" stroke="#b8dce9" stroke-width="2"/>
-          <!-- central crankcase and crankshaft -->
-          <path d="M420 244L450 216H550L580 244L601 361L565 409H435L399 361Z" fill="url(#ra168eMetal)" stroke="#c1e1ec" stroke-width="2.8"/>
-          <path d="M438 260L460 241H540L562 260L578 351L551 386H449L422 351Z" fill="none" stroke="#72b4ce" stroke-width="1.7"/>
-          <path d="M445 281H555M435 319H565M445 357H555" stroke="#72b4ce" stroke-width="1.4"/>
-          <path d="M500 260V386" stroke="#b8dce9" stroke-width="2"/>
-          <circle cx="500" cy="319" r="37" fill="#0a1c2a" stroke="#c1e1ec" stroke-width="2.5"/>
-          <circle cx="500" cy="319" r="19" fill="none" stroke="#79b8cf" stroke-width="2"/>
-          <path d="M481 319H519M500 300V338" stroke="#79b8cf" stroke-width="1.5"/>
-          <!-- exhaust manifold runners, paired to turbochargers -->
-          <g fill="none" stroke="#e10600" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M286 160C247 199 235 242 252 278S267 326 236 354L203 377"/>
-            <path d="M337 190C297 225 282 258 285 290S283 335 249 365L203 392"/>
-            <path d="M388 220C352 248 337 284 328 315S306 355 269 381L203 407"/>
-            <path d="M714 160C753 199 765 242 748 278S733 326 764 354L797 377"/>
-            <path d="M663 190C703 225 718 258 715 290S717 335 751 365L797 392"/>
-            <path d="M612 220C648 248 663 284 672 315S694 355 731 381L797 407"/>
-          </g>
-          <!-- twin turbo units -->
-          <g transform="translate(158 395)">
-            <path d="M-50 -43Q-73 -13 -61 24Q-43 64 0 65Q44 64 61 24Q73 -13 50 -43Q26 -65 0 -62Q-26 -65 -50 -43Z" fill="#102e42" stroke="#c3e3ed" stroke-width="2.8"/>
-            <circle r="39" fill="none" stroke="#8fc7da" stroke-width="2.2"/><circle r="11" fill="none" stroke="#8fc7da" stroke-width="2"/>
-            <path d="M0 -30Q18 -26 23 -10Q29 7 11 14Q-5 21 -12 4Q-19 -12 0 -30ZM30 0Q25 18 9 23Q-8 29 -15 12Q-22 -4 -5 -12Q11 -20 30 0ZM0 30Q-18 25 -23 9Q-29 -8 -12 -15Q4 -22 12 -5Q20 11 0 30ZM-30 0Q-25 -18 -9 -23Q8 -29 15 -12Q22 4 5 12Q-11 20 -30 0Z" fill="none" stroke="#8fc7da" stroke-width="1.4"/>
-          </g>
-          <g transform="translate(842 395)">
-            <path d="M-50 -43Q-73 -13 -61 24Q-43 64 0 65Q44 64 61 24Q73 -13 50 -43Q26 -65 0 -62Q-26 -65 -50 -43Z" fill="#102e42" stroke="#c3e3ed" stroke-width="2.8"/>
-            <circle r="39" fill="none" stroke="#8fc7da" stroke-width="2.2"/><circle r="11" fill="none" stroke="#8fc7da" stroke-width="2"/>
-            <path d="M0 -30Q18 -26 23 -10Q29 7 11 14Q-5 21 -12 4Q-19 -12 0 -30ZM30 0Q25 18 9 23Q-8 29 -15 12Q-22 -4 -5 -12Q11 -20 30 0ZM0 30Q-18 25 -23 9Q-29 -8 -12 -15Q4 -22 12 -5Q20 11 0 30ZM-30 0Q-25 -18 -9 -23Q8 -29 15 -12Q22 4 5 12Q-11 20 -30 0Z" fill="none" stroke="#8fc7da" stroke-width="1.4"/>
-          </g>
-          <!-- compressor / charge-air routing -->
-          <g fill="none" stroke="#76b8d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M158 330V281Q158 260 180 260H226Q246 260 246 240V219"/>
-            <path d="M842 330V281Q842 260 820 260H774Q754 260 754 240V219"/>
-            <path d="M158 460V480H390Q414 480 414 456V420"/>
-            <path d="M842 460V480H610Q586 480 586 456V420"/>
-          </g>
-          <!-- dimension / annotation leaders -->
-          <g fill="none" stroke="#78a9bd" stroke-width="1.4" stroke-dasharray="4 5">
-            <path d="M314 145L218 91H94"/><path d="M686 145L782 91H906"/>
-            <path d="M500 319V449"/><path d="M158 395L105 486H48"/><path d="M842 395L895 486H952"/>
-            <path d="M500 120V53"/>
-          </g>
-          <g fill="#e10600"><circle cx="314" cy="145" r="4"/><circle cx="686" cy="145" r="4"/><circle cx="500" cy="319" r="4"/><circle cx="158" cy="395" r="4"/><circle cx="842" cy="395" r="4"/></g>
-          <g fill="#b9dbe7" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" letter-spacing="1.5">
-            <text x="94" y="78">LEFT BANK</text><text x="906" y="78" text-anchor="end">RIGHT BANK</text>
-            <text x="500" y="43" text-anchor="middle">INTAKE PLENUM</text>
-            <text x="500" y="470" text-anchor="middle">CRANKCASE / CRANKSHAFT</text>
-            <text x="48" y="511">TURBO A</text><text x="952" y="511" text-anchor="end">TURBO B</text>
-          </g>
-          <g fill="#7197aa" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">
-            <text x="94" y="94">3 CYLINDERS</text><text x="906" y="94" text-anchor="end">3 CYLINDERS</text>
-            <text x="500" y="533" text-anchor="middle">80° V6 · 1,494 cc · TWIN TURBOCHARGING</text>
-          </g>
-          <path d="M34 548H966" stroke="#5d8ca2" stroke-opacity=".35"/>
-          <text x="34" y="563" fill="#628da2" font-size="9" font-weight="700" letter-spacing="1.4">CONCEPTUAL ARCHITECTURE — NOT A DIMENSIONED DRAWING</text>
-          <text x="966" y="563" fill="#628da2" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.4">MODEL MOTION / ENGINE FILE 001</text>
-        </svg>
-      </div>
-      <div class="mm-blueprint-legend"><span><i class="mm-legend-metal"></i> ENGINE STRUCTURE</span><span><i class="mm-legend-exhaust"></i> EXHAUST ROUTING</span><span><i class="mm-legend-air"></i> CHARGE-AIR PATH</span><a href="https://www.jstage.jst.go.jp/article/hondatechnicalreview/1/0/1_1989_1_1/_pdf/-char/en#page=2" target="_blank" rel="noopener noreferrer">HONDA SOURCE / FIG. 1 ↗</a></div>
+  <div class="mm-engine-editorial">
+    <div class="mm-engine-editorial-main">
+      <div class="mm-engine-editorial-top"><span><i></i> HONDA RACING / POWER UNIT</span><span>1988 · FINAL TURBO ERA</span></div>
+      <div class="mm-engine-editorial-title"><span>HONDA</span><strong>RA168E</strong></div>
+      <div class="mm-engine-editorial-baseline"><span>1.5-LITRE</span><span>80° V6</span><span>TWIN TURBOCHARGED</span></div>
+      <p>Compact, responsive and built around the 1988 boost regulations. Honda’s RA168E gave the MP4/4 its defining power delivery — a final evolution of the turbocharged V6 before Formula 1 moved into a new era.</p>
+      <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">EXPLORE HONDA’S RA168E TECHNICAL HISTORY <b>↗</b></a>
     </div>
-    <aside class="mm-powerunit-spec">
-      <div class="mm-powerunit-spec-head"><span>POWER UNIT</span><b>01 / 02</b></div>
-      <div class="mm-powerunit-name">RA168E<span>HONDA · 1988</span></div>
-      <div class="mm-powerunit-output"><span>MAXIMUM OUTPUT</span><strong>685 <small>hp</small></strong><i>AT REPORTED PEAK</i></div>
-      <div class="mm-powerunit-spec-row"><span>CONFIGURATION</span><strong>80° V6</strong></div>
-      <div class="mm-powerunit-spec-row"><span>DISPLACEMENT</span><strong>1,494 cc</strong></div>
-      <div class="mm-powerunit-spec-row"><span>INDUCTION</span><strong>Twin turbo</strong></div>
-      <div class="mm-powerunit-spec-row"><span>ENGINE MASS</span><strong>146 kg</strong></div>
-      <div class="mm-powerunit-spec-row"><span>MAX. ENGINE SPEED</span><strong>12,300 rpm</strong></div>
-      <div class="mm-powerunit-spec-foot">A compact 80-degree V6 developed for the final season of the original turbo era.</div>
+    <aside class="mm-engine-editorial-data">
+      <div class="mm-engine-editorial-data-head"><span>POWER UNIT DATA</span><span>01 — 04</span></div>
+      <div><small>MAXIMUM OUTPUT</small><strong>685 <i>hp</i></strong></div>
+      <div><small>DISPLACEMENT</small><strong>1,494 <i>cc</i></strong></div>
+      <div><small>ENGINE MASS</small><strong>146 <i>kg</i></strong></div>
+      <div><small>MAXIMUM ENGINE SPEED</small><strong>12,300 <i>rpm</i></strong></div>
+      <p>Figures are reported specifications; output varied with operating conditions.</p>
     </aside>
   </div>
 
