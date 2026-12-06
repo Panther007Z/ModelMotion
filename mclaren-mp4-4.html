@@ -1676,7 +1676,13 @@ body{background:#080a0f!important;color:#edf1f7}
 .profile-side-nav{position:relative}
 .profile-side-track,.profile-side-progress{position:absolute;left:0;top:7px;bottom:7px;width:1px;border-radius:2px;background:rgba(255,255,255,.1)}
 .profile-side-progress{bottom:auto;height:0;background:color-mix(in srgb,var(--accent) 45%,transparent);transition:height .14s linear}
-.profile-side-indicator{position:absolute;left:-1px;top:7px;width:3px;height:24px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);transition:top .28s cubic-bezier(.2,.8,.2,1)}
+.profile-side-indicator{position:absolute;left:-1px;top:7px;width:3px;height:24px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);transition:top .46s cubic-bezier(.22,.85,.25,1),height .3s ease;will-change:top}
+.profile-side-progress{transition:height .18s linear}
+.profile-side-link{transition:color .25s ease,opacity .25s ease}
+.profile-side-link span{transition:color .25s ease}
+.profile-side-link b{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.profile-mobile-nav a{transition:color .22s ease,background .22s ease,border-color .22s ease}
+.profile-mobile-progress i{transition:width .14s linear}
 .profile-side-group{display:grid;gap:8px;padding:0}
 .profile-side-link{position:relative;display:flex;align-items:center;gap:12px;min-height:31px;padding:5px 7px 5px 17px;border-radius:0;background:transparent;color:#727d8d;font-size:.62rem;font-weight:700;letter-spacing:.005em;transition:color .22s}
 .profile-side-link span{width:17px;flex:0 0 17px;color:#4e5969;font-family:var(--display);font-size:.47rem;transition:color .22s}
@@ -1686,9 +1692,6 @@ body{background:#080a0f!important;color:#edf1f7}
 .profile-side-link.active{background:transparent;color:#f4f5f7;box-shadow:none}
 .profile-side-link.active span{color:var(--accent)}
 .profile-side-link.active b{transform:translateX(3px)}
-.profile-side-status{display:flex;align-items:center;gap:8px;margin:27px 0 0;padding-left:17px;color:#586474;font-family:var(--display);font-size:.39rem;letter-spacing:.08em;white-space:nowrap}
-.profile-side-status i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 65%,transparent);animation:profilePulse 2s ease-in-out infinite}
-@keyframes profilePulse{50%{opacity:.42}}
 .profile-side-bottom{margin-top:auto;padding-left:17px}
 .profile-side-model{padding:10px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
 .profile-side-model b{font-size:.65rem}
@@ -1717,7 +1720,7 @@ body{background:#080a0f!important;color:#edf1f7}
  .profile-scroll-sidebar{display:none}
  .profile-lower-content .content-section:first-child{padding-top:34px}
 }
-@media(prefers-reduced-motion:reduce){.profile-side-status i{animation:none}.profile-side-indicator,.profile-side-progress{transition:none}}
+@media(prefers-reduced-motion:reduce){.profile-side-indicator,.profile-side-progress,.profile-side-link,.profile-side-link span,.profile-side-link b,.profile-mobile-nav a,.profile-mobile-progress i{transition:none!important}}
 </style>
 </head>
 <body>
@@ -1826,7 +1829,6 @@ body{background:#080a0f!important;color:#edf1f7}
           <a class="profile-side-link" href="#references" data-target="references"><span>04</span><b>Sources</b></a>
         </div>
       </nav>
-      <div class="profile-side-status"><i></i> LIVE SCROLL SYNC</div>
       <div class="profile-side-bottom">
         <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
         <a class="profile-side-launch" href="viewer.html?model=mclaren-mp4-4&autostart=1"><span class="profile-side-launch-icon">↗</span><span>OPEN 3D VIEWER<small>INTERACTIVE MODEL</small></span></a>
