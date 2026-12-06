@@ -2542,6 +2542,68 @@ document.addEventListener('DOMContentLoaded',()=>{
  .mm-driver-editorial-stats{gap:15px}
 }
 </style>
+<style id="mm-car-dossier-redesign">
+/* A vehicle-first engineering dossier: the MP4/4 is the subject, not just its engine. */
+.mm-car-dossier{padding-top:76px!important}
+.mm-car-heading{display:grid;grid-template-columns:145px minmax(0,1fr);gap:30px;align-items:start;padding:0 0 25px;border-bottom:1px solid var(--line)}
+.mm-car-heading-index{display:flex;align-items:center;gap:10px;padding-top:10px;color:#7f8a99;font-size:.55rem;font-weight:800;letter-spacing:.13em}
+.mm-car-heading-index>span{font-family:var(--display);font-size:1.35rem;color:var(--accent)}
+.mm-car-heading-index>i{width:26px;height:1px;background:var(--accent)}
+.mm-car-heading-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.62fr);gap:36px;align-items:end}
+.mm-car-heading-main h2{font-size:clamp(2.6rem,6vw,5.6rem);line-height:.95;letter-spacing:-.09em}
+.mm-car-heading-main h2 em,.mm-car-dimensions h3 em,.mm-car-system h3 em,.mm-car-technical-heading h3 em{color:var(--accent);font-style:normal}
+.mm-car-heading-main p{max-width:390px;color:#9aa4b2;font-size:.72rem;line-height:1.85}
+.mm-car-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:0;margin:25px 0 0;background:#10141b;border:1px solid var(--line)}
+.mm-car-image{position:relative;min-height:360px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,rgba(225,6,0,.12),transparent 58%),linear-gradient(145deg,#1b2029,#0d1016)}
+.mm-car-image:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:35px 35px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
+.mm-car-image img{position:relative;z-index:1;width:94%;height:330px;object-fit:contain;filter:drop-shadow(0 22px 24px rgba(0,0,0,.55))}
+.mm-car-image-label{position:absolute;z-index:2;left:20px;bottom:17px;display:flex;align-items:center;gap:12px}
+.mm-car-image-label b{font-family:var(--display);font-size:.65rem;letter-spacing:.12em}
+.mm-car-image-label i{color:#8e99a8;font-size:.48rem;font-style:normal;font-weight:800;letter-spacing:.12em}
+.mm-car-dimensions{padding:30px 28px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
+.mm-car-overline,.mm-car-technical-heading>div>span{color:var(--accent);font-size:.5rem;font-weight:800;letter-spacing:.16em}
+.mm-car-dimensions h3{margin-top:16px;font-size:clamp(2rem,3.3vw,3.1rem);line-height:1;letter-spacing:-.075em}
+.mm-car-dimensions>p{margin-top:13px;color:#929dab;font-size:.68rem;line-height:1.8}
+.mm-dimension-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:22px;border-top:1px solid var(--line)}
+.mm-dimension-grid>div{padding:13px 0;border-bottom:1px solid var(--line)}
+.mm-dimension-grid small{display:block;color:#788595;font-size:.45rem;font-weight:800;letter-spacing:.12em}
+.mm-dimension-grid strong{display:block;margin-top:5px;font-size:1.05rem;letter-spacing:-.04em}
+.mm-dimension-grid strong i{color:#8994a2;font-size:.52em;font-style:normal;letter-spacing:0}
+.mm-car-systems{display:grid;grid-template-columns:1fr 1fr;margin-top:34px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.mm-car-system{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;min-width:0;padding:24px 23px 25px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mm-car-system-wide{grid-column:1/-1}
+.mm-car-system-number{padding-top:2px;color:var(--accent);font-family:var(--display);font-size:.62rem}
+.mm-car-system-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8994a2;font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-car-system-top b{color:#b4bdc9;font-size:.43rem}
+.mm-car-system h3{margin:12px 0 8px;font-size:clamp(1.35rem,2.4vw,2rem);line-height:1.05;letter-spacing:-.065em}
+.mm-car-system-content>p{max-width:540px;color:#929dab;font-size:.66rem;line-height:1.8}
+.mm-car-spec-inline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 15px;margin-top:15px}
+.mm-car-spec-inline>div{padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.mm-car-spec-inline small{display:block;color:#7f8a99;font-size:.46rem;font-weight:700}
+.mm-car-spec-inline strong{display:block;margin-top:3px;color:#e5e9ef;font-size:.59rem;line-height:1.5}
+.mm-car-system-note{margin-top:15px;padding-top:11px;border-top:1px solid var(--line);color:#aab3c0;font-size:.46rem;font-weight:800;letter-spacing:.08em;line-height:1.8}
+.mm-car-system-note i{padding:0 4px;color:var(--accent);font-style:normal}
+.mm-car-source-link{display:inline-flex;gap:8px;margin-top:14px;color:#c5ccd6;font-size:.52rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.mm-car-source-link b{color:var(--accent)}
+.mm-car-technical{margin-top:36px;padding-top:23px;border-top:1px solid var(--line)}
+.mm-car-technical-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:16px}
+.mm-car-technical-heading h3{margin-top:7px;font-size:2rem;letter-spacing:-.07em}
+.mm-car-technical-heading>p{max-width:360px;color:#8994a2;font-size:.63rem;line-height:1.75}
+.mm-car-technical .mm-machine-filter{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 13px;border-bottom:1px solid var(--line)}
+.mm-car-technical .mm-machine-filter button{padding:8px 12px;border:1px solid var(--line);border-radius:3px;background:transparent;color:#929dab;font-size:.53rem;font-weight:800;cursor:pointer}
+.mm-car-technical .mm-machine-filter button.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}
+.mm-car-technical .mm-machine-filter button i{margin-left:5px;color:var(--accent);font-style:normal}
+.mm-car-technical .mm-machine-record-list{display:grid;grid-template-columns:1fr 1fr;column-gap:35px}
+.mm-car-technical .mm-machine-record-list .mm-dash-data-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.mm-car-technical .mm-data-row-index{color:#697687;font-family:var(--display);font-size:.45rem}
+.mm-car-technical .mm-data-row-label{color:#929dab;font-size:.59rem}
+.mm-car-technical .mm-machine-record-list strong{color:#e7ebf1;font-size:.61rem;text-align:right}
+.mm-car-footnote{display:flex;gap:15px;margin-top:17px;padding-top:13px;border-top:1px solid var(--line)}
+.mm-car-footnote span{flex:none;color:var(--accent);font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-car-footnote p{color:#788595;font-size:.56rem;line-height:1.7}
+@media(max-width:850px){.mm-car-heading{grid-template-columns:1fr;gap:12px}.mm-car-heading-main{grid-template-columns:1fr;gap:12px}.mm-car-overview{grid-template-columns:1fr}.mm-car-dimensions{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:620px){.mm-car-dossier{padding-top:55px!important}.mm-car-image{min-height:250px}.mm-car-image img{height:230px}.mm-car-dimensions{padding:23px 19px}.mm-car-systems{grid-template-columns:1fr}.mm-car-system-wide{grid-column:auto}.mm-car-system{padding:20px 16px}.mm-car-technical-heading{align-items:flex-start;flex-direction:column;gap:8px}.mm-car-technical .mm-machine-record-list{grid-template-columns:1fr}.mm-car-technical .mm-machine-record-list .mm-dash-data-row{grid-template-columns:24px minmax(0,1fr) auto}.mm-dimension-grid{gap:0 12px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2657,26 +2719,68 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
-  <section class="content-section mm-machine-section mm-editorial-machine" id="machine">
-  <header class="mm-editorial-heading">
-    <div><span class="section-kicker">02 / ENGINEERING</span><h2 class="section-title">The machine<span>.</span></h2></div>
-    <p class="mm-editorial-lede">A complete package shaped by the final year of the 1.5-litre turbo regulations: low, compact and built around the Honda RA168E.</p>
+  <section class="content-section mm-machine-section mm-car-dossier" id="machine">
+  <header class="mm-car-heading">
+    <div class="mm-car-heading-index"><span>02</span><i></i><small>ENGINEERING DOSSIER</small></div>
+    <div class="mm-car-heading-main"><h2>The car, <em>as a system.</em></h2><p>The MP4/4 was more than its Honda engine. Chassis, aerodynamics, suspension, transmission and power unit were packaged together around one low, compact Formula 1 car.</p></div>
   </header>
-  <div class="mm-machine-lead">
-    <div class="mm-machine-lead-copy">
-      <span class="mm-editorial-index">POWER UNIT / HONDA</span>
-      <h3>RA<span>168E</span></h3>
-      <p>Honda’s 80-degree V6 paired twin turbochargers with electronic fuel injection. Its compact dimensions helped define the MP4/4’s low-line packaging.</p>
-      <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">Honda technical history <b>↗</b></a>
+
+  <div class="mm-car-overview">
+    <div class="mm-car-image">
+      <img src="mp4-4-car.png" alt="McLaren MP4/4, 1988 Formula 1 car">
+      <span class="mm-car-image-label"><b>MP4/4</b><i>1988 · McLAREN-HONDA</i></span>
     </div>
-    <div class="mm-machine-lead-number"><span>REPORTED MAXIMUM OUTPUT</span><strong>685</strong><em>HP</em><small>1,494 CC&nbsp;&nbsp; / &nbsp;&nbsp;80° V6&nbsp;&nbsp; / &nbsp;&nbsp;TWIN TURBO</small></div>
+    <div class="mm-car-dimensions">
+      <span class="mm-car-overline">THE COMPLETE PACKAGE / 1988</span>
+      <h3>Built around<br><em>the whole car.</em></h3>
+      <p>Its defining advantage came from how the components worked together: a compact carbon-fibre structure, carefully integrated mechanical systems and Honda turbo power.</p>
+      <div class="mm-dimension-grid">
+        <div><small>WHEELBASE</small><strong>2,875 <i>mm</i></strong></div>
+        <div><small>VEHICLE WEIGHT</small><strong>540 <i>kg</i></strong></div>
+        <div><small>FRONT / REAR TRACK</small><strong>1,824 / 1,670 <i>mm</i></strong></div>
+        <div><small>TRANSMISSION</small><strong>6 <i>speeds</i></strong></div>
+      </div>
+    </div>
   </div>
-  <div class="mm-machine-facts">
-    <div><span>01 / STRUCTURE</span><h3>Carbon-fibre <i>monocoque</i></h3><p>A compact chassis designed around stiffness, low mass and aerodynamic packaging.</p><div id="machineChassisSpecs" class="mm-machine-inline-specs"></div></div>
-    <div><span>02 / PROPULSION</span><h3>Turbocharged <i>V6</i></h3><p>The engine architecture and supporting systems behind McLaren’s dominant 1988 campaign.</p><div id="machinePowerSpecs" class="mm-machine-inline-specs"></div></div>
+
+  <div class="mm-car-systems">
+    <article class="mm-car-system mm-car-system-wide">
+      <div class="mm-car-system-number">01</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>STRUCTURE & PACKAGING</span><b>THE FOUNDATION</b></div>
+        <h3>Carbon-fibre <em>monocoque.</em></h3>
+        <p>The chassis formed the car’s structural core. Its compact layout brought the driver, fuel, suspension pick-up points and powertrain together in a tightly integrated package.</p>
+        <div id="machineChassisSpecs" class="mm-car-spec-inline"></div>
+      </div>
+    </article>
+    <article class="mm-car-system">
+      <div class="mm-car-system-number">02</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>AERODYNAMICS</span><b>BODY & AIRFLOW</b></div>
+        <h3>A low, <em>coherent profile.</em></h3>
+        <p>The low nose, sculpted bodywork and front and rear wings formed one aerodynamic package. The shape was designed around the car’s mechanical layout, not as a separate styling exercise.</p>
+        <div class="mm-car-system-note">LOW-SLUNG BODYWORK <i>·</i> FRONT & REAR WINGS <i>·</i> COMPACT PACKAGING</div>
+      </div>
+    </article>
+    <article class="mm-car-system">
+      <div class="mm-car-system-number">03</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>SUSPENSION & TRANSMISSION</span><b>MECHANICAL SYSTEMS</b></div>
+        <h3>Control at <em>every corner.</em></h3>
+        <p>Double-wishbone suspension was used at both ends, with different operating layouts front and rear. Power reached the rear wheels through McLaren’s six-speed gearbox.</p>
+        <div class="mm-car-system-note">FRONT: PULL-ROD <i>·</i> REAR: PUSH-ROD <i>·</i> 6-SPEED GEARBOX</div>
+      </div>
+    </article>
+    <article class="mm-car-system mm-car-power-system">
+      <div class="mm-car-system-number">04</div><div class="mm-car-system-content">
+        <div class="mm-car-system-top"><span>POWER UNIT / HONDA</span><b>RA168E</b></div>
+        <h3>Turbocharged <em>V6.</em></h3>
+        <p>Honda’s 80-degree, 1.5-litre V6 used twin turbochargers and electronic fuel injection. It was a central part of the MP4/4 package, but only one part of the complete car.</p>
+        <div id="machinePowerSpecs" class="mm-car-spec-inline"></div>
+        <a class="mm-car-source-link" href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">Honda · RA168E technical history <b>↗</b></a>
+      </div>
+    </article>
   </div>
-  <div class="mm-technical-record">
-    <div class="mm-technical-heading"><div><span class="section-kicker">REFERENCE DATA / 1988</span><h3>Technical record</h3></div><span id="machineTableCount">18 SPECIFICATIONS</span></div>
+
+  <div class="mm-car-technical">
+    <div class="mm-car-technical-heading"><div><span>REFERENCE DATA / MP4/4</span><h3>Technical <em>record.</em></h3></div><p>Filter the published specifications by system. Regulatory limits are kept separate from vehicle measurements.</p></div>
     <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications">
       <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data <i>18</i></button>
       <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
@@ -2684,7 +2788,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
     </div>
     <div class="mm-machine-record-list" id="machineChart"></div>
-    <p class="mm-editorial-footnote">Manufacturer specifications and published technical references. Regulatory limits are identified separately from measured vehicle specifications.</p>
+    <div class="mm-car-footnote"><span>DATA NOTE</span><p>Published figures can vary by source and operating specification. Turbo boost and fuel capacity shown here are 1988 regulatory limits, not measured car outputs.</p></div>
   </div>
 </section>
 
