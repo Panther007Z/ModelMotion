@@ -196,7 +196,7 @@ if(!vehicle){
   document.getElementById('vehicleImage').src=vehicle.image;
   document.getElementById('vehicleImage').alt=vehicle.name+' vehicle preview';
   document.getElementById('vehicleTags').innerHTML=vehicle.tags.map(tag=>'<span class="tag">'+tag+'</span>').join('');
-  document.getElementById('quickFacts').innerHTML=vehicle.facts.map(f=>'<div class="fact"><div class="fact-label">'+f[2]+'</div><div class="fact-value">'+f[0]+'</div><div class="fact-note">'+f[1]+'</div></div>').join('');
+  document.getElementById('quickFacts').innerHTML=vehicle.facts.map(f=>'<div class="fact"><div class="fact-label">'+f[1]+'</div><div class="fact-value">'+f[0]+'</div><div class="fact-note">'+f[2]+'</div></div>').join('');
   document.getElementById('vehicleStory').innerHTML=vehicle.story;
   document.getElementById('seasonRecords').innerHTML=vehicle.records.map(r=>'<div class="record"><strong>'+r[0]+'</strong><span>'+r[1]+'</span></div>').join('');
   document.getElementById('vehicleDrivers').innerHTML=vehicle.drivers.map(d=>'<div class="driver">'+d[0]+'<small>'+d[1]+'</small></div>').join('');
