@@ -1615,6 +1615,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const nav=document.getElementById('profile-side-nav');
  const indicator=document.getElementById('profile-side-indicator');
  const railProgress=document.getElementById('profile-side-progress');
+ const percentLabel=document.getElementById('profile-scroll-percent');
  const mobileProgress=document.getElementById('profile-mobile-progress-fill');
  if(!sections.length)return;
  let activeId='',frame=0;
@@ -1640,8 +1641,11 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const update=()=>{
    frame=0;
-   const max=document.documentElement.scrollHeight-window.innerHeight;
+   const pageHeight=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+   const max=pageHeight-window.innerHeight;
    const progress=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;
+   const percentage=Math.round(progress*100);
+   if(percentLabel)percentLabel.textContent=percentage+'%';
    if(mobileProgress)mobileProgress.style.width=(progress*100)+'%';
    if(nav&&railProgress){
      const trackHeight=Math.max(0,nav.clientHeight-14);
