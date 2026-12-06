@@ -880,20 +880,7 @@ document.documentElement.dataset.theme=mode;
     <div class="model-picker-kicker">MODELMOTION · 3D VIEWER</div>
     <h1 id="modelPickerTitle">Choose a model</h1>
     <p class="model-picker-description">Select a model from the collection to load it into the engineering viewer.</p>
-    <div class="model-picker-grid" id="modelPickerGrid">
-      <div class="model-picker-coming-card" aria-label="More models coming soon">
-        <div class="model-picker-coming-visual" aria-hidden="true">
-          <span class="coming-grid-line"></span>
-          <span class="coming-plus">+</span>
-          <span class="coming-orbit"></span>
-        </div>
-        <div class="model-picker-coming-copy">
-          <span class="model-picker-coming-tag">COLLECTION EXPANDING</span>
-          <strong>More models<br>coming soon.</strong>
-          <span>New vehicles and engineering models will be added to the collection.</span>
-        </div>
-      </div>
-    </div>
+    <div class="model-picker-grid" id="modelPickerGrid"></div>
     <div class="model-picker-footer">
       <span class="model-picker-hint" id="modelPickerHint">Select a model to continue.</span>
       <div class="model-picker-actions">
@@ -2472,7 +2459,19 @@ function renderModelPicker(){
         <span class="model-picker-card-mark" aria-hidden="true">✓</span>
       </span>
     </button>
-  `).join('');
+  `).join('')+`
+    <div class="model-picker-coming-card" aria-label="More models coming soon">
+      <div class="model-picker-coming-visual" aria-hidden="true">
+        <span class="coming-grid-line"></span>
+        <span class="coming-plus">+</span>
+        <span class="coming-orbit"></span>
+      </div>
+      <div class="model-picker-coming-copy">
+        <span class="model-picker-coming-tag">COLLECTION EXPANDING</span>
+        <strong>More models<br>coming soon.</strong>
+        <span>New vehicles and engineering models will be added to the collection.</span>
+      </div>
+    </div>`;
   modelPickerGrid.querySelectorAll('[data-picker-model]').forEach(card=>{
     card.addEventListener('click',()=>{
       selectedPickerModel=modelCatalog.find(model=>model.file===card.dataset.pickerModel)||null;
