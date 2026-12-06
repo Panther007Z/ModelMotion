@@ -920,7 +920,7 @@
         </div>
 
         <a
-          href="model.html?model=mclaren-mp4-4"
+          href="mclaren-mp4-4.html"
           class="featured-button"
           data-model-open="mclaren-mp4-4"
         >
@@ -1019,7 +1019,7 @@
     <div class="library-grid" id="libraryGrid">
 
       <a
-        href="model.html?model=mclaren-mp4-4"
+        href="mclaren-mp4-4.html"
         class="model-card"
         data-name="McLaren MP4/4"
         data-category="Motorsport"
@@ -1156,7 +1156,11 @@
      MODEL CATALOGUE
   ========================================================= */
 
-  const modelCatalog = [
+  function modelPageUrl(modelId) {
+  return `${encodeURIComponent(modelId)}.html`;
+}
+
+const modelCatalog = [
     {
       name: 'McLaren MP4/4',
       category: 'Motorsport',
@@ -1346,7 +1350,7 @@
 
     recentGrid.innerHTML = models.map(model => `
       <a
-        href="model.html?model=${encodeURIComponent(model.file)}"
+        href="${modelPageUrl(model.file)}"
         class="recent-card"
         data-model-open="${model.file}"
       >
@@ -1392,7 +1396,7 @@
       '<div class="favorite-card">' +
         '<img src="' + model.image + '" alt="" loading="lazy">' +
         '<div class="favorite-card-copy">' +
-          '<a href="model.html?model=' + encodeURIComponent(model.file) + '">' + model.name + '</a>' +
+          '<a href="' + modelPageUrl(model.file) + '">' + model.name + '</a>' +
           '<span>' + model.category + ' · ' + model.subtitle + '</span>' +
         '</div>' +
         '<button type="button" class="favorite-remove" data-remove-favorite="' + model.file + '" aria-label="Remove ' + model.name + ' from favourites" title="Remove favourite">★</button>' +
@@ -1651,7 +1655,7 @@
         */
 
         window.location.href =
-          `model.html?model=${encodeURIComponent(modelId)}`;
+          modelPageUrl(modelId);
       });
     });
 
@@ -1757,7 +1761,7 @@
         event.preventDefault();
 
         window.location.href =
-          `model.html?model=${encodeURIComponent(matchingModel.file)}`;
+          modelPageUrl(matchingModel.file);
       }
     });
   }
