@@ -793,6 +793,38 @@ min-height:36px;
 .model-picker-load span{margin-left:7px;font-size:14px}
 @media(max-width:640px){.model-picker{inset:64px 7px 7px;padding:17px}.model-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:19px}.model-picker-card{flex-direction:column;align-items:stretch;gap:0;padding:8px}.model-picker-image{width:100%;height:clamp(76px,22vw,120px);flex:0 0 auto;padding:4px}.model-picker-card-copy{flex:1;padding:9px 2px 2px;gap:6px}.model-picker-card-name{font-size:11px}.model-picker-card-meta{font-size:8px}.model-picker-coming-card{min-height:0;flex-direction:column;align-items:stretch;gap:0;padding:8px}.model-picker-coming-visual{width:100%;height:clamp(76px,22vw,120px);flex:0 0 auto}.model-picker-coming-copy{padding:9px 2px 2px;gap:5px}.model-picker-coming-copy strong{font-size:11px}.model-picker-coming-copy>span:last-child{font-size:8px}.model-picker-footer{align-items:stretch;flex-direction:column}.model-picker-actions{width:100%}.model-picker-custom,.model-picker-load{flex:1;padding:0 8px;font-size:9px}}
 
+
+
+/* Final model-picker sizing and coming-soon card refinement */
+.model-picker-grid{align-items:stretch;}
+.model-picker-card{height:100%;min-height:360px;}
+.model-picker-image{height:270px;min-height:270px;aspect-ratio:auto;padding:8px;}
+.model-picker-image img{width:100%;height:100%;object-fit:contain;object-position:center;}
+.model-picker-coming-card{height:100%;min-height:360px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 58%,color-mix(in srgb,var(--red) 5%,transparent));border-color:color-mix(in srgb,var(--red) 20%,var(--line));}
+.model-picker-coming-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.model-picker-coming-tag{font-size:9px;font-weight:900;letter-spacing:.2em;color:var(--muted);}
+.model-picker-coming-status{font-size:8px;letter-spacing:.11em;padding:6px 8px;}
+.model-picker-coming-copy{display:flex;flex-direction:column;gap:13px;padding:0;max-width:330px;}
+.model-picker-coming-copy strong{font-size:clamp(23px,3vw,32px);line-height:1.08;letter-spacing:-.055em;font-weight:800;}
+.model-picker-coming-copy>span:last-child{font-size:11px;line-height:1.7;max-width:275px;color:var(--muted);}
+.model-picker-coming-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:5px;}
+.model-picker-coming-index{font-size:clamp(48px,6vw,68px);font-weight:800;letter-spacing:-.1em;line-height:.8;color:color-mix(in srgb,var(--text) 17%,transparent);}
+.model-picker-coming-label{font-size:8px;font-weight:800;letter-spacing:.14em;line-height:1.6;text-align:right;color:var(--muted);}
+.model-picker-coming-rule{height:3px;background:var(--line);border-radius:3px;overflow:hidden;}
+.model-picker-coming-rule span{width:34%;background:var(--red);box-shadow:0 0 12px color-mix(in srgb,var(--red) 45%,transparent);}
+@media(max-width:640px){
+  .model-picker-card{min-height:0;}
+  .model-picker-image{height:clamp(170px,42vw,215px);min-height:clamp(170px,42vw,215px);padding:5px;}
+  .model-picker-card-copy{padding:10px 2px 2px;}
+  .model-picker-coming-card{min-height:100%;padding:12px;gap:12px;}
+  .model-picker-coming-copy{gap:9px;}
+  .model-picker-coming-copy strong{font-size:clamp(15px,3.2vw,20px);}
+  .model-picker-coming-copy>span:last-child{font-size:9px;line-height:1.5;}
+  .model-picker-coming-index{font-size:42px;}
+  .model-picker-coming-label{font-size:6px;}
+  .model-picker-coming-status{font-size:6px;padding:5px 6px;}
+}
+
 </style>
 
 <script>
@@ -2471,13 +2503,16 @@ function renderModelPicker(){
   `).join('')+`
     <div class="model-picker-coming-card" aria-label="More models coming soon">
       <div class="model-picker-coming-top">
-        <span class="model-picker-coming-index">02</span>
+        <span class="model-picker-coming-tag">UP NEXT</span>
         <span class="model-picker-coming-status"><span></span> IN DEVELOPMENT</span>
       </div>
       <div class="model-picker-coming-copy">
-        <span class="model-picker-coming-tag">THE COLLECTION IS GROWING</span>
-        <strong>More models<br>are on the way.</strong>
-        <span>New vehicles and engineering models will appear here as they are released.</span>
+        <strong>The collection<br>is growing.</strong>
+        <span>More vehicles and detailed engineering models are on the way.</span>
+      </div>
+      <div class="model-picker-coming-bottom">
+        <span class="model-picker-coming-index">02</span>
+        <span class="model-picker-coming-label">NEXT ADDITIONS<br>COMING SOON</span>
       </div>
       <div class="model-picker-coming-rule"><span></span></div>
     </div>`;
