@@ -2423,102 +2423,108 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div class="mm-machine-feature">
     <div class="mm-machine-visual">
       <div class="mm-machine-visual-head"><span>POWER UNIT / TECHNICAL OVERVIEW</span><span>RA168E · 1988</span></div>
-      <svg class="mm-engine-illustration ra168e-blueprint" viewBox="0 0 920 470" role="img" aria-label="Simplified engineering line drawing of Honda RA168E 80-degree V6 twin-turbo engine, following Honda's 1989 cross-section">
+      <svg class="mm-engine-illustration ra168e-blueprint" viewBox="0 0 920 470" role="img" aria-label="Original simplified technical line drawing of the Honda RA168E, based on Honda's published 1989 engine cross-section">
 <defs>
- <pattern id="raGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#88a8c0" stroke-width=".65" opacity=".14"/></pattern>
- <pattern id="raGrid2" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#88a8c0" stroke-width=".8" opacity=".15"/></pattern>
  <style>
- .ra-outline{fill:#111d2a;stroke:#c0d0dc;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
- .ra-edge{fill:none;stroke:#a8bdcd;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
- .ra-detail{fill:none;stroke:#718da3;stroke-width:1.05;stroke-linejoin:round;stroke-linecap:round}
- .ra-bright{fill:none;stroke:#dce7ee;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
- .ra-hot{fill:none;stroke:#d66b61;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
- .ra-metal{fill:#1b2b3a;stroke:#a9bfce;stroke-width:1.7}
- .ra-dark{fill:#0a1420;stroke:#829bad;stroke-width:1.5}
- .ra-label{fill:#b5c8d6;font:700 10px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.5px}
- .ra-note{fill:#7f9bb0;font:600 8px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.1px}
+ .ra-shell{fill:#111923;stroke:#c3d0d9;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+ .ra-case{fill:#18232d;stroke:#b7c6d0;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+ .ra-line{fill:none;stroke:#aabac6;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
+ .ra-fine{fill:none;stroke:#748a9a;stroke-width:.9;stroke-linejoin:round;stroke-linecap:round}
+ .ra-white{fill:none;stroke:#e0e8ed;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+ .ra-hot{fill:none;stroke:#c97870;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+ .ra-fill{fill:#0a1119;stroke:#8da2b1;stroke-width:1.4}
+ .ra-label{fill:#aebdca;font:700 9px 'Plus Jakarta Sans',sans-serif;letter-spacing:1.25px}
+ .ra-small{fill:#708596;font:600 7px 'Plus Jakarta Sans',sans-serif;letter-spacing:1px}
  </style>
 </defs>
-<rect x="1" y="1" width="918" height="468" rx="3" fill="#101c29" stroke="#40586d" stroke-opacity=".7"/>
-<rect x="1" y="1" width="918" height="468" rx="3" fill="url(#raGrid)"/><rect x="1" y="1" width="918" height="468" rx="3" fill="url(#raGrid2)"/>
-<path d="M460 32V426M35 392H885" class="ra-detail" stroke-dasharray="4 7" opacity=".55"/>
-<!-- Lower crankcase: compact, narrow, and low as in Honda's section drawing -->
-<path class="ra-outline" d="M390 278L419 255L460 247L501 255L530 278L548 328L534 375L507 399L460 411L413 399L386 375L372 328Z"/>
-<path class="ra-metal" d="M404 333L430 318L460 325L490 318L516 333L510 380L460 397L410 380Z"/>
-<path class="ra-edge" d="M390 294L430 310L460 304L490 310L530 294M384 346L420 361L460 369L500 361L536 346M413 399L421 416L460 427L499 416L507 399"/>
-<path class="ra-detail" d="M460 250V400M422 278L460 291L498 278M430 319L460 333L490 319M425 361L460 376L495 361"/>
-<!-- Left cylinder bank: three inclined cylinders and head cover, angled inward -->
-<path class="ra-outline" d="M397 279L350 233L306 188L277 158L299 130L333 119L365 148L421 210L437 248L424 282Z"/>
-<path class="ra-metal" d="M378 262L328 211L294 176L313 151L337 145L393 205L420 240L414 270Z"/>
-<path class="ra-outline" d="M292 172L314 145L343 153L322 181L303 193Z"/>
-<path class="ra-outline" d="M322 202L345 175L373 184L352 213L333 225Z"/>
-<path class="ra-outline" d="M352 232L375 205L403 214L382 243L363 255Z"/>
-<path class="ra-edge" d="M302 157L326 133L351 143L328 168M331 187L355 163L380 173L357 198M360 218L384 194L409 204L386 229"/>
-<path class="ra-bright" d="M279 157L299 130L333 119L365 148M295 178L318 153L343 162M325 209L348 183L374 193M354 239L378 213L403 222"/>
-<path class="ra-detail" d="M309 175L330 195M334 205L355 225M359 235L380 255M319 142L344 166M347 171L372 195M375 200L400 224"/>
-<path class="ra-edge" d="M287 181L270 167L257 179L279 201M303 129L293 112L311 99L337 119"/>
-<!-- Right cylinder bank, mirrored but with distinct head details -->
-<path class="ra-outline" d="M523 279L570 233L614 188L643 158L621 130L587 119L555 148L499 210L483 248L496 282Z"/>
-<path class="ra-metal" d="M542 262L592 211L626 176L607 151L583 145L527 205L500 240L506 270Z"/>
-<path class="ra-outline" d="M628 172L606 145L577 153L598 181L617 193Z"/>
-<path class="ra-outline" d="M598 202L575 175L547 184L568 213L587 225Z"/>
-<path class="ra-outline" d="M568 232L545 205L517 214L538 243L557 255Z"/>
-<path class="ra-edge" d="M618 157L594 133L569 143L592 168M589 187L565 163L540 173L563 198M560 218L536 194L511 204L534 229"/>
-<path class="ra-bright" d="M641 157L621 130L587 119L555 148M625 178L602 153L577 162M595 209L572 183L546 193M566 239L542 213L517 222"/>
-<path class="ra-detail" d="M611 175L590 195M586 205L565 225M561 235L540 255M601 142L576 166M573 171L548 195M545 200L520 224"/>
-<path class="ra-edge" d="M633 181L650 167L663 179L641 201M617 129L627 112L609 99L583 119"/>
-<!-- Cam covers and fasteners -->
-<path class="ra-dark" d="M278 153L306 119L334 108L354 128L325 157L300 176Z"/>
-<path class="ra-dark" d="M642 153L614 119L586 108L566 128L595 157L620 176Z"/>
-<path class="ra-bright" d="M286 149L312 120L336 113M634 149L608 120L584 113"/>
-<g fill="#c6d5df" stroke="#263b4d" stroke-width="1"><circle cx="306" cy="139" r="3"/><circle cx="326" cy="126" r="3"/><circle cx="346" cy="139" r="3"/><circle cx="614" cy="139" r="3"/><circle cx="594" cy="126" r="3"/><circle cx="574" cy="139" r="3"/></g>
-<!-- Intake plenum in the V valley, with throttle body and six runners -->
-<path class="ra-metal" d="M372 123L400 87L460 72L520 87L548 123L529 151L460 137L391 151Z"/>
-<path class="ra-dark" d="M401 112L421 92L460 82L499 92L519 112L505 128L460 117L415 128Z"/>
-<path class="ra-bright" d="M404 111L426 91L460 82L494 91L516 111"/>
-<path class="ra-edge" d="M411 121L402 177L422 194M431 119L426 185M450 116L450 199M470 116L470 199M489 119L494 185M509 121L518 177"/>
-<path class="ra-detail" d="M402 177L418 190L426 185M426 185L440 198L450 199M450 199L460 205L470 199M470 199L480 198L494 185M494 185L502 190L518 177"/>
-<path class="ra-edge" d="M429 92L429 75M491 92L491 75M442 86V69M478 86V69"/>
-<!-- Turbo plumbing and exhaust manifolds; hot side is differentiated in muted red -->
+<rect x="1" y="1" width="918" height="468" rx="3" fill="#0d151e" stroke="#344858"/>
+<path d="M25 42H895M25 428H895" class="ra-fine" opacity=".55"/>
+<path d="M460 48V414" class="ra-fine" stroke-dasharray="3 7" opacity=".45"/>
+<!-- Main crankcase and sump: compact lower central assembly -->
+<path class="ra-case" d="M376 286L405 260L438 247L482 247L515 260L544 286L555 335L536 378L500 399L460 408L420 399L384 378L365 335Z"/>
+<path class="ra-shell" d="M394 302L422 283L460 276L498 283L526 302L520 350L499 378L460 391L421 378L400 350Z"/>
+<path class="ra-line" d="M376 322L409 339L460 352L511 339L544 322M384 365L422 381L460 393L498 381L536 365M405 260L412 239L460 229L508 239L515 260"/>
+<path class="ra-fine" d="M460 278V390M421 302L460 316L499 302M410 350L460 367L510 350M430 385L430 400M490 385L490 400"/>
+<path class="ra-shell" d="M410 395L418 413L460 422L502 413L510 395L500 383L420 383Z"/>
+<!-- Three cylinders per bank. Each bank is inclined outward from the central V valley. -->
+<g transform="rotate(-39 380 230)">
+ <path class="ra-case" d="M285 180L455 180L467 202L455 226L285 226L273 202Z"/>
+ <path class="ra-shell" d="M294 147L446 147L458 169L446 190L294 190L282 169Z"/>
+ <path class="ra-line" d="M301 153H439M301 184H439M315 147V190M365 147V190M415 147V190"/>
+ <path class="ra-fill" d="M300 120L346 120L352 145L294 145Z M350 120L398 120L404 145L346 145Z M402 120L448 120L454 145L398 145Z"/>
+ <path class="ra-line" d="M306 125L342 125L345 140L302 140ZM356 125L394 125L397 140L352 140ZM408 125L444 125L447 140L404 140Z"/>
+ <path class="ra-fine" d="M305 195V218M325 195V218M355 195V218M375 195V218M405 195V218M425 195V218"/>
+ <g fill="#c6d3dc"><circle cx="305" cy="158" r="2"/><circle cx="345" cy="158" r="2"/><circle cx="395" cy="158" r="2"/><circle cx="435" cy="158" r="2"/></g>
+</g>
+<g transform="rotate(39 540 230)">
+ <path class="ra-case" d="M465 180L635 180L647 202L635 226L465 226L453 202Z"/>
+ <path class="ra-shell" d="M474 147L626 147L638 169L626 190L474 190L462 169Z"/>
+ <path class="ra-line" d="M481 153H619M481 184H619M485 147V190M535 147V190M585 147V190"/>
+ <path class="ra-fill" d="M472 120L518 120L524 145L466 145Z M522 120L570 120L576 145L518 145Z M574 120L620 120L626 145L570 145Z"/>
+ <path class="ra-line" d="M478 125L514 125L517 140L474 140ZM528 125L566 125L569 140L524 140ZM580 125L616 125L619 140L576 140Z"/>
+ <path class="ra-fine" d="M485 195V218M505 195V218M535 195V218M555 195V218M585 195V218M605 195V218"/>
+ <g fill="#c6d3dc"><circle cx="485" cy="158" r="2"/><circle cx="525" cy="158" r="2"/><circle cx="575" cy="158" r="2"/><circle cx="615" cy="158" r="2"/></g>
+</g>
+<!-- V valley: compact intake chamber and six individual runners -->
+<path class="ra-case" d="M370 104L405 76L460 64L515 76L550 104L532 132L460 118L388 132Z"/>
+<path class="ra-fill" d="M397 99L425 82L460 75L495 82L523 99L508 116L460 105L412 116Z"/>
+<path class="ra-white" d="M401 98L427 82L460 75L493 82L519 98"/>
+<path class="ra-line" d="M408 119L398 174L416 191M430 112L423 178L438 202M451 108L450 192M469 108L470 192M490 112L497 178L482 202M512 119L522 174L504 191"/>
+<path class="ra-fine" d="M398 174L416 191L423 178M423 178L438 202L450 192M450 192L460 207L470 192M470 192L482 202L497 178M497 178L504 191L522 174"/>
+<path class="ra-shell" d="M438 58L438 42L482 42L482 58L474 68L446 68Z"/>
+<path class="ra-line" d="M446 42V31M474 42V31M460 42V26"/>
+<!-- Camshaft housings, plugs and exposed fasteners -->
+<path class="ra-case" d="M274 180L296 158L316 165L301 190L283 201Z M646 180L624 158L604 165L619 190L637 201Z"/>
+<path class="ra-line" d="M280 179L299 162L309 166M640 179L621 162L611 166"/>
+<g fill="#d0dbe2" stroke="#30414e" stroke-width="1">
+ <circle cx="296" cy="174" r="3"/><circle cx="315" cy="185" r="3"/><circle cx="334" cy="199" r="3"/>
+ <circle cx="624" cy="174" r="3"/><circle cx="605" cy="185" r="3"/><circle cx="586" cy="199" r="3"/>
+</g>
+<!-- Exhaust manifolds: separate runners from each bank into the two turbine housings -->
 <g class="ra-hot">
- <path d="M300 190C267 207 252 224 238 249S213 278 194 289"/>
- <path d="M326 216C294 232 284 254 266 273S239 292 221 313"/>
- <path d="M356 242C333 256 324 276 307 292S281 310 267 330"/>
- <path d="M620 190C653 207 668 224 682 249S707 278 726 289"/>
- <path d="M594 216C626 232 636 254 654 273S681 292 699 313"/>
- <path d="M564 242C587 256 596 276 613 292S639 310 653 330"/>
+ <path d="M289 213C262 231 251 252 239 274S215 301 196 311"/>
+ <path d="M320 225C294 246 286 266 273 287S248 309 229 326"/>
+ <path d="M352 237C333 256 327 278 314 298S291 321 273 340"/>
+ <path d="M631 213C658 231 669 252 681 274S705 301 724 311"/>
+ <path d="M600 225C626 246 634 266 647 287S672 309 691 326"/>
+ <path d="M568 237C587 256 593 278 606 298S629 321 647 340"/>
 </g>
-<g class="ra-edge">
- <path d="M195 290L180 301L180 319M221 313L208 326L208 343M267 330L254 344L254 357"/>
- <path d="M725 290L740 301L740 319M699 313L712 326L712 343M653 330L666 344L666 357"/>
+<g class="ra-fine">
+ <path d="M196 311L182 322L182 337M229 326L216 340L216 354M273 340L260 354L260 367"/>
+ <path d="M724 311L738 322L738 337M691 326L704 340L704 354M647 340L660 354L660 367"/>
 </g>
-<!-- Left turbo: turbine housing, circular compressor inlet and radial blades -->
-<path class="ra-outline" d="M103 282C104 247 128 224 163 221C195 218 222 237 231 267L234 306C229 339 205 360 170 365C135 366 108 345 101 316Z"/>
-<path class="ra-metal" d="M111 279C116 250 137 234 164 233C192 232 212 249 219 276L219 308C213 333 193 348 166 351C138 351 117 333 111 309Z"/>
-<circle cx="164" cy="290" r="47" fill="#0b1621" stroke="#c3d1db" stroke-width="2.4"/>
-<circle cx="164" cy="290" r="39" class="ra-edge"/>
-<circle cx="164" cy="290" r="8" class="ra-metal"/>
-<g class="ra-detail"><path d="M164 251Q181 256 171 282M203 290Q198 307 172 298M164 329Q147 324 157 298M125 290Q130 273 156 282M137 263L158 283M191 263L170 283M137 317L158 297M191 317L170 297"/></g>
-<path class="ra-edge" d="M113 315Q164 354 216 315M120 248L132 238M198 238L211 250"/>
-<!-- Right turbo: same basic package but alternate view of compressor wheel -->
-<path class="ra-outline" d="M817 282C816 247 792 224 757 221C725 218 698 237 689 267L686 306C691 339 715 360 750 365C785 366 812 345 819 316Z"/>
-<path class="ra-metal" d="M809 279C804 250 783 234 756 233C728 232 708 249 701 276L701 308C707 333 727 348 754 351C782 351 803 333 809 309Z"/>
-<circle cx="755" cy="290" r="38" fill="#0b1621" stroke="#c3d1db" stroke-width="2.4"/>
-<circle cx="755" cy="290" r="28" class="ra-edge"/><circle cx="755" cy="290" r="7" class="ra-metal"/>
-<g class="ra-detail"><path d="M755 262Q770 266 760 283M783 290Q779 305 761 297M755 318Q740 314 750 297M727 290Q731 275 749 283M736 271L752 284M774 271L758 284M736 309L752 296M774 309L758 296"/></g>
-<path class="ra-edge" d="M703 315Q754 354 807 315M708 250L721 238M787 238L800 250"/>
-<!-- Compressor discharge pipes returning to the upper intake tract -->
-<path class="ra-edge" d="M207 250C231 219 252 208 276 191S331 161 373 137M713 250C689 219 668 208 644 191S589 161 547 137"/>
-<path class="ra-detail" d="M238 224L251 234M270 196L283 207M682 224L669 234M650 196L637 207"/>
-<!-- Oil pump, timing drive, filter and lower ancillary details -->
-<path class="ra-metal" d="M405 344L426 332L443 342L438 365L418 376L402 365Z"/>
-<circle cx="420" cy="354" r="9" class="ra-edge"/><circle cx="500" cy="354" r="17" class="ra-metal"/><circle cx="500" cy="354" r="7" class="ra-edge"/>
-<path class="ra-edge" d="M438 363L460 374L482 363M390 380L408 393M530 380L512 393"/>
-<path class="ra-detail" d="M402 345L392 337L383 344L389 356M518 344L528 337L537 344L531 356"/>
-<!-- Callouts kept outside the mechanical silhouette -->
-<g class="ra-detail"><path d="M164 220V58H76M755 220V58H844M460 72V39M460 427V444M319 150L245 91H172M601 150L675 91H748"/></g>
-<g class="ra-label"><text x="76" y="49">TURBO / COMPRESSOR</text><text x="844" y="49" text-anchor="end">TURBO / TURBINE</text><text x="460" y="28" text-anchor="middle">INTAKE PLENUM</text><text x="172" y="81" text-anchor="middle">LEFT CYLINDER BANK</text><text x="748" y="81" text-anchor="middle">RIGHT CYLINDER BANK</text><text x="460" y="460" text-anchor="middle">CRANKCASE / LOWER DRIVE</text></g>
-<g class="ra-note"><text x="24" y="450">FRONT SECTION · SIMPLIFIED TECHNICAL INTERPRETATION</text><text x="896" y="450" text-anchor="end">HONDA RA168E · 80° V6 · 1,494 cc</text></g>
+<!-- Left turbocharger: compressor wheel shown face-on, with dense radial blades -->
+<path class="ra-case" d="M96 281C97 245 124 220 160 216C198 213 227 239 235 276L235 314C228 350 198 372 160 369C124 366 97 340 96 304Z"/>
+<path class="ra-shell" d="M108 281C112 253 134 231 162 230C192 229 216 250 222 280L222 309C216 337 192 355 162 355C134 354 112 334 108 307Z"/>
+<circle cx="163" cy="291" r="50" class="ra-fill"/>
+<circle cx="163" cy="291" r="43" class="ra-line"/>
+<circle cx="163" cy="291" r="8" class="ra-shell"/>
+<g class="ra-fine">
+ <path d="M163 248Q184 257 171 282M190 258Q201 278 174 286M205 291Q195 312 172 299M190 324Q170 326 171 300M163 334Q143 325 155 299M136 324Q125 304 154 296M121 291Q132 270 155 283M136 258Q155 253 155 282"/>
+ <path d="M146 251L158 282M179 251L168 282M203 275L173 286M203 307L173 297M179 331L168 300M146 331L158 300M123 307L153 297M123 275L153 286"/>
+</g>
+<path class="ra-line" d="M111 320Q163 362 215 320M118 247L132 235M194 235L208 247"/>
+<!-- Right turbocharger: oblique housing, turbine wheel and wastegate actuator -->
+<path class="ra-case" d="M823 286C819 251 795 228 763 224C730 220 704 239 691 268L685 304C690 340 716 363 750 367C786 369 815 346 823 316Z"/>
+<path class="ra-shell" d="M809 281C803 253 783 237 757 236C730 235 710 253 704 279L700 307C706 333 729 350 755 352C782 352 803 334 809 309Z"/>
+<path class="ra-fill" d="M722 269C733 252 754 247 772 257C790 267 794 289 784 307C773 325 749 331 731 318C714 305 711 285 722 269Z"/>
+<circle cx="754" cy="290" r="23" class="ra-line"/><circle cx="754" cy="290" r="6" class="ra-shell"/>
+<g class="ra-fine"><path d="M754 267Q770 270 759 284M776 290Q772 305 759 297M754 313Q739 309 749 297M732 290Q736 275 749 284M739 274L751 285M769 274L757 285M739 306L751 296M769 306L757 296"/></g>
+<path class="ra-line" d="M704 316Q754 357 807 316M710 250L723 239M788 239L801 251"/>
+<path class="ra-case" d="M790 230L811 215L835 222L840 237L820 249Z"/>
+<path class="ra-line" d="M810 216L817 201L833 203L840 221M820 249L827 264"/>
+<!-- Compressor discharge plumbing and charge-air returns -->
+<path class="ra-line" d="M211 252C237 220 255 208 278 190S329 157 374 129M709 252C683 220 665 208 642 190S591 157 546 129"/>
+<path class="ra-fine" d="M238 224L252 236M271 196L284 208M682 224L668 236M649 196L636 208"/>
+<!-- Lower timing drive, pumps and accessory housings -->
+<path class="ra-case" d="M388 347L408 333L430 342L433 367L414 382L393 370Z"/>
+<circle cx="412" cy="357" r="10" class="ra-line"/><circle cx="502" cy="354" r="17" class="ra-case"/><circle cx="502" cy="354" r="7" class="ra-line"/>
+<path class="ra-line" d="M432 365L460 378L485 365M380 377L399 394M540 377L521 394"/>
+<path class="ra-fine" d="M398 342L386 333L377 341L384 356M522 342L534 333L543 341L536 356M460 408V423"/>
+<!-- Sparse engineering callouts, deliberately secondary to the machine -->
+<g class="ra-fine"><path d="M163 216V55H68M754 224V55H852M460 64V35M460 423V441M322 158L248 91H164M598 158L672 91H756"/></g>
+<g class="ra-label"><text x="68" y="47">COMPRESSOR SIDE</text><text x="852" y="47" text-anchor="end">TURBINE SIDE</text><text x="460" y="25" text-anchor="middle">INTAKE / CHARGE PLENUM</text><text x="164" y="82" text-anchor="middle">LEFT BANK · 3 CYLINDERS</text><text x="756" y="82" text-anchor="middle">RIGHT BANK · 3 CYLINDERS</text><text x="460" y="456" text-anchor="middle">CRANKCASE / SUMP</text></g>
+<g class="ra-small"><text x="24" y="416">80° V6 · TWIN TURBOCHARGED · 1,494 cc</text><text x="896" y="416" text-anchor="end">SIMPLIFIED FROM HONDA FIG. 1 · 1989</text></g>
 </svg>
       <div class="mm-engine-callouts"><span><i></i> TWIN TURBOCHARGERS</span><span><i></i> 80° V6 CONFIGURATION</span><span><i></i> 1,494 CC DISPLACEMENT</span></div>
     </div>
