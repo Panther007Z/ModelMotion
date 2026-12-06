@@ -1631,7 +1631,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    });
    const activeLink=desktopLinks.find(link=>link.dataset.target===id);
    if(activeLink&&nav&&indicator){
-     const linkTop=activeLink.offsetTop;
+     const linkTop=activeLink.getBoundingClientRect().top-nav.getBoundingClientRect().top;
      indicator.style.top=(linkTop+(activeLink.offsetHeight-indicator.offsetHeight)/2)+'px';
    }
    const mobileActive=mobileLinks.find(link=>link.dataset.target===id);
