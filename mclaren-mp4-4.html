@@ -7,6 +7,7 @@
 <title>ModelMotion · McLaren MP4/4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 (function(){
@@ -126,15 +127,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .search-no-results{padding:20px 12px;text-align:center}
 .search-no-results strong{display:block;color:#e5e7eb;font-size:.78rem;margin-bottom:4px}
 .search-no-results span{color:#858d9a;font-size:.69rem}
-.account-btn{
-  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);
-  color:var(--muted);transition:.2s;
+.account-btn,#accountTriggerBtn,.icon-circle-btn#accountTriggerBtn{
+  width:42px;height:42px;min-width:42px;flex:0 0 42px;padding:0!important;
+  border-radius:50%!important;display:grid!important;place-items:center!important;
+  overflow:hidden;background:rgba(255,255,255,.055)!important;
+  border:1px solid rgba(255,255,255,.16)!important;color:#c4cbd5!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important;
+  font-family:var(--font);font-size:.76rem!important;font-weight:800!important;
+  line-height:1;letter-spacing:.02em!important;text-decoration:none;transition:all .2s ease;
 }
-.account-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.account-btn.active-account{
-  border:1.5px solid var(--accent);color:var(--accent);
-  font-size:.75rem;font-weight:800;
+#accountTriggerBtn svg{display:block;width:18px;height:18px;flex:none}
+.account-btn:hover,#accountTriggerBtn:hover{
+  transform:translateY(-1px);background:color-mix(in srgb,var(--accent) 12%,#171a22)!important;
+  border-color:color-mix(in srgb,var(--accent) 70%,white 8%)!important;color:#fff!important;
+  box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 17%,transparent)!important;
+}
+#accountTriggerBtn.active-account{
+  background:color-mix(in srgb,var(--accent) 18%,#151821)!important;
+  border:1px solid color-mix(in srgb,var(--accent) 68%,white 12%)!important;
+  color:#fff!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.09)!important;
 }
 
 /* Page frame and hierarchy */
@@ -220,15 +231,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 }
 .stage-index strong{font-family:var(--display);font-size:.62rem;letter-spacing:.12em;color:#e3e6eb}
 .stage-index span{font-size:.55rem;font-weight:800;letter-spacing:.15em;color:#7f8997}
-.stage-image-wrap{
-  position:absolute;inset:25px 16px 46px;display:grid;place-items:center;
-}
-.stage-image{
-  display:block;width:100%;height:100%;max-height:405px;object-fit:contain;
-  filter:drop-shadow(0 26px 34px rgba(0,0,0,.62));
-  transform:translateY(4px);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s;
-}
-.hero-stage:hover .stage-image{transform:translateY(0) scale(1.025);filter:drop-shadow(0 32px 38px rgba(0,0,0,.68))}
+.stage-image-wrap{position:absolute;inset:25px 16px 46px;display:grid;place-items:center;}
+.stage-image{display:none!important}
+#vehiclePreviewCanvas{display:block;width:100%;height:100%;min-width:0;min-height:0;outline:0;touch-action:pan-y;cursor:grab;}
+#vehiclePreviewCanvas:active{cursor:grabbing}
+.preview-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:10px;color:#aab3c0;font-size:.58rem;font-weight:800;letter-spacing:.14em;white-space:nowrap;pointer-events:none;transition:opacity .25s;}
+.preview-loading:before{content:"";width:13px;height:13px;border:2px solid rgba(255,255,255,.16);border-top-color:var(--accent);border-radius:50%;animation:previewSpin .8s linear infinite;}
+.preview-loading.loaded{opacity:0}
+@keyframes previewSpin{to{transform:rotate(360deg)}}
+.preview-hint{position:absolute;right:22px;top:22px;z-index:3;display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(255,255,255,.1);border-radius:5px;background:rgba(8,10,14,.58);color:#aab2bf;font-size:.53rem;font-weight:800;letter-spacing:.11em;backdrop-filter:blur(8px);pointer-events:none;}
+.preview-hint svg{width:13px;height:13px;color:var(--accent)}
+.hero-stage.preview-ready .preview-loading{display:none}
 .stage-floor{
   position:absolute;left:8%;right:8%;bottom:52px;height:1px;
   background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);
@@ -453,6 +466,78 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* Editorial redesign for the lower profile */
+.content-section{padding-top:76px}
+.section-heading-row{position:relative;padding-bottom:18px;margin-bottom:25px;border-bottom:1px solid rgba(255,255,255,.075)}
+.section-heading-row>div{position:relative}
+.section-kicker{display:flex;align-items:center;gap:9px}
+.section-kicker:after{content:"";width:34px;height:1px;background:color-mix(in srgb,var(--accent) 65%,transparent)}
+.section-title{font-size:clamp(1.9rem,3.4vw,2.8rem);letter-spacing:-.075em}
+.section-description{max-width:390px;font-size:.73rem}
+.overview-grid{grid-template-columns:minmax(0,1.12fr) minmax(310px,.88fr);gap:17px}
+.panel,.spec-panel,.spec-aside,.season-panel{border-radius:13px}
+.panel{padding:30px;background:linear-gradient(145deg,rgba(20,24,33,.98),rgba(12,15,21,.98));}
+.story-title{font-size:1.55rem;letter-spacing:-.06em;margin:16px 0}
+.story-copy{font-size:.8rem;line-height:2;color:#adb5c1}
+.record-grid{gap:8px;margin-top:24px}
+.record{padding:17px 14px;border-color:rgba(255,255,255,.075);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.015));}
+.record strong{font-size:1.65rem;color:#fff}
+.driver-row{margin-top:19px}
+.driver-chip{padding:10px 13px;background:rgba(255,255,255,.035)}
+.highlight-list{margin-top:22px}
+.highlight{grid-template-columns:38px 1fr;gap:14px;padding:17px 14px;margin-top:8px;border:1px solid rgba(255,255,255,.07);border-radius:8px;background:rgba(255,255,255,.025);}
+.highlight-number{font-size:.62rem;padding-top:1px}
+.highlight strong{font-size:.78rem}
+.highlight span{font-size:.69rem;line-height:1.75}
+.spec-layout{grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:17px}
+.spec-panel{padding:30px;background:linear-gradient(145deg,#141821,#0f1219)}
+.spec-grid{column-gap:38px;margin-top:15px}
+.spec-row{padding:15px 0;font-size:.7rem;border-bottom-color:rgba(255,255,255,.075)}
+.spec-row strong{max-width:58%;color:#f2f4f7}
+.spec-aside{padding:31px;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 50%),linear-gradient(145deg,#171c27,#10131a 72%);}
+.spec-aside h3{margin-top:19px;font-size:1.55rem;line-height:1.18;max-width:300px}
+.spec-aside p{max-width:310px;font-size:.76rem;line-height:1.9}
+.spec-aside .aside-number{margin-top:42px;font-size:.72rem}
+.season-panel{padding:34px;background:radial-gradient(ellipse at 88% 12%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 38%),linear-gradient(115deg,#171c26,#10131a 68%,#0c0f15)}
+.season-top{align-items:flex-end}
+.season-title{font-size:1.7rem}
+.season-subtitle{font-size:.74rem}
+.season-content{gap:12px;margin-top:34px}
+.season-stat{padding:23px 20px;background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.09)}
+.season-stat strong{font-size:clamp(2rem,4vw,3rem);color:#fff}
+.season-stat span{font-size:.6rem}
+#references>.panel{padding:25px 30px}
+.source-list{gap:10px}
+.source-link{padding:11px 14px;border-radius:7px;background:rgba(255,255,255,.035)}
+.closing-cta{margin-top:72px;padding:38px 40px;border-radius:13px;background:radial-gradient(ellipse at 90% 50%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 42%),linear-gradient(110deg,#171c26,#10131a);border-color:color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.1))}
+.closing-copy h2{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.065em}
+.closing-copy p{margin-top:8px;color:#9da6b3;font-size:.76rem}
+@media(max-width:800px){
+ .content-section{padding-top:58px}
+ .overview-grid,.spec-layout{grid-template-columns:1fr}
+ .season-top{align-items:flex-start}
+ .spec-aside .aside-number{margin-top:26px}
+}
+@media(max-width:580px){
+ .content-section{padding-top:48px}
+ .section-heading-row{padding-bottom:14px;margin-bottom:19px}
+ .panel,.spec-panel,.spec-aside,.season-panel{padding:21px}
+ .story-title{font-size:1.35rem}
+ .record-grid{gap:6px}
+ .record{padding:13px 9px}
+ .record strong{font-size:1.25rem}
+ .highlight{padding:14px 11px}
+ .spec-grid{grid-template-columns:1fr}
+ .season-content{grid-template-columns:1fr;gap:8px;margin-top:22px}
+ .season-stat{padding:16px}
+ .season-stat strong{font-size:2rem}
+ .closing-cta{padding:25px 21px;margin-top:50px;align-items:flex-start;flex-direction:column}
+ .closing-cta .btn-primary{width:100%}
+ .preview-hint{right:12px;top:12px;font-size:.46rem}
+}
+@media(prefers-reduced-motion:reduce){.preview-loading:before{animation:none}}
+
 </style>
 </head>
 <body>
@@ -524,9 +609,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="stage-grid"></div>
       <div class="stage-glow"></div>
       <div class="stage-index"><strong id="stageModelNumber">001 / MM</strong><span>VEHICLE PREVIEW</span></div>
-      <div class="stage-image-wrap"><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"></div>
+      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
       <div class="stage-floor"></div>
-      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><span class="caption-right"><i class="caption-line"></i> INTERACTIVE MODEL</span></div>
+      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><span class="caption-right"><i class="caption-line"></i> LIVE 3D PREVIEW</span></div>
     </div>
   </section>
 
@@ -816,6 +901,119 @@ window.addEventListener('storage',event=>{
     document.documentElement.style.setProperty('--accent',event.newValue);
   }
 });
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const stage=document.querySelector('.hero-stage');
+const canvas=document.getElementById('vehiclePreviewCanvas');
+const loading=document.getElementById('previewLoading');
+if(stage&&canvas){
+  let renderer,scene,camera,controls,model,frameId,started=false;
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const setLoading=(message,loaded=false)=>{
+    if(!loading)return;
+    loading.textContent=message;
+    loading.classList.toggle('loaded',loaded);
+  };
+  const startPreview=()=>{
+    if(started)return;
+    started=true;
+    try{
+      renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+      renderer.setClearColor(0x000000,0);
+      renderer.outputColorSpace=THREE.SRGBColorSpace;
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.05;
+      scene=new THREE.Scene();
+      camera=new THREE.PerspectiveCamera(34,1,.01,100);
+      camera.position.set(3.35,1.55,3.65);
+      scene.add(new THREE.HemisphereLight(0xdce8ff,0x242a35,2.0));
+      const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(3,5,4);scene.add(key);
+      const fill=new THREE.DirectionalLight(0x9bbcff,1.45);fill.position.set(-4,2,-3);scene.add(fill);
+      const rim=new THREE.DirectionalLight(0xffffff,2.0);rim.position.set(0,3,-5);scene.add(rim);
+      controls=new OrbitControls(camera,canvas);
+      controls.enableDamping=true;
+      controls.dampingFactor=.055;
+      controls.enablePan=false;
+      controls.enableZoom=false;
+      controls.autoRotate=!reducedMotion;
+      controls.autoRotateSpeed=.62;
+      controls.minPolarAngle=Math.PI*.22;
+      controls.maxPolarAngle=Math.PI*.72;
+      controls.target.set(0,0,0);
+      const resize=()=>{
+        if(!renderer||!camera)return;
+        const rect=canvas.getBoundingClientRect();
+        const width=Math.max(1,rect.width),height=Math.max(1,rect.height);
+        renderer.setSize(width,height,false);
+        camera.aspect=width/height;
+        camera.updateProjectionMatrix();
+      };
+      const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
+      const loader=new GLTFLoader();
+      loader.load('./mclaren-mp4-4.glb',gltf=>{
+        model=gltf.scene;
+        model.updateMatrixWorld(true);
+        const bounds=new THREE.Box3().setFromObject(model);
+        const center=bounds.getCenter(new THREE.Vector3());
+        const size=bounds.getSize(new THREE.Vector3());
+        const maxDimension=Math.max(size.x,size.y,size.z)||1;
+        model.position.sub(center);
+        model.scale.setScalar(3.15/maxDimension);
+        model.traverse(object=>{
+          if(object.isMesh){
+            object.frustumCulled=true;
+            if(object.material){object.material.side=THREE.FrontSide;object.material.needsUpdate=true;}
+          }
+        });
+        scene.add(model);
+        controls.target.set(0,0,0);
+        camera.position.set(3.4,1.65,3.75);
+        camera.lookAt(0,0,0);
+        controls.update();
+        stage.classList.add('preview-ready');
+        setLoading('',true);
+      },event=>{
+        if(event.total>0){
+          const percent=Math.round(event.loaded/event.total*100);
+          setLoading('LOADING 3D MODEL · '+percent+'%');
+        }
+      },error=>{
+        console.error('ModelMotion 3D preview failed to load:',error);
+        setLoading('3D PREVIEW UNAVAILABLE');
+        canvas.style.display='none';
+        const fallback=document.getElementById('vehicleImage');
+        if(fallback){fallback.style.display='block';fallback.style.width='100%';fallback.style.height='100%';fallback.style.objectFit='contain';}
+      });
+      const animate=()=>{
+        frameId=requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene,camera);
+      };
+      animate();
+      document.addEventListener('visibilitychange',()=>{
+        if(document.hidden){cancelAnimationFrame(frameId);}
+        else if(started){animate();}
+      });
+    }catch(error){
+      console.error('Could not initialise the 3D preview:',error);
+      setLoading('3D PREVIEW UNAVAILABLE');
+      canvas.style.display='none';
+      const fallback=document.getElementById('vehicleImage');
+      if(fallback){fallback.style.display='block';fallback.style.width='100%';fallback.style.height='100%';fallback.style.objectFit='contain';}
+    }
+  };
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();startPreview();}
+    },{rootMargin:'180px'});
+    observer.observe(stage);
+  }else startPreview();
+}
 </script>
 <script type="module" src="./auth.js"></script>
 <script type="module" src="./analytics.js"></script>
