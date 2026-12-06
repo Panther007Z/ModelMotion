@@ -1013,6 +1013,8 @@ if(stage&&canvas){
     loading.textContent=message;
     loading.classList.toggle('loaded',loaded);
   };
+  const fallbackImage=document.getElementById('vehicleImage');
+  if(fallbackImage)fallbackImage.classList.add('preview-fallback');
   const showFallback=()=>{
     setLoading('3D PREVIEW UNAVAILABLE');
     canvas.style.display='none';
@@ -1104,6 +1106,7 @@ if(stage&&canvas){
         camera.lookAt(0,0,0);
         controls.update();
         stage.classList.add('preview-ready');
+        if(fallbackImage)fallbackImage.classList.remove('preview-fallback');
         setLoading('',true);
       },event=>{
         if(event.total>0)setLoading('LOADING 360° PREVIEW · '+Math.round(event.loaded/event.total*100)+'%');
