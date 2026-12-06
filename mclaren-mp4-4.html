@@ -3002,18 +3002,18 @@ const constructorSeries=[
 ];
 const sennaProstSeries=driverSeries.slice(0,2);
 function lineChartMarkup(series,options={}){
- const width=1000,height=650,left=76,right=30,top=38,bottom=142,plotW=width-left-right,plotH=height-top-bottom;
+ const width=1000,height=390,left=58,right=24,top=24,bottom=58,plotW=width-left-right,plotH=height-top-bottom;
  const max=options.max||Math.ceil(Math.max(...series.flatMap(s=>s.values))/10)*10;
  const x=i=>left+(plotW*i/15),y=v=>top+plotH-(v/max)*plotH;
  const ticks=options.ticks||[0,max/4,max/2,max*.75,max];
  const grid=ticks.map(t=>'<g class="mm-svg-grid"><line x1="'+left+'" y1="'+y(t)+'" x2="'+(width-right)+'" y2="'+y(t)+'"/><text x="'+(left-14)+'" y="'+(y(t)+4)+'" text-anchor="end">'+Math.round(t)+'</text></g>').join('');
- const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" transform="translate('+x(i)+' '+(height-95)+') rotate(-42)" text-anchor="end">'+r+'</text>').join('');
+ const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-24)+'" text-anchor="middle">'+r+'</text>').join('');
  const paths=series.map((s,si)=>{
   const pts=s.values.map((v,i)=>({x:x(i),y:y(v)}));
   const d=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
   const lengths=[0];let total=0;
   for(let i=1;i<pts.length;i++){total+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);lengths.push(total);}
-  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*1.65).toFixed(4)+'s" cx="'+pts[i].x+'" cy="'+pts[i].y.toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
+  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*1.05).toFixed(4)+'s" cx="'+pts[i].x+'" cy="'+pts[i].y.toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
   return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" pathLength="1" d="'+d+'"/>'+dots+'</g>';
  }).join('');
  return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'">'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/>'+labels+paths+'</svg>';
@@ -3057,10 +3057,10 @@ function activateLineAnimation(container){
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.target!==container)return;
-   if(entry.isIntersecting&&entry.intersectionRatio>=.5){requestAnimationFrame(reveal);}
+   if(entry.isIntersecting&&entry.intersectionRatio>=.1){requestAnimationFrame(reveal);}
    else if(!entry.isIntersecting||entry.intersectionRatio<=.01){reset();}
   });
- },{threshold:[0,.01,.5]});
+ },{threshold:[0,.01,.1]});
  container._lineObserver=observer;observer.observe(container);
 }
 function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:100,ticks:[0,20,40,60,80,100],label:'Senna and Prost championship points after each 1988 Grand Prix'});attachChartTooltips(el,sennaProstSeries);activateLineAnimation(el);}
