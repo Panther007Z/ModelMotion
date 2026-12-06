@@ -2554,7 +2554,8 @@ function renderModelPicker(){
     </div>`;
   modelPickerGrid.querySelectorAll('[data-picker-model]').forEach(card=>{
     card.addEventListener('click',()=>{
-      selectedPickerModel=modelCatalog.find(model=>model.file===card.dataset.pickerModel)||null;
+      const clickedModel=modelCatalog.find(model=>model.file===card.dataset.pickerModel)||null;
+      selectedPickerModel=selectedPickerModel?.file===clickedModel?.file?null:clickedModel;
       renderModelPicker();
     });
   });
