@@ -744,6 +744,35 @@ min-height:36px;
 .panel.right .btnrow:has(#partSnap){grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
 .panel.right #partSnap,.panel.right #partLock{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:6px 5px;text-align:center;}
 
+
+/* Catalogue-first model selection */
+.model-picker{position:fixed;inset:70px 10px 10px;z-index:90;display:none;place-items:center;padding:clamp(16px,3vw,34px);border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--red) 10%,transparent),transparent 58%),rgba(6,7,10,.97);backdrop-filter:blur(22px);overflow:auto}
+.model-picker.open{display:grid}
+.model-picker-shell{width:min(920px,100%);margin:auto}
+.model-picker-kicker{font-size:9px;font-weight:900;letter-spacing:.22em;color:var(--red)}
+.model-picker-shell h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.06em;line-height:1.1;margin-top:12px}
+.model-picker-description{font-size:12px;color:var(--muted);margin-top:9px;max-width:560px}
+.model-picker-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:27px}
+.model-picker-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-width:0;padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);color:var(--text);cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.model-picker-card:hover{border-color:color-mix(in srgb,var(--red) 48%,var(--line));transform:translateY(-2px)}
+.model-picker-card.selected{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 28%,transparent) inset}
+.model-picker-image{height:142px;display:grid;place-items:center;border-radius:7px;background:radial-gradient(circle at center,color-mix(in srgb,var(--red) 9%,transparent),transparent 72%),rgba(0,0,0,.14);overflow:hidden}
+.model-picker-image img{width:100%;height:100%;object-fit:contain}
+.model-picker-card-copy{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 2px 2px}
+.model-picker-card-name{font-size:13px;font-weight:800}
+.model-picker-card-meta{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+.model-picker-card-mark{width:19px;height:19px;flex:0 0 auto;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:transparent;font-size:11px}
+.model-picker-card.selected .model-picker-card-mark{background:var(--red);border-color:var(--red);color:white}
+.model-picker-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+.model-picker-hint{font-size:10px;color:var(--muted)}
+.model-picker-actions{display:flex;align-items:center;gap:8px}
+.model-picker-custom,.model-picker-load{min-height:39px;padding:0 13px;border-radius:7px;font-size:10px;font-weight:800;cursor:pointer}
+.model-picker-custom{border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text)}
+.model-picker-load{border:1px solid var(--red);background:var(--red);color:#fff}
+.model-picker-load:disabled{opacity:.42;cursor:not-allowed}
+.model-picker-load span{margin-left:7px;font-size:14px}
+@media(max-width:640px){.model-picker{inset:64px 7px 7px;padding:17px}.model-picker-grid{grid-template-columns:1fr;margin-top:19px}.model-picker-card{flex-direction:row;align-items:center;gap:12px;padding:9px}.model-picker-image{width:112px;height:76px;flex:0 0 112px}.model-picker-card-copy{flex:1;padding:0}.model-picker-footer{align-items:stretch;flex-direction:column}.model-picker-actions{width:100%}.model-picker-custom,.model-picker-load{flex:1;padding:0 8px;font-size:9px}}
+
 </style>
 
 <script>
@@ -834,6 +863,22 @@ document.documentElement.dataset.theme=mode;
 </header>
 
 <main>
+
+<div class="model-picker open" id="modelPicker" role="dialog" aria-modal="true" aria-labelledby="modelPickerTitle">
+  <div class="model-picker-shell">
+    <div class="model-picker-kicker">MODELMOTION · 3D VIEWER</div>
+    <h1 id="modelPickerTitle">Choose a vehicle</h1>
+    <p class="model-picker-description">Select a model from the collection to load it into the engineering viewer.</p>
+    <div class="model-picker-grid" id="modelPickerGrid"></div>
+    <div class="model-picker-footer">
+      <span class="model-picker-hint" id="modelPickerHint">Select a vehicle to continue.</span>
+      <div class="model-picker-actions">
+        <button type="button" class="model-picker-custom" id="modelPickerCustom">Choose custom GLB</button>
+        <button type="button" class="model-picker-load" id="modelPickerLoad" disabled>Load selected model <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <aside class="panel left">
 <div class="eyebrow">Model Structure</div>
@@ -2375,25 +2420,72 @@ canvas.addEventListener('click',handleCanvasClick);
 const urlParams=new URLSearchParams(window.location.search);
 const modelParam=urlParams.get('model');
 
-const defaultCatalogModel=modelCatalog.find(
-model=>model.file==='mclaren-mp4-4'
-);
-
 let requestedCatalogModel=modelParam
-?modelCatalog.find(model=>model.file===modelParam)
-:defaultCatalogModel;
+?modelCatalog.find(model=>model.file===modelParam)||null
+:null;
 
 let initialModelUrl=requestedCatalogModel
 ?`./${requestedCatalogModel.file}.glb`
-:'./mclaren-mp4-4.glb';
+:null;
 
-if(requestedCatalogModel){
-$('modelTitle').textContent=requestedCatalogModel.name;
-}else if(modelParam){
-$('modelTitle').textContent='Unknown Model';
-$('error').textContent='This model is not currently in the ModelMotion catalogue.';
-setStatus('Model not found.');
+let selectedPickerModel=requestedCatalogModel;
+const modelPicker=$('modelPicker');
+const modelPickerGrid=$('modelPickerGrid');
+
+function renderModelPicker(){
+  if(!modelPickerGrid)return;
+  modelPickerGrid.innerHTML=modelCatalog.map(model=>`
+    <button type="button" class="model-picker-card ${selectedPickerModel?.file===model.file?'selected':''}" data-picker-model="${model.file}" aria-pressed="${selectedPickerModel?.file===model.file?'true':'false'}">
+      <span class="model-picker-image"><img src="${model.image}" alt=""></span>
+      <span class="model-picker-card-copy">
+        <span><span class="model-picker-card-name">${model.name}</span><span class="model-picker-card-meta">${model.category} · ${model.subtitle||''}</span></span>
+        <span class="model-picker-card-mark" aria-hidden="true">✓</span>
+      </span>
+    </button>
+  `).join('');
+  modelPickerGrid.querySelectorAll('[data-picker-model]').forEach(card=>{
+    card.addEventListener('click',()=>{
+      selectedPickerModel=modelCatalog.find(model=>model.file===card.dataset.pickerModel)||null;
+      renderModelPicker();
+    });
+  });
+  $('modelPickerLoad').disabled=!selectedPickerModel;
+  $('modelPickerHint').textContent=selectedPickerModel
+    ?selectedPickerModel.name+' selected. Load it to enter the viewer.'
+    :'Select a vehicle to continue.';
 }
+
+function openModelPicker(message){
+  renderModelPicker();
+  modelPicker?.classList.add('open');
+  if(message)$('modelPickerHint').textContent=message;
+}
+function closeModelPicker(){
+  modelPicker?.classList.remove('open');
+}
+
+renderModelPicker();
+if(requestedCatalogModel){
+  $('modelTitle').textContent=requestedCatalogModel.name;
+}else if(modelParam){
+  $('modelTitle').textContent='Unknown Model';
+  $('error').textContent='This model is not currently in the ModelMotion catalogue.';
+  setStatus('Model not found.');
+}else{
+  $('modelTitle').textContent='Select a model';
+  setStatus('Choose a model to begin.');
+}
+
+$('modelPickerLoad').addEventListener('click',()=>{
+  if(!selectedPickerModel)return;
+  requestedCatalogModel=selectedPickerModel;
+  initialModelUrl=`./${requestedCatalogModel.file}.glb`;
+  $('modelTitle').textContent=requestedCatalogModel.name;
+  $('error').textContent='';
+  closeModelPicker();
+  loadModel(initialModelUrl);
+});
+$('modelPickerCustom').addEventListener('click',()=>$('file').click());
 
 async function loadModel(modelFileOrUrl){
 setLoading(true);
@@ -2507,7 +2599,16 @@ loadedUrl===`./${model.file}.glb`
 
 analyticsModelId=loadedCatalogModel?.file||'custom-upload';
 setCurrentLoadedModel(loadedCatalogModel||null);
+if(loadedCatalogModel){
+requestedCatalogModel=loadedCatalogModel;
+initialModelUrl=`./${loadedCatalogModel.file}.glb`;
 }else{
+requestedCatalogModel=null;
+initialModelUrl=null;
+}
+}else{
+requestedCatalogModel=null;
+initialModelUrl=null;
 setCurrentLoadedModel(null);
 }
 window.__mmPendingViewerModel=analyticsModelId;
@@ -2516,26 +2617,26 @@ window.dispatchEvent(new CustomEvent('mm:viewer-loaded',{detail:{modelId:analyti
 }catch(error){
 setCurrentLoadedModel(null);
 showError(error);
+openModelPicker('The model could not be loaded. Select it again or choose another model.');
 }
 }
 
 /* -------------------------------------------------------
-   INITIAL MODEL
+   MODEL SELECTION
 ------------------------------------------------------- */
 
-if(requestedCatalogModel){
-loadModel(initialModelUrl);
-}
+/* The viewer opens with the picker. A model loads only after
+   the user confirms their selection. */
 
 /* -------------------------------------------------------
    MODEL CONTROLS
 ------------------------------------------------------- */
 
 $('reload').onclick=()=>{
-if(requestedCatalogModel){
+if(requestedCatalogModel&&initialModelUrl){
 loadModel(initialModelUrl);
 }else{
-loadModel('./mclaren-mp4-4.glb');
+openModelPicker();
 }
 };
 
