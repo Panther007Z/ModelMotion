@@ -711,6 +711,61 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
  .closing-cta .btn-primary{width:100%;justify-content:center}
 }
 
+
+/* Final profile refinements */
+.rotation-toggle{
+  position:absolute;top:58px;right:22px;z-index:4;
+  display:inline-flex;align-items:center;gap:8px;
+  min-height:31px;padding:0 10px;
+  border:1px solid rgba(255,255,255,.13);border-radius:5px;
+  background:rgba(8,10,14,.78);color:#aab2bf;
+  font:800 .52rem/1 var(--sans);letter-spacing:.1em;
+  cursor:pointer;backdrop-filter:blur(9px);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.rotation-toggle[hidden]{display:none!important}
+.rotation-toggle:hover{border-color:color-mix(in srgb,var(--accent) 55%,rgba(255,255,255,.12));background:rgba(20,22,29,.92);color:#f4f5f7}
+.rotation-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rotation-toggle-dot{width:6px;height:6px;border-radius:50%;background:#68717e;transition:background .2s,box-shadow .2s}
+.rotation-toggle[data-state="on"] .rotation-toggle-dot{background:#75b58c;box-shadow:0 0 9px rgba(117,181,140,.55)}
+.rotation-toggle strong{margin-left:2px;color:#d5dae2;font-size:.5rem}
+.rotation-toggle[data-state="on"] strong{color:#a9d8b8}
+.rotation-toggle[data-state="off"] strong{color:#aab2bf}
+#references>.panel{padding:27px 30px;background:linear-gradient(145deg,rgba(22,27,37,.96),rgba(12,15,21,.98))}
+.source-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.source-link{min-height:62px;padding:13px 15px;line-height:1.45}
+.closing-cta{
+  margin-top:62px;min-height:170px;padding:34px 40px;
+  border-radius:12px;
+  background:
+    linear-gradient(110deg,rgba(225,6,0,.09),transparent 42%),
+    radial-gradient(ellipse at 92% 50%,color-mix(in srgb,var(--accent) 17%,transparent),transparent 42%),
+    linear-gradient(110deg,#171c26,#0d1016 72%);
+}
+.closing-cta:before{
+  content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;
+  background:linear-gradient(180deg,transparent,var(--accent),transparent);
+}
+.closing-cta:after{right:13%;top:-150px;width:330px;height:330px;background:color-mix(in srgb,var(--accent) 9%,transparent)}
+.closing-copy{max-width:660px}
+.closing-copy .section-kicker{display:flex;align-items:center;gap:10px}
+.closing-copy .section-kicker:after{content:"";width:34px;height:1px;background:color-mix(in srgb,var(--accent) 65%,transparent)}
+.closing-copy h2{max-width:620px}
+.closing-cta .btn-primary{min-width:184px;min-height:46px;justify-content:center;white-space:nowrap}
+.site-footer{margin-top:24px;padding-top:24px;padding-bottom:32px}
+@media(max-width:850px){
+  .source-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .closing-cta{margin-top:56px;padding:30px}
+}
+@media(max-width:580px){
+  .rotation-toggle{top:52px;right:12px;min-height:29px;padding:0 8px;font-size:.48rem}
+  #references>.panel{padding:20px}
+  .source-list{grid-template-columns:1fr}
+  .closing-cta{margin-top:48px;padding:26px 22px}
+  .site-footer{grid-template-columns:1fr;justify-items:center;text-align:center;padding:22px 18px 28px}
+  .footer-description,.footer-slogan{text-align:center}
+}
+
 </style>
 </head>
 <body>
@@ -782,7 +837,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
       <div class="stage-grid"></div>
       <div class="stage-glow"></div>
       <div class="stage-index"><strong id="stageModelNumber">001 / MM</strong><span>VEHICLE PREVIEW</span></div>
-      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
+      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATION</span><strong data-rotation-state>OFF</strong></button><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
       <div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
       <div class="stage-floor"></div>
       <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · DIGITAL PROFILE</span><span class="caption-right"><i class="caption-line"></i> LIVE 3D PREVIEW</span></div>
@@ -1091,7 +1146,15 @@ if(stage&&canvas){
     loading.classList.toggle('loaded',loaded);
   };
   const fallbackImage=document.getElementById('vehicleImage');
-  if(fallbackImage)fallbackImage.classList.add('preview-fallback');
+  const rotationToggle=document.getElementById('rotationToggle');
+  const setRotationToggle=(enabled)=>{
+    if(!rotationToggle)return;
+    rotationToggle.dataset.state=enabled?'on':'off';
+    rotationToggle.setAttribute('aria-pressed',String(enabled));
+    rotationToggle.setAttribute('aria-label',`Automatic rotation ${enabled?'on':'off'}. Activate to ${enabled?'pause':'resume'} rotation.`);
+    const state=rotationToggle.querySelector('[data-rotation-state]');
+    if(state)state.textContent=enabled?'ON':'OFF';
+  };
   const showFallback=()=>{
     setLoading('3D PREVIEW UNAVAILABLE');
     canvas.style.display='none';
@@ -1126,6 +1189,11 @@ if(stage&&canvas){
       controls.enableZoom=false;
       controls.autoRotate=!reducedMotion;
       controls.autoRotateSpeed=.48;
+      setRotationToggle(controls.autoRotate);
+      rotationToggle?.addEventListener('click',()=>{
+        controls.autoRotate=!controls.autoRotate;
+        setRotationToggle(controls.autoRotate);
+      });
       controls.minPolarAngle=Math.PI*.22;
       controls.maxPolarAngle=Math.PI*.72;
       controls.target.set(0,0,0);
@@ -1179,13 +1247,14 @@ if(stage&&canvas){
         const size=bounds.getSize(new THREE.Vector3());
         const maxDimension=Math.max(size.x,size.y,size.z)||1;
         model.position.sub(center);
-        model.scale.setScalar(4.28/maxDimension);
+        model.scale.setScalar(4.02/maxDimension);
         scene.add(model);
         controls.target.set(0,0,0);
         camera.position.set(2.82,1.26,3.08);
         camera.lookAt(0,0,0);
         controls.update();
         stage.classList.add('preview-ready');
+        if(rotationToggle)rotationToggle.hidden=false;
         if(fallbackImage)fallbackImage.classList.remove('preview-fallback');
         setLoading('',true);
       },event=>{
