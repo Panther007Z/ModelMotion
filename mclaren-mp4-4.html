@@ -1607,22 +1607,117 @@ body{background:#080a0f!important;color:#edf1f7}
 }
 </style>
 <script>
-(()=> {
- const links=[...document.querySelectorAll('.profile-side-link')];
- const sections=links.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
- if(!('IntersectionObserver' in window)||!sections.length)return;
- const observer=new IntersectionObserver(entries=>{
-   const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(!visible)return;
+(()=>{
+ const desktopLinks=[...document.querySelectorAll('.profile-side-link')];
+ const mobileLinks=[...document.querySelectorAll('.profile-mobile-nav a')];
+ const links=[...desktopLinks,...mobileLinks];
+ const sections=desktopLinks.map(link=>document.getElementById(link.dataset.target)).filter(Boolean);
+ const nav=document.getElementById('profile-side-nav');
+ const indicator=document.getElementById('profile-side-indicator');
+ const railProgress=document.getElementById('profile-side-progress');
+ const percentLabel=document.getElementById('profile-scroll-percent');
+ const mobileProgress=document.getElementById('profile-mobile-progress-fill');
+ if(!sections.length)return;
+ let activeId=sections[0].id,frame=0;
+ const setActive=id=>{
+   if(!id||id===activeId)return;
+   activeId=id;
    links.forEach(link=>{
-     const active=link.getAttribute('href')==='#'+visible.target.id;
+     const active=link.dataset.target===id;
      link.classList.toggle('active',active);
      if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
    });
- },{rootMargin:'-18% 0px -62% 0px',threshold:[0,.15,.35,.6]});
- sections.forEach(section=>observer.observe(section));
+   const activeLink=desktopLinks.find(link=>link.dataset.target===id);
+   if(activeLink&&nav&&indicator){
+     const nr=nav.getBoundingClientRect(),lr=activeLink.getBoundingClientRect();
+     indicator.style.top=(lr.top-nr.top+lr.height/2-indicator.offsetHeight/2)+'px';
+   }
+   const mobileActive=mobileLinks.find(link=>link.dataset.target===id);
+   if(mobileActive&&window.innerWidth<=720)mobileActive.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ };
+ const update=()=>{
+   frame=0;
+   const max=document.documentElement.scrollHeight-window.innerHeight;
+   const progress=max>0?Math.max(0,Math.min(1,window.scrollY/max)):0;
+   const pct=Math.round(progress*100);
+   if(percentLabel)percentLabel.textContent=pct+'%';
+   if(mobileProgress)mobileProgress.style.width=(progress*100)+'%';
+   if(nav&&railProgress)railProgress.style.height=(progress*Math.max(0,nav.clientHeight-14))+'px';
+   const focal=window.innerHeight*.32;
+   let current=sections[0];
+   for(const section of sections){if(section.getBoundingClientRect().top<=focal)current=section;}
+   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-24)current=sections[sections.length-1];
+   setActive(current.id);
+ };
+ const requestUpdate=()=>{if(!frame)frame=requestAnimationFrame(update)};
+ links.forEach(link=>link.addEventListener('click',event=>{
+   const target=document.getElementById(link.dataset.target);
+   if(!target)return;
+   event.preventDefault();
+   history.replaceState(null,'','#'+link.dataset.target);
+   target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+   setActive(link.dataset.target);
+ }));
+ window.addEventListener('scroll',requestUpdate,{passive:true});
+ window.addEventListener('resize',requestUpdate,{passive:true});
+ window.addEventListener('load',requestUpdate,{once:true});
+ setActive(activeId);update();
 })();
 </script>
+
+<style id="mm-scroll-sidebar-design">
+/* Scroll-linked section index — adapted to ModelMotion typography and accent. */
+.profile-mobile-nav{display:none}
+.profile-lower-shell{grid-template-columns:158px minmax(0,1fr);gap:clamp(25px,3.4vw,48px)}
+.profile-scroll-sidebar{top:104px;min-height:min(570px,calc(100vh - 132px));padding:5px 13px 16px 0;border-right:0}
+.profile-side-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 23px;padding-left:17px;color:#667181;font-family:var(--display);font-size:.46rem;letter-spacing:.14em}
+.profile-side-heading strong{color:var(--accent);font-family:var(--font);font-size:.58rem;letter-spacing:.04em}
+.profile-side-nav{position:relative}
+.profile-side-track,.profile-side-progress{position:absolute;left:0;top:7px;bottom:7px;width:1px;border-radius:2px;background:rgba(255,255,255,.1)}
+.profile-side-progress{bottom:auto;height:0;background:color-mix(in srgb,var(--accent) 45%,transparent);transition:height .14s linear}
+.profile-side-indicator{position:absolute;left:-1px;top:7px;width:3px;height:24px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);transition:top .28s cubic-bezier(.2,.8,.2,1)}
+.profile-side-group{display:grid;gap:8px;padding:0}
+.profile-side-link{position:relative;display:flex;align-items:center;gap:12px;min-height:31px;padding:5px 7px 5px 17px;border-radius:0;background:transparent;color:#727d8d;font-size:.62rem;font-weight:700;letter-spacing:.005em;transition:color .22s}
+.profile-side-link span{width:17px;flex:0 0 17px;color:#4e5969;font-family:var(--display);font-size:.47rem;transition:color .22s}
+.profile-side-link b{font-weight:700;transition:transform .22s}
+.profile-side-link:hover{background:transparent;color:#cbd2dc}
+.profile-side-link:hover span{color:color-mix(in srgb,var(--accent) 75%,#788394)}
+.profile-side-link.active{background:transparent;color:#f4f5f7;box-shadow:none}
+.profile-side-link.active span{color:var(--accent)}
+.profile-side-link.active b{transform:translateX(3px)}
+.profile-side-status{display:flex;align-items:center;gap:8px;margin:27px 0 0;padding-left:17px;color:#586474;font-family:var(--display);font-size:.39rem;letter-spacing:.08em;white-space:nowrap}
+.profile-side-status i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 65%,transparent);animation:profilePulse 2s ease-in-out infinite}
+@keyframes profilePulse{50%{opacity:.42}}
+.profile-side-bottom{margin-top:auto;padding-left:17px}
+.profile-side-model{padding:10px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.profile-side-model b{font-size:.65rem}
+.profile-side-launch{gap:8px;margin-top:10px;padding:9px 8px;border-radius:3px;font-size:.48rem;letter-spacing:.08em}
+.profile-side-launch-icon{width:22px;height:22px}
+.profile-side-launch small{font-size:.42rem}
+.profile-lower-content .content-section:first-child{padding-top:0}
+.profile-lower-content .dossier-nav{display:none}
+@media(max-width:980px){
+ .profile-lower-shell{grid-template-columns:140px minmax(0,1fr);gap:19px}
+ .profile-scroll-sidebar{top:94px}
+ .profile-side-link{font-size:.56rem;gap:8px}
+ .profile-side-bottom{padding-left:12px}
+}
+@media(max-width:720px){
+ .profile-mobile-nav{position:sticky;top:70px;z-index:80;display:block;margin:0 -18px 0;padding:0;background:rgba(8,9,12,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+ .profile-mobile-progress{height:2px;background:rgba(255,255,255,.08)}
+ .profile-mobile-progress i{display:block;width:0;height:100%;background:var(--accent);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 70%,transparent)}
+ .profile-mobile-nav nav{display:flex;align-items:center;gap:5px;padding:9px 18px;overflow-x:auto;scrollbar-width:none}
+ .profile-mobile-nav nav::-webkit-scrollbar{display:none}
+ .profile-mobile-nav a{display:flex;align-items:center;gap:5px;flex:none;padding:7px 9px;border:1px solid transparent;border-radius:3px;color:#737f8f;font-size:.55rem;font-weight:700;white-space:nowrap}
+ .profile-mobile-nav a span{color:#596575;font-family:var(--display);font-size:.43rem}
+ .profile-mobile-nav a.active{border-color:color-mix(in srgb,var(--accent) 38%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}
+ .profile-mobile-nav a.active span{color:var(--accent)}
+ .profile-lower-shell{display:block;margin-top:24px}
+ .profile-scroll-sidebar{display:none}
+ .profile-lower-content .content-section:first-child{padding-top:34px}
+}
+@media(prefers-reduced-motion:reduce){.profile-side-status i{animation:none}.profile-side-indicator,.profile-side-progress{transition:none}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -1657,6 +1752,15 @@ body{background:#080a0f!important;color:#edf1f7}
   </div>
 </header>
 
+<div class="profile-mobile-nav" id="profile-mobile-nav" aria-label="Mobile section navigation">
+  <div class="profile-mobile-progress"><i id="profile-mobile-progress-fill"></i></div>
+  <nav>
+    <a class="active" href="#overview" data-target="overview"><span>01</span>The machine</a>
+    <a href="#specifications" data-target="specifications"><span>02</span>Engineering</a>
+    <a href="#season" data-target="season"><span>03</span>Season data</a>
+    <a href="#references" data-target="references"><span>04</span>Sources</a>
+  </nav>
+</div>
 <main class="page-wrap" id="modelPage">
   <div class="breadcrumb"><a href="library.html">LIBRARY</a><span class="slash">/</span><span class="breadcrumb-current" id="breadcrumbName">McLAREN MP4/4</span></div>
 
@@ -1711,14 +1815,17 @@ body{background:#080a0f!important;color:#edf1f7}
 
   <div class="profile-lower-shell">
     <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
-      <div class="profile-side-identity"><span class="profile-side-mark">MM<span>/</span>001</span><small>VEHICLE DATABASE</small></div>
-      <div class="profile-side-group">
-        <span class="profile-side-label">VEHICLE FILE</span>
-        <a class="profile-side-link active" href="#overview"><span>01</span> The machine</a>
-        <a class="profile-side-link" href="#specifications"><span>02</span> Engineering</a>
-        <a class="profile-side-link" href="#season"><span>03</span> Season data</a>
-        <a class="profile-side-link" href="#references"><span>04</span> Sources</a>
-      </div>
+      <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
+      <nav class="profile-side-nav" id="profile-side-nav">
+        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span><span class="profile-side-indicator" id="profile-side-indicator"></span>
+        <div class="profile-side-group">
+          <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>The machine</b></a>
+          <a class="profile-side-link" href="#specifications" data-target="specifications"><span>02</span><b>Engineering</b></a>
+          <a class="profile-side-link" href="#season" data-target="season"><span>03</span><b>Season data</b></a>
+          <a class="profile-side-link" href="#references" data-target="references"><span>04</span><b>Sources</b></a>
+        </div>
+      </nav>
+      <div class="profile-side-status"><i></i> LIVE SCROLL SYNC</div>
       <div class="profile-side-bottom">
         <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
         <a class="profile-side-launch" href="viewer.html?model=mclaren-mp4-4&autostart=1"><span class="profile-side-launch-icon">↗</span><span>OPEN 3D VIEWER<small>INTERACTIVE MODEL</small></span></a>
