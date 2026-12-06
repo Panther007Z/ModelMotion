@@ -920,7 +920,7 @@
         </div>
 
         <a
-          href="viewer.html?model=mclaren-mp4-4"
+          href="model.html?model=mclaren-mp4-4"
           class="featured-button"
           data-model-open="mclaren-mp4-4"
         >
@@ -1019,7 +1019,7 @@
     <div class="library-grid" id="libraryGrid">
 
       <a
-        href="viewer.html?model=mclaren-mp4-4"
+        href="model.html?model=mclaren-mp4-4"
         class="model-card"
         data-name="McLaren MP4/4"
         data-category="Motorsport"
@@ -1346,7 +1346,7 @@
 
     recentGrid.innerHTML = models.map(model => `
       <a
-        href="viewer.html?model=${encodeURIComponent(model.file)}"
+        href="model.html?model=${encodeURIComponent(model.file)}"
         class="recent-card"
         data-model-open="${model.file}"
       >
@@ -1392,7 +1392,7 @@
       '<div class="favorite-card">' +
         '<img src="' + model.image + '" alt="" loading="lazy">' +
         '<div class="favorite-card-copy">' +
-          '<a href="viewer.html?model=' + encodeURIComponent(model.file) + '">' + model.name + '</a>' +
+          '<a href="model.html?model=' + encodeURIComponent(model.file) + '">' + model.name + '</a>' +
           '<span>' + model.category + ' · ' + model.subtitle + '</span>' +
         '</div>' +
         '<button type="button" class="favorite-remove" data-remove-favorite="' + model.file + '" aria-label="Remove ' + model.name + ' from favourites" title="Remove favourite">★</button>' +
@@ -1651,7 +1651,7 @@
         */
 
         window.location.href =
-          `viewer.html?model=${encodeURIComponent(modelId)}`;
+          `model.html?model=${encodeURIComponent(modelId)}`;
       });
     });
 
@@ -1757,7 +1757,7 @@
         event.preventDefault();
 
         window.location.href =
-          `viewer.html?model=${encodeURIComponent(matchingModel.file)}`;
+          `model.html?model=${encodeURIComponent(matchingModel.file)}`;
       }
     });
   }
