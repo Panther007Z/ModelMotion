@@ -2097,6 +2097,69 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(prefers-reduced-motion:reduce){.mm-driver-bar-track i{transition:none}}
 </style>
 
+<style id="mm-championship-line-dashboard">
+.mm-machine-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.mm-machine-feature{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.65fr);overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:linear-gradient(120deg,#171c26,#0d1118);margin-bottom:13px}
+.mm-machine-visual{min-width:0;padding:19px 22px 15px;border-right:1px solid var(--line)}
+.mm-machine-visual-head,.mm-engine-callouts{display:flex;justify-content:space-between;gap:12px;color:#8390a0;font-size:.45rem;font-weight:800;letter-spacing:.13em}
+.mm-machine-visual-head span:last-child{color:var(--accent)}
+.mm-engine-illustration{display:block;width:100%;height:auto;max-height:300px;margin:5px auto 0}
+.mm-engine-illustration g{transform-box:fill-box}
+.mm-engine-callouts{justify-content:flex-start;flex-wrap:wrap;gap:15px;margin-top:3px}
+.mm-engine-callouts span{display:flex;align-items:center;gap:6px}
+.mm-engine-callouts i,.mm-legend-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.mm-machine-readouts{display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+.mm-machine-readout,.mm-rpm-readout,.mm-boost-readout{padding:9px 0 14px;border-bottom:1px solid var(--line)}
+.mm-machine-readout>span,.mm-rpm-head>span,.mm-boost-readout span{display:block;color:#8793a2;font-size:.45rem;font-weight:800;letter-spacing:.11em}
+.mm-machine-readout>strong,.mm-boost-readout strong{display:block;margin-top:6px;color:#fff;font-size:2rem;line-height:1;letter-spacing:-.07em}
+.mm-machine-readout>strong small,.mm-boost-readout strong small,.mm-rpm-head strong small{color:#8e9aaa;font-size:.48em}
+.mm-machine-readout p,.mm-boost-readout p{margin-top:7px;color:#778495;font-size:.51rem;line-height:1.65}
+.mm-rpm-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mm-rpm-head strong{color:#fff;font-size:1.15rem;white-space:nowrap}
+.mm-rpm-track{height:7px;margin-top:12px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.mm-rpm-track i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#8c2526,var(--accent),#ff8b67);box-shadow:0 0 13px color-mix(in srgb,var(--accent) 45%,transparent)}
+.mm-rpm-scale{display:flex;justify-content:space-between;margin-top:5px;color:#667384;font-size:.42rem}
+.mm-machine-lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px}
+.mm-machine-data{margin-top:0}
+.mm-machine-data .mm-dash-data-list{grid-template-columns:1fr 1fr}
+.mm-progression-panel,.mm-season-panel{margin-top:0}
+.mm-chart-intro{padding:14px 19px 0;color:#8b96a5;font-size:.62rem;line-height:1.7}
+.mm-line-chart{width:100%;padding:10px 12px 0;overflow:hidden}
+.mm-line-svg{display:block;width:100%;height:auto;overflow:visible}
+.mm-svg-grid line{stroke:rgba(255,255,255,.09);stroke-dasharray:2 6;stroke-width:1}
+.mm-svg-grid text{fill:#798596;font-family:var(--font);font-size:13px;font-weight:600}
+.mm-svg-axis{stroke:rgba(255,255,255,.2);stroke-width:1}
+.mm-svg-xlabel{fill:#8c97a6;font-family:var(--font);font-size:12px;font-weight:800;letter-spacing:.05em}
+.mm-series-line{fill:none;stroke:var(--series-color);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--series-color) 25%,transparent))}
+.mm-series-point{fill:#111720;stroke:var(--series-color);stroke-width:2.4;cursor:crosshair;transition:r .15s,opacity .2s}
+.mm-series-point:hover,.mm-series-point:focus{r:6;fill:var(--series-color);outline:none}
+.mm-series.muted{opacity:.055;pointer-events:none}
+.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0}
+.mm-line-svg.is-visible .mm-series-point{animation:mmPointAppear .25s ease both}
+@keyframes mmPointAppear{from{opacity:0}to{opacity:1}}
+.mm-chart-foot{display:flex;justify-content:flex-end;align-items:center;gap:20px;flex-wrap:wrap;padding:4px 20px 16px;color:#8591a0;font-size:.43rem;font-weight:800;letter-spacing:.1em}
+.mm-chart-foot span{display:flex;align-items:center;gap:7px}
+.mm-legend-dot.senna{background:var(--accent)}.mm-legend-dot.prost{background:#d8e0eb}
+.mm-season-chart-legend{display:flex;flex-wrap:wrap;gap:5px 13px;padding:4px 18px 17px}
+.mm-legend-toggle{display:inline-flex;align-items:center;gap:7px;padding:5px 7px;border:1px solid transparent;border-radius:4px;background:transparent;color:#9aa5b3;font-size:.5rem;font-weight:700;cursor:pointer;transition:.15s}
+.mm-legend-toggle i{width:8px;height:8px;border-radius:50%;background:var(--legend-color);box-shadow:0 0 7px color-mix(in srgb,var(--legend-color) 35%,transparent)}
+.mm-legend-toggle:hover,.mm-legend-toggle.emphasized{border-color:rgba(255,255,255,.12);color:#fff}
+.mm-legend-toggle.muted{opacity:.35;text-decoration:line-through}
+.mm-compare-table{padding:3px 19px 10px}
+.mm-compare-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 1fr 1fr;align-items:center;min-height:43px;border-bottom:1px solid rgba(255,255,255,.065);gap:12px}
+.mm-compare-row>span:first-child{color:#a1acb9;font-size:.61rem}
+.mm-compare-row>strong{color:#e9edf3;font-size:.72rem;text-align:center;font-variant-numeric:tabular-nums}
+.mm-compare-row.mm-compare-head{min-height:36px;color:#7f8b9b;font-size:.43rem;font-weight:800;letter-spacing:.1em}
+.mm-compare-head>span:not(:first-child){text-align:center}
+.senna-text{color:var(--accent)!important}.prost-text{color:#d8e0eb!important}
+.mm-driver-compare{margin-top:13px}
+.mm-season-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 17px;border-bottom:1px solid var(--line)}
+.mm-season-toolbar .mm-dash-tabs{padding:0;border:0}
+.mm-season-toolbar p{max-width:480px;color:#8793a2;font-size:.56rem;line-height:1.6;text-align:right}
+@media(max-width:850px){.mm-machine-feature{grid-template-columns:1fr}.mm-machine-visual{border-right:0;border-bottom:1px solid var(--line)}.mm-machine-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mm-machine-readout,.mm-rpm-readout,.mm-boost-readout{border-bottom:0}.mm-machine-lower{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.mm-machine-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-machine-lower{grid-template-columns:1fr}.mm-machine-readouts{grid-template-columns:1fr}.mm-line-chart{padding:5px 2px 0}.mm-svg-xlabel{font-size:11px}.mm-series-line{stroke-width:3.8}.mm-chart-foot{justify-content:flex-start;padding:4px 12px 14px}.mm-compare-row{grid-template-columns:minmax(105px,1fr) .8fr .8fr;gap:6px}.mm-compare-row>span:first-child{font-size:.54rem}.mm-compare-row>strong{font-size:.65rem}.mm-compare-row.mm-compare-head{font-size:.36rem}.mm-season-toolbar{align-items:flex-start;flex-direction:column}.mm-season-toolbar p{text-align:left}.mm-season-chart-legend{gap:3px 6px;padding:4px 10px 14px}.mm-legend-toggle{font-size:.46rem;padding:4px}}
+@media(prefers-reduced-motion:reduce){.mm-series-point{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2213,96 +2276,67 @@ document.addEventListener('DOMContentLoaded',()=>{
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
   <section class="content-section mm-machine-section" id="machine">
-  <div class="dossier-heading"><div><div class="section-kicker">02 / THE MACHINE</div><h2 class="section-title">Built around<br><span>one purpose.</span></h2></div><p class="dossier-lede">A technical dashboard of the MP4/4: Honda’s turbocharged power unit, the chassis package and the regulations that shaped the final turbo-era campaign.</p></div>
-  <div class="mm-dash-kpis" aria-label="McLaren MP4/4 key specifications">
+  <div class="dossier-heading"><div><div class="section-kicker">02 / THE MACHINE</div><h2 class="section-title">A different kind<br><span>of engineering.</span></h2></div><p class="dossier-lede">A compact turbocharged V6, an exceptionally light carbon-fibre chassis and a package shaped around the final season of Formula 1’s original turbo regulations.</p></div>
+  <div class="mm-machine-kpis">
     <article class="mm-dash-kpi mm-kpi-feature"><span>MAXIMUM OUTPUT</span><strong>685 <small>hp</small></strong><i>HONDA RA168E</i></article>
-    <article class="mm-dash-kpi"><span>ENGINE SPEED</span><strong>12,300 <small>rpm</small></strong><i>MAXIMUM REPORTED</i></article>
-    <article class="mm-dash-kpi"><span>DISPLACEMENT</span><strong>1,494 <small>cc</small></strong><i>1.5-LITRE V6</i></article>
-    <article class="mm-dash-kpi"><span>VEHICLE WEIGHT</span><strong>540 <small>kg</small></strong><i>CHASSIS SPECIFICATION</i></article>
+    <article class="mm-dash-kpi"><span>MAXIMUM ENGINE SPEED</span><strong>12,300 <small>rpm</small></strong><i>REPORTED MAXIMUM</i></article>
+    <article class="mm-dash-kpi"><span>DISPLACEMENT</span><strong>1,494 <small>cc</small></strong><i>80° V6 · TWIN TURBO</i></article>
+    <article class="mm-dash-kpi"><span>CHASSIS WEIGHT</span><strong>540 <small>kg</small></strong><i>MP4/4 SPECIFICATION</i></article>
   </div>
-  <div class="mm-dash-grid mm-machine-dashboard">
-    <article class="mm-dash-panel mm-dash-engine">
-      <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">POWER UNIT / 01</span><h3>Honda <em>RA168E</em></h3></div><span class="mm-dash-tag">TWIN TURBO · V6</span></div>
-      <div class="mm-engine-main"><div><strong>80°</strong><span>CYLINDER BANK ANGLE</span></div><div><strong>2</strong><span>TURBOCHARGERS</span></div><div><strong>146 <small>kg</small></strong><span>ENGINE WEIGHT</span></div></div>
-      <div class="mm-dash-rule"></div>
-      <div class="mm-dash-subhead"><span>ENGINE CONFIGURATION</span><span>HONDA · 1988</span></div>
-      <div class="mm-spec-grid" id="machinePowerSpecs"></div>
-    </article>
-    <article class="mm-dash-panel mm-dash-chassis">
-      <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">CHASSIS / 02</span><h3>Dimensions & <em>layout</em></h3></div><span class="mm-dash-tag">MP4/4</span></div>
-      <div class="mm-dimension-feature"><span>WHEELBASE</span><strong>2,875 <small>mm</small></strong><div class="mm-dimension-line"><i style="width:82%"></i></div></div>
-      <div class="mm-dimension-pair"><div><span>FRONT TRACK</span><strong>1,824 <small>mm</small></strong></div><div><span>REAR TRACK</span><strong>1,670 <small>mm</small></strong></div></div>
-      <div class="mm-dash-rule"></div>
-      <div class="mm-spec-grid" id="machineChassisSpecs"></div>
-    </article>
-    <article class="mm-dash-panel mm-dash-regs">
-      <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">REGULATORY CONTEXT / 03</span><h3>The final <em>turbo era</em></h3></div><span class="mm-dash-tag">1988 RULES</span></div>
-      <div class="mm-reg-grid"><div><span>MAXIMUM TURBO BOOST</span><strong>2.5 <small>bar</small></strong><p>Regulation limit</p></div><div><span>MAXIMUM FUEL CAPACITY</span><strong>150 <small>L</small></strong><p>Regulation limit</p></div></div>
-      <p class="mm-dash-note">The RA168E was developed for the restricted-boost, restricted-fuel regulations that defined Formula 1’s last original turbo season.</p>
-    </article>
-    <article class="mm-dash-panel mm-dash-data">
-      <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">TECHNICAL RECORD</span><h3>Explore the <em>systems</em></h3></div><span class="mm-dash-count" id="machineTableCount">18 specifications</span></div>
-      <div class="mm-dash-tabs" role="group" aria-label="Filter technical specifications">
-        <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button>
-        <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
-        <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
-        <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
-      </div>
-      <div class="mm-dash-data-list" id="machineChart"></div>
-      <p class="mm-dash-note">Maximum torque is not stated in Honda’s published RA168E technical summary, so no estimate is shown.</p>
-    </article>
+  <div class="mm-machine-feature">
+    <div class="mm-machine-visual">
+      <div class="mm-machine-visual-head"><span>POWER UNIT / TECHNICAL OVERVIEW</span><span>RA168E · 1988</span></div>
+      <svg class="mm-engine-illustration" viewBox="0 0 760 330" role="img" aria-label="Stylised technical illustration of a twin-turbo V6 engine with two turbochargers">
+        <defs><linearGradient id="engMetal" x1="0" x2="1"><stop stop-color="#657180"/><stop offset=".48" stop-color="#d5dce5"/><stop offset="1" stop-color="#586372"/></linearGradient><linearGradient id="engRed" x1="0" x2="1"><stop stop-color="#8f1716"/><stop offset="1" stop-color="#f0443d"/></linearGradient></defs>
+        <g fill="none" stroke="#667384" stroke-width="2" opacity=".35"><path d="M25 42H735M25 285H735M90 25V305M670 25V305"/></g>
+        <g stroke="url(#engMetal)" stroke-width="3" fill="#222a35">
+          <path d="M270 100L355 65L435 100L410 214L295 214Z"/><path d="M300 92L250 55L220 75L275 143Z"/><path d="M405 92L455 55L485 75L430 143Z"/>
+          <path d="M310 140L350 120L380 120L420 140L405 218L325 218Z" fill="#303a47"/>
+        </g>
+        <g fill="#121821" stroke="#aab5c2" stroke-width="2">
+          <rect x="300" y="106" width="31" height="70" rx="8" transform="rotate(-27 315 141)"/><rect x="339" y="88" width="31" height="78" rx="8" transform="rotate(-9 354 127)"/><rect x="385" y="88" width="31" height="78" rx="8" transform="rotate(9 400 127)"/><rect x="423" y="106" width="31" height="70" rx="8" transform="rotate(27 438 141)"/>
+          <rect x="330" y="170" width="31" height="65" rx="8"/><rect x="399" y="170" width="31" height="65" rx="8"/>
+        </g>
+        <g fill="none" stroke="url(#engRed)" stroke-width="9" stroke-linecap="round"><path d="M300 105C245 105 232 130 195 130"/><path d="M460 105C515 105 528 130 565 130"/><path d="M195 130C155 130 150 85 120 85"/><path d="M565 130C605 130 610 85 640 85"/></g>
+        <g fill="#151b24" stroke="#d7dee7" stroke-width="3"><circle cx="112" cy="85" r="36"/><circle cx="648" cy="85" r="36"/><circle cx="112" cy="85" r="20" stroke="#e10600"/><circle cx="648" cy="85" r="20" stroke="#e10600"/></g>
+        <g stroke="#e10600" stroke-width="2" fill="none"><path d="M112 65V105M92 85H132M648 65V105M628 85H668"/></g>
+        <g fill="#aeb8c5" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5"><text x="50" y="145">TURBO 01</text><text x="595" y="145">TURBO 02</text><text x="380" y="260" text-anchor="middle">80° V6 CYLINDER BANK</text><text x="380" y="281" text-anchor="middle" fill="#788596" font-size="10">SCHEMATIC — NOT A DIMENSIONAL DRAWING</text></g>
+        <g fill="none" stroke="#e10600" stroke-width="1.5" opacity=".8"><path d="M112 122V170H220"/><path d="M648 122V170H540"/><path d="M380 235V246"/></g>
+      </svg>
+      <div class="mm-engine-callouts"><span><i></i> TWIN TURBOCHARGERS</span><span><i></i> 80° V6 CONFIGURATION</span><span><i></i> 1,494 CC DISPLACEMENT</span></div>
+    </div>
+    <div class="mm-machine-readouts">
+      <div class="mm-machine-readout"><span>POWER-TO-WEIGHT CONTEXT</span><strong>1.27 <small>hp / kg</small></strong><p>Calculated from published maximum output and stated vehicle weight; not a measured on-track figure.</p></div>
+      <div class="mm-rpm-readout"><div class="mm-rpm-head"><span>ENGINE SPEED</span><strong>12,300 <small>RPM</small></strong></div><div class="mm-rpm-track"><i></i></div><div class="mm-rpm-scale"><span>0</span><span>6,000</span><span>12,300</span></div></div>
+      <div class="mm-boost-readout"><div><span>1988 TURBO BOOST LIMIT</span><strong>2.5 <small>bar</small></strong></div><p>Regulatory maximum, not a claim of the engine’s measured race boost.</p></div>
+    </div>
   </div>
+  <div class="mm-machine-lower">
+    <article class="mm-dash-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">CHASSIS / GEOMETRY</span><h3>Dimensions & <em>architecture</em></h3></div><span class="mm-dash-tag">MP4/4</span></div><div class="mm-dimension-feature"><span>WHEELBASE</span><strong>2,875 <small>mm</small></strong><div class="mm-dimension-line"><i style="width:82%"></i></div></div><div class="mm-dimension-pair"><div><span>FRONT TRACK</span><strong>1,824 <small>mm</small></strong></div><div><span>REAR TRACK</span><strong>1,670 <small>mm</small></strong></div></div><div class="mm-spec-grid" id="machineChassisSpecs"></div></article>
+    <article class="mm-dash-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">POWER UNIT / DETAIL</span><h3>Honda <em>RA168E</em></h3></div><span class="mm-dash-tag">1988</span></div><div class="mm-engine-main"><div><strong>80°</strong><span>V ANGLE</span></div><div><strong>2</strong><span>TURBOS</span></div><div><strong>146 <small>kg</small></strong><span>ENGINE WEIGHT</span></div></div><div class="mm-spec-grid" id="machinePowerSpecs"></div></article>
+  </div>
+  <div class="mm-dash-panel mm-machine-data"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">ENGINEERING RECORD</span><h3>Explore the <em>specification</em></h3></div><span class="mm-dash-count" id="machineTableCount">18 specifications</span></div><div class="mm-dash-tabs" role="group" aria-label="Filter technical specifications"><button type="button" class="active" data-machine-filter="All" aria-pressed="true">All systems</button><button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button><button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button><button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button></div><div class="mm-dash-data-list" id="machineChart"></div><p class="mm-dash-note">Maximum torque is not stated in Honda’s published RA168E technical summary, so no estimate is shown.</p></div>
 </section>
 
   <section class="content-section mm-driver-section" id="drivers">
-  <div class="dossier-heading"><div><div class="section-kicker">03 / THE DRIVERS</div><h2 class="section-title">Two approaches.<br><span>One team.</span></h2></div><p class="dossier-lede">A dashboard comparison of McLaren’s two drivers: the season totals, their defining statistics and the narrow championship margin between them.</p></div>
+  <div class="dossier-heading"><div><div class="section-kicker">03 / THE DRIVERS</div><h2 class="section-title">One garage.<br><span>Two title contenders.</span></h2></div><p class="dossier-lede">Follow the McLaren teammates across all sixteen rounds, then compare their final season statistics side by side.</p></div>
   <div class="mm-driver-dashboard">
-    <article class="mm-driver-profile mm-driver-senna">
-      <div class="mm-driver-profile-top"><span>McLAREN · CAR 12</span><span class="mm-driver-status">WORLD CHAMPION</span></div>
-      <div class="mm-driver-profile-main"><div><small>BRAZIL</small><h3>Ayrton <em>Senna</em></h3><p>First season with McLaren · 1988</p></div><div class="mm-driver-points"><strong>90</strong><span>CHAMPIONSHIP<br>POINTS</span></div></div>
-      <div class="mm-driver-stat-strip"><div><strong>8</strong><span>WINS</span></div><div><strong>11</strong><span>PODIUMS</span></div><div><strong>13</strong><span>POLES</span></div><div><strong>16</strong><span>STARTS</span></div></div>
-      <p class="mm-driver-bio">Senna joined McLaren after three seasons with Lotus. Eight victories and thirteen poles helped secure his first Drivers’ Championship.</p>
-    </article>
-    <article class="mm-driver-profile mm-driver-prost">
-      <div class="mm-driver-profile-top"><span>McLAREN · CAR 11</span><span class="mm-driver-status">RUNNER-UP</span></div>
-      <div class="mm-driver-profile-main"><div><small>FRANCE</small><h3>Alain <em>Prost</em></h3><p>Third season with McLaren · 1988</p></div><div class="mm-driver-points"><strong>87</strong><span>CHAMPIONSHIP<br>POINTS</span></div></div>
-      <div class="mm-driver-stat-strip"><div><strong>7</strong><span>WINS</span></div><div><strong>14</strong><span>PODIUMS</span></div><div><strong>2</strong><span>POLES</span></div><div><strong>16</strong><span>STARTS</span></div></div>
-      <p class="mm-driver-bio">Already a two-time World Champion, Prost won seven races and finished just three counted points behind his teammate.</p>
-    </article>
+    <article class="mm-driver-profile mm-driver-senna"><div class="mm-driver-profile-top"><span>McLAREN · CAR 12</span><span class="mm-driver-status">WORLD CHAMPION</span></div><div class="mm-driver-profile-main"><div><small>BRAZIL</small><h3>Ayrton <em>Senna</em></h3><p>First season with McLaren · 1988</p></div><div class="mm-driver-points"><strong>90</strong><span>CHAMPIONSHIP<br>POINTS</span></div></div><p class="mm-driver-bio">Eight victories and thirteen poles helped Senna secure his first Drivers’ Championship.</p></article>
+    <article class="mm-driver-profile mm-driver-prost"><div class="mm-driver-profile-top"><span>McLAREN · CAR 11</span><span class="mm-driver-status">RUNNER-UP</span></div><div class="mm-driver-profile-main"><div><small>FRANCE</small><h3>Alain <em>Prost</em></h3><p>Third season with McLaren · 1988</p></div><div class="mm-driver-points"><strong>87</strong><span>CHAMPIONSHIP<br>POINTS</span></div></div><p class="mm-driver-bio">Seven wins and fourteen podiums left Prost just three counted points behind his teammate.</p></article>
   </div>
-  <div class="mm-dash-panel mm-driver-analytics">
-    <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">TEAMMATE COMPARISON / 1988</span><h3>Season <em>performance</em></h3></div><span class="mm-dash-tag">16 ROUNDS</span></div>
-    <div class="mm-driver-chart-layout"><div class="mm-driver-metric-tabs" role="group" aria-label="Choose driver comparison metric">
-      <button type="button" class="active" data-driver-metric="points" aria-pressed="true"><span>01</span><b>Championship points</b><small>90 / 87</small></button>
-      <button type="button" data-driver-metric="wins" aria-pressed="false"><span>02</span><b>Grand Prix wins</b><small>8 / 7</small></button>
-      <button type="button" data-driver-metric="podiums" aria-pressed="false"><span>03</span><b>Podium finishes</b><small>11 / 14</small></button>
-      <button type="button" data-driver-metric="poles" aria-pressed="false"><span>04</span><b>Pole positions</b><small>13 / 2</small></button>
-      <button type="button" data-driver-metric="starts" aria-pressed="false"><span>05</span><b>Race starts</b><small>16 / 16</small></button>
-    </div><div class="mm-driver-chart-view"><div class="mm-driver-chart-title"><div><small id="driverMetricLabel">CHAMPIONSHIP POINTS</small><strong id="driverMetricWinner">Senna +3</strong></div><p id="driverMetricContext">Three points separated the two McLaren drivers in the official counted standings.</p></div><div id="driverChart" class="mm-driver-bars"></div><div class="mm-chart-axis"><span>0</span><span id="driverAxisMax">100</span></div><div class="mm-driver-legend"><span><i class="mm-dot-senna"></i> AYRTON SENNA</span><span><i class="mm-dot-prost"></i> ALAIN PROST</span></div></div></div>
-    <div class="mm-dash-foot"><span>OFFICIAL 1988 SEASON STATISTICS</span><span>DRIVERS’ BEST ELEVEN RESULTS COUNTED</span></div>
-  </div>
+  <div class="mm-dash-panel mm-progression-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">THE TITLE FIGHT / ROUND BY ROUND</span><h3>Senna vs Prost <em>· 1988</em></h3></div><span class="mm-dash-tag">COUNTED POINTS</span></div><p class="mm-chart-intro">Championship points after each Grand Prix, with the season’s best-eleven scoring rule applied as it stood at the time.</p><div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver"></div><div class="mm-chart-foot"><span><i class="mm-legend-dot senna"></i> AYRTON SENNA</span><span><i class="mm-legend-dot prost"></i> ALAIN PROST</span><span>1988 · 16 ROUNDS</span></div></div>
+  <div class="mm-dash-panel mm-driver-compare"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">SEASON STATISTICS</span><h3>Head to <em>head</em></h3></div><span class="mm-dash-tag">OFFICIAL TOTALS</span></div><div class="mm-compare-table"><div class="mm-compare-row mm-compare-head"><span>STATISTIC</span><span>AYRTON SENNA</span><span>ALAIN PROST</span></div><div class="mm-compare-row"><span>Race starts</span><strong>16</strong><strong>16</strong></div><div class="mm-compare-row"><span>Wins</span><strong class="senna-text">8</strong><strong>7</strong></div><div class="mm-compare-row"><span>Podiums</span><strong>11</strong><strong class="prost-text">14</strong></div><div class="mm-compare-row"><span>Pole positions</span><strong class="senna-text">13</strong><strong>2</strong></div><div class="mm-compare-row"><span>Counted points</span><strong class="senna-text">90</strong><strong>87</strong></div></div><div class="mm-dash-foot"><span>DRIVERS’ BEST ELEVEN RESULTS COUNTED</span><span>SENNA WON THE TITLE BY 3 POINTS</span></div></div>
 </section>
 
   <section class="content-section campaign-section mm-season-section" id="season">
-  <div class="campaign-header"><div><div class="section-kicker">04 / THE 1988 SEASON</div><h2 class="section-title">The full field.<br><span>The final order.</span></h2></div><div class="campaign-stamp"><span>FORMULA 1</span><strong>88</strong><span>16 ROUNDS</span></div></div>
-  <div class="mm-season-kpis">
-    <article class="mm-dash-kpi mm-kpi-feature"><span>GRAND PRIX WINS</span><strong>15 <small>/ 16</small></strong><i>McLAREN · HONDA</i></article>
-    <article class="mm-dash-kpi"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><i>CHAMPIONSHIP TOTAL</i></article>
-    <article class="mm-dash-kpi"><span>DRIVERS’ TITLE</span><strong>1–2</strong><i>SENNA · PROST</i></article>
-    <article class="mm-dash-kpi"><span>POLE POSITIONS</span><strong>15</strong><i>ACROSS 16 ROUNDS</i></article>
+  <div class="campaign-header"><div><div class="section-kicker">04 / THE 1988 SEASON</div><h2 class="section-title">Sixteen rounds.<br><span>One championship.</span></h2></div><div class="campaign-stamp"><span>FORMULA 1</span><strong>88</strong><span>16 ROUNDS</span></div></div>
+  <div class="mm-season-kpis"><article class="mm-dash-kpi mm-kpi-feature"><span>GRAND PRIX WINS</span><strong>15 <small>/ 16</small></strong><i>McLAREN · HONDA</i></article><article class="mm-dash-kpi"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><i>CHAMPIONSHIP TOTAL</i></article><article class="mm-dash-kpi"><span>DRIVERS’ TITLE</span><strong>1–2</strong><i>SENNA · PROST</i></article><article class="mm-dash-kpi"><span>POLE POSITIONS</span><strong>15</strong><i>ACROSS 16 ROUNDS</i></article></div>
+  <div class="mm-dash-panel mm-season-panel"><div class="mm-dash-panel-head"><div><span class="mm-dash-overline">CHAMPIONSHIP PROGRESSION / 1988</span><h3 id="seasonTableTitle">Drivers’ <em>championship</em></h3></div><span class="mm-dash-tag" id="seasonTableCount">TOP 10 DRIVERS</span></div>
+    <div class="mm-season-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Points after each Grand Prix · top ten classified drivers.</p></div>
+    <div class="mm-line-chart mm-line-chart-season" id="seasonChart"></div><div class="mm-season-chart-legend" id="seasonLegend"></div>
+    <div class="mm-dash-foot"><span>POINTS AFTER EACH GRAND PRIX</span><span>SELECT A LEGEND ITEM TO FOCUS A LINE</span></div>
   </div>
-  <div class="mm-dash-panel mm-season-panel">
-    <div class="mm-dash-panel-head"><div><span class="mm-dash-overline">FINAL CLASSIFICATION / 1988</span><h3 id="seasonTableTitle">Drivers’ <em>championship</em></h3></div><span class="mm-dash-tag" id="seasonTableCount">36 DRIVERS</span></div>
-    <div class="mm-season-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship">
-      <button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button>
-      <button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button>
-    </div><p id="seasonTableDescription">All 36 drivers entered in the 1988 World Championship, including those who scored no points.</p></div>
-    <div class="mm-season-chart-head"><span>POS.</span><span>ENTRY</span><span>POINTS DISTRIBUTION</span><span>PTS</span></div>
-    <div class="mm-season-chart" id="seasonChart"></div>
-    <div class="mm-chart-axis mm-season-axis"><span>0</span><span id="seasonAxisMax">90 POINTS</span></div>
-    <div class="mm-dash-foot"><span>1988 FIA FORMULA ONE WORLD CHAMPIONSHIP</span><span>FINAL CLASSIFICATION · POINTS</span></div>
-  </div>
-  <p class="mm-dash-note mm-season-note">The 1988 Drivers’ Championship counted each driver’s best eleven results. Constructors’ points counted across all rounds, so the two totals follow different scoring rules.</p>
+  <p class="mm-dash-note mm-season-note">1988 drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all rounds. The progression lines show the championship totals as they stood after each round.</p>
 </section>
 
   <section class="content-section references-section dossier-references" id="references">
@@ -2461,125 +2495,71 @@ if(vehicle){
 
 /* MP4/4 dashboard data and interactive charts */
 const machineRows=[
-  {system:'Power unit',spec:'Engine',value:'Honda RA168E'},
-  {system:'Power unit',spec:'Configuration',value:'80° V6 · twin turbo'},
-  {system:'Power unit',spec:'Displacement',value:'1,494 cc'},
-  {system:'Power unit',spec:'Maximum output',value:'685 hp'},
-  {system:'Power unit',spec:'Maximum engine speed',value:'12,300 rpm'},
-  {system:'Power unit',spec:'Maximum torque',value:'Not published'},
-  {system:'Power unit',spec:'Engine weight',value:'146 kg'},
-  {system:'Power unit',spec:'Fuel injection',value:'PGM-FI · 2 injectors'},
-  {system:'Chassis',spec:'Chassis structure',value:'Carbon-fibre monocoque'},
-  {system:'Chassis',spec:'Wheelbase',value:'2,875 mm'},
-  {system:'Chassis',spec:'Front / rear track',value:'1,824 / 1,670 mm'},
-  {system:'Chassis',spec:'Vehicle weight',value:'540 kg'},
-  {system:'Chassis',spec:'Transmission',value:'McLaren 6-speed'},
-  {system:'Chassis',spec:'Front suspension',value:'Double wishbone · pull-rod'},
-  {system:'Chassis',spec:'Rear suspension',value:'Double wishbone · push-rod'},
-  {system:'Chassis',spec:'Dampers',value:'Showa'},
-  {system:'Regulations',spec:'Maximum turbo boost',value:'2.5 bar · regulation limit'},
-  {system:'Regulations',spec:'Maximum fuel capacity',value:'150 L · regulation limit'}
+ {system:'Power unit',spec:'Engine',value:'Honda RA168E'},{system:'Power unit',spec:'Configuration',value:'80° V6 · twin turbo'},{system:'Power unit',spec:'Displacement',value:'1,494 cc'},{system:'Power unit',spec:'Maximum output',value:'685 hp'},{system:'Power unit',spec:'Maximum engine speed',value:'12,300 rpm'},{system:'Power unit',spec:'Maximum torque',value:'Not published'},{system:'Power unit',spec:'Engine weight',value:'146 kg'},{system:'Power unit',spec:'Fuel injection',value:'PGM-FI · 2 injectors'},
+ {system:'Chassis',spec:'Chassis structure',value:'Carbon-fibre monocoque'},{system:'Chassis',spec:'Wheelbase',value:'2,875 mm'},{system:'Chassis',spec:'Front / rear track',value:'1,824 / 1,670 mm'},{system:'Chassis',spec:'Vehicle weight',value:'540 kg'},{system:'Chassis',spec:'Transmission',value:'McLaren 6-speed'},{system:'Chassis',spec:'Front suspension',value:'Double wishbone · pull-rod'},{system:'Chassis',spec:'Rear suspension',value:'Double wishbone · push-rod'},{system:'Chassis',spec:'Dampers',value:'Showa'},
+ {system:'Regulations',spec:'Maximum turbo boost',value:'2.5 bar · regulation limit'},{system:'Regulations',spec:'Maximum fuel capacity',value:'150 L · regulation limit'}
 ];
-const powerSpecs=document.getElementById('machinePowerSpecs');
-const chassisSpecs=document.getElementById('machineChassisSpecs');
-function fillMachineSummary(target,system){
-  if(!target)return;
-  target.innerHTML=machineRows.filter(row=>row.system===system&&row.spec!=='Maximum torque').map(row=>
-    '<div><small>'+escapeHTML(row.spec)+'</small><strong>'+escapeHTML(row.value)+'</strong></div>'
-  ).join('');
-}
-fillMachineSummary(powerSpecs,'Power unit');
-fillMachineSummary(chassisSpecs,'Chassis');
 const machineChart=document.getElementById('machineChart');
-function drawMachineChart(){
-  if(!machineChart)return;
-  const filter=document.querySelector('[data-machine-filter].active')?.dataset.machineFilter||'All';
-  const rows=machineRows.filter(row=>filter==='All'||row.system===filter);
-  machineChart.innerHTML=rows.map((row,index)=>
-    '<div class="mm-dash-data-row"><span class="mm-data-row-index">'+String(index+1).padStart(2,'0')+'</span><span class="mm-data-row-label">'+escapeHTML(row.spec)+'</span><strong>'+escapeHTML(row.value)+'</strong><span class="mm-data-row-system">'+escapeHTML(row.system)+'</span></div>'
-  ).join('');
-  const count=document.getElementById('machineTableCount');
-  if(count)count.textContent=rows.length+' SPECIFICATIONS';
-}
-document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEventListener('click',()=>{
-  document.querySelectorAll('[data-machine-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
-  drawMachineChart();
-}));
+function fillMachineSummary(target,system){if(!target)return;target.innerHTML=machineRows.filter(row=>row.system===system&&row.spec!=='Maximum torque').map(row=>'<div><small>'+escapeHTML(row.spec)+'</small><strong>'+escapeHTML(row.value)+'</strong></div>').join('');}
+fillMachineSummary(document.getElementById('machinePowerSpecs'),'Power unit');
+fillMachineSummary(document.getElementById('machineChassisSpecs'),'Chassis');
+function drawMachineChart(){if(!machineChart)return;const filter=document.querySelector('[data-machine-filter].active')?.dataset.machineFilter||'All';const rows=machineRows.filter(row=>filter==='All'||row.system===filter);machineChart.innerHTML=rows.map((row,index)=>'<div class="mm-dash-data-row"><span class="mm-data-row-index">'+String(index+1).padStart(2,'0')+'</span><span class="mm-data-row-label">'+escapeHTML(row.spec)+'</span><strong>'+escapeHTML(row.value)+'</strong></div>').join('');const count=document.getElementById('machineTableCount');if(count)count.textContent=rows.length+' SPECIFICATIONS';}
+document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-machine-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});drawMachineChart();}));
 drawMachineChart();
 
-const driverRows=[
-  {driver:'Ayrton Senna',starts:16,wins:8,podiums:11,poles:13,points:90},
-  {driver:'Alain Prost',starts:16,wins:7,podiums:14,poles:2,points:87}
+const rounds=['BRA','SMR','MON','MEX','CAN','DET','FRA','GBR','GER','HUN','BEL','ITA','POR','ESP','JPN','AUS'];
+const driverSeries=[
+ {name:'Ayrton Senna',color:'#e10600',values:[0,9,9,15,24,33,39,48,57,66,75,75,76,79,87,90]},
+ {name:'Alain Prost',color:'#d8e0eb',values:[9,15,24,33,39,45,54,54,60,66,72,72,81,84,84,87]},
+ {name:'Gerhard Berger',color:'#f5a623',values:[6,8,14,18,18,18,21,21,25,28,28,37,37,38,41,41]},
+ {name:'Thierry Boutsen',color:'#45b7a5',values:[0,3,3,3,7,11,11,11,12,16,16,17,21,21,25,27]},
+ {name:'Michele Alboreto',color:'#a78bfa',values:[2,2,6,9,9,9,13,13,16,16,16,22,24,24,24,24]},
+ {name:'Nelson Piquet',color:'#60a5fa',values:[4,8,8,8,11,11,13,15,15,15,18,18,18,18,18,22]},
+ {name:'Ivan Capelli',color:'#f472b6',values:[0,0,0,0,2,2,2,2,4,4,8,10,16,16,16,17]},
+ {name:'Derek Warwick',color:'#a3b18a',values:[3,3,6,8,8,8,8,9,9,9,11,14,17,17,17,17]},
+ {name:'Nigel Mansell',color:'#fb923c',values:[0,0,0,0,0,0,0,6,6,6,6,6,6,12,12,12]},
+ {name:'Alessandro Nannini',color:'#c084fc',values:[0,1,1,1,1,1,2,6,6,6,6,6,6,10,12,12]}
 ];
-const driverMetrics={
-  points:{label:'CHAMPIONSHIP POINTS',max:100,senna:90,prost:87,winner:'Senna +3',context:'Three points separated the two McLaren drivers in the official counted standings.'},
-  wins:{label:'GRAND PRIX WINS',max:16,senna:8,prost:7,winner:'Senna +1',context:'Senna won eight Grands Prix; Prost won seven.'},
-  podiums:{label:'PODIUM FINISHES',max:16,senna:11,prost:14,winner:'Prost +3',context:'Prost finished on the podium more often across the sixteen-race season.'},
-  poles:{label:'POLE POSITIONS',max:16,senna:13,prost:2,winner:'Senna +11',context:'Senna claimed thirteen pole positions, compared with two for Prost.'},
-  starts:{label:'RACE STARTS',max:16,senna:16,prost:16,winner:'Tied',context:'Both McLaren drivers started all sixteen Grands Prix.'}
-};
-function drawDriverChart(metricKey='points'){
-  const metric=driverMetrics[metricKey],chart=document.getElementById('driverChart');
-  if(!chart)return;
-  const max=metric.max;
-  chart.innerHTML=[
-    {name:'Ayrton Senna',value:metric.senna,cls:'senna'},
-    {name:'Alain Prost',value:metric.prost,cls:'prost'}
-  ].map(item=>'<div class="mm-driver-bar-row"><div class="mm-driver-bar-label"><span>'+item.name+'</span><strong>'+item.value+'</strong></div><div class="mm-driver-bar-track"><i class="'+item.cls+'" style="width:'+(item.value/max*100)+'%"></i></div></div>').join('');
-  const label=document.getElementById('driverMetricLabel');if(label)label.textContent=metric.label;
-  const winner=document.getElementById('driverMetricWinner');if(winner)winner.textContent=metric.winner;
-  const context=document.getElementById('driverMetricContext');if(context)context.textContent=metric.context;
-  const axis=document.getElementById('driverAxisMax');if(axis)axis.textContent=max;
-  document.querySelectorAll('[data-driver-metric]').forEach(button=>{const active=button.dataset.driverMetric===metricKey;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+const constructorSeries=[
+ {name:'McLaren',color:'#e10600',values:[9,24,33,48,63,78,93,102,117,132,147,147,157,169,184,199]},
+ {name:'Ferrari',color:'#d8e0eb',values:[8,10,20,27,27,27,34,34,41,44,44,59,61,62,65,65]},
+ {name:'Benetton',color:'#45b7a5',values:[0,4,4,4,8,12,13,17,18,22,22,23,27,31,37,39]},
+ {name:'Lotus',color:'#f5a623',values:[5,9,9,9,12,12,14,16,16,16,19,19,19,19,19,23]},
+ {name:'Arrows',color:'#a78bfa',values:[3,3,6,9,9,9,9,10,10,10,13,20,23,23,23,23]},
+ {name:'March',color:'#60a5fa',values:[0,0,0,0,2,2,2,5,7,9,13,15,21,21,21,22]},
+ {name:'Williams',color:'#f472b6',values:[0,0,1,1,1,1,1,7,7,8,8,8,8,16,17,20]},
+ {name:'Tyrrell',color:'#a3b18a',values:[0,0,0,2,3,5,5,5,5,5,5,5,5,5,5,5]},
+ {name:'Rial',color:'#fb923c',values:[0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3]},
+ {name:'Minardi',color:'#c084fc',values:[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1]}
+];
+const sennaProstSeries=driverSeries.slice(0,2);
+function lineChartMarkup(series,options={}){
+ const width=1000,height=430,left=66,right=24,top=28,bottom=82,plotW=width-left-right,plotH=height-top-bottom;
+ const max=options.max||Math.ceil(Math.max(...series.flatMap(s=>s.values))/10)*10;
+ const x=i=>left+(plotW*i/15),y=v=>top+plotH-(v/max)*plotH;
+ const ticks=options.ticks||[0,max/4,max/2,max*.75,max];
+ const grid=ticks.map(t=>'<g class="mm-svg-grid"><line x1="'+left+'" y1="'+y(t)+'" x2="'+(width-right)+'" y2="'+y(t)+'"/><text x="'+(left-14)+'" y="'+(y(t)+4)+'" text-anchor="end">'+Math.round(t)+'</text></g>').join('');
+ const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-39)+'" text-anchor="middle">'+r+'</text>').join('');
+ const paths=series.map((s,si)=>{const d=s.values.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" d="'+d+'"/>'+s.values.map((v,i)=>'<circle class="mm-series-point" cx="'+x(i)+'" cy="'+y(v)+'" r="3.3" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="img" aria-label="'+escapeHTML(s.name)+' after '+rounds[i]+': '+v+' points"><title>'+escapeHTML(s.name)+' · '+rounds[i]+' · '+v+' points</title></circle>').join('')+'</g>';}).join('');
+ return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'">'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/>'+labels+paths+'</svg>';
 }
-document.querySelectorAll('[data-driver-metric]').forEach(button=>button.addEventListener('click',()=>drawDriverChart(button.dataset.driverMetric)));
-drawDriverChart();
+function activateLineAnimation(container){if(!container)return;const svg=container.querySelector('svg');if(!svg)return;const paths=[...svg.querySelectorAll('.mm-series-line')];paths.forEach(path=>{const length=path.getTotalLength();path.style.strokeDasharray=length;path.style.strokeDashoffset=length;});const reveal=()=>{svg.classList.add('is-visible');paths.forEach((path,index)=>{path.style.transitionDelay=(index*45)+'ms';path.style.strokeDashoffset='0';});};if(container.dataset.revealed==='true'){reveal();return;}if(!('IntersectionObserver'in window)){container.dataset.revealed='true';reveal();return;}const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){container.dataset.revealed='true';reveal();observer.disconnect();}},{threshold:.2});observer.observe(container);}
+function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:100,ticks:[0,20,40,60,80,100],label:'Senna and Prost championship points after each 1988 Grand Prix'});activateLineAnimation(el);}
+drawDriverProgression();
 
-const seasonDrivers=[
-  [1,'Ayrton Senna','McLaren-Honda',90],[2,'Alain Prost','McLaren-Honda',87],[3,'Gerhard Berger','Ferrari',41],
-  [4,'Thierry Boutsen','Benetton-Ford',27],[5,'Michele Alboreto','Ferrari',24],[6,'Nelson Piquet','Lotus-Honda',22],
-  [7,'Ivan Capelli','March-Judd',17],[8,'Derek Warwick','Arrows-Megatron',17],[9,'Nigel Mansell','Williams-Judd',12],
-  [10,'Alessandro Nannini','Benetton-Ford',12],[11,'Riccardo Patrese','Williams-Judd',8],[12,'Eddie Cheever','Arrows-Megatron',6],
-  [13,'Mauricio Gugelmin','March-Judd',5],[14,'Jonathan Palmer','Tyrrell-Ford',5],[15,'Andrea de Cesaris','Rial-Ford',3],
-  [16,'Pierluigi Martini','Minardi-Ford',1],[17,'Satoru Nakajima','Lotus-Honda',1],
-  [null,'Yannick Dalmas','Larrousse-Ford',0],[null,'Alex Caffi','Dallara-Ford',0],[null,'Martin Brundle','Williams-Judd',0],
-  [null,'Philippe Streiff','AGS-Ford',0],[null,'Luis Pérez-Sala','Minardi-Ford',0],[null,'Gabriele Tarquini','Coloni-Ford',0],
-  [null,'Philippe Alliot','Larrousse-Ford',0],[null,'Stefan Johansson','Ligier-Judd',0],[null,'Julian Bailey','Tyrrell-Ford',0],
-  [null,'Nicola Larini','Osella-Alfa Romeo',0],[null,'René Arnoux','Ligier-Judd',0],[null,'Stefano Modena','EuroBrun-Ford',0],
-  [null,'Jean-Louis Schlesser','Williams-Judd',0],[null,'Bernd Schneider','Zakspeed',0],[null,'Oscar Larrauri','EuroBrun-Ford',0],
-  [null,'Piercarlo Ghinzani','Zakspeed',0],[null,'Adrián Campos','Minardi-Ford',0],[null,'Aguri Suzuki','Larrousse-Ford',0],
-  [null,'Pierre-Henri Raphanel','Larrousse-Ford',0]
-].map((r,i)=>({position:r[0],driver:r[1],team:r[2],points:r[3],entryOrder:i}));
-const seasonConstructors=[
-  [1,'McLaren','Honda',199,15],[2,'Ferrari','Ferrari',65,1],[3,'Benetton','Ford',39,0],[4,'Lotus','Honda',23,0],
-  [5,'Arrows','Megatron',23,0],[6,'March','Judd',22,0],[7,'Williams','Judd',20,0],[8,'Tyrrell','Ford',5,0],
-  [9,'Rial','Ford',3,0],[10,'Minardi','Ford',1,0],[11,'Larrousse','Ford',0,0],[12,'Dallara','Ford',0,0],
-  [13,'AGS','Ford',0,0],[14,'Coloni','Ford',0,0],[15,'Ligier','Judd',0,0],[16,'Osella','Alfa Romeo',0,0],
-  [17,'EuroBrun','Ford',0,0],[18,'Zakspeed','Zakspeed',0,0]
-].map(r=>({position:r[0],constructor:r[1],engine:r[2],points:r[3],wins:r[4]}));
 let seasonMode='drivers';
-const seasonChart=document.getElementById('seasonChart');
+const seasonChart=document.getElementById('seasonChart'),seasonLegend=document.getElementById('seasonLegend');
 function drawSeasonChart(){
-  if(!seasonChart)return;
-  const drivers=seasonMode==='drivers';
-  const rows=(drivers?seasonDrivers:seasonConstructors).slice().sort((a,b)=>b.points-a.points||(a.position??99)-(b.position??99));
-  const max=drivers?90:199;
-  const title=document.getElementById('seasonTableTitle');
-  if(title)title.innerHTML=drivers?'Drivers’ <em>championship</em>':'Constructors’ <em>championship</em>';
-  const desc=document.getElementById('seasonTableDescription');
-  if(desc)desc.textContent=drivers?'All 36 drivers entered in the 1988 World Championship, including those who scored no points.':'All 18 constructors entered in the 1988 World Championship, including teams that finished without points.';
-  const count=document.getElementById('seasonTableCount');
-  if(count)count.textContent=drivers?'36 DRIVERS':'18 CONSTRUCTORS';
-  const axis=document.getElementById('seasonAxisMax');
-  if(axis)axis.textContent=max+' POINTS';
-  document.querySelectorAll('[data-season-mode]').forEach(button=>{const active=button.dataset.seasonMode===seasonMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
-  seasonChart.innerHTML=rows.map(row=>{
-    const name=drivers?row.driver:row.constructor;
-    const sub=drivers?row.team:row.engine;
-    const pct=Math.max(0,Math.min(100,row.points/max*100));
-    const featured=drivers?row.driver==='Ayrton Senna':row.constructor==='McLaren';
-    return '<article class="mm-season-entry'+(featured?' featured':'')+'"><span class="mm-season-rank">'+(row.position??'—')+'</span><span class="mm-season-name"><strong>'+escapeHTML(name)+'</strong><small>'+escapeHTML(sub)+'</small></span><span class="mm-season-entry-track" role="img" aria-label="'+escapeHTML(name)+': '+row.points+' points"><i style="width:'+pct+'%"></i></span><strong class="mm-season-points">'+row.points+'</strong></article>';
-  }).join('');
+ if(!seasonChart)return;
+ const drivers=seasonMode==='drivers',series=drivers?driverSeries:constructorSeries,max=drivers?100:200;
+ const title=document.getElementById('seasonTableTitle');if(title)title.innerHTML=drivers?'Drivers’ <em>championship</em>':'Constructors’ <em>championship</em>';
+ const desc=document.getElementById('seasonTableDescription');if(desc)desc.textContent=drivers?'Counted championship points after each Grand Prix · leading ten drivers.':'Constructors’ championship points after each Grand Prix · leading ten teams.';
+ const count=document.getElementById('seasonTableCount');if(count)count.textContent=drivers?'TOP 10 DRIVERS':'TOP 10 CONSTRUCTORS';
+ document.querySelectorAll('[data-season-mode]').forEach(button=>{const active=button.dataset.seasonMode===seasonMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
+ seasonChart.innerHTML=lineChartMarkup(series,{max,ticks:drivers?[0,20,40,60,80,100]:[0,40,80,120,160,200],label:drivers?'Top ten 1988 Formula One drivers points progression':'Top ten 1988 Formula One constructors points progression'});
+ if(seasonLegend)seasonLegend.innerHTML=series.map((s,i)=>'<button type="button" class="mm-legend-toggle'+(i<2&&drivers?' emphasized':'')+'" data-legend-index="'+i+'" aria-pressed="true"><i style="--legend-color:'+s.color+'"></i>'+escapeHTML(s.name)+'</button>').join('');
+ activateLineAnimation(seasonChart);
+ seasonLegend?.querySelectorAll('[data-legend-index]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.legendIndex),hidden=button.getAttribute('aria-pressed')==='false';button.setAttribute('aria-pressed',String(hidden));button.classList.toggle('muted',!hidden);const line=seasonChart.querySelector('[data-series="'+index+'"]');if(line)line.classList.toggle('muted',!hidden);}));
 }
 document.querySelectorAll('[data-season-mode]').forEach(button=>button.addEventListener('click',()=>{seasonMode=button.dataset.seasonMode;drawSeasonChart();}));
 drawSeasonChart();
