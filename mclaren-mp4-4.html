@@ -233,6 +233,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .stage-index span{font-size:.55rem;font-weight:800;letter-spacing:.15em;color:#7f8997}
 .stage-image-wrap{position:absolute;inset:25px 16px 46px;display:grid;place-items:center;}
 .stage-image{display:none!important}
+#vehicleImage.preview-fallback{display:block!important;width:100%;height:100%;max-height:405px;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(0,0,0,.62));}
 #vehiclePreviewCanvas{display:block;width:100%;height:100%;min-width:0;min-height:0;outline:0;touch-action:pan-y;cursor:grab;}
 #vehiclePreviewCanvas:active{cursor:grabbing}
 .preview-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:10px;color:#aab3c0;font-size:.58rem;font-weight:800;letter-spacing:.14em;white-space:nowrap;pointer-events:none;transition:opacity .25s;}
@@ -987,7 +988,7 @@ if(stage&&canvas){
         setLoading('3D PREVIEW UNAVAILABLE');
         canvas.style.display='none';
         const fallback=document.getElementById('vehicleImage');
-        if(fallback){fallback.style.display='block';fallback.style.width='100%';fallback.style.height='100%';fallback.style.objectFit='contain';}
+        if(fallback)fallback.classList.add('preview-fallback');
       });
       const animate=()=>{
         frameId=requestAnimationFrame(animate);
@@ -1004,7 +1005,7 @@ if(stage&&canvas){
       setLoading('3D PREVIEW UNAVAILABLE');
       canvas.style.display='none';
       const fallback=document.getElementById('vehicleImage');
-      if(fallback){fallback.style.display='block';fallback.style.width='100%';fallback.style.height='100%';fallback.style.objectFit='contain';}
+      if(fallback)fallback.classList.add('preview-fallback');
     }
   };
   if('IntersectionObserver' in window){
