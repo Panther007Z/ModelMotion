@@ -2238,6 +2238,69 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
+<style id="mm-final-precision-fixes">
+/* Sidebar CTA uses the same dimensions, type and treatment as the hero Explore button. */
+.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:clamp(22px,2.7vw,38px)!important}
+.profile-scroll-sidebar{padding-right:8px!important}
+.profile-side-bottom{padding-left:0!important}
+.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:47px;margin-top:9px;padding:0 19px;display:inline-flex;align-items:center;justify-content:center;gap:11px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;font-size:.73rem;font-weight:800;letter-spacing:0;line-height:1;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)}
+.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)}
+.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
+@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
+/* Keep all four hero facts in one balanced row. */
+#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+#quickFacts .fact{min-width:0;padding:16px clamp(8px,1.15vw,18px)!important}
+#quickFacts .fact:not(:last-child):after{display:block;top:20%;bottom:20%}
+#quickFacts .fact-label{font-size:clamp(.42rem,.53vw,.58rem);letter-spacing:.11em;white-space:nowrap}
+#quickFacts .fact-value{font-size:clamp(.9rem,1.42vw,1.55rem)!important;line-height:1.05;letter-spacing:-.055em;white-space:nowrap;overflow:visible}
+#quickFacts .fact-note{font-size:clamp(.43rem,.55vw,.62rem);line-height:1.3;white-space:normal}
+@media(max-width:720px){#quickFacts .fact{padding:13px 6px!important}#quickFacts .fact-value{font-size:clamp(.82rem,2.8vw,1.15rem)!important}#quickFacts .fact-label{font-size:.39rem;letter-spacing:.06em}#quickFacts .fact-note{font-size:.4rem}}
+/* 1988 must sit completely inside the circular season seal. */
+.campaign-stamp{overflow:hidden}
+.campaign-stamp strong{display:block;width:100%;padding:0 5px;box-sizing:border-box;text-align:center;white-space:nowrap;font-family:var(--font);font-size:1.72rem!important;line-height:1;letter-spacing:-.09em;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.campaign-stamp strong{font-size:1.55rem!important}}
+/* Clean blueprint presentation: no forced cropping or image-like gradients over the drawing. */
+.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:4px}
+.ra168e-blueprint .ra-line,.ra168e-blueprint .ra-fine,.ra168e-blueprint .ra-heavy,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
+/* Dot positions are delayed by their actual cumulative path distance, matching the line's linear draw. */
+.mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
+.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0}
+.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
+.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmPointAppear .015s linear var(--point-delay,0s) both!important}
+@keyframes mmPointAppear{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
+</style>
+<style id="mm-dossier-final-pass">
+.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:26px!important}
+.profile-side-bottom{width:100%;min-width:0}
+.profile-side-launch.btn-primary{box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:10px 0 0;padding:13px 15px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:11px!important;border:1px solid var(--accent)!important;border-radius:7px!important;background:var(--accent)!important;color:#fff!important;font-size:.73rem!important;font-weight:800!important;letter-spacing:0!important;line-height:1!important;white-space:nowrap;box-shadow:0 9px 26px color-mix(in srgb,var(--accent) 23%,transparent)!important}
+.profile-side-launch.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 30%,transparent)!important}
+.profile-side-launch.btn-primary svg{display:block;width:15px;height:15px;flex:0 0 15px}
+@media(max-width:980px){.profile-lower-shell{grid-template-columns:190px minmax(0,1fr)!important;gap:20px!important}}
+/* Compact single-row overview metrics, aligned to the content column rather than stretched apart. */
+#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%;max-width:100%;margin-left:0;margin-right:0;box-sizing:border-box;overflow:hidden}
+#quickFacts .fact{min-width:0;padding:13px 11px!important;position:relative}
+#quickFacts .fact:not(:last-child):after{display:block;top:17%;bottom:17%;right:0}
+#quickFacts .fact:before{display:none!important}
+#quickFacts .fact-label{font-size:.49rem;letter-spacing:.1em;line-height:1.25;white-space:nowrap}
+#quickFacts .fact-value{margin-top:6px;font-size:clamp(1rem,1.35vw,1.48rem)!important;line-height:1.05;letter-spacing:-.05em;white-space:nowrap;overflow:visible}
+#quickFacts .fact-note{margin-top:5px;font-size:.54rem;line-height:1.35;white-space:normal}
+@media(max-width:720px){#quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}#quickFacts .fact{padding:12px 10px!important}#quickFacts .fact-value{font-size:clamp(1rem,3vw,1.25rem)!important}}
+/* Year seal: use the actual display face but constrain the numeral to the circle's inner width. */
+.campaign-stamp{overflow:hidden}
+.campaign-stamp strong{font-family:var(--display);font-size:2.05rem!important;line-height:1!important;letter-spacing:-.075em!important;white-space:nowrap;max-width:100%;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.campaign-stamp{width:112px;height:112px}.campaign-stamp strong{font-size:1.8rem!important}}
+/* Technical drawing: crisp linework, no fake 3D gradients, and no forced height. */
+.ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:2px}
+.ra168e-blueprint .ra-outline,.ra168e-blueprint .ra-edge,.ra168e-blueprint .ra-detail,.ra168e-blueprint .ra-bright,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
+/* The chart path and its dots share one linear 4.8-second timeline. */
+.mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
+.mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
+.mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
+.mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
+@keyframes mmDossierDot{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
+</style>
 <style id="mm-machine-redesign">
 .mm-machine-redesign{position:relative}
 .mm-machine-heading{margin-bottom:28px}
