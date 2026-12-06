@@ -2191,7 +2191,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .mm-line-chart-season,.mm-line-chart-driver{min-height:0!important}
 .mm-line-svg{display:block;width:100%;min-width:0;height:auto;overflow:visible}
 .mm-svg-xlabel{font-size:11px}
-.mm-series-line{stroke-width:3.1;stroke-dasharray:none;stroke-dashoffset:0;transition:stroke-dashoffset 4.8s cubic-bezier(.2,.72,.2,1);transition-delay:0ms!important}
+.mm-series-line{stroke-width:3.1;stroke-dasharray:none;stroke-dashoffset:0;transition:stroke-dashoffset 1.65s cubic-bezier(.2,.72,.2,1);transition-delay:0ms!important}
 .mm-line-svg:not(.is-visible) .mm-series-line{stroke-dasharray:var(--path-length);stroke-dashoffset:var(--path-length)}
 .mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0}
 .mm-line-svg:not(.is-visible) .mm-series-point{opacity:0}
@@ -2263,7 +2263,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:4px}
 .ra168e-blueprint .ra-line,.ra168e-blueprint .ra-fine,.ra168e-blueprint .ra-heavy,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
 /* Dot positions are delayed by their actual cumulative path distance, matching the line's linear draw. */
-.mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
+.mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1;transition:stroke-dashoffset 1.65s linear!important;transition-delay:0ms!important}
 .mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0}
 .mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
 .mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmPointAppear .015s linear var(--point-delay,0s) both!important}
@@ -2294,7 +2294,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 .ra168e-blueprint{display:block;width:100%;height:auto;max-height:none;margin:8px auto 0;border-radius:2px}
 .ra168e-blueprint .ra-outline,.ra168e-blueprint .ra-edge,.ra168e-blueprint .ra-detail,.ra168e-blueprint .ra-bright,.ra168e-blueprint .ra-hot{vector-effect:non-scaling-stroke}
 /* The chart path and its dots share one linear 4.8-second timeline. */
-.mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
+.mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 1.65s linear!important;transition-delay:0ms!important}
 .mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
 .mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
 .mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .001s linear var(--point-delay,0s) forwards!important}
@@ -2358,6 +2358,96 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:680px){.mm-machine-power-feature{grid-template-columns:1fr}.mm-machine-power-output{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding:24px}.mm-machine-power-output>strong{font-size:6rem}.mm-machine-system-grid{grid-template-columns:1fr}.mm-machine-system-intro{min-height:0}.mm-machine-record-list{grid-template-columns:1fr;padding:0 17px}.mm-machine-technical-head{padding:19px 17px}.mm-machine-filter{padding:0 17px 14px}.mm-machine-footnote{padding:13px 17px}.mm-machine-system{padding:21px 18px}}
 @media(max-width:420px){.mm-machine-power-name strong{font-size:4rem}.mm-machine-power-output>strong{font-size:5.2rem}.mm-machine-system-data{column-gap:12px}.mm-machine-system-data strong{font-size:.59rem}.mm-machine-filter button{padding:8px 9px}}
 </style>
+
+<style id="mm-profile-slim-pass">
+/* A lighter editorial profile: align section rhythm with the index and library. */
+.page-wrap{padding-top:24px;padding-bottom:54px}
+.breadcrumb{margin-bottom:18px}
+.profile-meta{padding-bottom:10px;margin-bottom:12px}
+.profile-lower-shell{grid-template-columns:154px minmax(0,1fr);gap:clamp(20px,2.6vw,36px);margin-top:22px}
+.profile-scroll-sidebar{padding-right:12px}
+.profile-side-group{padding-top:15px}
+.profile-side-link{padding:8px 7px}
+.profile-side-model{padding:10px 8px}
+.content-section{padding-top:44px;scroll-margin-top:125px}
+.profile-lower-content .content-section:first-child{padding-top:0}
+.dossier-heading,.campaign-header,.references-heading{margin-bottom:17px}
+.dossier-heading .section-title,.campaign-header .section-title,.references-heading .section-title{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.08em}
+.dossier-lede{max-width:330px;font-size:.72rem;line-height:1.72}
+.section-kicker{font-size:.54rem;letter-spacing:.15em}
+.mm-machine-intro{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:30px;margin-bottom:20px;padding-bottom:17px}
+.mm-machine-index{margin-bottom:12px}
+.mm-machine-intro-title h2{font-size:clamp(2.35rem,4.6vw,4.25rem)}
+.mm-machine-intro-copy p{font-size:.72rem;line-height:1.72}
+.mm-machine-power-feature{grid-template-columns:minmax(0,1fr) 205px;min-height:0;margin:0 0 18px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
+.mm-machine-power-copy{padding:19px 18px 19px 0}
+.mm-machine-power-name{margin:22px 0 13px}
+.mm-machine-power-name strong{font-size:clamp(3.6rem,6.6vw,6.1rem)}
+.mm-machine-power-copy>p{margin:15px 0 12px;font-size:.7rem;line-height:1.7}
+.mm-machine-power-output{padding:18px 12px 18px 22px;border-left:1px solid var(--line);background:transparent}
+.mm-machine-power-output>strong{font-size:clamp(4.5rem,7vw,6.5rem)}
+.mm-machine-output-foot{margin-top:17px;padding-top:12px}
+.mm-machine-system-grid{gap:28px;margin:0 0 22px}
+.mm-machine-system,.mm-machine-system-power{padding:17px 0 12px;border:0;border-top:1px solid var(--line);background:transparent}
+.mm-machine-system-head h3{font-size:1.35rem}
+.mm-machine-system-intro{min-height:0;margin:10px 0 8px;font-size:.64rem}
+.mm-machine-system-data{column-gap:22px}
+.mm-machine-system-data>div{padding:9px 0}
+.mm-machine-technical{margin-top:0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent}
+.mm-machine-technical-head{padding:16px 0 12px}
+.mm-machine-technical-head h3{font-size:1.5rem}
+.mm-machine-filter{padding:0 0 11px}
+.mm-machine-filter button{padding:7px 10px}
+.mm-machine-record-list{column-gap:26px;padding:0}
+.mm-machine-record-list .mm-dash-data-row{padding:10px 0}
+.mm-machine-footnote{padding:11px 0 13px}
+.mm-driver-dashboard{gap:26px;margin-bottom:18px}
+.mm-driver-profile{padding:15px 0 13px;border:0;border-top:2px solid var(--line);border-radius:0;background:transparent}
+.mm-driver-senna{border-top-color:var(--accent)}
+.mm-driver-prost{border-top-color:#aeb8c6}
+.mm-driver-profile-main{margin-top:14px}
+.mm-driver-stat-strip{margin-top:14px;padding:10px 0}
+.mm-driver-bio{margin-top:9px}
+.mm-dash-panel{overflow:visible;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.mm-dash-panel-head{padding:14px 0 11px;border-bottom:1px solid var(--line)}
+.mm-chart-intro{padding:0!important;margin:10px 0 0!important}
+.mm-line-chart{padding:12px 0 2px}
+.mm-dash-panel .mm-chart-foot,.mm-dash-panel .mm-dash-foot{padding:10px 0;border-top:1px solid var(--line)}
+.mm-season-kpis{gap:22px;margin-bottom:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mm-season-kpi,.mm-dash-kpi{padding:13px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.mm-season-kpis .mm-dash-kpi+ .mm-dash-kpi{border-left:1px solid var(--line)!important;padding-left:17px!important}
+.mm-season-panel{border-bottom:1px solid var(--line)}
+.mm-season-toolbar{padding:10px 0}
+.mm-season-chart-legend{padding-left:0!important;padding-right:0!important}
+.dossier-references{padding-top:50px}
+.dossier-references .source-list{gap:0}
+.dossier-references .source-list>*{border-radius:0}
+.closing-cta{margin-top:38px;padding:24px 26px;border-radius:8px}
+@media(max-width:980px){
+ .profile-lower-shell{grid-template-columns:140px minmax(0,1fr);gap:18px}
+ .mm-machine-intro{gap:22px}
+ .mm-machine-system-grid{gap:20px}
+ .mm-season-kpis{gap:12px}
+}
+@media(max-width:720px){
+ .page-wrap{padding:18px 18px 42px}
+ .profile-lower-shell{margin-top:15px}
+ .content-section{padding-top:36px}
+ .profile-lower-content .content-section:first-child{padding-top:28px}
+ .mm-machine-intro{grid-template-columns:1fr;gap:12px}
+ .mm-machine-power-feature{grid-template-columns:1fr}
+ .mm-machine-power-copy{padding:16px 0}
+ .mm-machine-power-output{padding:15px 0;border-left:0;border-top:1px solid var(--line)}
+ .mm-machine-system-grid{grid-template-columns:1fr;gap:12px}
+ .mm-driver-dashboard{grid-template-columns:1fr;gap:8px}
+ .mm-season-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+ .mm-season-kpis .mm-dash-kpi+ .mm-dash-kpi{padding-left:0!important;border-left:0!important}
+ .mm-season-kpis .mm-dash-kpi:nth-child(even){padding-left:14px!important;border-left:1px solid var(--line)!important}
+ .mm-season-kpis .mm-dash-kpi:nth-child(n+3){border-top:1px solid var(--line)!important}
+}
+@media(prefers-reduced-motion:reduce){.mm-series-line{transition:none!important}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -2762,7 +2852,7 @@ function lineChartMarkup(series,options={}){
   const d=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
   const lengths=[0];let total=0;
   for(let i=1;i<pts.length;i++){total+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);lengths.push(total);}
-  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*4.8).toFixed(4)+'s" cx="'+pts[i].x+'" cy="'+pts[i].y.toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
+  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*1.65).toFixed(4)+'s" cx="'+pts[i].x+'" cy="'+pts[i].y.toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
   return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" pathLength="1" d="'+d+'"/>'+dots+'</g>';
  }).join('');
  return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'">'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/>'+labels+paths+'</svg>';
