@@ -1062,7 +1062,7 @@ searchPopup.querySelectorAll('.search-result-item').forEach(item=>{
 item.addEventListener('click',()=>{
 const modelId=item.dataset.model;
 if(!modelCatalog.some(model=>model.file===modelId))return;
-window.location.href=`viewer.html?model=${encodeURIComponent(modelId)}`;
+window.location.href=`model.html?model=${encodeURIComponent(modelId)}`;
 });
 });
 searchPopup.style.display='block';
@@ -1073,7 +1073,7 @@ if(searchInput&&searchPopup){
 searchInput.addEventListener('input',event=>{updateSearchClear();showSearchResults(event.target.value);});
 searchInput.addEventListener('focus',()=>{if(searchInput.value.trim())showSearchResults(searchInput.value);});
 searchInput.addEventListener('keydown',event=>{
-if(event.key==='Enter'){const matches=getSearchMatches(searchInput.value);if(matches.length){event.preventDefault();window.location.href=`viewer.html?model=${encodeURIComponent(matches[0].file)}`;}}
+if(event.key==='Enter'){const matches=getSearchMatches(searchInput.value);if(matches.length){event.preventDefault();window.location.href=`model.html?model=${encodeURIComponent(matches[0].file)}`;}}
 if(event.key==='Escape'){closeSearch();searchInput.blur();}
 });
 searchClear?.addEventListener('click',()=>{searchInput.value='';updateSearchClear();closeSearch();searchPopup.replaceChildren();searchInput.focus();});
