@@ -4114,7 +4114,7 @@ if(stage&&canvas){
 <script type="module" src="./analytics.js"></script>
 
 <style id="mm-sidebar-divider-extension">
-/* Keep the outer divider separate from the contents progress rail and percentage. */
+/* Align the outer divider with the bottom action; keep the percentage clear of it. */
 @media(min-width:721px){
   .profile-scroll-sidebar{
     border-right:0!important;
@@ -4125,13 +4125,18 @@ if(stage&&canvas){
     position:absolute;
     top:0;
     right:0;
-    bottom:-130px;
+    bottom:12px;
     width:1px;
     background:var(--line);
     pointer-events:none;
   }
   .profile-side-heading{
-    padding-right:24px!important;
+    padding-right:30px!important;
+    column-gap:8px!important;
+  }
+  .profile-side-heading strong{
+    margin-right:8px!important;
+    white-space:nowrap;
   }
   /* Centre the moving 3px marker directly over the 1px progress track. */
   .profile-side-indicator{
