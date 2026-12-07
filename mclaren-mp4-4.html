@@ -4112,5 +4112,31 @@ if(stage&&canvas){
 </script>
 <script type="module" src="./auth.js"></script>
 <script type="module" src="./analytics.js"></script>
+
+<style id="mm-sidebar-divider-extension">
+/* Extend only the sidebar's outer divider; keep it independent of the CONTENTS progress rail. */
+@media(min-width:721px){
+  .profile-scroll-sidebar{
+    border-right:0!important;
+    position:sticky;
+  }
+  .profile-scroll-sidebar::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:-150px;
+    width:1px;
+    background:var(--line);
+    pointer-events:none;
+  }
+  .profile-side-heading{
+    padding-right:12px!important;
+  }
+}
+@media(max-width:720px){
+  .profile-scroll-sidebar::after{display:none}
+}
+</style>
 </body>
 </html>
