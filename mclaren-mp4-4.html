@@ -3269,6 +3269,24 @@ body{background:#080a0f!important;color:#edf1f7}
   }
   .profile-side-launch{margin-top:0!important}
 }
+
+/* Opposite-side divider: keep it clear of the CONTENTS / percentage heading. */
+@media(min-width:721px){
+  .profile-scroll-sidebar{position:sticky;border-right:0!important;position:sticky}
+  .profile-scroll-sidebar::after{
+    content:"";
+    position:absolute;
+    top:58px;
+    right:0;
+    bottom:0;
+    width:1px;
+    background:var(--line);
+    pointer-events:none;
+  }
+}
+@media(max-width:720px){
+  .profile-scroll-sidebar::after{display:none}
+}
 </style>
 </head>
 <body>
