@@ -3151,6 +3151,27 @@ body{background:#080a0f!important;color:#edf1f7}
   .endcap-button-copy{flex-direction:column;align-items:flex-start;gap:5px}
 }
 </style>
+<style id="mm-graph-readability-refinement">
+.mm-line-chart{position:relative}
+.mm-svg-vgrid line{stroke:rgba(255,255,255,.035);stroke-width:1;stroke-dasharray:2 7}
+.mm-svg-axis-title{fill:#738092;font-family:var(--font);font-size:10px;font-weight:800;letter-spacing:.16em}
+.mm-svg-grid line{stroke:rgba(255,255,255,.085);stroke-dasharray:3 6}
+.mm-svg-grid text{fill:#929eae;font-size:12px;font-variant-numeric:tabular-nums}
+.mm-svg-xlabel{fill:#a0aab8;font-size:11px}
+.mm-series{transition:opacity .18s ease}
+.mm-series-line{stroke-width:3.35;filter:drop-shadow(0 1px 3px color-mix(in srgb,var(--series-color) 25%,transparent))}
+.mm-series-point{stroke-width:2.5;fill:#111720}
+.mm-series-point:focus{outline:none;stroke:#fff;stroke-width:3.2}
+.mm-line-svg.has-active-series .mm-series:not(.is-active){opacity:.14}
+.mm-series.is-active .mm-series-line{stroke-width:4.6;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--series-color) 48%,transparent))}
+.mm-series.is-active .mm-series-point{stroke-width:3}
+.mm-legend-toggle[aria-pressed="false"]{opacity:.35;text-decoration:line-through}
+.mm-legend-toggle[aria-pressed="true"]{color:#e8edf4}
+.mm-chart-tooltip{min-width:184px;max-width:220px}
+.mm-chart-tooltip b{line-height:1.45}
+@media(max-width:700px){.mm-svg-axis-title{font-size:11px}.mm-svg-grid text{font-size:13px}.mm-svg-xlabel{font-size:12px}.mm-line-chart{touch-action:pan-x pan-y}}
+@media(prefers-reduced-motion:reduce){.mm-series,.mm-series-line,.mm-series-point{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -3636,21 +3657,24 @@ const constructorSeries=[
 ];
 const sennaProstSeries=driverSeries.slice(0,2);
 function lineChartMarkup(series,options={}){
- const width=1000,height=390,left=58,right=24,top=24,bottom=58,plotW=width-left-right,plotH=height-top-bottom;
- const max=options.max||Math.ceil(Math.max(...series.flatMap(s=>s.values))/10)*10;
+ const width=1000,height=410,left=68,right=26,top=28,bottom=66,plotW=width-left-right,plotH=height-top-bottom;
+ const rawMax=Math.max(...series.flatMap(s=>s.values));
+ const step=options.step||20;
+ const max=options.max||Math.ceil(rawMax/step)*step;
  const x=i=>left+(plotW*i/15),y=v=>top+plotH-(v/max)*plotH;
- const ticks=options.ticks||[0,max/4,max/2,max*.75,max];
- const grid=ticks.map(t=>'<g class="mm-svg-grid"><line x1="'+left+'" y1="'+y(t)+'" x2="'+(width-right)+'" y2="'+y(t)+'"/><text x="'+(left-14)+'" y="'+(y(t)+4)+'" text-anchor="end">'+Math.round(t)+'</text></g>').join('');
- const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-24)+'" text-anchor="middle">'+r+'</text>').join('');
+ const ticks=options.ticks||Array.from({length:Math.floor(max/step)+1},(_,i)=>i*step);
+ const grid=ticks.map(t=>'<g class="mm-svg-grid"><line x1="'+left+'" y1="'+y(t)+'" x2="'+(width-right)+'" y2="'+y(t)+'"/><text x="'+(left-13)+'" y="'+(y(t)+4)+'" text-anchor="end">'+Math.round(t)+'</text></g>').join('');
+ const vertical=[0,3,7,11,15].map(i=>'<line x1="'+x(i)+'" y1="'+top+'" x2="'+x(i)+'" y2="'+(height-bottom)+'"/>').join('');
+ const labels=rounds.map((r,i)=>'<text class="mm-svg-xlabel" x="'+x(i)+'" y="'+(height-29)+'" text-anchor="middle">'+r+'</text>').join('');
  const paths=series.map((s,si)=>{
   const pts=s.values.map((v,i)=>({x:x(i),y:y(v)}));
   const d=pts.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
   const lengths=[0];let total=0;
   for(let i=1;i<pts.length;i++){total+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);lengths.push(total);}
-  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*4.8).toFixed(4)+'s" cx="'+pts[i].x+'" cy="'+pts[i].y.toFixed(1)+'" r="4" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]:'')+', '+v+' points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
+  const dots=s.values.map((v,i)=>'<circle class="mm-series-point" style="--point-delay:'+((lengths[i]/(total||1))*4.8).toFixed(4)+'s" cx="'+pts[i].x.toFixed(1)+'" cy="'+pts[i].y.toFixed(1)+'" r="4.3" data-round="'+i+'" data-value="'+v+'" tabindex="0" role="button" aria-label="'+escapeHTML(s.name)+' at '+roundNames[i]+': '+(s.results?s.results[i]+' · ':'')+v+' championship points"><title>'+escapeHTML(s.name)+' · '+roundNames[i]+' · '+(s.results?s.results[i]+' · ':'')+v+' points</title></circle>').join('');
   return '<g class="mm-series" data-series="'+si+'" style="--series-color:'+s.color+'"><path class="mm-series-line" pathLength="1" d="'+d+'"/>'+dots+'</g>';
  }).join('');
- return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'">'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/>'+labels+paths+'</svg>';
+ return '<svg class="mm-line-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+escapeHTML(options.label||'Championship points progression')+'"><g class="mm-svg-vgrid">'+vertical+'</g>'+grid+'<line class="mm-svg-axis" x1="'+left+'" y1="'+top+'" x2="'+left+'" y2="'+(height-bottom)+'"/><line class="mm-svg-axis" x1="'+left+'" y1="'+(height-bottom)+'" x2="'+(width-right)+'" y2="'+(height-bottom)+'"/><text class="mm-svg-axis-title" transform="translate(18 '+(top+plotH/2)+') rotate(-90)" text-anchor="middle">POINTS</text><text class="mm-svg-axis-title" x="'+(left+plotW/2)+'" y="'+(height-5)+'" text-anchor="middle">GRAND PRIX</text>'+labels+paths+'</svg>';
 }
 function attachChartTooltips(container,series){
  if(!container)return;
@@ -3660,15 +3684,27 @@ function attachChartTooltips(container,series){
   const group=point.closest('.mm-series'),item=series[Number(group?.dataset.series)],round=Number(point.dataset.round);
   if(!item)return;
   const result=item.results?.[round];
-  tip.innerHTML='<strong>'+escapeHTML(item.name)+'</strong><span>'+roundNames[round]+'</span><b>'+(result?escapeHTML(result)+' · ':'')+Number(point.dataset.value)+' points</b>';
+  tip.innerHTML='<strong>'+escapeHTML(item.name)+'</strong><span>ROUND '+String(round+1).padStart(2,'0')+' · '+roundNames[round]+'</span><b>'+(result?escapeHTML(result)+' · ':'')+Number(point.dataset.value)+' championship points</b>';
   const cr=container.getBoundingClientRect(),pr=point.getBoundingClientRect();
-  tip.style.left=Math.max(8,Math.min(cr.width-190,pr.left-cr.left+pr.width/2-85))+'px';
-  tip.style.top=Math.max(8,pr.top-cr.top-82)+'px';tip.classList.add('visible');
+  const pointX=pr.left-cr.left+pr.width/2;
+  tip.style.left=Math.max(8,Math.min(cr.width-198,pointX-92))+'px';
+  tip.style.top=Math.max(8,pr.top-cr.top-88)+'px';
+  tip.classList.add('visible');
+  container.querySelectorAll('.mm-series').forEach(line=>line.classList.toggle('is-active',line===group));
+  container.querySelector('svg')?.classList.add('has-active-series');
+ };
+ const hide=()=>{
+  tip.classList.remove('visible');
+  container.querySelector('svg')?.classList.remove('has-active-series');
+  container.querySelectorAll('.mm-series.is-active').forEach(line=>line.classList.remove('is-active'));
  };
  container.querySelectorAll('.mm-series-point').forEach(point=>{
-  point.addEventListener('pointerenter',()=>show(point));point.addEventListener('pointermove',()=>show(point));
-  point.addEventListener('pointerleave',()=>tip.classList.remove('visible'));
-  point.addEventListener('focus',()=>show(point));point.addEventListener('blur',()=>tip.classList.remove('visible'));
+  point.addEventListener('pointerenter',()=>show(point));
+  point.addEventListener('pointermove',()=>show(point));
+  point.addEventListener('pointerleave',hide);
+  point.addEventListener('focus',()=>show(point));
+  point.addEventListener('blur',hide);
+  point.addEventListener('keydown',event=>{if(event.key==='Escape'){point.blur();hide();}});
  });
 }
 function activateLineAnimation(container){
@@ -3707,23 +3743,23 @@ function activateLineAnimation(container){
  },{threshold:0});
  container._lineObserver=observer;observer.observe(container);
 }
-function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:100,ticks:[0,20,40,60,80,100],label:'Senna and Prost championship points after each 1988 Grand Prix'});attachChartTooltips(el,sennaProstSeries);activateLineAnimation(el);}
+function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:120,step:20,ticks:[0,20,40,60,80,100,120],label:'Cumulative championship points for Senna and Prost after each 1988 Grand Prix'});attachChartTooltips(el,sennaProstSeries);activateLineAnimation(el);}
 drawDriverProgression();
 
 let seasonMode='drivers';
 const seasonChart=document.getElementById('seasonChart'),seasonLegend=document.getElementById('seasonLegend');
 function drawSeasonChart(){
  if(!seasonChart)return;
- const drivers=seasonMode==='drivers',series=drivers?driverSeries:constructorSeries,max=drivers?100:200;
+ const drivers=seasonMode==='drivers',series=drivers?driverSeries:constructorSeries,max=drivers?120:200;
  const title=document.getElementById('seasonTableTitle');if(title)title.innerHTML=drivers?'Drivers’ <em>championship</em>':'Constructors’ <em>championship</em>';
  const desc=document.getElementById('seasonTableDescription');if(desc)desc.textContent=drivers?'Cumulative race points scored after each Grand Prix · leading ten drivers.':'Cumulative constructors’ points scored after each Grand Prix · leading ten teams.';
  const count=document.getElementById('seasonTableCount');if(count)count.textContent=drivers?'TOP 10 DRIVERS':'TOP 10 CONSTRUCTORS';
  document.querySelectorAll('[data-season-mode]').forEach(button=>{const active=button.dataset.seasonMode===seasonMode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
- seasonChart.innerHTML=lineChartMarkup(series,{max,ticks:drivers?[0,20,40,60,80,100]:[0,40,80,120,160,200],label:drivers?'Top ten 1988 Formula One drivers points progression':'Top ten 1988 Formula One constructors points progression'});
+ seasonChart.innerHTML=lineChartMarkup(series,{max,ticks:drivers?[0,20,40,60,80,100,120]:[0,40,80,120,160,200],label:drivers?'Top ten 1988 Formula One drivers points progression':'Top ten 1988 Formula One constructors points progression'});
  if(seasonLegend)seasonLegend.innerHTML=series.map((s,i)=>'<button type="button" class="mm-legend-toggle'+(i<2&&drivers?' emphasized':'')+'" data-legend-index="'+i+'" aria-pressed="true"><i style="--legend-color:'+s.color+'"></i>'+escapeHTML(s.name)+'</button>').join('');
  attachChartTooltips(seasonChart,series);
  activateLineAnimation(seasonChart);
- seasonLegend?.querySelectorAll('[data-legend-index]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.legendIndex),hidden=button.getAttribute('aria-pressed')==='false';button.setAttribute('aria-pressed',String(hidden));button.classList.toggle('muted',!hidden);const line=seasonChart.querySelector('[data-series="'+index+'"]');if(line)line.classList.toggle('muted',!hidden);}));
+ seasonLegend?.querySelectorAll('[data-legend-index]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.legendIndex),visible=button.getAttribute('aria-pressed')==='true',nextVisible=!visible;button.setAttribute('aria-pressed',String(nextVisible));button.classList.toggle('muted',!nextVisible);const line=seasonChart.querySelector('[data-series="'+index+'"]');if(line)line.classList.toggle('muted',!nextVisible);}));
 }
 document.querySelectorAll('[data-season-mode]').forEach(button=>button.addEventListener('click',()=>{seasonMode=button.dataset.seasonMode;drawSeasonChart();}));
 drawSeasonChart();
