@@ -3074,10 +3074,14 @@ body{background:#080a0f!important;color:#edf1f7}
 .endcap-rail-label,.endcap-rail-note{
   color:#788391;font-size:.48rem;font-weight:800;letter-spacing:.15em;line-height:1.7;
 }
-.endcap-rail>strong{
-  color:#f0f2f5;font-family:var(--display);font-size:1.02rem;letter-spacing:.025em;white-space:nowrap;
+.endcap-rail>.endcap-file-id{
+  display:inline-flex;align-items:baseline;justify-self:start;gap:3px;
+  color:#f0f2f5;font-family:var(--display);font-size:1rem;font-weight:700;
+  letter-spacing:0;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.endcap-rail>strong span{color:var(--accent);padding:0 3px}
+.endcap-file-number{font-size:1.08em;letter-spacing:-.045em}
+.endcap-file-slash{color:var(--accent);font-size:.76em;font-weight:500;transform:translateY(-.015em)}
+.endcap-file-suffix{color:#aab2be;font-size:.72em;letter-spacing:.035em}
 .endcap-rail-note{color:#a1a9b5}
 .endcap-main{min-width:0;align-self:center;padding:30px 38px 27px}
 .endcap-kicker{
@@ -3385,7 +3389,7 @@ body{background:#080a0f!important;color:#edf1f7}
   <section class="profile-endcap" aria-label="Explore the vehicle in 3D">
   <div class="endcap-rail">
     <span class="endcap-rail-label">MODEL FILE</span>
-    <strong>001<span>/</span>MM</strong>
+    <strong class="endcap-file-id"><span class="endcap-file-number">001</span><span class="endcap-file-slash">/</span><span class="endcap-file-suffix">MM</span></strong>
     <span class="endcap-rail-note">INTERACTIVE<br>VEHICLE STUDY</span>
   </div>
   <div class="endcap-main">
