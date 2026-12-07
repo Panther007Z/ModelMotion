@@ -4132,12 +4132,17 @@ if(stage&&canvas){
   }
   /* Reserve room on the heading's right so the percentage clears the divider. */
   .profile-side-heading{
-    padding-right:30px!important;
+    position:relative!important;
+    padding-right:0!important;
     column-gap:8px!important;
   }
   .profile-side-heading strong{
-    margin-right:12px!important;
+    position:absolute!important;
+    top:0;
+    right:46px!important;
+    margin:0!important;
     white-space:nowrap;
+    z-index:1;
   }
   /* Move the bottom action to the divider's original lower endpoint. */
   .profile-side-bottom{
