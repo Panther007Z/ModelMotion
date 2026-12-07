@@ -72,8 +72,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(percentLabel)percentLabel.textContent=percentage+'%';
    if(mobileProgress)mobileProgress.style.width=(progress*100)+'%';
    if(nav&&railProgress){
-     const trackHeight=Math.max(0,nav.clientHeight-14);
-     railProgress.style.setProperty('height',(progress*trackHeight)+'px','important');
+     railProgress.style.setProperty('transform','scaleY('+progress+')','important');
    }
    const focal=window.innerHeight*.32;
    let current=sections[0];
@@ -4181,9 +4180,11 @@ if(stage&&canvas){
     background:rgba(255,255,255,.10)!important;
   }
   .profile-side-progress{
-    bottom:auto!important;
-    height:0;
-    background:color-mix(in srgb,var(--accent) 72%,transparent)!important;
+    bottom:8px!important;
+    height:auto!important;
+    transform:scaleY(0);
+    transform-origin:top center!important;
+    background:color-mix(in srgb,var(--accent) 78%,transparent)!important;
   }
   .profile-side-indicator{
     left:2px!important;
@@ -4230,7 +4231,7 @@ if(stage&&canvas){
     white-space:nowrap!important;
     box-shadow:none!important;
     transform:none!important;
-    transition:background .24s ease,border-color .24s ease,color .24s ease,transform .24s cubic-bezier(.2,.8,.2,1)!important;
+    transition:background .32s ease,border-color .32s ease,color .32s ease,transform .36s cubic-bezier(.16,1,.3,1)!important;
   }
   .profile-side-link span{
     flex:0 0 17px!important;
@@ -4253,20 +4254,21 @@ if(stage&&canvas){
     box-shadow:inset 2px 0 var(--accent)!important;
   }
   .profile-side-link span{
-    transition:color .24s ease!important;
+    transition:color .32s ease!important;
   }
   .profile-side-link b{
-    transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;
+    transition:transform .38s cubic-bezier(.16,1,.3,1)!important;
   }
   .profile-side-link.active span{color:var(--accent)!important}
   .profile-side-link.active b{transform:translateX(2px)!important}
   .profile-side-indicator{
-    transition:top .34s cubic-bezier(.22,1,.36,1)!important;
+    transition:top .52s cubic-bezier(.16,1,.3,1)!important;
     will-change:top;
   }
   .profile-side-progress{
     transition:none!important;
-    will-change:height;
+    transform-origin:top center!important;
+    will-change:transform;
   }
   .profile-side-bottom{
     margin-top:auto!important;
@@ -4293,7 +4295,7 @@ if(stage&&canvas){
     white-space:nowrap!important;
     text-align:left!important;
     box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 16%,transparent)!important;
-    transition:background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.8,.2,1)!important;
+    transition:background .32s ease,border-color .32s ease,box-shadow .36s ease,transform .38s cubic-bezier(.16,1,.3,1)!important;
     animation:mmSidebarEnter .55s cubic-bezier(.2,.75,.25,1) .22s both;
   }
   .profile-side-launch:hover{
@@ -4301,7 +4303,7 @@ if(stage&&canvas){
     box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 24%,transparent)!important;
   }
   .profile-side-launch svg{
-    transition:transform .24s cubic-bezier(.2,.8,.2,1)!important;
+    transition:transform .34s cubic-bezier(.16,1,.3,1)!important;
   }
   .profile-side-launch:hover svg{transform:translateX(3px)!important}
   .profile-side-launch svg{width:14px!important;height:14px!important;flex:none!important}
