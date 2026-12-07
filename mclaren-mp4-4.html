@@ -55,17 +55,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(active)link.setAttribute('aria-current','location');
    else link.removeAttribute('aria-current');
   });
-  const activeLink=desktopLinks.find(link=>link.dataset.target===id);
-  if(activeLink&&nav&&indicator){
-   const navTop=nav.getBoundingClientRect().top;
-   const linkRect=activeLink.getBoundingClientRect();
-   const y=linkRect.top-navTop+(linkRect.height-indicator.offsetHeight)/2-8;
-   indicator.style.setProperty('--indicator-y',y.toFixed(2)+'px');
-  }
   const mobileActive=mobileLinks.find(link=>link.dataset.target===id);
-  if(mobileActive&&window.innerWidth<=720){
-   mobileActive.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'nearest',inline:'center'});
-  }
+  if(mobileActive&&window.innerWidth<=720)mobileActive.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'nearest',inline:'center'});
  };
  const measure=()=>{
   const scrollY=window.scrollY;
@@ -74,47 +65,46 @@ document.addEventListener('DOMContentLoaded',()=>{
   const last=sections[sections.length-1];
   profileEnd=last.getBoundingClientRect().bottom+scrollY-window.innerHeight;
   if(profileEnd<profileStart)profileEnd=profileStart;
-  if(activeId){
-   const activeLink=desktopLinks.find(link=>link.dataset.target===activeId);
-   if(activeLink&&nav&&indicator){
-    const y=activeLink.getBoundingClientRect().top-nav.getBoundingClientRect().top+(activeLink.offsetHeight-indicator.offsetHeight)/2-8;
-    indicator.style.setProperty('--indicator-y',y.toFixed(2)+'px');
-   }
-  }
  };
  const update=()=>{
   scrollFrame=0;
   const range=profileEnd-profileStart;
-  const progress=range>0?clamp((window.scrollY-profileStart)/range):(window.scrollY>=profileStart?1:0);
-  const percentage=Math.round(progress*100);
-  if(percentLabel)percentLabel.textContent=percentage+'%';
-  if(railProgress)railProgress.style.setProperty('transform','scaleY('+progress.toFixed(5)+')','important');
-  if(mobileProgress)mobileProgress.style.width=(progress*100).toFixed(3)+'%';
+  const pageProgress=range>0?clamp((window.scrollY-profileStart)/range):(window.scrollY>=profileStart?1:0);
+  if(percentLabel)percentLabel.textContent=Math.round(pageProgress*100)+'%';
+  if(mobileProgress)mobileProgress.style.width=(pageProgress*100).toFixed(3)+'%';
   const focal=window.scrollY+window.innerHeight*.32;
-  let current=sections[0];
-  for(let i=1;i<sections.length;i++){
-   if(sectionTops[i]<=focal)current=sections[i];
-   else break;
+  let segment=0;
+  while(segment<sectionTops.length-1&&sectionTops[segment+1]<=focal)segment++;
+  const next=Math.min(segment+1,desktopLinks.length-1);
+  const segmentStart=sectionTops[segment]??profileStart;
+  const segmentEnd=sectionTops[next]??segmentStart;
+  const between=next===segment?0:clamp((focal-segmentStart)/Math.max(1,segmentEnd-segmentStart));
+  const navProgress=desktopLinks.length>1?(segment+between)/(desktopLinks.length-1):0;
+  if(nav&&indicator&&railProgress&&window.innerWidth>720){
+   const navRect=nav.getBoundingClientRect();
+   const firstRect=desktopLinks[0].getBoundingClientRect();
+   const lastRect=desktopLinks[desktopLinks.length-1].getBoundingClientRect();
+   const markerHeight=indicator.offsetHeight;
+   const firstCenter=firstRect.top-navRect.top+firstRect.height/2;
+   const lastCenter=lastRect.top-navRect.top+lastRect.height/2;
+   const markerCenter=firstCenter+(lastCenter-firstCenter)*navProgress;
+   indicator.style.setProperty('--indicator-y',(markerCenter-markerHeight/2-8).toFixed(3)+'px');
+   const lineProgress=clamp((markerCenter-8)/Math.max(1,nav.clientHeight-16));
+   railProgress.style.setProperty('transform','scaleY('+lineProgress.toFixed(5)+')','important');
   }
-  setActive(current.id);
+  const currentIndex=(next!==segment&&between>=.5)?next:segment;
+  setActive(sections[currentIndex]?.id);
  };
- const requestUpdate=()=>{
-  if(!scrollFrame)scrollFrame=requestAnimationFrame(update);
- };
+ const requestUpdate=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update);};
  const requestMeasure=()=>{
   if(measureFrame)return;
-  measureFrame=requestAnimationFrame(()=>{
-   measureFrame=0;
-   measure();
-   update();
-  });
+  measureFrame=requestAnimationFrame(()=>{measureFrame=0;measure();update();});
  };
  allLinks.forEach(link=>link.addEventListener('click',event=>{
   const target=document.getElementById(link.dataset.target);
   if(!target)return;
   event.preventDefault();
   history.replaceState(null,'','#'+link.dataset.target);
-  setActive(link.dataset.target);
   target.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'start'});
  }));
  window.addEventListener('scroll',requestUpdate,{passive:true});
@@ -4348,7 +4338,7 @@ if(stage&&canvas){
  .profile-side-indicator{
   top:8px!important;
   transform:translate3d(0,var(--indicator-y,0px),0)!important;
-  transition:transform .72s cubic-bezier(.2,.86,.24,1)!important;
+  transition:none!important;
   will-change:transform;
  }
  .profile-side-progress{
