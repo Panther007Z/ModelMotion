@@ -2714,6 +2714,79 @@ body{background:#080a0f!important;color:#edf1f7}
 }
 @media(prefers-reduced-motion:reduce){.archive-season-legend .mm-legend-toggle,.archive-power-bottom a,.archive-source-register>*{transition:none}}
 </style>
+<style id="mm-graph-machine-refinement">
+/* Half-width championship plots with no artificial minimum canvas width. */
+.mm-line-chart.mm-line-chart-driver,
+.mm-line-chart.mm-line-chart-season{
+  width:min(50%,760px);
+  min-height:0;
+  margin:8px 0 0;
+  padding:10px 0 0;
+  overflow:visible;
+}
+.mm-line-chart.mm-line-chart-driver .mm-line-svg,
+.mm-line-chart.mm-line-chart-season .mm-line-svg{
+  display:block;
+  width:100%;
+  min-width:0;
+  height:auto;
+}
+.mm-chart-tooltip{max-width:190px}
+@media(max-width:900px){
+  .mm-line-chart.mm-line-chart-driver,
+  .mm-line-chart.mm-line-chart-season{width:68%}
+}
+@media(max-width:700px){
+  .mm-line-chart.mm-line-chart-driver,
+  .mm-line-chart.mm-line-chart-season{width:100%;min-height:0;overflow:visible}
+  .mm-line-chart.mm-line-chart-driver .mm-line-svg,
+  .mm-line-chart.mm-line-chart-season .mm-line-svg{min-width:0}
+}
+
+/* A quieter, denser engineering chapter: no oversized display gimmicks. */
+.mm-machine-overview{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:14px;margin:0 0 30px}
+.mm-machine-engine{min-width:0;padding:19px 21px 17px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#151922,#10131a)}
+.mm-machine-engine-head{display:flex;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line);color:#858d9a;font-size:.52rem;font-weight:800;letter-spacing:.13em}
+.mm-machine-engine-head span:first-child{color:var(--accent)}
+.mm-machine-engine-main{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-top:21px}
+.mm-machine-engine-main>div>small{color:#858d9a;font-size:.49rem;font-weight:800;letter-spacing:.15em}
+.mm-machine-engine-main h3{margin-top:5px;font-size:clamp(2.4rem,4.2vw,3.8rem);line-height:1;font-weight:800;letter-spacing:-.09em}
+.mm-machine-engine-main p{margin-top:8px;color:#a6afbb;font-size:.68rem}
+.mm-machine-engine-main>a{flex:none;padding-bottom:3px;color:#dfe3e9;font-size:.48rem;font-weight:800;letter-spacing:.1em}
+.mm-machine-engine-main>a b{margin-left:5px;color:var(--accent)}
+.mm-machine-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:stretch;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018);overflow:hidden}
+.mm-machine-specs>div{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0;padding:15px 19px;border-bottom:1px solid var(--line)}
+.mm-machine-specs>div:nth-child(odd){border-right:1px solid var(--line)}
+.mm-machine-specs>div:nth-last-child(-n+2){border-bottom:0}
+.mm-machine-specs span{color:#858d9a;font-size:.49rem;font-weight:800;letter-spacing:.13em}
+.mm-machine-specs strong{color:#f1f3f6;font-size:1.28rem;font-weight:800;letter-spacing:-.055em}
+.mm-machine-specs strong small{color:#9ba4b1;font-size:.7rem;font-weight:700}
+.mm-machine-systems{margin-top:0}
+.mm-machine-systems-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+.mm-machine-systems-head>span{color:var(--accent);font-size:.55rem;font-weight:800;letter-spacing:.15em}
+.mm-machine-systems-head>p{color:#858d9a;font-size:.62rem}
+.mm-machine-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mm-machine-system-grid article{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:start;gap:12px;min-width:0;padding:17px 17px 16px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.018)}
+.mm-machine-system-grid article>span{padding-top:2px;color:var(--accent);font-size:.57rem;font-weight:800}
+.mm-machine-system-grid article>div{min-width:0}
+.mm-machine-system-grid article small{color:#858d9a;font-size:.46rem;font-weight:800;letter-spacing:.13em}
+.mm-machine-system-grid article h3{margin-top:5px;color:#e9ecf1;font-size:.85rem;font-weight:800;letter-spacing:-.035em}
+.mm-machine-system-grid article p{max-width:440px;margin-top:7px;color:#929aa8;font-size:.62rem;line-height:1.7}
+.mm-machine-system-grid article>b{padding-top:3px;color:#78818e;font-size:.41rem;font-weight:800;letter-spacing:.1em}
+.mm-archive-machine .archive-spec-archive{margin-top:16px}
+@media(max-width:760px){
+  .mm-machine-overview{grid-template-columns:1fr}
+  .mm-machine-system-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .mm-machine-engine-main{align-items:flex-start;flex-direction:column}
+  .mm-machine-specs>div{padding:13px}
+  .mm-machine-systems-head{align-items:flex-start;flex-direction:column;gap:4px}
+  .mm-machine-system-grid article{grid-template-columns:22px minmax(0,1fr)}
+  .mm-machine-system-grid article>b{display:none}
+}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -2832,29 +2905,36 @@ body{background:#080a0f!important;color:#edf1f7}
   <section class="content-section mm-archive-machine" id="machine">
   <div class="archive-chapter-head">
     <div class="archive-chapter-index"><span>02</span><i></i><small>ENGINEERING</small></div>
-    <div class="archive-chapter-title"><p>THE MACHINE / TECHNICAL FILE</p><h2>Designed around<br><em>the advantage.</em></h2></div>
-    <p class="archive-chapter-deck">The MP4/4 was a complete package: a compact carbon-fibre chassis, carefully controlled aerodynamics and Honda’s final-generation 1.5-litre turbo V6.</p>
+    <div class="archive-chapter-title"><p>THE MACHINE / TECHNICAL FILE</p><h2>Built as<br><em>one system.</em></h2></div>
+    <p class="archive-chapter-deck">Chassis, power unit and running gear were developed around the same constraint: extracting performance from the final season of the original turbo formula.</p>
   </div>
-  <div class="archive-power-unit">
-    <div class="archive-power-top"><span>POWER UNIT</span><span>HONDA RACING / 1988</span><span>FILE 01 — 04</span></div>
-    <div class="archive-power-main">
-      <div class="archive-power-name"><small>HONDA</small><h3>RA168E</h3><p>1.5-litre · 80° V6 · twin turbocharged</p></div>
-      <div class="archive-power-facts">
-        <div class="archive-power-primary"><span>DISPLACEMENT</span><strong>1,494<small>cc</small></strong></div>
-        <div><span>CONFIGURATION</span><strong>80° V6</strong></div>
-        <div><span>INDUCTION</span><strong>TWIN TURBO</strong></div>
-        <div><span>ENGINE MASS</span><strong>146 kg</strong></div>
+
+  <div class="mm-machine-overview">
+    <div class="mm-machine-engine">
+      <div class="mm-machine-engine-head"><span>01 / POWER UNIT</span><span>HONDA · 1988</span></div>
+      <div class="mm-machine-engine-main">
+        <div><small>HONDA RACING</small><h3>RA168E</h3><p>1.5-litre turbocharged V6</p></div>
+        <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">ENGINE RECORD <b>↗</b></a>
       </div>
     </div>
-    <div class="archive-power-bottom"><p>Honda’s RA168E powered McLaren through the 1988 championship. Its packaging and performance were developed as part of the car’s overall architecture.</p><a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">HONDA ENGINE RECORD <b>↗</b></a></div>
+    <div class="mm-machine-specs" aria-label="Honda RA168E key specifications">
+      <div><span>DISPLACEMENT</span><strong>1,494 <small>cc</small></strong></div>
+      <div><span>CONFIGURATION</span><strong>80° <small>V6</small></strong></div>
+      <div><span>INDUCTION</span><strong>TWIN <small>TURBO</small></strong></div>
+      <div><span>ENGINE MASS</span><strong>146 <small>kg</small></strong></div>
+    </div>
   </div>
-  <div class="archive-systems">
-    <div class="archive-subhead"><span>01 — 04 / VEHICLE SYSTEMS</span><p>Four disciplines. One integrated package.</p></div>
-    <article><span class="archive-system-no">01</span><div class="archive-system-name"><small>STRUCTURE</small><h3>Carbon-fibre<br>monocoque</h3></div><p>The central safety cell formed the structural core of the car, supporting the driver and connecting the suspension and powertrain.</p><b>CHASSIS</b></article>
-    <article><span class="archive-system-no">02</span><div class="archive-system-name"><small>AERODYNAMICS</small><h3>Low-line<br>bodywork</h3></div><p>The low nose, compact sidepods and front and rear wings were packaged around the mechanical layout.</p><b>BODYWORK</b></article>
-    <article><span class="archive-system-no">03</span><div class="archive-system-name"><small>RUNNING GEAR</small><h3>Suspension &<br>transmission</h3></div><p>Double-wishbone suspension at both ends, with pull-rod front and push-rod rear actuation, drove through a six-speed gearbox.</p><b>MECHANICAL</b></article>
-    <article><span class="archive-system-no">04</span><div class="archive-system-name"><small>INTEGRATION</small><h3>One compact<br>package</h3></div><p>Driver position, fuel, suspension and power unit were arranged around a tightly constrained turbo-era chassis.</p><b>VEHICLE</b></article>
+
+  <div class="mm-machine-systems">
+    <div class="mm-machine-systems-head"><span>02 / VEHICLE ARCHITECTURE</span><p>Four connected parts of the package</p></div>
+    <div class="mm-machine-system-grid">
+      <article><span>01</span><div><small>STRUCTURE</small><h3>Carbon-fibre monocoque</h3><p>The central safety cell formed the structural core, carrying the driver and connecting the suspension and powertrain.</p></div><b>CHASSIS</b></article>
+      <article><span>02</span><div><small>AERODYNAMICS</small><h3>Low-line bodywork</h3><p>The low nose, compact sidepods and wing package were shaped around the car’s mechanical layout.</p></div><b>BODYWORK</b></article>
+      <article><span>03</span><div><small>RUNNING GEAR</small><h3>Suspension & transmission</h3><p>Double-wishbone suspension at both ends, with pull-rod front and push-rod rear actuation, drove through a six-speed gearbox.</p></div><b>MECHANICAL</b></article>
+      <article><span>04</span><div><small>INTEGRATION</small><h3>One compact package</h3><p>Driver position, fuel, suspension and power unit were arranged around a tightly constrained turbo-era chassis.</p></div><b>VEHICLE</b></article>
+    </div>
   </div>
+
   <details class="archive-spec-archive"><summary><span><small>TECHNICAL ARCHIVE</small><strong>Open the complete specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
     <div class="archive-spec-content">
       <div class="archive-spec-summary"><div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div><div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div></div>
