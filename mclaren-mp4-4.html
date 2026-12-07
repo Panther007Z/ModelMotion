@@ -2335,13 +2335,10 @@ body{background:#080a0f!important;color:#edf1f7}
 .mm-line-svg.is-visible .mm-series-point{opacity:0;animation:mmDossierDot .06s linear var(--point-delay,0s) forwards!important}
 @keyframes mmDossierDot{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mm-line-svg .mm-series-line{transition:none!important;stroke-dashoffset:0!important}.mm-line-svg .mm-series-point{opacity:1!important;animation:none!important}}
-/* Overview carries the same numbered section rail as the chapters below it. */
-.hero-copy{display:grid!important;grid-template-columns:48px minmax(0,1fr);column-gap:13px;align-content:center;align-items:start}
-.overview-section-index{margin-top:5px}
-.overview-section-index>span{font-size:1.8rem}
-.overview-section-index>small{font-size:.37rem}
-.hero-copy-main{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-@media(max-width:700px){.hero-copy{grid-template-columns:40px minmax(0,1fr);column-gap:10px}.overview-section-index{margin-top:7px}.overview-section-index>span{font-size:1.55rem}}
+/* The old 01 marker was moved into the dedicated Overview section.
+   Keep the original single-column hero copy instead of reserving an empty rail. */
+.hero-copy{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.hero-copy-main{width:100%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .mm-line-svg .mm-series-line{stroke-dasharray:1!important;stroke-dashoffset:1!important;transition:stroke-dashoffset 4.8s linear!important;transition-delay:0ms!important}
 .mm-line-svg.is-visible .mm-series-line{stroke-dashoffset:0!important}
 .mm-line-svg:not(.is-visible) .mm-series-point{opacity:0!important;animation:none!important}
