@@ -3048,6 +3048,94 @@ body{background:#080a0f!important;color:#edf1f7}
 @media(prefers-reduced-motion:reduce){
  .mm-vehicle-system,.mm-driver-card,.mm-season-stat,.mm-legend-toggle{transition:none!important}
 }
+
+/* Dedicated MP4/4 closing transition */
+.profile-endcap{
+  position:relative!important;isolation:isolate;overflow:hidden;
+  display:grid!important;grid-template-columns:112px minmax(0,1fr) 218px;
+  align-items:stretch;gap:0;min-height:258px;
+  margin:66px 0 0!important;padding:0!important;
+  border:1px solid rgba(255,255,255,.105)!important;border-radius:12px!important;
+  background:
+    radial-gradient(ellipse at 74% 48%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 42%),
+    linear-gradient(112deg,#171b24 0%,#11151d 48%,#0b0e14 100%)!important;
+}
+.profile-endcap:before{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.22;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(90deg,transparent 4%,#000 38%,#000 78%,transparent);
+}
+.endcap-rail{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:25px 18px;border-right:1px solid rgba(255,255,255,.09);
+  background:rgba(0,0,0,.13);
+}
+.endcap-rail-label,.endcap-rail-note{
+  color:#788391;font-size:.48rem;font-weight:800;letter-spacing:.15em;line-height:1.7;
+}
+.endcap-rail>strong{
+  color:#f0f2f5;font-family:var(--display);font-size:1.02rem;letter-spacing:.025em;white-space:nowrap;
+}
+.endcap-rail>strong span{color:var(--accent);padding:0 3px}
+.endcap-rail-note{color:#a1a9b5}
+.endcap-main{min-width:0;align-self:center;padding:30px 38px 27px}
+.endcap-kicker{
+  display:flex;align-items:center;gap:9px;color:#929ba8;
+  font-size:.51rem;font-weight:800;letter-spacing:.15em;
+}
+.endcap-kicker i{width:17px;height:2px;background:var(--accent)}
+.endcap-kicker span{color:var(--accent)}
+.endcap-main h2{
+  margin:16px 0 10px;color:#f4f5f7;
+  font-size:clamp(2rem,4vw,3.55rem);font-weight:800;
+  line-height:1.02;letter-spacing:-.085em;
+}
+.endcap-main h2 em{color:var(--accent);font-style:normal}
+.endcap-main p{max-width:510px;color:#a1a9b5;font-size:.73rem;line-height:1.8}
+.endcap-tools{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+.endcap-tools span{color:#b4bbc5;font-size:.48rem;font-weight:800;letter-spacing:.12em}
+.endcap-tools b{margin-right:5px;color:var(--accent);font-family:var(--display);font-size:.46rem}
+.endcap-button{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  align-self:stretch;margin:17px;padding:20px;
+  border:1px solid color-mix(in srgb,var(--accent) 42%,rgba(255,255,255,.12));
+  border-radius:8px;background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 17%,#171b24),rgba(12,15,21,.94));
+  color:#fff;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;
+}
+.endcap-button:hover{
+  transform:translateY(-3px);border-color:var(--accent);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 25%,#171b24),#10131a);
+  box-shadow:0 14px 32px rgba(0,0,0,.25),0 0 28px color-mix(in srgb,var(--accent) 10%,transparent);
+}
+.endcap-button-copy{display:flex;flex-direction:column;gap:8px}
+.endcap-button-copy small{color:#a5adba;font-size:.48rem;font-weight:800;letter-spacing:.14em}
+.endcap-button-copy strong{font-size:.78rem;font-weight:800;letter-spacing:-.025em}
+.endcap-button>b{
+  width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.2);border-radius:50%;
+  color:#fff;font-size:1rem;font-weight:500;transition:transform .22s,background .22s;
+}
+.endcap-button:hover>b{transform:translate(2px,-2px);background:var(--accent);border-color:var(--accent)}
+@media(max-width:850px){
+  .profile-endcap{grid-template-columns:82px minmax(0,1fr)!important;min-height:0}
+  .endcap-rail{padding:22px 13px}
+  .endcap-main{padding:25px 26px}
+  .endcap-button{grid-column:2;min-height:76px;margin:0 26px 24px;padding:13px 17px}
+  .endcap-button-copy{flex-direction:row;align-items:center;gap:15px}
+}
+@media(max-width:580px){
+  .profile-endcap{grid-template-columns:1fr!important;margin-top:44px!important}
+  .endcap-rail{flex-direction:row;align-items:center;gap:12px;padding:13px 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .endcap-rail-note{margin-left:auto;text-align:right}
+  .endcap-main{padding:23px 19px 20px}
+  .endcap-kicker{font-size:.44rem;letter-spacing:.11em}
+  .endcap-main h2{font-size:clamp(2.05rem,10vw,2.8rem)}
+  .endcap-main p{font-size:.68rem}
+  .endcap-tools{gap:13px;margin-top:17px}
+  .endcap-button{grid-column:1;margin:0 19px 19px;min-height:68px}
+  .endcap-button-copy{flex-direction:column;align-items:flex-start;gap:5px}
+}
 </style>
 </head>
 <body>
@@ -3294,7 +3382,25 @@ body{background:#080a0f!important;color:#edf1f7}
     <div class="archive-source-register" id="vehicleSources"></div>
     <div class="archive-source-foot"><span>MODEL MOTION / RESEARCH FILE 001</span><span>McLAREN MP4/4 · 1988</span></div>
   </section>
-  <section class="profile-endcap"><div class="endcap-index"><span>MODEL 001</span><strong>MM / 3D</strong></div><div class="endcap-copy"><span class="chapter-kicker">BEYOND THE RECORD</span><h2>Get closer to<br><em>the engineering.</em></h2><p>Explore the McLaren MP4/4 as an interactive 3D model.</p></div><a class="endcap-button" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">OPEN 3D VIEWER <b>↗</b></a></section>
+  <section class="profile-endcap" aria-label="Explore the vehicle in 3D">
+  <div class="endcap-rail">
+    <span class="endcap-rail-label">MODEL FILE</span>
+    <strong>001<span>/</span>MM</strong>
+    <span class="endcap-rail-note">INTERACTIVE<br>VEHICLE STUDY</span>
+  </div>
+  <div class="endcap-main">
+    <div class="endcap-kicker"><i></i> BEYOND THE RECORD <span>·</span> CONTINUE EXPLORING</div>
+    <h2>Get closer to<br><em>the engineering.</em></h2>
+    <p>Move beyond the race record. Inspect the MP4/4 as a complete machine in the interactive 3D viewer.</p>
+    <div class="endcap-tools" aria-label="Viewer capabilities">
+      <span><b>01</b> ROTATE</span><span><b>02</b> INSPECT</span><span><b>03</b> EXPLORE</span>
+    </div>
+  </div>
+  <a class="endcap-button" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">
+    <span class="endcap-button-copy"><small>INTERACTIVE 3D</small><strong>OPEN THE MODEL</strong></span>
+    <b aria-hidden="true">↗</b>
+  </a>
+</section>
   <div hidden aria-hidden="true">
     <div id="vehicleStory"></div>
     <div id="vehicleHighlights"></div>
