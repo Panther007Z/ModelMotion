@@ -3287,6 +3287,49 @@ body{background:#080a0f!important;color:#edf1f7}
 @media(max-width:720px){
   .profile-scroll-sidebar::after{display:none}
 }
+
+/* Final desktop sidebar geometry: preserve the nav progress rail and extend the outer divider. */
+@media(min-width:721px){
+  .profile-scroll-sidebar{
+    position:sticky;
+    top:104px;
+    height:calc(100vh - 104px);
+    min-height:0;
+    max-height:none!important;
+    box-sizing:border-box;
+    padding-bottom:18px;
+    overflow:visible;
+  }
+  /* Restore the original inset at the end of the CONTENTS progress line. */
+  .profile-side-track,
+  .profile-side-progress{bottom:7px!important}
+  .profile-side-nav{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    min-height:0;
+  }
+  .profile-side-bottom{
+    flex:0 0 auto;
+    margin-top:auto!important;
+    padding-top:18px!important;
+  }
+  .profile-side-launch{margin-top:0!important}
+  /* This is the separate right-hand edge line, not the scroll-progress line. */
+  .profile-scroll-sidebar::after{
+    content:"";
+    position:absolute;
+    top:48px;
+    right:0;
+    bottom:0;
+    width:1px;
+    background:var(--line);
+    pointer-events:none;
+  }
+}
+@media(max-width:720px){
+  .profile-scroll-sidebar::after{display:none}
+}
 </style>
 </head>
 <body>
