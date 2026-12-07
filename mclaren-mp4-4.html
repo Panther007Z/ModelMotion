@@ -2840,6 +2840,215 @@ body{background:#080a0f!important;color:#edf1f7}
 }
 </style>
 
+<style id="mm-vehicle-profile-redesign-2026">
+/* New vehicle-file composition: aligned to ModelMotion's homepage and Library. */
+.profile-lower-shell{grid-template-columns:116px minmax(0,1fr)!important;gap:clamp(20px,2.1vw,30px)!important;margin-top:18px!important}
+.profile-scroll-sidebar{padding:5px 8px 12px 0!important;min-width:0}
+.profile-side-heading{font-size:.52rem!important}
+.profile-side-link{gap:6px!important;padding-left:7px!important;font-size:.57rem!important;min-height:32px!important}
+.profile-side-link span{font-size:.48rem!important}
+.profile-side-model{padding-top:10px!important}
+.profile-side-model span{font-size:.39rem!important}
+.profile-side-model b{font-size:.65rem!important;line-height:1.3}
+.profile-side-model small{font-size:.43rem!important}
+.profile-side-launch.btn-primary{min-height:36px!important;padding:0 7px!important;gap:5px!important;font-size:.54rem!important;white-space:normal!important;text-align:center}
+.profile-side-launch.btn-primary svg{width:12px!important;height:12px!important}
+.profile-lower-content{min-width:0}
+#quickFacts.facts-strip{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin-top:14px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:linear-gradient(120deg,#151922,#0f1218)!important;overflow:hidden}
+#quickFacts .fact{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:0;min-height:112px;padding:17px 18px!important;border:0!important;border-radius:0!important;background:transparent!important;text-align:left;cursor:pointer;transition:background .2s ease}
+#quickFacts .fact:not(:last-child):after{content:"";position:absolute;right:0;top:18%;bottom:18%;width:1px;background:var(--line)}
+#quickFacts .fact:hover,#quickFacts .fact:focus-visible{background:color-mix(in srgb,var(--accent) 8%,transparent)!important;outline:none}
+#quickFacts .fact-index{color:var(--accent);font-size:.48rem;font-weight:800;letter-spacing:.13em}
+#quickFacts .fact-label{margin-top:7px;color:#929ba8;font-size:.51rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;white-space:normal}
+#quickFacts .fact-value{margin-top:4px;color:#f5f6f8;font-size:clamp(1.05rem,1.8vw,1.55rem)!important;font-weight:800;letter-spacing:-.06em;line-height:1.05;white-space:normal;overflow-wrap:anywhere}
+#quickFacts .fact-note{margin-top:5px;color:#7f8997;font-size:.56rem;line-height:1.4}
+#quickFacts .fact-arrow{position:absolute;right:14px;top:13px;color:var(--accent);font-size:.75rem;opacity:0;transform:translate(-3px,3px);transition:.2s}
+#quickFacts .fact:hover .fact-arrow,#quickFacts .fact:focus-visible .fact-arrow{opacity:1;transform:none}
+.mm-vehicle-file,.mm-new-drivers,.mm-new-season,.mm-new-sources{padding-top:64px!important;scroll-margin-top:135px;color:var(--text)}
+.mm-vehicle-file{padding-top:5px!important}
+.mm-section-intro{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(190px,.68fr);gap:20px;align-items:end;margin:0 0 23px;padding:0 0 19px;border-bottom:1px solid var(--line)}
+.mm-section-index{display:flex;flex-direction:column;gap:5px;align-self:start}
+.mm-section-index>span{font-size:2rem;font-weight:800;line-height:1;letter-spacing:-.09em;color:#e8ebf0}
+.mm-section-index>small{color:#7d8795;font-size:.39rem;font-weight:800;letter-spacing:.1em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.mm-section-title>p{color:#8a94a2;font-size:.53rem;font-weight:800;letter-spacing:.14em}
+.mm-section-title>p:before{content:"";display:inline-block;width:17px;height:2px;margin:0 8px 3px 0;background:var(--accent)}
+.mm-section-title h2{margin-top:8px;font-size:clamp(1.85rem,3.2vw,2.85rem);font-weight:800;line-height:1.02;letter-spacing:-.075em}
+.mm-section-title h2 em{color:var(--accent);font-style:normal}
+.mm-section-deck{max-width:380px;margin:0 0 3px;color:#939ca9;font-size:.68rem;line-height:1.75}
+.mm-vehicle-overview{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#151922 0%,#10131a 62%,#0d1016 100%)}
+.mm-vehicle-overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;padding:18px 20px 15px;border-bottom:1px solid var(--line)}
+.mm-vehicle-overview-head>div>span{color:var(--accent);font-size:.48rem;font-weight:800;letter-spacing:.14em}
+.mm-vehicle-overview-head h3{margin-top:5px;font-size:1.3rem;font-weight:800;letter-spacing:-.055em}
+.mm-vehicle-overview-head h3 em{color:#aab3c0;font-style:normal}
+.mm-vehicle-code{color:#798391;font-size:.46rem;font-weight:800;letter-spacing:.1em}
+.mm-vehicle-system-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.mm-vehicle-system{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:182px;padding:16px 16px 15px;border:0;border-right:1px solid var(--line);background:transparent;color:inherit;text-align:left;cursor:pointer;transition:background .2s ease}
+.mm-vehicle-system:last-child{border-right:0}
+.mm-vehicle-system:hover,.mm-vehicle-system:focus-visible{background:color-mix(in srgb,var(--accent) 7%,transparent);outline:none}
+.mm-system-top{display:flex;align-items:center;width:100%;gap:8px}
+.mm-system-top b{color:var(--accent);font-size:.57rem}
+.mm-system-top i{color:#858e9b;font-size:.43rem;font-style:normal;font-weight:800;letter-spacing:.11em}
+.mm-system-top em{margin-left:auto;color:var(--accent);font-size:.8rem;font-style:normal;opacity:0;transform:translate(-3px,3px);transition:.2s}
+.mm-vehicle-system:hover .mm-system-top em,.mm-vehicle-system:focus-visible .mm-system-top em{opacity:1;transform:none}
+.mm-vehicle-system>strong{margin-top:22px;font-size:clamp(.85rem,1.2vw,1.08rem);font-weight:800;line-height:1.12;letter-spacing:-.045em}
+.mm-vehicle-system>small{margin-top:8px;color:#939ca9;font-size:.55rem;line-height:1.55}
+.mm-system-foot{margin-top:auto;padding-top:14px;color:#697483;font-size:.4rem;font-weight:800;letter-spacing:.1em}
+.mm-vehicle-baseline{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:13px 19px;border-top:1px solid var(--line);background:rgba(255,255,255,.018)}
+.mm-vehicle-baseline>span{color:var(--accent);font-size:.44rem;font-weight:800;letter-spacing:.12em}
+.mm-vehicle-baseline p{display:flex;align-items:center;gap:9px;flex:1;min-width:180px;color:#aab2be;font-size:.56rem}
+.mm-vehicle-baseline p i{width:3px;height:3px;border-radius:50%;background:var(--accent)}
+.mm-vehicle-baseline>a{color:#dce1e8;font-size:.45rem;font-weight:800;letter-spacing:.08em}
+.mm-vehicle-baseline>a:hover{color:var(--accent)}
+.mm-vehicle-archive{margin-top:12px!important}
+.mm-vehicle-archive>summary:hover{background:rgba(255,255,255,.025)}
+.mm-driver-pair{display:grid;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);gap:12px;align-items:stretch}
+.mm-driver-card{min-width:0;padding:16px 18px 15px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(145deg,#151922,#101218 78%);transition:border-color .2s,background .2s}
+.mm-driver-card:hover{border-color:color-mix(in srgb,var(--accent) 38%,var(--line))}
+.mm-driver-card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+.mm-driver-card summary::-webkit-details-marker{display:none}
+.mm-driver-overline{color:#8d97a4;font-size:.46rem;font-weight:800;letter-spacing:.1em}
+.mm-driver-card summary>b{color:var(--accent);font-size:.9rem}
+.mm-driver-card:not([open]) summary>b{transform:rotate(45deg)}
+.mm-driver-main{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:20px 0 10px}
+.mm-driver-main>div:first-child>small{color:#929ba8;font-size:.49rem;font-weight:800;letter-spacing:.15em}
+.mm-driver-main h3{margin-top:3px;font-size:clamp(2.6rem,4vw,4rem);font-weight:800;line-height:.9;letter-spacing:-.09em}
+.mm-driver-main h3 span{color:var(--accent)}
+.mm-driver-points{display:flex;align-items:center;gap:8px}
+.mm-driver-points strong{font-size:2rem;line-height:.9;letter-spacing:-.08em}
+.mm-driver-points span{color:#8d97a4;font-size:.41rem;font-weight:800;line-height:1.3;letter-spacing:.08em}
+.mm-driver-card>p{max-width:410px;min-height:43px;color:#9aa3b0;font-size:.62rem;line-height:1.7}
+.mm-driver-stats{display:flex;gap:22px;padding-top:12px;border-top:1px solid var(--line)}
+.mm-driver-stats>div{display:flex;align-items:baseline;gap:5px}
+.mm-driver-stats strong{font-size:.98rem}
+.mm-driver-stats span{color:#8993a0;font-size:.4rem;font-weight:800;letter-spacing:.08em}
+.mm-driver-extra{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--accent);font-size:.43rem;font-weight:800;letter-spacing:.08em}
+.mm-driver-extra span{color:#7f8997;text-align:right}
+.mm-title-margin{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.mm-title-margin small{color:#818b98;font-size:.4rem;font-weight:800;letter-spacing:.1em}
+.mm-title-margin strong{margin:8px 0 4px;color:var(--accent);font-size:2.65rem;line-height:.9;letter-spacing:-.09em}
+.mm-title-margin span{color:#929ba8;font-size:.41rem;font-weight:800;line-height:1.4}
+.mm-title-margin i{width:25px;height:1px;margin:12px 0;background:var(--line-strong)}
+.mm-title-margin b{color:#7f8997;font-size:.38rem;letter-spacing:.08em}
+.mm-chart-module{min-width:0;margin-top:20px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#141820,#0e1117)}
+.mm-chart-module-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:17px 19px 13px;border-bottom:1px solid var(--line)}
+.mm-chart-module-head>div>span{color:var(--accent);font-size:.46rem;font-weight:800;letter-spacing:.12em}
+.mm-chart-module-head h3{margin-top:5px;font-size:1.25rem;font-weight:800;letter-spacing:-.055em}
+.mm-chart-module-head h3 em{color:var(--accent);font-style:normal}
+.mm-chart-module-head>p{max-width:330px;color:#8f99a7;font-size:.57rem;line-height:1.65;text-align:right}
+.mm-chart-count{color:#a4adba;font-size:.47rem;font-weight:800;letter-spacing:.1em}
+.mm-chart-inner{padding:10px 16px 0}
+.mm-chart-meta{display:flex;align-items:center;gap:17px;flex-wrap:wrap;padding:0 3px 5px}
+.mm-chart-meta>span{display:flex;align-items:center;gap:6px;color:#b5bdc8;font-size:.44rem;font-weight:800;letter-spacing:.07em}
+.mm-chart-meta>span i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.mm-chart-meta>span .mm-swatch-prost{background:#d8e0eb}
+.mm-chart-meta>b{margin-left:auto;color:#737e8d;font-size:.41rem;letter-spacing:.1em}
+.mm-line-chart.mm-line-chart-driver,.mm-line-chart.mm-line-chart-season{width:100%;max-width:100%;min-width:0;min-height:0!important;height:auto;padding:5px 0 0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important}
+.mm-line-chart.mm-line-chart-driver .mm-line-svg,.mm-line-chart.mm-line-chart-season .mm-line-svg{display:block;width:100%;max-width:100%;min-width:0!important;height:auto;max-height:300px;overflow:visible}
+.mm-line-chart .mm-svg-xlabel{font-size:12px!important;fill:#8793a2}
+.mm-line-chart .mm-svg-grid text{font-size:12px;fill:#7f8a99}
+.mm-line-chart .mm-svg-grid line{stroke:rgba(255,255,255,.065)}
+.mm-line-chart .mm-series-line{stroke-width:3}
+.mm-line-chart .mm-series-point{r:3.4;cursor:pointer;pointer-events:all}
+.mm-line-chart .mm-series-point:hover,.mm-line-chart .mm-series-point:focus{r:6;outline:none}
+.mm-chart-axis-note{display:flex;justify-content:space-between;gap:12px;padding:4px 2px 10px;color:#77818f;font-size:.4rem;font-weight:800;letter-spacing:.09em}
+.mm-chart-footnote{padding:11px 18px 13px;border-top:1px solid var(--line);color:#7f8997;font-size:.54rem;line-height:1.65}
+.mm-chart-module .mm-chart-tooltip{z-index:10}
+.mm-season-summary{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:9px}
+.mm-season-stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;min-height:110px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#151922,#101218);color:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.mm-season-stat:hover,.mm-season-stat:focus-visible{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent) 5%,#11141b);outline:none}
+.mm-season-stat>span{color:#8d97a4;font-size:.44rem;font-weight:800;letter-spacing:.1em}
+.mm-season-stat>strong{margin-top:7px;font-size:2rem;font-weight:800;line-height:.9;letter-spacing:-.08em}
+.mm-season-stat>strong small{color:var(--accent);font-size:.48em}
+.mm-season-stat>small{margin-top:8px;color:#828c99;font-size:.42rem;font-weight:800;letter-spacing:.08em}
+.mm-season-stat-feature>strong{font-size:2.55rem}
+.mm-win-track{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;width:100%;margin-top:9px}
+.mm-win-track b{height:4px;border-radius:2px;background:var(--accent)}
+.mm-win-track b:nth-child(12){background:#596371}
+.mm-season-chart-module{margin-top:14px}
+.mm-season-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018)}
+.mm-season-chart-toolbar .mm-dash-tabs{display:flex;gap:5px}
+.mm-season-chart-toolbar .mm-dash-tabs button{padding:7px 12px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.025);color:#929ba8;font-size:.53rem;font-weight:800;cursor:pointer;transition:.2s}
+.mm-season-chart-toolbar .mm-dash-tabs button.active{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:#fff}
+.mm-season-chart-toolbar>p{color:#87919f;font-size:.53rem;text-align:right}
+.mm-season-legend{display:flex;flex-wrap:wrap;gap:6px 13px;padding:10px 18px;border-top:1px solid var(--line)}
+.mm-season-legend .mm-legend-toggle{display:inline-flex;align-items:center;gap:6px;padding:4px 0;border:0;background:transparent;color:#aab3bf;font-size:.48rem;cursor:pointer;transition:opacity .2s}
+.mm-season-legend .mm-legend-toggle i{width:7px;height:7px;border-radius:50%;background:var(--legend-color)}
+.mm-season-legend .mm-legend-toggle.muted{opacity:.3}
+.mm-championship-winners{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.018)}
+.mm-championship-winners>div{padding:13px 16px}
+.mm-championship-winners>div+div{border-left:1px solid var(--line)}
+.mm-championship-winners span{color:#828c99;font-size:.42rem;font-weight:800;letter-spacing:.1em}
+.mm-championship-winners strong{display:block;margin-top:6px;font-size:1rem}
+.mm-championship-winners em{margin-left:7px;color:var(--accent);font-style:normal}
+.mm-championship-winners small{display:block;margin-top:3px;color:#8993a0;font-size:.53rem}
+.mm-new-sources .archive-source-register>*{min-height:52px}
+@media(max-width:1050px){
+ .profile-lower-shell{grid-template-columns:104px minmax(0,1fr)!important;gap:16px!important}
+ .mm-vehicle-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mm-vehicle-system:nth-child(2){border-right:0}
+ .mm-vehicle-system:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .mm-driver-pair{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr);gap:8px}
+ .mm-section-intro{grid-template-columns:54px minmax(0,1fr) minmax(160px,.65fr);gap:14px}
+}
+@media(max-width:760px){
+ .profile-lower-shell{display:block!important;margin-top:14px!important}
+ .profile-scroll-sidebar{display:none!important}
+ #quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #quickFacts .fact{min-height:96px;padding:13px 14px!important}
+ #quickFacts .fact:nth-child(2):after{display:none}
+ #quickFacts .fact:nth-child(-n+2){border-bottom:1px solid var(--line)!important}
+ #quickFacts .fact:nth-child(odd):after{display:block}
+ #quickFacts .fact:nth-child(even):after{display:none}
+ .mm-section-intro{grid-template-columns:40px minmax(0,1fr);gap:11px}
+ .mm-section-index>span{font-size:1.6rem}
+ .mm-section-index>small{font-size:.34rem}
+ .mm-section-title h2{font-size:clamp(1.8rem,7vw,2.5rem)}
+ .mm-section-deck{grid-column:2;font-size:.64rem}
+ .mm-vehicle-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mm-vehicle-system{min-height:165px;padding:13px}
+ .mm-vehicle-baseline{align-items:flex-start;flex-direction:column;gap:7px}
+ .mm-vehicle-baseline p{min-width:0;flex-wrap:wrap}
+ .mm-driver-pair{grid-template-columns:1fr;gap:8px}
+ .mm-title-margin{min-height:65px;display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;padding:9px 13px;border:1px solid var(--line);border-radius:9px}
+ .mm-title-margin strong{margin:0;font-size:1.9rem}
+ .mm-title-margin span{text-align:left}
+ .mm-title-margin i{width:auto;margin:0}
+ .mm-title-margin b{font-size:.36rem}
+ .mm-driver-card>p{min-height:0}
+ .mm-chart-module-head{align-items:flex-start;flex-direction:column;gap:6px;padding:14px}
+ .mm-chart-module-head>p{text-align:left}
+ .mm-chart-inner{padding:8px 9px 0}
+ .mm-chart-meta>b{margin-left:0}
+ .mm-chart-axis-note{font-size:.35rem}
+ .mm-season-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mm-season-stat-feature{grid-column:1/-1}
+ .mm-season-chart-toolbar{align-items:flex-start;flex-direction:column;padding:10px 12px}
+ .mm-season-chart-toolbar>p{text-align:left}
+ .mm-season-legend{padding:9px 12px}
+}
+@media(max-width:430px){
+ #quickFacts .fact{min-height:88px;padding:11px 10px!important}
+ #quickFacts .fact-value{font-size:1.1rem!important}
+ .mm-vehicle-system{min-height:155px;padding:11px}
+ .mm-vehicle-system>strong{font-size:.86rem}
+ .mm-vehicle-system>small{font-size:.5rem}
+ .mm-vehicle-overview-head{align-items:flex-start;flex-direction:column}
+ .mm-driver-card{padding:14px}
+ .mm-driver-main h3{font-size:2.7rem}
+ .mm-driver-stats{gap:13px}
+ .mm-driver-extra{font-size:.38rem}
+ .mm-chart-meta{gap:8px}
+ .mm-chart-meta>span,.mm-chart-meta>b{font-size:.37rem}
+ .mm-line-chart .mm-svg-xlabel{font-size:10px!important}
+ .mm-line-chart .mm-svg-grid text{font-size:10px}
+ .mm-chart-axis-note{font-size:.31rem}
+ .mm-championship-winners{grid-template-columns:1fr}
+ .mm-championship-winners>div+div{border-left:0;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){
+ .mm-vehicle-system,.mm-driver-card,.mm-season-stat,.mm-legend-toggle{transition:none!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -2955,108 +3164,136 @@ body{background:#080a0f!important;color:#edf1f7}
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
 
-  <section class="content-section mm-archive-machine" id="machine">
-  <div class="archive-chapter-head">
-    <div class="archive-chapter-index"><span>02</span><i></i><small>ENGINEERING</small></div>
-    <div class="archive-chapter-title"><p>THE MACHINE / TECHNICAL FILE</p><h2>Built as<br><em>one system.</em></h2></div>
-    <p class="archive-chapter-deck">Chassis, power unit and running gear were developed around the same constraint: extracting performance from the final season of the original turbo formula.</p>
-  </div>
+  <section class="content-section mm-archive-machine mm-vehicle-file" id="machine">
+    <div class="mm-section-intro">
+      <div class="mm-section-index"><span>02</span><small>ENGINEERING / VEHICLE FILE</small></div>
+      <div class="mm-section-title"><p>THE MACHINE · COMPLETE VEHICLE</p><h2>Every system.<br><em>One machine.</em></h2></div>
+      <p class="mm-section-deck">The MP4/4 was not an engine with a chassis attached. Its monocoque, bodywork, suspension, transmission and Honda power unit were designed to work as one tightly packaged Formula 1 car.</p>
+    </div>
 
-  <div class="mm-machine-overview">
-    <div class="mm-machine-engine">
-      <div class="mm-machine-engine-head"><span>01 / POWER UNIT</span><span>HONDA · 1988</span></div>
-      <div class="mm-machine-engine-main">
-        <div><small>HONDA RACING</small><h3>RA168E</h3><p>1.5-litre turbocharged V6</p></div>
-        <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">ENGINE RECORD <b>↗</b></a>
+    <div class="mm-vehicle-overview">
+      <div class="mm-vehicle-overview-head">
+        <div><span>VEHICLE ARCHITECTURE</span><h3>McLaren <em>MP4/4</em></h3></div>
+        <span class="mm-vehicle-code">1988 · FORMULA 1</span>
+      </div>
+      <div class="mm-vehicle-system-grid">
+        <button class="mm-vehicle-system" type="button" data-machine-open="Chassis" aria-controls="machineSpecArchive">
+          <span class="mm-system-top"><b>01</b><i>CHASSIS</i><em>↗</em></span>
+          <strong>Carbon-fibre<br>monocoque</strong>
+          <small>Central safety cell · low-line layout</small>
+          <span class="mm-system-foot">STRUCTURE & DIMENSIONS</span>
+        </button>
+        <button class="mm-vehicle-system" type="button" data-machine-open="Chassis" aria-controls="machineSpecArchive">
+          <span class="mm-system-top"><b>02</b><i>AERODYNAMICS</i><em>↗</em></span>
+          <strong>Low-profile<br>bodywork</strong>
+          <small>Compact nose · sidepods · wing package</small>
+          <span class="mm-system-foot">BODY & PACKAGING</span>
+        </button>
+        <button class="mm-vehicle-system" type="button" data-machine-open="Power unit" aria-controls="machineSpecArchive">
+          <span class="mm-system-top"><b>03</b><i>POWERTRAIN</i><em>↗</em></span>
+          <strong>Honda<br>RA168E</strong>
+          <small>1.5-litre · 80° V6 · twin turbo</small>
+          <span class="mm-system-foot">ENGINE SPECIFICATIONS</span>
+        </button>
+        <button class="mm-vehicle-system" type="button" data-machine-open="Chassis" aria-controls="machineSpecArchive">
+          <span class="mm-system-top"><b>04</b><i>RUNNING GEAR</i><em>↗</em></span>
+          <strong>Suspension<br>& transmission</strong>
+          <small>Double wishbone · six-speed gearbox</small>
+          <span class="mm-system-foot">MECHANICAL SYSTEMS</span>
+        </button>
+      </div>
+      <div class="mm-vehicle-baseline">
+        <span>PACKAGE SUMMARY</span>
+        <p>540 kg vehicle weight <i></i> 2,875 mm wheelbase <i></i> 1,494 cc displacement <i></i> 6-speed transmission</p>
+        <a href="https://global.honda/en/F1/machine/1988_McLarenHondaMP44/" target="_blank" rel="noopener noreferrer">HONDA TECHNICAL RECORD ↗</a>
       </div>
     </div>
-    <div class="mm-machine-specs" aria-label="Honda RA168E key specifications">
-      <div><span>DISPLACEMENT</span><strong>1,494 <small>cc</small></strong></div>
-      <div><span>CONFIGURATION</span><strong>80° <small>V6</small></strong></div>
-      <div><span>INDUCTION</span><strong>TWIN <small>TURBO</small></strong></div>
-      <div><span>ENGINE MASS</span><strong>146 <small>kg</small></strong></div>
+
+    <details class="archive-spec-archive mm-vehicle-archive" id="machineSpecArchive">
+      <summary><span><small>FULL VEHICLE DATA</small><strong>Explore the technical specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
+      <div class="archive-spec-content">
+        <div class="archive-spec-summary">
+          <div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div>
+          <div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div>
+        </div>
+        <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications">
+          <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button>
+          <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
+          <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
+          <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
+        </div>
+        <div class="archive-spec-records" id="machineChart"></div>
+        <p class="archive-footnote">Turbo boost and fuel capacity are 1988 regulatory limits, not measured engine outputs. Published performance figures vary by operating specification and source.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="content-section mm-archive-drivers mm-new-drivers" id="drivers">
+    <div class="mm-section-intro">
+      <div class="mm-section-index"><span>03</span><small>THE LINE-UP</small></div>
+      <div class="mm-section-title"><p>THE DRIVERS · TEAM-MATES</p><h2>One garage.<br><em>Two champions.</em></h2></div>
+      <p class="mm-section-deck">Senna and Prost shared the dominant car of 1988, but the Drivers’ Championship was decided by just three counted points.</p>
     </div>
-  </div>
-
-  <div class="mm-machine-systems">
-    <div class="mm-machine-systems-head"><span>02 / VEHICLE ARCHITECTURE</span><p>Four connected parts of the package</p></div>
-    <div class="mm-machine-system-grid">
-      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open chassis specifications"><span>01</span><div><small>STRUCTURE</small><h3>Carbon-fibre monocoque</h3><p>The central safety cell formed the structural core, carrying the driver and connecting the suspension and powertrain.</p></div><b>CHASSIS</b></article>
-      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open chassis and bodywork specifications"><span>02</span><div><small>AERODYNAMICS</small><h3>Low-line bodywork</h3><p>The low nose, compact sidepods and wing package were shaped around the car’s mechanical layout.</p></div><b>BODYWORK</b></article>
-      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open running gear specifications"><span>03</span><div><small>RUNNING GEAR</small><h3>Suspension & transmission</h3><p>Double-wishbone suspension at both ends, with pull-rod front and push-rod rear actuation, drove through a six-speed gearbox.</p></div><b>MECHANICAL</b></article>
-      <article role="button" tabindex="0" data-machine-open="All" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open complete technical archive"><span>04</span><div><small>INTEGRATION</small><h3>One compact package</h3><p>Driver position, fuel, suspension and power unit were arranged around a tightly constrained turbo-era chassis.</p></div><b>VEHICLE</b></article>
+    <div class="mm-driver-pair">
+      <details class="mm-driver-card mm-driver-senna" open>
+        <summary><span class="mm-driver-overline">01 / BRAZIL · WORLD CHAMPION</span><b>−</b></summary>
+        <div class="mm-driver-main"><div><small>AYRTON</small><h3>Senna<span>.</span></h3></div><div class="mm-driver-points"><strong>90</strong><span>COUNTED<br>POINTS</span></div></div>
+        <p>Eight victories and thirteen pole positions secured Senna’s first Drivers’ Championship in his first season with McLaren.</p>
+        <div class="mm-driver-stats"><div><strong>08</strong><span>WINS</span></div><div><strong>13</strong><span>POLES</span></div><div><strong>11</strong><span>PODIUMS</span></div></div>
+        <div class="mm-driver-extra">1988 WORLD CHAMPION <span>BEST 11 RESULTS · 90 POINTS</span></div>
+      </details>
+      <div class="mm-title-margin"><small>COUNTED POINTS</small><strong>03</strong><span>POINTS BETWEEN<br>TEAM-MATES</span><i></i><b>BEST 11 RESULTS</b></div>
+      <details class="mm-driver-card mm-driver-prost" open>
+        <summary><span class="mm-driver-overline">02 / FRANCE · RUNNER-UP</span><b>−</b></summary>
+        <div class="mm-driver-main"><div><small>ALAIN</small><h3>Prost<span>.</span></h3></div><div class="mm-driver-points"><strong>87</strong><span>COUNTED<br>POINTS</span></div></div>
+        <p>Seven victories and fourteen podiums left Prost just three counted points behind his team-mate.</p>
+        <div class="mm-driver-stats"><div><strong>07</strong><span>WINS</span></div><div><strong>02</strong><span>POLES</span></div><div><strong>14</strong><span>PODIUMS</span></div></div>
+        <div class="mm-driver-extra">CHAMPIONSHIP RUNNER-UP <span>BEST 11 RESULTS · 87 POINTS</span></div>
+      </details>
     </div>
-  </div>
 
-  <details class="archive-spec-archive" id="machineSpecArchive"><summary><span><small>TECHNICAL ARCHIVE</small><strong>Open the complete specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
-    <div class="archive-spec-content">
-      <div class="archive-spec-summary"><div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div><div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div></div>
-      <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications"><button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button><button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button><button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button><button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button></div>
-      <div class="archive-spec-records" id="machineChart"></div>
-      <p class="archive-footnote">Turbo boost and fuel capacity are 1988 regulatory limits, not measured engine outputs. Published performance figures vary by operating specification and source.</p>
+    <div class="mm-chart-module mm-driver-chart-module">
+      <div class="mm-chart-module-head"><div><span>THE TITLE FIGHT / 16 ROUNDS</span><h3>Points after <em>every race.</em></h3></div><p>Follow the two championship campaigns round by round. Select any marker for the race result and points total.</p></div>
+      <div class="mm-chart-inner"><div class="mm-chart-meta"><span><i class="mm-swatch-senna"></i> AYRTON SENNA</span><span><i class="mm-swatch-prost"></i> ALAIN PROST</span><b>CHAMPIONSHIP POINTS</b></div><div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver"></div><div class="mm-chart-axis-note"><span>ROUND 01 · BRAZIL</span><span>ROUND 16 · AUSTRALIA</span></div></div>
+      <p class="mm-chart-footnote">Drivers’ standings counted each competitor’s best eleven results, rather than all points scored across the season.</p>
     </div>
-  </details>
-</section>
+  </section>
 
-  <section class="content-section mm-archive-drivers" id="drivers">
-  <div class="archive-chapter-head">
-    <div class="archive-chapter-index"><span>03</span><i></i><small>THE LINE-UP</small></div>
-    <div class="archive-chapter-title"><p>THE DRIVERS / TEAM-MATES</p><h2>Two sides of<br><em>the same garage.</em></h2></div>
-    <p class="archive-chapter-deck">Senna and Prost pushed the same car in different ways. The 1988 Drivers’ Championship came down to three counted points.</p>
-  </div>
-  <div class="archive-driver-duel">
-    <article class="archive-driver archive-senna">
-      <div class="archive-driver-meta"><span>DRIVER 01 / BRAZIL</span><b>1988 WORLD CHAMPION</b></div>
-      <div class="archive-driver-name"><small>AYRTON</small><h3>Senna<span>.</span></h3></div>
-      <div class="archive-driver-score"><strong>90</strong><span>COUNTED<br>POINTS</span></div>
-      <p>Eight victories and thirteen pole positions secured Senna’s first Drivers’ Championship in his first season with McLaren.</p>
-      <div class="archive-driver-record"><div><strong>08</strong><span>WINS</span></div><div><strong>13</strong><span>POLES</span></div><div><strong>11</strong><span>PODIUMS</span></div></div>
-    </article>
-    <div class="archive-margin"><span>CHAMPIONSHIP<br>MARGIN</span><strong>03</strong><small>POINTS</small><i></i><b>BEST 11 RESULTS</b></div>
-    <article class="archive-driver archive-prost">
-      <div class="archive-driver-meta"><span>DRIVER 02 / FRANCE</span><b>CHAMPIONSHIP RUNNER-UP</b></div>
-      <div class="archive-driver-name"><small>ALAIN</small><h3>Prost<span>.</span></h3></div>
-      <div class="archive-driver-score"><strong>87</strong><span>COUNTED<br>POINTS</span></div>
-      <p>Seven victories and fourteen podiums left Prost just three counted points behind his team-mate.</p>
-      <div class="archive-driver-record"><div><strong>07</strong><span>WINS</span></div><div><strong>02</strong><span>POLES</span></div><div><strong>14</strong><span>PODIUMS</span></div></div>
-    </article>
-  </div>
-  <div class="archive-chart-heading"><div><span>THE TITLE FIGHT / 16 ROUNDS</span><h3>Points, <em>as they happened.</em></h3></div><p>Championship points after each Grand Prix. Select a point to inspect the round.</p></div>
-  <div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver archive-chart"></div>
-  <div class="archive-chart-key"><span><i class="archive-dot-senna"></i> AYRTON SENNA</span><span><i class="archive-dot-prost"></i> ALAIN PROST</span><span>ROUND 01 / BRAZIL <b>→</b> ROUND 16 / AUSTRALIA</span></div>
-  <p class="archive-scoring-note"><b>SCORING RULE</b> Only each driver’s best eleven results counted toward the 1988 Drivers’ Championship. The figures above are the official counted totals.</p>
-</section>
+  <section class="content-section mm-archive-season mm-new-season" id="season">
+    <div class="mm-section-intro">
+      <div class="mm-section-index"><span>04</span><small>THE CAMPAIGN</small></div>
+      <div class="mm-section-title"><p>THE SEASON · 1988 FIA FORMULA 1</p><h2>Sixteen rounds.<br><em>One benchmark.</em></h2></div>
+      <p class="mm-section-deck">McLaren won fifteen races, secured both championships and finished the year with a Constructors’ total more than three times its nearest rival.</p>
+    </div>
+    <div class="mm-season-summary">
+      <button type="button" class="mm-season-stat mm-season-stat-feature" data-season-focus="wins"><span>GRAND PRIX WINS</span><strong>15<small>/16</small></strong><i class="mm-win-track" aria-label="15 wins from 16 races"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>ONLY NON-WIN · ITALIAN GRAND PRIX</small></button>
+      <button type="button" class="mm-season-stat" data-season-focus="constructors"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><small>FERRARI · 65</small></button>
+      <button type="button" class="mm-season-stat" data-season-focus="drivers"><span>POLE POSITIONS</span><strong>15</strong><small>FROM 16 ROUNDS</small></button>
+      <button type="button" class="mm-season-stat" data-season-focus="drivers"><span>DRIVERS’ RESULT</span><strong>1—2</strong><small>SENNA / PROST</small></button>
+    </div>
+    <div class="mm-chart-module mm-season-chart-module" id="seasonChartModule">
+      <div class="mm-chart-module-head"><div><span>CHAMPIONSHIP PROGRESSION</span><h3 id="seasonTableTitle">Drivers’ <em>championship.</em></h3></div><span id="seasonTableCount" class="mm-chart-count">TOP 10 DRIVERS</span></div>
+      <div class="mm-season-chart-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Cumulative points scored after each Grand Prix.</p></div>
+      <div class="mm-chart-inner"><div id="seasonChart" class="mm-line-chart mm-line-chart-season"></div><div class="mm-chart-axis-note"><span>ROUND 01 · BRAZIL</span><span>ROUND 16 · AUSTRALIA</span></div></div>
+      <div class="mm-season-legend" id="seasonLegend"></div>
+      <p class="mm-chart-footnote">Toggle a team or driver below to isolate their progression. Select a point to inspect their points after that Grand Prix.</p>
+    </div>
+    <div class="mm-championship-winners">
+      <div><span>DRIVERS’ CHAMPION</span><strong>Senna <em>90</em></strong><small>Prost · 87 counted points</small></div>
+      <div><span>CONSTRUCTORS’ CHAMPION</span><strong>McLaren <em>199</em></strong><small>Ferrari · 65 points</small></div>
+    </div>
+    <p class="archive-footnote">Drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all sixteen rounds.</p>
+  </section>
 
-  <section class="content-section mm-archive-season" id="season">
-  <div class="archive-chapter-head">
-    <div class="archive-chapter-index"><span>04</span><i></i><small>THE CAMPAIGN</small></div>
-    <div class="archive-chapter-title"><p>THE SEASON / 1988 FIA FORMULA ONE</p><h2>A record written<br><em>over 16 rounds.</em></h2></div>
-    <p class="archive-chapter-deck">Fifteen victories, both championships and a season-long points advantage. The numbers tell the scale of McLaren’s 1988 campaign.</p>
-  </div>
-  <div class="archive-season-ledger">
-    <div class="archive-season-wins"><span>GRAND PRIX VICTORIES</span><strong>15<small>/16</small></strong><div class="archive-win-track" aria-label="15 wins from 16 races"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="missed"></i><i></i><i></i><i></i><i></i></div><small>THE ONLY NON-WIN: ITALIAN GRAND PRIX</small></div>
-    <div><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><small>FERRARI: 65</small></div>
-    <div><span>POLE POSITIONS</span><strong>15</strong><small>FROM 16 ROUNDS</small></div>
-    <div><span>DRIVERS’ RESULT</span><strong>1—2</strong><small>SENNA / PROST</small></div>
-  </div>
-  <div class="archive-chart-heading archive-season-chart-heading"><div><span>CHAMPIONSHIP PROGRESSION</span><h3 id="seasonTableTitle">Drivers’ <em>championship.</em></h3></div><span id="seasonTableCount" class="archive-chart-count">TOP 10 DRIVERS</span></div>
-  <div class="archive-season-controls"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Cumulative points scored after each Grand Prix.</p></div>
-  <div class="mm-line-chart mm-line-chart-season archive-chart" id="seasonChart"></div>
-  <div class="archive-season-legend" id="seasonLegend"></div>
-  <div class="archive-chart-key"><span>ROUND 01 / BRAZIL <b>→</b> ROUND 16 / AUSTRALIA</span><span>POINTS ACCUMULATED AFTER EACH RACE</span></div>
-  <div class="archive-champions"><div><span>DRIVERS’ CHAMPIONSHIP</span><strong>Senna <em>90</em></strong><small>Prost · 87 points</small></div><div><span>CONSTRUCTORS’ CHAMPIONSHIP</span><strong>McLaren <em>199</em></strong><small>Ferrari · 65 points</small></div></div>
-  <p class="archive-footnote">Drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all sixteen rounds. Progression curves show cumulative points after each Grand Prix.</p>
-</section>
-
-  <section class="content-section mm-archive-sources" id="references">
-  <div class="archive-chapter-head">
-    <div class="archive-chapter-index"><span>05</span><i></i><small>DOCUMENTATION</small></div>
-    <div class="archive-chapter-title"><p>SOURCES / RESEARCH REGISTER</p><h2>Every detail<br><em>has a source.</em></h2></div>
-    <p class="archive-chapter-deck">Manufacturer documentation and championship records used to ground the technical and historical information in this profile.</p>
-  </div>
-  <div class="archive-source-register" id="vehicleSources"></div>
-  <div class="archive-source-foot"><span>MODEL MOTION / RESEARCH FILE 001</span><span>McLAREN MP4/4 · 1988</span></div>
-</section>
+  <section class="content-section mm-archive-sources mm-new-sources" id="references">
+    <div class="mm-section-intro">
+      <div class="mm-section-index"><span>05</span><small>DOCUMENTATION</small></div>
+      <div class="mm-section-title"><p>SOURCES · RESEARCH REGISTER</p><h2>Built on <em>records.</em></h2></div>
+      <p class="mm-section-deck">Manufacturer documentation and championship records behind the vehicle specification and 1988 season data.</p>
+    </div>
+    <div class="archive-source-register" id="vehicleSources"></div>
+    <div class="archive-source-foot"><span>MODEL MOTION / RESEARCH FILE 001</span><span>McLAREN MP4/4 · 1988</span></div>
+  </section>
   <section class="profile-endcap"><div class="endcap-index"><span>MODEL 001</span><strong>MM / 3D</strong></div><div class="endcap-copy"><span class="chapter-kicker">BEYOND THE RECORD</span><h2>Get closer to<br><em>the engineering.</em></h2><p>Explore the McLaren MP4/4 as an interactive 3D model.</p></div><a class="endcap-button" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">OPEN 3D VIEWER <b>↗</b></a></section>
   <div hidden aria-hidden="true">
     <div id="vehicleStory"></div>
@@ -3168,7 +3405,7 @@ function renderVehicle(vehicle){
   setText('stageVehicleName',vehicle.name);
   setText('asideModelNumber','MODEL '+vehicle.number);
   document.getElementById('quickFacts').innerHTML=vehicle.facts.map(fact=>
-    '<article class="fact"><div class="fact-label">'+escapeHTML(fact[1])+'</div><div class="fact-value">'+escapeHTML(fact[0])+'</div><div class="fact-note">'+escapeHTML(fact[2])+'</div></article>'
+    '<button type="button" class="fact" data-fact-target="'+(fact[1]==='Grand Prix wins'?'season':fact[1]==='Engine'?'machine':fact[1]==='Maximum output'?'machine':'machine')+'" aria-label="Explore '+escapeHTML(fact[1])+' in the vehicle profile"><span class="fact-index">0'+(vehicle.facts.indexOf(fact)+1)+'</span><span class="fact-label">'+escapeHTML(fact[1])+'</span><span class="fact-value">'+escapeHTML(fact[0])+'</span><span class="fact-note">'+escapeHTML(fact[2])+'</span><span class="fact-arrow">↗</span></button>'
   ).join('');
   setText('storyTitle',vehicle.storyTitle);
   document.getElementById('vehicleStory').innerHTML=vehicle.story.map(paragraph=>'<p>'+escapeHTML(paragraph)+'</p>').join('');
@@ -3218,7 +3455,7 @@ function drawMachineChart(){if(!machineChart)return;const filter=document.queryS
 document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-machine-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});drawMachineChart();}));
 drawMachineChart();
 
-function openMachineArchive(filter,sourceCard){
+function openMachineArchive(filter){
  const archive=document.getElementById('machineSpecArchive');
  if(!archive)return;
  archive.open=true;
@@ -3228,16 +3465,25 @@ function openMachineArchive(filter,sourceCard){
   button.setAttribute('aria-pressed',String(active));
  });
  drawMachineChart();
- document.querySelectorAll('[data-machine-open]').forEach(card=>card.setAttribute('aria-expanded',String(card===sourceCard)));
  archive.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
-document.querySelectorAll('[data-machine-open]').forEach(card=>{
- const activate=()=>openMachineArchive(card.dataset.machineOpen||'All',card);
- card.addEventListener('click',activate);
- card.addEventListener('keydown',event=>{
-  if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
- });
-});
+document.querySelectorAll('[data-machine-open]').forEach(button=>button.addEventListener('click',()=>openMachineArchive(button.dataset.machineOpen||'All')));
+document.querySelectorAll('[data-fact-target]').forEach(button=>button.addEventListener('click',()=>{
+ const target=document.getElementById(button.dataset.factTarget);
+ target?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}));
+document.querySelectorAll('[data-season-focus]').forEach(button=>button.addEventListener('click',()=>{
+ const module=document.getElementById('seasonChartModule');
+ if(!module)return;
+ if(button.dataset.seasonFocus==='constructors'){
+  document.querySelector('[data-season-mode="constructors"]')?.click();
+ }else if(button.dataset.seasonFocus==='drivers'){
+  document.querySelector('[data-season-mode="drivers"]')?.click();
+ }
+ module.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+}));
+
+
 
 const rounds=['BRA','SMR','MON','MEX','CAN','DET','FRA','GBR','GER','HUN','BEL','ITA','POR','ESP','JPN','AUS'];
 const roundNames=['Brazilian GP','San Marino GP','Monaco GP','Mexican GP','Canadian GP','Detroit GP','French GP','British GP','German GP','Hungarian GP','Belgian GP','Italian GP','Portuguese GP','Spanish GP','Japanese GP','Australian GP'];
