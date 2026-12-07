@@ -3217,6 +3217,59 @@ body{background:#080a0f!important;color:#edf1f7}
 @media(max-width:980px){#profile-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(160px,.38fr)}}
 @media(max-width:800px){#profile-top{grid-template-columns:1fr}}
 </style>
+<style id="mm-preview-fill-and-sidebar-rail">
+/* The season rail is intentionally hidden, so the preview gets the entire second track. */
+#profile-top{
+  grid-template-columns:minmax(270px,.68fr) minmax(0,1.32fr)!important;
+  align-items:stretch;
+}
+#profile-top .hero-stage{
+  width:100%;
+  min-width:0;
+  min-height:500px;
+}
+#profile-top .stage-image-wrap{inset:18px 8px 42px}
+#profile-top #vehiclePreviewCanvas{display:block;width:100%;height:100%;min-width:0;min-height:0}
+#profile-top .stage-image{max-width:none}
+@media(max-width:800px){
+  #profile-top{grid-template-columns:minmax(0,1fr)!important}
+  #profile-top .hero-stage{min-height:390px}
+  #profile-top .stage-image-wrap{inset:20px 14px 42px}
+}
+@media(max-width:580px){
+  #profile-top .hero-stage{min-height:280px}
+  #profile-top .stage-image-wrap{inset:26px 8px 40px}
+}
+
+/* Stretch the section rail to the viewport bottom and anchor its launch link there. */
+@media(min-width:721px){
+  .profile-scroll-sidebar{
+    position:sticky;
+    top:104px;
+    height:calc(100vh - 104px);
+    min-height:570px;
+    box-sizing:border-box;
+    padding-bottom:18px;
+  }
+  .profile-side-nav{
+    display:flex;
+    flex:1 1 auto;
+    flex-direction:column;
+    min-height:0;
+  }
+  .profile-side-track,
+  .profile-side-progress{
+    bottom:0;
+  }
+  .profile-side-group{align-content:start}
+  .profile-side-bottom{
+    flex:0 0 auto;
+    margin-top:auto!important;
+    padding-top:18px!important;
+  }
+  .profile-side-launch{margin-top:0!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
