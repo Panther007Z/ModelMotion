@@ -3151,6 +3151,7 @@ body{background:#080a0f!important;color:#edf1f7}
   .endcap-button-copy{flex-direction:column;align-items:flex-start;gap:5px}
 }
 </style>
+<style id="mm-graph-reset-fix">.mm-line-svg.is-resetting .mm-series-line{transition:none!important}</style>
 <style id="mm-graph-readability-refinement">
 .mm-line-chart{position:relative}
 .mm-svg-vgrid line{stroke:rgba(255,255,255,.035);stroke-width:1;stroke-dasharray:2 7}
@@ -3711,19 +3712,27 @@ function activateLineAnimation(container){
  if(!container)return;
  container._lineObserver?.disconnect();
  if(container._lineRevealFrame)cancelAnimationFrame(container._lineRevealFrame);
+ container._lineRevealFrame=0;
  const svg=container.querySelector('svg');if(!svg)return;
  const paths=()=>svg.querySelectorAll('.mm-series-line');
  const reset=()=>{
   if(container._lineRevealFrame)cancelAnimationFrame(container._lineRevealFrame);
+  container._lineRevealFrame=0;
   container.dataset.revealed='false';
-  svg.classList.remove('is-visible');
+  svg.classList.add('is-resetting');
+  svg.classList.remove('is-visible','has-active-series');
   paths().forEach(path=>{path.style.strokeDashoffset='1';});
+  container.querySelector('.mm-chart-tooltip')?.classList.remove('visible');
+  container.querySelectorAll('.mm-series.is-active').forEach(line=>line.classList.remove('is-active'));
   void svg.getBoundingClientRect().width;
+  svg.classList.remove('is-resetting');
  };
  const reveal=()=>{
   if(container.dataset.revealed==='true')return;
   if(container._lineRevealFrame)cancelAnimationFrame(container._lineRevealFrame);
   container._lineRevealFrame=requestAnimationFrame(()=>{
+   svg.classList.remove('is-resetting');
+   void svg.getBoundingClientRect().width;
    container._lineRevealFrame=requestAnimationFrame(()=>{
     container._lineRevealFrame=0;
     container.dataset.revealed='true';
@@ -3734,14 +3743,17 @@ function activateLineAnimation(container){
  };
  reset();
  if(!('IntersectionObserver'in window)){reveal();return;}
+ // Use a central viewport band: leaving it resets the graph even when the
+ // surrounding section is still partly visible. Scrolling back replays it.
  const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
    if(entry.target!==container)return;
    if(entry.isIntersecting)reveal();
    else reset();
   });
- },{threshold:0});
- container._lineObserver=observer;observer.observe(container);
+ },{root:null,rootMargin:'-18% 0px -62% 0px',threshold:0});
+ container._lineObserver=observer;
+ observer.observe(container);
 }
 function drawDriverProgression(){const el=document.getElementById('driverProgressionChart');if(!el)return;el.innerHTML=lineChartMarkup(sennaProstSeries,{max:120,step:20,ticks:[0,20,40,60,80,100,120],label:'Cumulative championship points for Senna and Prost after each 1988 Grand Prix'});attachChartTooltips(el,sennaProstSeries);activateLineAnimation(el);}
 drawDriverProgression();
