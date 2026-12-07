@@ -2785,6 +2785,59 @@ body{background:#080a0f!important;color:#edf1f7}
   .mm-machine-system-grid article{grid-template-columns:22px minmax(0,1fr)}
   .mm-machine-system-grid article>b{display:none}
 }
+/* Responsive fit and keyboard-friendly machine navigation. */
+#quickFacts.facts-strip{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:100%;min-width:0}
+#quickFacts .fact{min-width:0}
+#quickFacts .fact-label{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#quickFacts .fact-value{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.mm-line-chart.mm-line-chart-driver,.mm-line-chart.mm-line-chart-season{box-sizing:border-box;max-width:100%;min-width:0}
+.mm-line-chart.mm-line-chart-driver .mm-line-svg,.mm-line-chart.mm-line-chart-season .mm-line-svg{max-width:100%;min-width:0}
+.mm-machine-system-grid article[role="button"]{position:relative;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.mm-machine-system-grid article[role="button"]:hover,
+.mm-machine-system-grid article[role="button"]:focus-visible,
+.mm-machine-system-grid article[role="button"][aria-expanded="true"]{border-color:color-mix(in srgb,var(--accent) 48%,var(--line));background:color-mix(in srgb,var(--accent) 6%,#11141b);outline:none}
+.mm-machine-system-grid article[role="button"]:hover{transform:translateY(-2px)}
+.mm-machine-system-grid article[role="button"]>b{color:var(--accent)}
+.mm-machine-system-grid article[role="button"]>b:after{content:" ↗";font-size:.72rem}
+.archive-spec-archive{scroll-margin-top:125px}
+.archive-spec-archive[open]{border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+@media(max-width:980px){
+ #quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #quickFacts .fact:nth-child(odd){border-right:1px solid var(--line)}
+ #quickFacts .fact:nth-child(even){border-right:0}
+ #quickFacts .fact:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ #quickFacts .fact:not(:last-child):after{display:none}
+}
+@media(max-width:700px){
+ #quickFacts.facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #quickFacts .fact{padding:14px 12px!important}
+ #quickFacts .fact-label{font-size:.48rem;letter-spacing:.08em}
+ #quickFacts .fact-value{font-size:clamp(1rem,4vw,1.35rem)!important;line-height:1.1}
+ #quickFacts .fact-note{font-size:.54rem}
+ .mm-line-chart.mm-line-chart-driver,.mm-line-chart.mm-line-chart-season{width:100%;padding:8px 0 2px;overflow:visible}
+ .mm-line-chart.mm-line-chart-driver .mm-line-svg,.mm-line-chart.mm-line-chart-season .mm-line-svg{width:100%;min-width:0}
+ .mm-line-chart .mm-svg-xlabel{font-size:22px}
+ .mm-line-chart .mm-svg-grid text{font-size:18px}
+ .mm-chart-tooltip{max-width:min(190px,calc(100% - 16px))}
+ .mm-machine-overview{grid-template-columns:minmax(0,1fr);gap:10px}
+ .mm-machine-system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mm-machine-system-grid article{grid-template-columns:20px minmax(0,1fr);gap:8px;padding:13px 11px}
+ .mm-machine-system-grid article>b{grid-column:2;display:block;padding-top:0}
+ .mm-machine-system-grid article p{font-size:.58rem}
+}
+@media(max-width:430px){
+ #quickFacts .fact{padding:12px 9px!important}
+ #quickFacts .fact-label{font-size:.43rem}
+ #quickFacts .fact-value{font-size:1rem!important}
+ .mm-machine-system-grid{grid-template-columns:1fr}
+ .mm-machine-system-grid article{grid-template-columns:22px minmax(0,1fr) auto}
+ .mm-machine-system-grid article>b{grid-column:auto}
+ .archive-season-controls .mm-dash-tabs{width:100%}
+ .archive-season-controls .mm-dash-tabs button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .mm-machine-system-grid article[role="button"]{transition:none}
+}
 </style>
 
 </head>
@@ -2928,14 +2981,14 @@ body{background:#080a0f!important;color:#edf1f7}
   <div class="mm-machine-systems">
     <div class="mm-machine-systems-head"><span>02 / VEHICLE ARCHITECTURE</span><p>Four connected parts of the package</p></div>
     <div class="mm-machine-system-grid">
-      <article><span>01</span><div><small>STRUCTURE</small><h3>Carbon-fibre monocoque</h3><p>The central safety cell formed the structural core, carrying the driver and connecting the suspension and powertrain.</p></div><b>CHASSIS</b></article>
-      <article><span>02</span><div><small>AERODYNAMICS</small><h3>Low-line bodywork</h3><p>The low nose, compact sidepods and wing package were shaped around the car’s mechanical layout.</p></div><b>BODYWORK</b></article>
-      <article><span>03</span><div><small>RUNNING GEAR</small><h3>Suspension & transmission</h3><p>Double-wishbone suspension at both ends, with pull-rod front and push-rod rear actuation, drove through a six-speed gearbox.</p></div><b>MECHANICAL</b></article>
-      <article><span>04</span><div><small>INTEGRATION</small><h3>One compact package</h3><p>Driver position, fuel, suspension and power unit were arranged around a tightly constrained turbo-era chassis.</p></div><b>VEHICLE</b></article>
+      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open chassis specifications"><span>01</span><div><small>STRUCTURE</small><h3>Carbon-fibre monocoque</h3><p>The central safety cell formed the structural core, carrying the driver and connecting the suspension and powertrain.</p></div><b>CHASSIS</b></article>
+      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open chassis and bodywork specifications"><span>02</span><div><small>AERODYNAMICS</small><h3>Low-line bodywork</h3><p>The low nose, compact sidepods and wing package were shaped around the car’s mechanical layout.</p></div><b>BODYWORK</b></article>
+      <article role="button" tabindex="0" data-machine-open="Chassis" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open running gear specifications"><span>03</span><div><small>RUNNING GEAR</small><h3>Suspension & transmission</h3><p>Double-wishbone suspension at both ends, with pull-rod front and push-rod rear actuation, drove through a six-speed gearbox.</p></div><b>MECHANICAL</b></article>
+      <article role="button" tabindex="0" data-machine-open="All" aria-controls="machineSpecArchive" aria-expanded="false" aria-label="Open complete technical archive"><span>04</span><div><small>INTEGRATION</small><h3>One compact package</h3><p>Driver position, fuel, suspension and power unit were arranged around a tightly constrained turbo-era chassis.</p></div><b>VEHICLE</b></article>
     </div>
   </div>
 
-  <details class="archive-spec-archive"><summary><span><small>TECHNICAL ARCHIVE</small><strong>Open the complete specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
+  <details class="archive-spec-archive" id="machineSpecArchive"><summary><span><small>TECHNICAL ARCHIVE</small><strong>Open the complete specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
     <div class="archive-spec-content">
       <div class="archive-spec-summary"><div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div><div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div></div>
       <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications"><button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button><button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button><button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button><button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button></div>
@@ -3164,6 +3217,27 @@ fillMachineSummary(document.getElementById('machineChassisSpecs'),'Chassis');
 function drawMachineChart(){if(!machineChart)return;const filter=document.querySelector('[data-machine-filter].active')?.dataset.machineFilter||'All';const rows=machineRows.filter(row=>filter==='All'||row.system===filter);machineChart.innerHTML=rows.map((row,index)=>'<div class="mm-compact-spec"><span>'+String(index+1).padStart(2,'0')+'</span><b>'+escapeHTML(row.spec)+'</b><strong>'+escapeHTML(row.value)+'</strong></div>').join('');const count=document.getElementById('machineTableCount');if(count)count.textContent=rows.length+' SPECIFICATIONS';}
 document.querySelectorAll('[data-machine-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-machine-filter]').forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});drawMachineChart();}));
 drawMachineChart();
+
+function openMachineArchive(filter,sourceCard){
+ const archive=document.getElementById('machineSpecArchive');
+ if(!archive)return;
+ archive.open=true;
+ document.querySelectorAll('[data-machine-filter]').forEach(button=>{
+  const active=button.dataset.machineFilter===filter;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ drawMachineChart();
+ document.querySelectorAll('[data-machine-open]').forEach(card=>card.setAttribute('aria-expanded',String(card===sourceCard)));
+ archive.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+document.querySelectorAll('[data-machine-open]').forEach(card=>{
+ const activate=()=>openMachineArchive(card.dataset.machineOpen||'All',card);
+ card.addEventListener('click',activate);
+ card.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+ });
+});
 
 const rounds=['BRA','SMR','MON','MEX','CAN','DET','FRA','GBR','GER','HUN','BEL','ITA','POR','ESP','JPN','AUS'];
 const roundNames=['Brazilian GP','San Marino GP','Monaco GP','Mexican GP','Canadian GP','Detroit GP','French GP','British GP','German GP','Hungarian GP','Belgian GP','Italian GP','Portuguese GP','Spanish GP','Japanese GP','Australian GP'];
