@@ -4114,7 +4114,7 @@ if(stage&&canvas){
 <script type="module" src="./analytics.js"></script>
 
 <style id="mm-sidebar-divider-extension">
-/* Keep the divider at its previous lower reach; move the action down to meet it. */
+/* Preserve the divider's lower reach and keep the heading inside its own safe width. */
 @media(min-width:721px){
   .profile-scroll-sidebar{
     border-right:0!important;
@@ -4130,33 +4130,34 @@ if(stage&&canvas){
     background:var(--line);
     pointer-events:none;
   }
-  /* Reserve room on the heading's right so the percentage clears the divider. */
   .profile-side-heading{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr) auto!important;
+    display:flex!important;
     align-items:center!important;
-    justify-content:initial!important;
-    gap:6px!important;
+    justify-content:space-between!important;
+    gap:8px!important;
     box-sizing:border-box!important;
     width:100%!important;
-    padding:0 22px 12px 17px!important;
+    padding:0 18px 12px 17px!important;
+    white-space:nowrap!important;
   }
   .profile-side-heading span{
+    flex:0 1 auto!important;
     min-width:0!important;
-    white-space:nowrap!important;
+    font-size:7px!important;
+    letter-spacing:.10em!important;
   }
   .profile-side-heading strong{
     position:static!important;
     display:block!important;
+    flex:0 0 auto!important;
     margin:0!important;
+    font-size:7px!important;
+    letter-spacing:0!important;
     white-space:nowrap!important;
-    text-align:right!important;
   }
-  /* Move the bottom action to the divider's original lower endpoint. */
   .profile-side-bottom{
     transform:translateY(130px);
   }
-  /* Centre the moving 3px marker directly over the 1px progress track. */
   .profile-side-indicator{
     left:1px!important;
   }
