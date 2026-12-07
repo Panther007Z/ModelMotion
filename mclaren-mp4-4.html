@@ -4348,7 +4348,7 @@ if(stage&&canvas){
  .profile-side-indicator{
   top:8px!important;
   transform:translate3d(0,var(--indicator-y,0px),0)!important;
-  transition:transform .58s cubic-bezier(.22,1,.36,1)!important;
+  transition:transform .72s cubic-bezier(.2,.86,.24,1)!important;
   will-change:transform;
  }
  .profile-side-progress{
@@ -4356,25 +4356,36 @@ if(stage&&canvas){
   transition:none!important;
   will-change:transform;
  }
- .profile-side-heading{animation:mmSidebarLabelIn .42s ease both!important}
- .profile-side-link,.profile-side-launch{animation:mmSidebarItemIn .48s ease both!important}
- .profile-side-link:nth-child(2){animation-delay:.035s!important}
- .profile-side-link:nth-child(3){animation-delay:.07s!important}
- .profile-side-link:nth-child(4){animation-delay:.105s!important}
- .profile-side-link:nth-child(5){animation-delay:.14s!important}
+ .profile-side-heading{
+  animation:mmSidebarLabelIn .52s cubic-bezier(.2,.7,.25,1) both!important;
+ }
+ .profile-side-link,.profile-side-launch{
+  animation:mmSidebarItemIn .62s cubic-bezier(.2,.7,.25,1) both!important;
+ }
+ .profile-side-link:nth-child(2){animation-delay:.055s!important}
+ .profile-side-link:nth-child(3){animation-delay:.11s!important}
+ .profile-side-link:nth-child(4){animation-delay:.165s!important}
+ .profile-side-link:nth-child(5){animation-delay:.22s!important}
+ .profile-side-launch{animation-delay:.27s!important}
  .profile-side-link{
-  transition:background-color .28s ease,border-color .28s ease,color .28s ease,transform .34s cubic-bezier(.22,1,.36,1)!important;
+  transition:background-color .36s ease,color .36s ease,opacity .36s ease!important;
  }
  .profile-side-link span,.profile-side-link b{
-  transition:color .28s ease,transform .34s cubic-bezier(.22,1,.36,1)!important;
+  transition:color .36s ease,transform .42s cubic-bezier(.2,.86,.24,1)!important;
  }
  .profile-side-launch{
-  transition:background-color .28s ease,border-color .28s ease,box-shadow .34s ease,transform .34s cubic-bezier(.22,1,.36,1)!important;
+  transition:background-color .36s ease,border-color .36s ease,box-shadow .42s ease,transform .42s cubic-bezier(.2,.86,.24,1)!important;
  }
- .profile-side-launch svg{transition:transform .34s cubic-bezier(.22,1,.36,1)!important}
+ .profile-side-launch svg{transition:transform .42s cubic-bezier(.2,.86,.24,1)!important}
 }
-@keyframes mmSidebarLabelIn{from{opacity:0}to{opacity:1}}
-@keyframes mmSidebarItemIn{from{opacity:0}to{opacity:1}}
+@keyframes mmSidebarLabelIn{
+ from{opacity:0;filter:blur(3px)}
+ to{opacity:1;filter:blur(0)}
+}
+@keyframes mmSidebarItemIn{
+ from{opacity:0;filter:blur(3px)}
+ to{opacity:1;filter:blur(0)}
+}
 @media(prefers-reduced-motion:reduce){
  .profile-side-indicator,.profile-side-progress,.profile-side-link,.profile-side-link span,.profile-side-link b,.profile-side-launch,.profile-side-launch svg{transition:none!important;animation:none!important}
 }
