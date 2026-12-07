@@ -3210,6 +3210,13 @@ body{background:#080a0f!important;color:#edf1f7}
  .mm-overview-highlights-head{align-items:flex-start}
 }
 </style>
+<style id="mm-top-preview-full-width">
+/* Keep the vehicle presentation independent of the scroll-section sidebar. */
+#profile-top,.facts-strip{width:100%;min-width:0}
+#profile-top{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr) minmax(190px,.42fr)}
+@media(max-width:980px){#profile-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(160px,.38fr)}}
+@media(max-width:800px){#profile-top{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -3270,26 +3277,7 @@ body{background:#080a0f!important;color:#edf1f7}
     </div>
   </div>
 
-  <div class="profile-lower-shell">
-    <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
-      <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
-      <nav class="profile-side-nav" id="profile-side-nav">
-        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span><span class="profile-side-indicator" id="profile-side-indicator"></span>
-        <div class="profile-side-group">
-          <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>Overview</b></a>
-          <a class="profile-side-link" href="#machine" data-target="machine"><span>02</span><b>The machine</b></a>
-          <a class="profile-side-link" href="#drivers" data-target="drivers"><span>03</span><b>The drivers</b></a>
-          <a class="profile-side-link" href="#season" data-target="season"><span>04</span><b>The season</b></a>
-          <a class="profile-side-link" href="#references" data-target="references"><span>05</span><b>Sources</b></a>
-        </div>
-      </nav>
-      <div class="profile-side-bottom">
-        <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
-        <a class="profile-side-launch btn-primary" href="viewer.html?model=mclaren-mp4-4&autostart=1">Explore in 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
-    </aside>
-    <div class="profile-lower-content">
-  <section class="hero" id="profile-top" aria-labelledby="vehicleName">
+    <section class="hero" id="profile-top" aria-labelledby="vehicleName">
     <div class="hero-copy">
       
       <div class="hero-copy-main">
@@ -3327,6 +3315,27 @@ body{background:#080a0f!important;color:#edf1f7}
   </section>
 
   <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
+
+  <div class="profile-lower-shell">
+    <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
+      <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
+      <nav class="profile-side-nav" id="profile-side-nav">
+        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span><span class="profile-side-indicator" id="profile-side-indicator"></span>
+        <div class="profile-side-group">
+          <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>Overview</b></a>
+          <a class="profile-side-link" href="#machine" data-target="machine"><span>02</span><b>The machine</b></a>
+          <a class="profile-side-link" href="#drivers" data-target="drivers"><span>03</span><b>The drivers</b></a>
+          <a class="profile-side-link" href="#season" data-target="season"><span>04</span><b>The season</b></a>
+          <a class="profile-side-link" href="#references" data-target="references"><span>05</span><b>Sources</b></a>
+        </div>
+      </nav>
+      <div class="profile-side-bottom">
+        <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
+        <a class="profile-side-launch btn-primary" href="viewer.html?model=mclaren-mp4-4&autostart=1">Explore in 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </aside>
+    <div class="profile-lower-content">
+
 
   <section class="content-section mm-profile-overview" id="overview" aria-labelledby="overview-heading">
     <div class="mm-section-intro">
