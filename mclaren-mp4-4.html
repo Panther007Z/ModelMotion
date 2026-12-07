@@ -3240,57 +3240,6 @@ body{background:#080a0f!important;color:#edf1f7}
   #profile-top .hero-stage{min-height:280px}
   #profile-top .stage-image-wrap{inset:26px 8px 40px}
 }
-
-/* Stretch the section rail to the viewport bottom and anchor its launch link there. */
-@media(min-width:721px){
-  .profile-scroll-sidebar{
-    position:sticky;
-    top:104px;
-    height:calc(100vh - 104px);
-    min-height:570px;
-    box-sizing:border-box;
-    padding-bottom:18px;
-  }
-  .profile-side-nav{
-    display:flex;
-    flex:1 1 auto;
-    flex-direction:column;
-    min-height:0;
-  }
-  .profile-side-group{align-content:start}
-  .profile-side-bottom{
-    flex:0 0 auto;
-    margin-top:auto!important;
-    padding-top:18px!important;
-  }
-  .profile-side-launch{margin-top:0!important}
-}
-
-/* Final desktop sidebar geometry: preserve the nav progress rail and extend the outer divider. */
-@media(min-width:721px){
-  .profile-scroll-sidebar{
-    position:sticky;
-    top:104px;
-    height:calc(100vh - 104px);
-    min-height:0;
-    max-height:none!important;
-    box-sizing:border-box;
-    padding-bottom:18px;
-    overflow:visible;
-  }
-  .profile-side-nav{
-    display:flex;
-    flex:1 1 auto;
-    flex-direction:column;
-    min-height:0;
-  }
-  .profile-side-bottom{
-    flex:0 0 auto;
-    margin-top:auto!important;
-    padding-top:18px!important;
-  }
-  .profile-side-launch{margin-top:0!important}
-}
 </style>
 </head>
 <body>
