@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(mobileProgress)mobileProgress.style.width=(progress*100)+'%';
    if(nav&&railProgress){
      const trackHeight=Math.max(0,nav.clientHeight-14);
-     railProgress.style.height=(progress*trackHeight)+'px';
+     railProgress.style.setProperty('height',(progress*trackHeight)+'px','important');
    }
    const focal=window.innerHeight*.32;
    let current=sections[0];
