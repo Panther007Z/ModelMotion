@@ -74,9 +74,26 @@ function sendEvent(eventName, details = {}, keepalive = false) {
   });
 }
 
-function startTracking() {
+async function startTracking() {
   if (consent !== 'accepted') return;
   getIdentity();
+
+  // Resolve the current auth state before recording events so the
+  // registration flag reflects the session that is actually active.
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    isRegistered = !!data?.session?.user;
+    if (isRegistered) {
+      localStorage.setItem(REGISTERED_KEY, 'true');
+    } else {
+      localStorage.removeItem(REGISTERED_KEY);
+    }
+  } catch (error) {
+    console.debug('Could not resolve analytics registration state.', error);
+  }
+
+  if (consent !== 'accepted') return;
 
   try {
     if (sessionStorage.getItem('mm_analytics_session_started') !== sessionId) {
@@ -88,13 +105,6 @@ function startTracking() {
   }
 
   sendEvent('page_view');
-
-  supabase.auth.getSession().then(({ data }) => {
-    if (data?.session?.user) {
-      isRegistered = true;
-      localStorage.setItem(REGISTERED_KEY, 'true');
-    }
-  }).catch(() => {});
 }
 
 function finishViewer(keepalive = false) {
@@ -207,9 +217,12 @@ if (consent === 'accepted') {
 }
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (session?.user && consent === 'accepted') {
-    isRegistered = true;
+  if (consent !== 'accepted') return;
+  isRegistered = !!session?.user;
+  if (isRegistered) {
     localStorage.setItem(REGISTERED_KEY, 'true');
+  } else {
+    localStorage.removeItem(REGISTERED_KEY);
   }
 });
 
