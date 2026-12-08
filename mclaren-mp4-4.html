@@ -3299,6 +3299,27 @@ body{background:#080a0f!important;color:#edf1f7}
 }
 </style>
 
+
+<style id="mm-photo-archive">
+.mm-photo-archive{margin:34px 0 42px;padding:clamp(20px,3vw,34px);border:1px solid rgba(255,255,255,.09);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.mm-photo-archive-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.mm-photo-archive-head>div>span{display:block;color:var(--accent,#e10600);font:600 10px/1.5 'Michroma',sans-serif;letter-spacing:.14em}
+.mm-photo-archive-head h3{margin:9px 0 0;font-size:clamp(22px,3vw,34px);line-height:1.12;letter-spacing:-.04em}
+.mm-photo-archive-head h3 em{font-style:normal;color:rgba(255,255,255,.56)}
+.mm-photo-archive-head>p{max-width:340px;margin:0;color:rgba(255,255,255,.58);font-size:12px;line-height:1.7}
+.mm-photo-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.mm-photo-card{min-width:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#0b0d11}
+.mm-photo-card a{display:block;height:clamp(150px,19vw,245px);overflow:hidden;background:#11151b}
+.mm-photo-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1);color:rgba(255,255,255,.6);font-size:12px}
+.mm-photo-card:hover img{transform:scale(1.035)}
+.mm-photo-card figcaption{display:grid;gap:6px;padding:14px 15px 15px}
+.mm-photo-card figcaption>span{color:var(--accent,#e10600);font:600 9px/1.4 'Michroma',sans-serif;letter-spacing:.12em}
+.mm-photo-card figcaption strong{font-size:13px;font-weight:700}
+.mm-photo-card figcaption small{color:rgba(255,255,255,.48);font-size:10px;line-height:1.5}
+.mm-photo-archive-note{margin:14px 0 0;color:rgba(255,255,255,.48);font-size:10px;line-height:1.65}
+@media(max-width:760px){.mm-photo-archive-head{align-items:flex-start;flex-direction:column}.mm-photo-grid{grid-template-columns:1fr 1fr}.mm-photo-card:first-child{grid-column:1/-1}.mm-photo-card:first-child a{height:clamp(190px,42vw,300px)}}
+@media(max-width:460px){.mm-photo-grid{grid-template-columns:1fr}.mm-photo-card:first-child{grid-column:auto}.mm-photo-card a,.mm-photo-card:first-child a{height:210px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -3444,6 +3465,34 @@ body{background:#080a0f!important;color:#edf1f7}
       <div class="mm-section-index"><span>02</span><small>ENGINEERING / VEHICLE FILE</small></div>
       <div class="mm-section-title"><p>THE MACHINE · COMPLETE VEHICLE</p><h2>Every system.<br><em>One machine.</em></h2></div>
       <p class="mm-section-deck">The MP4/4 was not an engine with a chassis attached. Its monocoque, bodywork, suspension, transmission and Honda power unit were designed to work as one tightly packaged Formula 1 car.</p>
+    </div>
+
+    <div class="mm-photo-archive" aria-label="Historical photographic references">
+      <div class="mm-photo-archive-head">
+        <div><span>PHOTOGRAPHIC ARCHIVE / REAL REFERENCES</span><h3>Actual hardware.<br><em>Not reconstructed imagery.</em></h3></div>
+        <p>Reference photographs of the MP4/4 and Honda RA168E. The existing 3D model remains the source for exterior and cockpit exploration; these images document systems that the model does not fully contain.</p>
+      </div>
+      <div class="mm-photo-grid">
+        <figure class="mm-photo-card">
+          <a href="https://upload.wikimedia.org/wikipedia/commons/a/af/McLaren_MP4-4.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/McLaren_MP4-4.jpg" alt="1988 McLaren MP4/4 displayed at the Donington Grand Prix Collection" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>01 / EXTERIOR</span><strong>McLaren MP4/4 · museum reference</strong><small>John Chapman (Pyrope) · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:McLaren_MP4-4.jpg" target="_blank" rel="noopener noreferrer">Source</a></small></figcaption>
+        </figure>
+        <figure class="mm-photo-card">
+          <a href="https://upload.wikimedia.org/wikipedia/commons/3/34/Honda_RA168E_engine_front_Honda_Collection_Hall.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Honda_RA168E_engine_front_Honda_Collection_Hall.jpg" alt="Honda RA168E 1.5-litre V6 turbo engine at the Honda Collection Hall" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>02 / POWER UNIT</span><strong>Honda RA168E · engine reference</strong><small>Morio · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Honda_RA168E_engine_front_Honda_Collection_Hall.jpg" target="_blank" rel="noopener noreferrer">Source</a></small></figcaption>
+        </figure>
+        <figure class="mm-photo-card">
+          <a href="https://upload.wikimedia.org/wikipedia/commons/5/50/McLaren_MP4-4_bare_chassis_and_Honda_RA168E_2015_Honda_Collection_Hall.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/McLaren_MP4-4_bare_chassis_and_Honda_RA168E_2015_Honda_Collection_Hall.jpg" alt="McLaren MP4/4 bare chassis displayed with the Honda RA168E engine" loading="lazy" decoding="async">
+          </a>
+          <figcaption><span>03 / CHASSIS & PACKAGING</span><strong>Bare chassis and power unit</strong><small>Morio · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:McLaren_MP4-4_bare_chassis_and_Honda_RA168E_2015_Honda_Collection_Hall.jpg" target="_blank" rel="noopener noreferrer">Source</a></small></figcaption>
+        </figure>
+      </div>
+      <p class="mm-photo-archive-note">Photographs are linked directly from Wikimedia Commons rather than copied into the repository. Each image is credited to its author and linked to its source and license. Images are documentary references, not claims that the current GLB contains complete internal mechanical geometry.</p>
     </div>
 
     <div class="mm-vehicle-overview">
