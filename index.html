@@ -1241,6 +1241,35 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 .search-no-results{padding:20px 12px;text-align:center}.search-no-results strong{display:block;color:#e5e7eb;font-size:.78rem;margin-bottom:4px}.search-no-results span{display:block;color:#858d9a;font-size:.69rem;line-height:1.55}
 @media(max-width:820px){.nav-links,.search-pill{display:none}}
 
+
+/* Wind Tunnel development feature — homepage spotlight */
+.wind-dev-section{position:relative;margin:0 0 42px;overflow:hidden;border:1px solid rgba(255,255,255,.105);border-radius:18px;background:linear-gradient(112deg,#11141b 0%,#0b0d12 62%,#111016 100%);isolation:isolate}
+.wind-dev-section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 48%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 43%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.025) 100%)}
+.wind-dev-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:320px}
+.wind-dev-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(25px,4vw,48px)}
+.wind-dev-kicker{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.67rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.wind-dev-kicker:before{content:"";width:20px;height:2px;background:var(--accent)}
+.wind-dev-status{display:inline-flex;align-items:center;gap:7px;margin-top:19px;padding:6px 9px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:5px;color:#ff6b66;font-size:.62rem;font-weight:900;letter-spacing:.13em}
+.wind-dev-status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.wind-dev-copy h2{margin-top:16px;font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.08;letter-spacing:-.055em;font-weight:800}
+.wind-dev-copy h2 span{color:var(--accent)}
+.wind-dev-copy p{max-width:440px;margin-top:13px;color:#a0a7b4;font-size:.88rem;line-height:1.75}
+.wind-dev-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.wind-dev-meta span{padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:5px;color:#b5bbc5;font-size:.62rem;font-weight:700;letter-spacing:.04em}
+.wind-dev-visual{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;padding:28px 24px 28px 0;overflow:hidden}
+.wind-dev-visual:before{content:"";position:absolute;inset:12% 4% 12% 0;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,0))}
+.wind-dev-visual svg{position:relative;width:100%;max-width:620px;height:auto;overflow:visible;filter:drop-shadow(0 15px 28px rgba(0,0,0,.38))}
+.wind-dev-visual .flow-line{fill:none;stroke:var(--accent);stroke-width:1.25;stroke-linecap:round;stroke-dasharray:6 9;opacity:.72;animation:windDevFlow 5s linear infinite}
+.wind-dev-visual .flow-line.soft{opacity:.28;stroke-width:1}
+.wind-dev-visual .vehicle-line{fill:rgba(255,255,255,.035);stroke:#d9dde5;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.wind-dev-visual .vehicle-detail{fill:none;stroke:#8d96a5;stroke-width:1.1;stroke-linecap:round}
+.wind-dev-visual .guide-line{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1;stroke-dasharray:2 6}
+@keyframes windDevFlow{to{stroke-dashoffset:-90}}
+.wind-dev-visual-caption{position:absolute;right:26px;bottom:20px;color:#6f7785;font:700 .55rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+@media(max-width:820px){.wind-dev-layout{grid-template-columns:1fr}.wind-dev-copy{padding:28px 25px 8px}.wind-dev-visual{min-height:220px;padding:5px 16px 28px}.wind-dev-visual:before{inset:4% 4% 10%}.wind-dev-visual-caption{right:20px;bottom:14px}}
+@media(max-width:480px){.wind-dev-copy h2{font-size:1.8rem}.wind-dev-copy p{font-size:.82rem}.wind-dev-visual{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.wind-dev-visual .flow-line{animation:none}}
+
 :root{--brand-red:var(--accent)}
 </style>
 
@@ -1427,6 +1456,43 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
         <div class="capability-art art-workspace"><span></span><i></i><b></b></div>
         <h3>Make it your workspace</h3><p>Configure viewer preferences and keybindings, with settings synced to your account.</p><span class="capability-link">ACCOUNT SETTINGS ↗</span>
       </a>
+    </div>
+  </section>
+
+  <section class="wind-dev-section" aria-labelledby="windDevTitle">
+    <div class="wind-dev-layout">
+      <div class="wind-dev-copy">
+        <span class="wind-dev-kicker">THE NEXT ENGINEERING TOOL</span>
+        <span class="wind-dev-status">IN DEVELOPMENT</span>
+        <h2 id="windDevTitle">Meet the next dimension of <span>vehicle analysis.</span></h2>
+        <p>Wind Tunnel is an upcoming ModelMotion feature focused on exploring airflow and aerodynamic behaviour around 3D vehicles. We’re building the foundations for a new way to study what happens beyond the bodywork.</p>
+        <div class="wind-dev-meta"><span>AERODYNAMICS</span><span>3D VEHICLE ANALYSIS</span><span>COMING TO MODELMOTION</span></div>
+      </div>
+      <div class="wind-dev-visual" aria-label="Concept illustration of airflow moving around a vehicle">
+        <svg viewBox="0 0 620 300" role="img" aria-labelledby="windVisualTitle windVisualDesc">
+          <title id="windVisualTitle">Wind Tunnel concept illustration</title>
+          <desc id="windVisualDesc">A technical side profile of a race car surrounded by illustrative airflow streamlines.</desc>
+          <path class="guide-line" d="M20 150H600M310 18V282"/>
+          <path class="flow-line soft" d="M-5 55C115 55 142 64 216 91S381 57 630 58"/>
+          <path class="flow-line" d="M-5 82C112 82 157 88 218 111S390 85 630 84"/>
+          <path class="flow-line soft" d="M-5 112C120 112 157 117 213 130S392 113 630 112"/>
+          <path class="flow-line" d="M-5 150C100 150 142 150 205 150S395 150 630 150"/>
+          <path class="flow-line soft" d="M-5 190C118 190 156 182 218 169S389 190 630 188"/>
+          <path class="flow-line" d="M-5 218C110 218 157 207 218 188S389 216 630 216"/>
+          <path class="flow-line soft" d="M-5 248C116 248 150 229 216 205S390 246 630 245"/>
+          <g transform="translate(0 1)">
+            <path class="vehicle-line" d="M139 176L166 169L197 150L236 143L274 112Q291 99 322 101L384 108Q414 113 438 143L481 151L510 167L517 179L139 179Z"/>
+            <path class="vehicle-line" d="M261 143L286 115Q296 106 321 107L380 113Q403 117 423 143Z"/>
+            <path class="vehicle-detail" d="M318 108L311 142M384 115L402 143M205 151L235 153M439 145L475 153"/>
+            <path class="vehicle-line" d="M122 171L151 168L151 180L121 180ZM500 166L530 169L530 180L500 180Z"/>
+            <circle class="vehicle-line" cx="211" cy="180" r="20"/><circle class="vehicle-line" cx="211" cy="180" r="8"/>
+            <circle class="vehicle-line" cx="449" cy="180" r="20"/><circle class="vehicle-line" cx="449" cy="180" r="8"/>
+            <path class="vehicle-detail" d="M181 180H241M419 180H479M279 145H409"/>
+          </g>
+          <g fill="#e10600" opacity=".8"><circle cx="92" cy="82" r="2"/><circle cx="64" cy="150" r="2"/><circle cx="112" cy="218" r="2"/></g>
+        </svg>
+        <span class="wind-dev-visual-caption">CONCEPT VISUAL · DEVELOPMENT PREVIEW</span>
+      </div>
     </div>
   </section>
 
