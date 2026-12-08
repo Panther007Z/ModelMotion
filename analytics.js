@@ -11,6 +11,8 @@ const pageName = (() => {
   if (path.endsWith('/library.html') || path.endsWith('library.html')) return 'library';
   if (path.endsWith('/account.html') || path.endsWith('account.html')) return 'account';
   if (path.endsWith('/admin.html') || path.endsWith('admin.html')) return 'admin';
+  if (path.endsWith('/mclaren-mp4-4.html') || path.endsWith('mclaren-mp4-4.html')) return 'model';
+  if (path.endsWith('/resources.html') || path.endsWith('resources.html')) return 'resources';
   return 'explore';
 })();
 
