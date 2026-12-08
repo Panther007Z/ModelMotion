@@ -748,6 +748,8 @@ min-height:36px;
 
 
 /* Wind Tunnel development card */
+.wind-tunnel-visual .f1-car-line{fill:url(#f1Body);stroke:#dce5ef;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.wind-tunnel-visual .f1-car-highlight{fill:none;stroke:#fff;stroke-width:1;opacity:.72}.wind-tunnel-visual .f1-wheel{fill:url(#f1Wheel);stroke:#c5cfdb;stroke-width:1.2}.wind-tunnel-visual .f1-wheel-inner{fill:#151a22;stroke:#aab5c3;stroke-width:1}.wind-tunnel-visual .f1-hub{fill:#e10600;stroke:#f2a09b;stroke-width:.7}
+
 .wind-tunnel-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid color-mix(in srgb,var(--red) 32%,var(--line));border-radius:9px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012) 55%),radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--red) 12%,transparent),transparent 58%);}
 .wind-tunnel-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--red);}
 .wind-tunnel-head{display:flex;align-items:center;justify-content:space-between;gap:7px;}
@@ -1038,30 +1040,63 @@ document.documentElement.dataset.theme=mode;
 <div class="wind-tunnel-card" aria-label="Wind Tunnel feature in development">
   <div class="wind-tunnel-head">
     <span class="wind-tunnel-label">WIND TUNNEL</span>
-    <span class="wind-tunnel-status">IN DEVELOPMENT</span>
+    <span class="wind-tunnel-status">COMING SOON</span>
   </div>
   <div class="wind-tunnel-visual" aria-hidden="true">
-    <svg viewBox="0 0 320 104" preserveAspectRatio="xMidYMid meet">
-      <defs><clipPath id="viewerCfdClip"><path d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68C208 60 171 65 139 77C118 85 101 76 92 57Z"/></clipPath></defs>
-      <path class="wind-flow soft" d="M-10 12C72 12 95 26 132 31C182 39 230 12 330 12"/>
-      <path class="wind-flow" d="M-10 27C72 27 101 38 135 43C186 50 237 27 330 27"/>
-      <path class="wind-flow soft" d="M-10 43C73 43 99 49 132 53C188 59 238 43 330 43"/>
-      <path class="wind-flow" d="M-10 61C73 61 101 64 135 66C190 69 238 61 330 61"/>
-      <path class="wind-flow soft" d="M-10 83C76 83 105 76 139 70C190 61 240 84 330 83"/>
-      <path class="wind-surface" d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68C208 60 171 65 139 77C118 85 101 76 92 57Z"/>
-      <g clip-path="url(#viewerCfdClip)">
-        <path class="wind-mesh" d="M102 20L145 88M126 17L169 84M150 18L193 80M174 23L217 76M198 31L241 72M78 42C137 57 190 47 265 52M80 55C142 70 194 59 265 64M90 69C147 81 197 72 260 77"/>
-      </g>
-      <path class="wind-surface-edge" d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68"/>
-      <path class="wind-surface-edge" d="M92 57C101 76 118 85 139 77C171 65 208 60 252 68"/>
-    </svg>
+    <svg viewBox="0 65 620 190" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="f1Body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa" stop-opacity=".94"/><stop offset="1" stop-color="#8996a6" stop-opacity=".52"/></linearGradient>
+            <linearGradient id="f1Wheel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#647080"/><stop offset="1" stop-color="#171c25"/></linearGradient>
+          </defs>
+          <path class="guide-line" d="M18 238H602M310 26V270"/>
+          <path class="flow-line soft" d="M-10 73C90 73 120 84 190 96S365 80 630 72"/>
+          <path class="flow-line" d="M-10 101C88 101 125 107 190 116S380 105 630 99"/>
+          <path class="flow-line soft" d="M-10 133C82 133 125 135 185 140S390 132 630 128"/>
+          <path class="flow-line" d="M-10 167C75 167 105 165 150 169S390 174 630 164"/>
+          <path class="flow-line soft" d="M-10 205C82 205 110 194 160 194S390 209 630 202"/>
+          <path class="flow-line" d="M-10 246C100 246 135 220 190 216S390 244 630 238"/>
+          <g class="f1-car">
+            <path class="f1-car-line" d="M65 193L91 190L110 181L145 177L173 166L220 159L255 151L287 143L310 126L330 105L354 99L374 104L390 120L410 135L448 143L481 151L508 163L536 170L550 179L548 187L518 190L490 188L468 183L438 182L415 188L392 190L360 188L329 184L300 185L270 189L240 188L216 184L190 184L166 190L143 192L117 190L95 198L68 198Z"/>
+            <path class="f1-car-highlight" d="M110 181L173 166L220 159L255 151L287 143L310 126L330 105L354 99L374 104L390 120L410 135L448 143L481 151L508 163"/>
+            <path class="f1-car-line" d="M278 151L300 131L318 113L337 103L357 103L375 113L387 132L397 148"/>
+            <path class="f1-car-line" d="M303 132C315 117 330 111 345 112C361 113 372 124 378 140L381 153"/>
+            <path class="f1-car-line" d="M328 106L330 88L365 88L369 104M338 88L340 78L356 78L359 88"/>
+            <path class="f1-car-line" d="M342 109L352 92L366 90L380 108"/>
+            <path class="f1-car-line" d="M85 189L83 164L148 164L151 177M76 190L63 190L54 198L151 198L158 190"/>
+            <path class="f1-car-line" d="M488 162L500 143L546 143L550 151L518 154L509 169M500 143L500 132L555 132L555 143"/>
+            <path class="f1-car-line" d="M414 143L428 151L445 156M450 151L464 162"/>
+            <path class="f1-car-line" d="M165 177L187 169L203 169L218 180M395 178L420 171L449 174"/>
+            <path class="f1-car-line" d="M106 182L127 174L142 175M470 163L488 170"/>
+            <path class="f1-car-line" d="M255 151L273 163L290 168L316 168L337 158"/>
+            <path class="f1-car-line" d="M286 169L313 175L345 175L367 166"/>
+            <path class="f1-car-line" d="M219 159L230 174L253 179M393 150L408 163"/>
+            <path class="f1-car-line" d="M145 177L156 157L177 153L190 165"/>
+            <path class="f1-car-line" d="M464 182L480 177L498 179"/>
+            <path class="f1-car-line" d="M335 104L347 98L359 99"/>
+            <path class="f1-car-line" d="M329 145L342 136L358 137"/>
+            <path class="f1-car-line" d="M348 153L362 150L376 155"/>
+            <path class="f1-car-line" d="M90 164L90 155L151 155L151 164M498 132L498 124L558 124L558 132"/>
+            <path class="f1-car-line" d="M95 198L89 207L147 207L151 198M492 188L488 198L549 198L546 188"/>
+            <circle class="f1-wheel" cx="190" cy="187" r="31"/><circle class="f1-wheel-inner" cx="190" cy="187" r="20"/><circle class="f1-hub" cx="190" cy="187" r="5"/>
+            <circle class="f1-wheel" cx="465" cy="181" r="34"/><circle class="f1-wheel-inner" cx="465" cy="181" r="22"/><circle class="f1-hub" cx="465" cy="181" r="5"/>
+            <path class="f1-car-highlight" d="M157 187H223M430 181H500M190 154V220M465 145V217"/>
+            <path class="f1-car-line" d="M185 156L190 147L195 156M460 147L465 139L470 147"/>
+            <path class="f1-car-line" d="M155 188L165 180M216 188L225 180M430 182L440 173M490 182L500 174"/>
+            <path class="f1-car-line" d="M270 187L285 194L320 194L336 185"/>
+            <path class="f1-car-line" d="M115 183L130 187L145 185M515 177L532 181"/>
+            <path class="f1-car-line" d="M300 126L286 119L275 120M385 121L402 118"/>
+            <path class="f1-car-line" d="M251 151L248 140L263 137L274 145"/>
+            <path class="f1-car-line" d="M408 136L420 128L435 132L443 144"/>
+          </g>
+          <g fill="#e10600"><circle cx="92" cy="101" r="2"/><circle cx="73" cy="167" r="2"/><circle cx="112" cy="246" r="2"/></g>
+        </svg>
   </div>
   <div class="wind-tunnel-copy">
     <strong>Study the air around the machine.</strong>
     <p>A new aerodynamic analysis experience is in development, designed to bring airflow exploration into the ModelMotion viewer.</p>
   </div>
   <div class="wind-tunnel-tags"><span>AERODYNAMICS</span><span>AIRFLOW VISUALISATION</span></div>
-  <div class="wind-tunnel-foot">Development preview · Simulation not available</div>
+  <div class="wind-tunnel-foot">Feature preview · Aerodynamic tools in development</div>
 </div>
 </div>
 
