@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://panther007z.github.io/ModelMotion/sitemap.xml
