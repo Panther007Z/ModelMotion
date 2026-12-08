@@ -1245,7 +1245,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 /* Wind Tunnel development feature — homepage spotlight */.wind-dev-visual .wing-surface{fill:url(#wingSurface);stroke:#d9e2ed;stroke-width:1.5;stroke-linejoin:round}.wind-dev-visual .wing-mesh{fill:none;stroke:#9aa9bb;stroke-width:.8;opacity:.5}.wind-dev-visual .wing-edge{fill:none;stroke:#edf3fa;stroke-width:1.3;opacity:.82}
 
 
-.wind-dev-section{position:relative;margin:0 0 42px;overflow:hidden;border:1px solid rgba(255,255,255,.105);border-radius:18px;background:linear-gradient(112deg,#11141b 0%,#0b0d12 62%,#111016 100%);isolation:isolate}
+.wind-dev-section{position:relative;z-index:0;clear:both;margin:64px 0 42px;overflow:hidden;border:1px solid rgba(255,255,255,.105);border-radius:18px;background:linear-gradient(112deg,#11141b 0%,#0b0d12 62%,#111016 100%);isolation:isolate}
 .wind-dev-section:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 48%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 43%),linear-gradient(120deg,transparent 35%,rgba(255,255,255,.025) 100%)}
 .wind-dev-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:320px}
 .wind-dev-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(25px,4vw,48px)}
@@ -1269,7 +1269,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 .wind-dev-visual .guide-line{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1;stroke-dasharray:2 7}
 @keyframes windDevFlow{to{stroke-dashoffset:-90}}
 .wind-dev-visual-caption{position:absolute;right:26px;bottom:20px;color:#6f7785;font:700 .55rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
-@media(max-width:820px){.wind-dev-layout{grid-template-columns:1fr}.wind-dev-copy{padding:28px 25px 8px}.wind-dev-visual{min-height:220px;padding:5px 16px 28px}.wind-dev-visual:before{inset:4% 4% 10%}.wind-dev-visual-caption{right:20px;bottom:14px}}
+@media(max-width:820px){.wind-dev-section{margin-top:42px}.wind-dev-layout{grid-template-columns:1fr}.wind-dev-copy{padding:28px 25px 8px}.wind-dev-visual{min-height:220px;padding:5px 16px 28px}.wind-dev-visual:before{inset:4% 4% 10%}.wind-dev-visual-caption{right:20px;bottom:14px}}
 @media(max-width:480px){.wind-dev-copy h2{font-size:1.8rem}.wind-dev-copy p{font-size:.82rem}.wind-dev-visual{min-height:180px}}
 @media(prefers-reduced-motion:reduce){.wind-dev-visual .flow-line{animation:none}}
 
