@@ -1753,7 +1753,7 @@ body{background:#080a0f!important;color:#edf1f7}
 .profile-side-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 23px;padding-left:17px;color:#667181;font-family:var(--display);font-size:.46rem;letter-spacing:.14em}
 .profile-side-heading strong{color:var(--accent);font-family:var(--font);font-size:.58rem;letter-spacing:.04em}
 .profile-side-nav{position:relative}
-.profile-side-track,.profile-side-progress{position:absolute;left:2px;top:7px;bottom:7px;width:3px;border-radius:2px;background:rgba(255,255,255,.1)}
+.profile-side-track,.profile-side-progress{position:absolute;left:0;top:7px;bottom:7px;width:1px;border-radius:2px;background:rgba(255,255,255,.1)}
 .profile-side-progress{bottom:auto;height:0;background:color-mix(in srgb,var(--accent) 45%,transparent);transition:height .14s linear}
 .profile-side-indicator{position:absolute;left:-1px;top:7px;width:3px;height:24px;border-radius:3px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);transition:top .46s cubic-bezier(.22,.85,.25,1),height .3s ease;will-change:top}
 .profile-side-progress{transition:height .18s linear}
@@ -1807,7 +1807,7 @@ body{background:#080a0f!important;color:#edf1f7}
 .profile-side-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px 12px;border-bottom:1px solid var(--line);color:#788392;font-size:8px;font-weight:800;letter-spacing:.13em}
 .profile-side-heading strong{color:#cbd1da;font-family:var(--display);font-size:8px;letter-spacing:.04em}
 .profile-side-nav{position:relative;margin-top:18px;padding:0}
-.profile-side-track,.profile-side-progress{position:absolute;left:2px;top:8px;width:3px;height:calc(100% - 16px);background:rgba(255,255,255,.12)}
+.profile-side-track,.profile-side-progress{position:absolute;left:2px;top:8px;width:1px;height:calc(100% - 16px);background:rgba(255,255,255,.12)}
 .profile-side-progress{height:0;background:var(--accent);transition:height .18s linear}
 .profile-side-indicator{position:absolute;left:-1px;top:0;width:3px;height:30px;border-radius:4px;background:var(--accent);box-shadow:0 0 12px color-mix(in srgb,var(--accent) 55%,transparent);transition:top .46s cubic-bezier(.22,.85,.25,1)}
 .profile-side-group{position:relative;display:grid;gap:5px}
@@ -4186,10 +4186,10 @@ if(stage&&canvas){
     padding:0!important;
   }
   .profile-side-track,.profile-side-progress{
-    left:2px!important;
+    left:3px!important;
     top:8px!important;
     bottom:8px!important;
-    width:3px!important;
+    width:1px!important;
     height:auto!important;
     background:rgba(255,255,255,.10)!important;
   }
