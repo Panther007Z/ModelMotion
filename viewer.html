@@ -759,8 +759,9 @@ min-height:36px;
 .wind-tunnel-visual svg{width:100%;height:100%;display:block;}
 .wind-tunnel-visual .wind-flow{fill:none;stroke:var(--red);stroke-width:1.15;stroke-linecap:round;stroke-dasharray:5 7;opacity:.72;animation:windTunnelFlow 4s linear infinite;}
 .wind-tunnel-visual .wind-flow.soft{opacity:.3;animation-duration:5.5s;}
-.wind-tunnel-visual .wind-car{fill:rgba(255,255,255,.035);stroke:#d9dde5;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:none;opacity:.9;animation:none;}
-.wind-tunnel-visual .wind-detail{fill:none;stroke:#929baa;stroke-width:1;stroke-linecap:round;}
+.wind-tunnel-visual .wind-surface{fill:rgba(205,218,232,.12);stroke:#d9e2ed;stroke-width:1.1;stroke-linejoin:round;}
+.wind-tunnel-visual .wind-mesh{fill:none;stroke:#9aa9bb;stroke-width:.65;opacity:.55;}
+.wind-tunnel-visual .wind-surface-edge{fill:none;stroke:#e2e8f0;stroke-width:1;opacity:.8;}
 @keyframes windTunnelFlow{to{stroke-dashoffset:-48;}}
 .wind-tunnel-copy{display:flex;flex-direction:column;gap:5px;}
 .wind-tunnel-copy strong{font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.35;}
@@ -1041,15 +1042,18 @@ document.documentElement.dataset.theme=mode;
   </div>
   <div class="wind-tunnel-visual" aria-hidden="true">
     <svg viewBox="0 0 320 104" preserveAspectRatio="xMidYMid meet">
-      <path class="wind-flow soft" d="M-10 15C64 15 79 21 117 37S224 16 330 16"/>
-      <path class="wind-flow" d="M-10 30C64 30 86 33 119 43S229 30 330 30"/>
-      <path class="wind-flow soft" d="M-10 51H330"/>
-      <path class="wind-flow" d="M-10 72C64 72 86 68 119 59S229 72 330 72"/>
-      <path class="wind-flow soft" d="M-10 88C64 88 79 82 117 65S224 87 330 87"/>
-      <path class="wind-car" d="M75 59L91 56L112 43Q122 37 143 38L185 41Q205 43 219 54L244 57L254 63L254 67L74 67Z"/>
-      <path class="wind-car" d="M119 43L133 31Q140 27 153 28L184 31Q199 33 210 43Z"/>
-      <path class="wind-detail" d="M147 30L145 42M184 32L195 43M95 57L116 58M220 55L241 59"/>
-      <circle class="wind-car" cx="113" cy="67" r="9"/><circle class="wind-car" cx="222" cy="67" r="9"/>
+      <defs><clipPath id="viewerCfdClip"><path d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68C208 60 171 65 139 77C118 85 101 76 92 57Z"/></clipPath></defs>
+      <path class="wind-flow soft" d="M-10 12C72 12 95 26 132 31C182 39 230 12 330 12"/>
+      <path class="wind-flow" d="M-10 27C72 27 101 38 135 43C186 50 237 27 330 27"/>
+      <path class="wind-flow soft" d="M-10 43C73 43 99 49 132 53C188 59 238 43 330 43"/>
+      <path class="wind-flow" d="M-10 61C73 61 101 64 135 66C190 69 238 61 330 61"/>
+      <path class="wind-flow soft" d="M-10 83C76 83 105 76 139 70C190 61 240 84 330 83"/>
+      <path class="wind-surface" d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68C208 60 171 65 139 77C118 85 101 76 92 57Z"/>
+      <g clip-path="url(#viewerCfdClip)">
+        <path class="wind-mesh" d="M102 20L145 88M126 17L169 84M150 18L193 80M174 23L217 76M198 31L241 72M78 42C137 57 190 47 265 52M80 55C142 70 194 59 265 64M90 69C147 81 197 72 260 77"/>
+      </g>
+      <path class="wind-surface-edge" d="M92 57C126 29 164 25 204 39C222 45 238 55 252 68"/>
+      <path class="wind-surface-edge" d="M92 57C101 76 118 85 139 77C171 65 208 60 252 68"/>
     </svg>
   </div>
   <div class="wind-tunnel-copy">
