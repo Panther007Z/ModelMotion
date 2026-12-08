@@ -1261,8 +1261,9 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 .wind-dev-visual svg{position:relative;width:100%;max-width:620px;height:auto;overflow:visible;filter:drop-shadow(0 15px 28px rgba(0,0,0,.38))}
 .wind-dev-visual .flow-line{fill:none;stroke:var(--accent);stroke-width:1.25;stroke-linecap:round;stroke-dasharray:6 9;opacity:.72;animation:windDevFlow 5s linear infinite}
 .wind-dev-visual .flow-line.soft{opacity:.28;stroke-width:1}
-.wind-dev-visual .vehicle-line{fill:rgba(255,255,255,.035);stroke:#d9dde5;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.wind-dev-visual .vehicle-detail{fill:none;stroke:#8d96a5;stroke-width:1.1;stroke-linecap:round}
+.wind-dev-visual .surface-shell{fill:url(#cfdSurface);stroke:#d9e2ed;stroke-width:1.4;stroke-linejoin:round}
+.wind-dev-visual .mesh-line{fill:none;stroke:#9aa9bb;stroke-width:.8;opacity:.46}
+.wind-dev-visual .surface-edge{fill:none;stroke:#e2e8f0;stroke-width:1.35;opacity:.8}
 .wind-dev-visual .guide-line{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1;stroke-dasharray:2 6}
 @keyframes windDevFlow{to{stroke-dashoffset:-90}}
 .wind-dev-visual-caption{position:absolute;right:26px;bottom:20px;color:#6f7785;font:700 .55rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
@@ -1468,30 +1469,33 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
         <p>Wind Tunnel is an upcoming ModelMotion feature focused on exploring airflow and aerodynamic behaviour around 3D vehicles. We’re building the foundations for a new way to study what happens beyond the bodywork.</p>
         <div class="wind-dev-meta"><span>AERODYNAMICS</span><span>3D VEHICLE ANALYSIS</span><span>COMING TO MODELMOTION</span></div>
       </div>
-      <div class="wind-dev-visual" aria-label="Concept illustration of airflow moving around a vehicle">
+      <div class="wind-dev-visual" aria-label="Abstract computational fluid dynamics airflow visualisation around a curved aerodynamic surface">
         <svg viewBox="0 0 620 300" role="img" aria-labelledby="windVisualTitle windVisualDesc">
-          <title id="windVisualTitle">Wind Tunnel concept illustration</title>
-          <desc id="windVisualDesc">A technical side profile of a race car surrounded by illustrative airflow streamlines.</desc>
-          <path class="guide-line" d="M20 150H600M310 18V282"/>
-          <path class="flow-line soft" d="M-5 55C115 55 142 64 216 91S381 57 630 58"/>
-          <path class="flow-line" d="M-5 82C112 82 157 88 218 111S390 85 630 84"/>
-          <path class="flow-line soft" d="M-5 112C120 112 157 117 213 130S392 113 630 112"/>
-          <path class="flow-line" d="M-5 150C100 150 142 150 205 150S395 150 630 150"/>
-          <path class="flow-line soft" d="M-5 190C118 190 156 182 218 169S389 190 630 188"/>
-          <path class="flow-line" d="M-5 218C110 218 157 207 218 188S389 216 630 216"/>
-          <path class="flow-line soft" d="M-5 248C116 248 150 229 216 205S390 246 630 245"/>
-          <g transform="translate(0 1)">
-            <path class="vehicle-line" d="M139 176L166 169L197 150L236 143L274 112Q291 99 322 101L384 108Q414 113 438 143L481 151L510 167L517 179L139 179Z"/>
-            <path class="vehicle-line" d="M261 143L286 115Q296 106 321 107L380 113Q403 117 423 143Z"/>
-            <path class="vehicle-detail" d="M318 108L311 142M384 115L402 143M205 151L235 153M439 145L475 153"/>
-            <path class="vehicle-line" d="M122 171L151 168L151 180L121 180ZM500 166L530 169L530 180L500 180Z"/>
-            <circle class="vehicle-line" cx="211" cy="180" r="20"/><circle class="vehicle-line" cx="211" cy="180" r="8"/>
-            <circle class="vehicle-line" cx="449" cy="180" r="20"/><circle class="vehicle-line" cx="449" cy="180" r="8"/>
-            <path class="vehicle-detail" d="M181 180H241M419 180H479M279 145H409"/>
+          <title id="windVisualTitle">Computational airflow concept</title>
+          <desc id="windVisualDesc">Fine streamlines bend around a curved, meshed aerodynamic surface, illustrating the type of analysis planned for Wind Tunnel.</desc>
+          <defs>
+            <linearGradient id="cfdSurface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce5f1" stop-opacity=".2"/><stop offset="1" stop-color="#8d9aaa" stop-opacity=".035"/></linearGradient>
+            <clipPath id="cfdMeshClip"><path d="M170 166C226 119 298 104 374 119C416 127 453 150 490 177C411 164 345 174 284 194C236 210 197 201 170 166Z"/></clipPath>
+          </defs>
+          <path class="guide-line" d="M18 150H602M310 18V282"/>
+          <path class="flow-line soft" d="M-12 55C112 55 151 76 213 91C298 112 391 59 632 55"/>
+          <path class="flow-line" d="M-12 82C110 82 157 101 218 113C302 130 405 85 632 82"/>
+          <path class="flow-line soft" d="M-12 111C104 111 149 126 210 137C302 154 414 111 632 111"/>
+          <path class="flow-line" d="M-12 143C104 143 147 151 199 158C294 171 411 145 632 143"/>
+          <path class="flow-line soft" d="M-12 184C110 184 151 184 207 181C299 176 414 185 632 184"/>
+          <path class="flow-line" d="M-12 218C113 218 158 209 218 197C304 180 413 220 632 218"/>
+          <path class="flow-line soft" d="M-12 250C116 250 159 230 225 211C309 188 416 252 632 250"/>
+          <path class="surface-shell" d="M170 166C226 119 298 104 374 119C416 127 453 150 490 177C411 164 345 174 284 194C236 210 197 201 170 166Z"/>
+          <g clip-path="url(#cfdMeshClip)">
+            <path class="mesh-line" d="M185 105L260 225M225 95L300 220M265 90L340 215M305 90L380 210M345 95L420 205M385 105L460 200M425 120L500 195"/>
+            <path class="mesh-line" d="M150 135C240 160 350 145 510 150M150 155C245 180 355 165 510 170M160 180C250 200 360 185 510 190M180 202C270 216 370 204 500 210"/>
           </g>
-          <g fill="#e10600" opacity=".8"><circle cx="92" cy="82" r="2"/><circle cx="64" cy="150" r="2"/><circle cx="112" cy="218" r="2"/></g>
+          <path class="surface-edge" d="M170 166C226 119 298 104 374 119C416 127 453 150 490 177"/>
+          <path class="surface-edge" d="M170 166C197 201 236 210 284 194C345 174 411 164 490 177"/>
+          <g fill="#e10600"><circle cx="120" cy="82" r="2"/><circle cx="95" cy="143" r="2"/><circle cx="128" cy="218" r="2"/></g>
+          <g fill="#9ba8b8" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="24" y="28">FLOW FIELD / CFD</text><text x="500" y="276">SURFACE MESH</text></g>
         </svg>
-        <span class="wind-dev-visual-caption">CONCEPT VISUAL · DEVELOPMENT PREVIEW</span>
+        <span class="wind-dev-visual-caption">CFD CONCEPT · NOT A LIVE SIMULATION</span>
       </div>
     </div>
   </section>
