@@ -83,26 +83,30 @@ document.addEventListener('DOMContentLoaded',()=>{
   const segmentEnd=sectionTops[next]??segmentStart;
   const between=next===segment?0:clamp((focal-segmentStart)/Math.max(1,segmentEnd-segmentStart));
   const navProgress=desktopLinks.length>1?(segment+between)/(desktopLinks.length-1):0;
-  if(nav&&railProgress&&window.innerWidth>720){
+  if(nav&&activeBox&&desktopLinks.length&&window.innerWidth>720){
    const navRect=nav.getBoundingClientRect();
-   const firstRect=desktopLinks[0].getBoundingClientRect();
-   const lastRect=desktopLinks[desktopLinks.length-1].getBoundingClientRect();
-   const firstCenter=firstRect.top-navRect.top+firstRect.height/2;
-   const lastCenter=lastRect.top-navRect.top+lastRect.height/2;
-   const progressCenter=firstCenter+(lastCenter-firstCenter)*navProgress;
-   const lineProgress=clamp((progressCenter-8)/Math.max(1,nav.clientHeight-16));
-   railProgress.style.setProperty('transform','scaleY('+lineProgress.toFixed(5)+')','important');
+   const linkRects=desktopLinks.map(link=>link.getBoundingClientRect());
+   const scaledProgress=navProgress*(linkRects.length-1);
+   const fromIndex=Math.min(linkRects.length-1,Math.floor(scaledProgress));
+   const toIndex=Math.min(linkRects.length-1,fromIndex+1);
+   const blend=scaledProgress-fromIndex;
+   const fromRect=linkRects[fromIndex];
+   const toRect=linkRects[toIndex];
+   const fromCenter=fromRect.top-navRect.top+fromRect.height/2;
+   const toCenter=toRect.top-navRect.top+toRect.height/2;
+   const progressCenter=fromCenter+(toCenter-fromCenter)*blend;
+   const boxHeight=fromRect.height+(toRect.height-fromRect.height)*blend;
+   const boxTop=progressCenter-boxHeight/2;
+   activeBox.style.height=boxHeight.toFixed(2)+'px';
+   activeBox.style.transform='translate3d(0,'+boxTop.toFixed(2)+'px,0)';
+   activeBox.classList.add('is-ready');
+   if(railProgress){
+    const lineProgress=clamp((progressCenter-8)/Math.max(1,nav.clientHeight-16));
+    railProgress.style.setProperty('transform','scaleY('+lineProgress.toFixed(5)+')','important');
+   }
   }
   const currentIndex=(next!==segment&&between>=.5)?next:segment;
   setActive(sections[currentIndex]?.id);
-  const selectedLink=desktopLinks.find(link=>link.classList.contains('active'));
-  if(selectedLink&&activeBox&&nav&&window.innerWidth>720){
-   const navRect=nav.getBoundingClientRect();
-   const linkRect=selectedLink.getBoundingClientRect();
-   activeBox.style.height=linkRect.height+'px';
-   activeBox.style.transform='translate3d(0,'+(linkRect.top-navRect.top)+'px,0)';
-   activeBox.classList.add('is-ready');
-  }
  };
  const requestUpdate=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update);};
  const requestMeasure=()=>{
@@ -4398,7 +4402,7 @@ if(stage&&canvas){
  background:linear-gradient(90deg,rgba(225,6,0,.105),rgba(225,6,0,.025));
  box-shadow:inset 0 0 0 1px rgba(225,6,0,.10),0 2px 12px rgba(0,0,0,.08);
  opacity:0;pointer-events:none;will-change:transform,height;
- transition:transform .58s cubic-bezier(.2,.82,.22,1),height .28s cubic-bezier(.2,.8,.2,1),opacity .18s ease;
+ transition:opacity .2s ease;
 }
 .profile-side-active-box.is-ready{opacity:1}
 .profile-side-group{position:relative;z-index:1}
