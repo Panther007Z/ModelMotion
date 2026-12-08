@@ -38,6 +38,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  const sections=desktopLinks.map(link=>document.getElementById(link.dataset.target)).filter(Boolean);
  const nav=document.getElementById('profile-side-nav');
  const railProgress=document.getElementById('profile-side-progress');
+ const activeBox=document.createElement('span');
+ activeBox.className='profile-side-active-box';
+ activeBox.setAttribute('aria-hidden','true');
+ if(nav)nav.appendChild(activeBox);
  const percentLabel=document.getElementById('profile-scroll-percent');
  const mobileProgress=document.getElementById('profile-mobile-progress-fill');
  if(!sections.length)return;
@@ -54,6 +58,14 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(active)link.setAttribute('aria-current','location');
    else link.removeAttribute('aria-current');
   });
+  const selectedLink=desktopLinks.find(link=>link.dataset.target===id);
+  if(selectedLink&&activeBox&&nav&&window.innerWidth>720){
+   const navRect=nav.getBoundingClientRect();
+   const linkRect=selectedLink.getBoundingClientRect();
+   activeBox.style.height=linkRect.height+'px';
+   activeBox.style.transform='translate3d(0,'+(linkRect.top-navRect.top)+'px,0)';
+   activeBox.classList.add('is-ready');
+  }
   const mobileActive=mobileLinks.find(link=>link.dataset.target===id);
   if(mobileActive&&window.innerWidth<=720)mobileActive.scrollIntoView({behavior:reduceMotion.matches?'auto':'smooth',block:'nearest',inline:'center'});
  };
@@ -4377,24 +4389,23 @@ if(stage&&canvas){
  .profile-side-indicator,.profile-side-progress,.profile-side-link,.profile-side-link span,.profile-side-link b,.profile-side-launch,.profile-side-launch svg{transition:none!important;animation:none!important}
 }
 
-/* Keep the thick accent physically attached to the active navigation tile. */
-.profile-side-indicator{display:none!important}
-.profile-side-link.active{
- background:linear-gradient(90deg,rgba(225,6,0,.12),rgba(225,6,0,.035))!important;
- border-radius:3px!important;
- box-shadow:inset 0 0 0 1px rgba(225,6,0,.13)!important;
+
+/* The active tile is one moving surface; its accent edge is part of its border. */
+.profile-side-nav{position:relative;isolation:isolate}
+.profile-side-active-box{
+ position:absolute;z-index:0;top:0;left:0;right:0;height:0;
+ border-left:3px solid var(--accent);border-radius:3px;
+ background:linear-gradient(90deg,rgba(225,6,0,.105),rgba(225,6,0,.025));
+ box-shadow:inset 0 0 0 1px rgba(225,6,0,.10),0 2px 12px rgba(0,0,0,.08);
+ opacity:0;pointer-events:none;will-change:transform,height;
+ transition:transform .58s cubic-bezier(.2,.82,.22,1),height .28s cubic-bezier(.2,.8,.2,1),opacity .18s ease;
 }
-.profile-side-link.active::before{
- content:"";
- position:absolute;
- left:0;
- top:4px;
- bottom:4px;
- width:3px;
- border-radius:3px;
- background:var(--accent);
- box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);
-}
+.profile-side-active-box.is-ready{opacity:1}
+.profile-side-group{position:relative;z-index:1}
+.profile-side-link.active{background:transparent!important;box-shadow:none!important;border-radius:3px}
+.profile-side-link.active::before{content:none!important}
+.profile-side-link.active b{transform:translateX(2px)}
+@media(prefers-reduced-motion:reduce){.profile-side-active-box{transition:none!important}}
 </style>
 
 </body>
