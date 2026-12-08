@@ -1259,14 +1259,14 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
 .wind-dev-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .wind-dev-meta span{padding:6px 9px;border:1px solid rgba(255,255,255,.09);border-radius:5px;color:#b5bbc5;font-size:.62rem;font-weight:700;letter-spacing:.04em}
 .wind-dev-visual{position:relative;min-width:0;display:flex;align-items:center;justify-content:center;padding:28px 24px 28px 0;overflow:hidden}
-.wind-dev-visual:before{content:"";position:absolute;inset:12% 4% 12% 0;border:1px solid rgba(255,255,255,.07);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,0))}
-.wind-dev-visual svg{position:relative;width:100%;max-width:620px;height:auto;overflow:visible;filter:drop-shadow(0 15px 28px rgba(0,0,0,.38))}
-.wind-dev-visual .flow-line{fill:none;stroke:var(--accent);stroke-width:1.25;stroke-linecap:round;stroke-dasharray:6 9;opacity:.72;animation:windDevFlow 5s linear infinite}
-.wind-dev-visual .flow-line.soft{opacity:.28;stroke-width:1}
-.wind-dev-visual .surface-shell{fill:url(#cfdSurface);stroke:#d9e2ed;stroke-width:1.4;stroke-linejoin:round}
-.wind-dev-visual .mesh-line{fill:none;stroke:#9aa9bb;stroke-width:.8;opacity:.46}
-.wind-dev-visual .surface-edge{fill:none;stroke:#e2e8f0;stroke-width:1.35;opacity:.8}
-.wind-dev-visual .guide-line{fill:none;stroke:rgba(255,255,255,.14);stroke-width:1;stroke-dasharray:2 6}
+.wind-dev-visual:before{content:"";position:absolute;inset:9% 3% 9% 0;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:radial-gradient(ellipse at 50% 52%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 58%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,0));background-size:auto,24px 24px,24px 24px,auto}
+.wind-dev-visual svg{position:relative;width:100%;max-width:660px;height:auto;overflow:visible;filter:drop-shadow(0 18px 34px rgba(0,0,0,.48))}
+.wind-dev-visual .flow-line{fill:none;stroke:var(--accent);stroke-width:1.45;stroke-linecap:round;stroke-dasharray:7 10;opacity:.82;animation:windDevFlow 5s linear infinite}
+.wind-dev-visual .flow-line.soft{opacity:.34;stroke-width:1}
+.wind-dev-visual .wing-surface{fill:url(#wingSurface);stroke:#e4edf7;stroke-width:1.7;stroke-linejoin:round}
+.wind-dev-visual .wing-mesh{fill:none;stroke:#aab8c9;stroke-width:.8;opacity:.48}
+.wind-dev-visual .wing-edge{fill:none;stroke:#f2f6fb;stroke-width:1.5;opacity:.88}
+.wind-dev-visual .guide-line{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1;stroke-dasharray:2 7}
 @keyframes windDevFlow{to{stroke-dashoffset:-90}}
 .wind-dev-visual-caption{position:absolute;right:26px;bottom:20px;color:#6f7785;font:700 .55rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
 @media(max-width:820px){.wind-dev-layout{grid-template-columns:1fr}.wind-dev-copy{padding:28px 25px 8px}.wind-dev-visual{min-height:220px;padding:5px 16px 28px}.wind-dev-visual:before{inset:4% 4% 10%}.wind-dev-visual-caption{right:20px;bottom:14px}}
@@ -1467,11 +1467,11 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
       <div class="wind-dev-copy">
         <span class="wind-dev-kicker">THE NEXT ENGINEERING TOOL</span>
         <span class="wind-dev-status">COMING SOON</span>
-        <h2 id="windDevTitle">Meet the next dimension of <span>vehicle analysis.</span></h2>
+        <h2 id="windDevTitle">A closer look at <span>the airflow.</span></h2>
         <p>Wind Tunnel is an upcoming ModelMotion feature for exploring airflow around aerodynamic surfaces, starting with a simple aircraft-wing study.</p>
         <div class="wind-dev-meta"><span>AERODYNAMICS</span><span>AIRCRAFT WING</span><span>COMING SOON</span></div>
       </div>
-      <div class="wind-dev-visual" aria-label="Technical side-profile illustration of an open-wheel race car with airflow streamlines">
+      <div class="wind-dev-visual" aria-label="Aircraft wing cross-section with technical airflow streamlines">
         <svg viewBox="0 0 620 300" role="img" aria-labelledby="windVisualTitle windVisualDesc">
           <title id="windVisualTitle">Aircraft wing airflow concept</title>
           <desc id="windVisualDesc">A clean technical cross-section of an aircraft wing with red airflow streamlines passing over and beneath the aerofoil.</desc>
@@ -1495,7 +1495,7 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
           <path class="wing-edge" d="M125 164C254 151 395 151 505 164"/>
           <path class="wing-edge" d="M125 164L505 164" opacity=".38" stroke-dasharray="3 6"/>
           <g fill="#e10600"><circle cx="92" cy="99" r="2"/><circle cx="86" cy="196" r="2"/><circle cx="112" cy="252" r="2"/></g>
-          <g fill="#9ba8b8" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="24" y="28">WIND TUNNEL / AIRFOIL</text><text x="477" y="276">WING SECTION</text></g>
+          <g fill="#aeb9c8" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="24" y="28">WIND TUNNEL / AIRFOIL</text><text x="477" y="276">WING SECTION</text></g><g fill="#f2f6fb" font-family="monospace" font-size="8" letter-spacing="1.2"><text x="350" y="83">UPPER FLOW</text><text x="350" y="218">LOWER FLOW</text></g>
         </svg>
         <span class="wind-dev-visual-caption">WIND TUNNEL · FEATURE PREVIEW</span>
       </div>
