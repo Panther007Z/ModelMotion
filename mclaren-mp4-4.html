@@ -82,30 +82,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   const segmentStart=sectionTops[segment]??profileStart;
   const segmentEnd=sectionTops[next]??segmentStart;
   const between=next===segment?0:clamp((focal-segmentStart)/Math.max(1,segmentEnd-segmentStart));
-  const navProgress=desktopLinks.length>1?(segment+between)/(desktopLinks.length-1):0;
+  const currentIndex=(next!==segment&&between>=.5)?next:segment;
   if(nav&&activeBox&&desktopLinks.length&&window.innerWidth>720){
    const navRect=nav.getBoundingClientRect();
-   const linkRects=desktopLinks.map(link=>link.getBoundingClientRect());
-   const scaledProgress=navProgress*(linkRects.length-1);
-   const fromIndex=Math.min(linkRects.length-1,Math.floor(scaledProgress));
-   const toIndex=Math.min(linkRects.length-1,fromIndex+1);
-   const blend=scaledProgress-fromIndex;
-   const fromRect=linkRects[fromIndex];
-   const toRect=linkRects[toIndex];
-   const fromCenter=fromRect.top-navRect.top+fromRect.height/2;
-   const toCenter=toRect.top-navRect.top+toRect.height/2;
-   const progressCenter=fromCenter+(toCenter-fromCenter)*blend;
-   const boxHeight=fromRect.height+(toRect.height-fromRect.height)*blend;
-   const boxTop=progressCenter-boxHeight/2;
-   activeBox.style.height=boxHeight.toFixed(2)+'px';
+   const activeRect=desktopLinks[currentIndex].getBoundingClientRect();
+   const boxTop=activeRect.top-navRect.top;
+   activeBox.style.height=activeRect.height.toFixed(2)+'px';
    activeBox.style.transform='translate3d(0,'+boxTop.toFixed(2)+'px,0)';
    activeBox.classList.add('is-ready');
    if(railProgress){
-    const lineProgress=clamp((progressCenter-8)/Math.max(1,nav.clientHeight-16));
+    const lineProgress=clamp((boxTop+activeRect.height/2-8)/Math.max(1,nav.clientHeight-16));
     railProgress.style.setProperty('transform','scaleY('+lineProgress.toFixed(5)+')','important');
    }
   }
-  const currentIndex=(next!==segment&&between>=.5)?next:segment;
   setActive(sections[currentIndex]?.id);
  };
  const requestUpdate=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update);};
@@ -4402,7 +4391,7 @@ if(stage&&canvas){
  background:linear-gradient(90deg,rgba(225,6,0,.105),rgba(225,6,0,.025));
  box-shadow:inset 0 0 0 1px rgba(225,6,0,.10),0 2px 12px rgba(0,0,0,.08);
  opacity:0;pointer-events:none;will-change:transform,height;
- transition:opacity .2s ease;
+ transition:transform .46s cubic-bezier(.22,.85,.25,1),height .32s cubic-bezier(.22,.85,.25,1),opacity .2s ease;
 }
 .profile-side-active-box.is-ready{opacity:1}
 .profile-side-group{position:relative;z-index:1}
