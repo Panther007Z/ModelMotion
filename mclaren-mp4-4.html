@@ -4397,7 +4397,7 @@ if(stage&&canvas){
 /* The active tile is one moving surface; its accent edge is part of its border. */
 .profile-side-nav{position:relative;isolation:isolate}
 .profile-side-active-box{
- position:absolute;z-index:0;top:0;left:0;right:0;height:0;
+ position:absolute;z-index:0;top:0;left:2px!important;right:0;height:0;
  border-left:3px solid var(--accent);border-radius:3px;
  background:linear-gradient(90deg,rgba(225,6,0,.105),rgba(225,6,0,.025));
  box-shadow:inset 0 0 0 1px rgba(225,6,0,.10),0 2px 12px rgba(0,0,0,.08);
@@ -4408,7 +4408,8 @@ if(stage&&canvas){
 .profile-side-group{position:relative;z-index:1}
 .profile-side-link.active{background:transparent!important;box-shadow:none!important;border-radius:3px}
 .profile-side-link.active::before{content:none!important}
-.profile-side-link.active b{transform:translateX(2px)}
+.profile-side-link.active b{transform:none!important}
+.profile-side-link b{transform:none!important}
 @media(prefers-reduced-motion:reduce){.profile-side-active-box{transition:none!important}}
 </style>
 
