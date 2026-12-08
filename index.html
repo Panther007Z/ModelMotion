@@ -1473,29 +1473,29 @@ main{max-width:1440px;margin:0 auto;padding:46px 36px 84px}.library-featured-lay
       </div>
       <div class="wind-dev-visual" aria-label="Aircraft wing cross-section with technical airflow streamlines">
         <svg viewBox="0 0 620 300" role="img" aria-labelledby="windVisualTitle windVisualDesc">
-          <title id="windVisualTitle">Aircraft wing airflow concept</title>
-          <desc id="windVisualDesc">A clean technical cross-section of an aircraft wing with red airflow streamlines passing over and beneath the aerofoil.</desc>
+          <title id="windVisualTitle">Cambered aircraft aerofoil with deflected airflow</title>
+          <desc id="windVisualDesc">A realistic cambered wing cross-section with irregular red streamlines bending over and beneath the aerofoil.</desc>
           <defs>
-            <linearGradient id="wingSurface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#edf3fa" stop-opacity=".92"/><stop offset="1" stop-color="#8795a7" stop-opacity=".42"/></linearGradient>
-            <clipPath id="wingMeshClip"><path d="M125 164C165 119 247 103 342 111C409 117 464 139 505 164C395 151 254 151 125 164Z"/></clipPath>
+            <linearGradient id="wingSurface" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f6fb" stop-opacity=".96"/><stop offset="1" stop-color="#8292a5" stop-opacity=".52"/></linearGradient>
+            <clipPath id="wingMeshClip"><path d="M145 165C150 138 210 113 285 112C375 111 452 145 510 163C445 168 365 179 285 180C210 180 160 174 145 165Z"/></clipPath>
+            <marker id="flowArrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#e10600"/></marker>
           </defs>
-          <path class="guide-line" d="M22 164H598M125 42V258"/>
-          <path class="flow-line soft" d="M-12 72C130 72 192 82 260 88C370 98 456 72 632 72"/>
-          <path class="flow-line" d="M-12 99C118 99 180 107 250 112C360 120 455 99 632 99"/>
-          <path class="flow-line soft" d="M-12 126C110 126 165 132 235 135C350 140 455 126 632 126"/>
-          <path class="flow-line" d="M-12 196C112 196 170 188 244 184C360 178 466 196 632 196"/>
-          <path class="flow-line soft" d="M-12 224C118 224 180 211 255 205C368 196 466 224 632 224"/>
-          <path class="flow-line" d="M-12 252C130 252 192 233 270 225C382 214 474 252 632 252"/>
-          <path class="wing-surface" d="M125 164C165 119 247 103 342 111C409 117 464 139 505 164C395 151 254 151 125 164Z"/>
-          <g clip-path="url(#wingMeshClip)">
-            <path class="wing-mesh" d="M160 98L205 177M205 94L250 174M250 94L295 171M295 96L340 168M340 102L385 165M385 111L430 163M430 124L475 160"/>
-            <path class="wing-mesh" d="M115 124C230 139 360 128 520 140M115 139C235 151 370 142 520 153M125 153C245 162 380 155 510 165"/>
+          <path class="guide-line" d="M18 165H602"/>
+          <g class="flow-lines">
+            <path class="flow-line soft" marker-end="url(#flowArrow)" d="M-18 83C62 83 105 85 143 100C196 68 251 58 322 67C416 79 473 112 638 116"/>
+            <path class="flow-line" marker-end="url(#flowArrow)" d="M-18 112C65 112 104 111 139 121C184 91 233 83 291 87C380 90 451 124 638 137"/>
+            <path class="flow-line soft" marker-end="url(#flowArrow)" d="M-18 143C52 143 103 145 140 137C190 116 242 105 304 108C390 111 469 145 638 151"/>
+            <path class="flow-line" marker-end="url(#flowArrow)" d="M-18 192C62 190 105 190 143 193C205 211 263 218 326 211C411 202 480 178 638 174"/>
+            <path class="flow-line soft" marker-end="url(#flowArrow)" d="M-18 225C70 225 110 220 151 210C213 229 283 235 354 221C438 204 498 185 638 184"/>
+            <path class="flow-line" marker-end="url(#flowArrow)" d="M-18 267C72 267 119 253 160 231C230 248 302 249 374 230C463 207 518 195 638 196"/>
           </g>
-          <path class="wing-edge" d="M125 164C165 119 247 103 342 111C409 117 464 139 505 164"/>
-          <path class="wing-edge" d="M125 164C254 151 395 151 505 164"/>
-          <path class="wing-edge" d="M125 164L505 164" opacity=".38" stroke-dasharray="3 6"/>
-          <g fill="#e10600"><circle cx="92" cy="99" r="2"/><circle cx="86" cy="196" r="2"/><circle cx="112" cy="252" r="2"/></g>
-          <g fill="#aeb9c8" font-family="monospace" font-size="9" letter-spacing="1.5"><text x="24" y="28">WIND TUNNEL / AIRFOIL</text><text x="477" y="276">WING SECTION</text></g><g fill="#f2f6fb" font-family="monospace" font-size="8" letter-spacing="1.2"><text x="350" y="83">UPPER FLOW</text><text x="350" y="218">LOWER FLOW</text></g>
+          <path class="wing-surface" d="M145 165C150 138 210 113 285 112C375 111 452 145 510 163C445 168 365 179 285 180C210 180 160 174 145 165Z"/>
+          <g clip-path="url(#wingMeshClip)">
+            <path class="wing-mesh" d="M174 122C190 145 194 164 192 183M225 110C240 137 245 161 243 183M280 108C292 135 295 160 292 183M340 113C350 138 350 160 345 180M400 126C408 145 405 162 400 174M455 145L450 168"/>
+            <path class="wing-mesh" d="M140 145C240 130 370 130 520 155M142 158C245 147 380 147 520 163M150 170C260 166 390 163 510 168"/>
+          </g>
+          <path class="wing-edge" d="M145 165C150 138 210 113 285 112C375 111 452 145 510 163"/>
+          <path class="wing-edge" d="M145 165C160 174 210 180 285 180C365 179 445 168 510 163"/>
         </svg>
         <span class="wind-dev-visual-caption">WIND TUNNEL · FEATURE PREVIEW</span>
       </div>
