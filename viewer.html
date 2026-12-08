@@ -747,6 +747,25 @@ min-height:36px;
 .panel.right #partSnap,.panel.right #partLock{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.2;padding:6px 5px;text-align:center;}
 
 
+/* Wind Tunnel feature announcement — preview only, no simulation controls. */
+.wind-tunnel-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid color-mix(in srgb,var(--red) 25%,var(--line));border-radius:9px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--red) 8%,transparent),rgba(255,255,255,.018) 58%);}
+.wind-tunnel-card:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--red);opacity:.9;}
+.wind-tunnel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.wind-tunnel-label{font-size:9px;font-weight:900;letter-spacing:.13em;color:var(--text);}
+.wind-tunnel-status{display:inline-flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:4px;color:var(--red);font-size:7px;font-weight:900;letter-spacing:.12em;white-space:nowrap;}
+.wind-tunnel-status:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);}
+.wind-tunnel-visual{height:74px;position:relative;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--red) 9%,transparent),transparent 68%),rgba(0,0,0,.12);}
+.wind-tunnel-visual svg{width:100%;height:100%;display:block;}
+.wind-tunnel-visual path{fill:none;stroke:var(--red);stroke-width:1.15;stroke-linecap:round;opacity:.72;stroke-dasharray:5 5;animation:windTunnelFlow 3.2s linear infinite;}
+.wind-tunnel-visual path:nth-child(2n){opacity:.38;animation-duration:4.4s;}
+.wind-tunnel-visual .wind-car{stroke:var(--text);stroke-width:1.5;stroke-dasharray:none;opacity:.88;animation:none;}
+@keyframes windTunnelFlow{to{stroke-dashoffset:-40;}}
+.wind-tunnel-copy{display:flex;flex-direction:column;gap:5px;}
+.wind-tunnel-copy strong{font-size:12px;font-weight:800;letter-spacing:-.02em;}
+.wind-tunnel-copy p{margin:0;color:var(--muted);font-size:9.5px;line-height:1.55;}
+.wind-tunnel-foot{padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+@media(prefers-reduced-motion:reduce){.wind-tunnel-visual path{animation:none;}}
+ 
 /* Catalogue-first model selection */
 .model-picker{position:fixed;inset:70px 10px 10px;z-index:90;display:none;place-items:center;padding:clamp(16px,3vw,34px);border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--red) 10%,transparent),transparent 58%),rgba(6,7,10,.97);backdrop-filter:blur(22px);overflow:auto}
 .model-picker.open{display:grid}
@@ -1008,6 +1027,32 @@ document.documentElement.dataset.theme=mode;
 </div>
 <input id="explodeSlider" type="range" min="0" max="100" value="0" hidden>
 <span id="explodeLabel" hidden>0%</span>
+</div>
+
+<div class="section">
+<div class="wind-tunnel-card" aria-label="Wind Tunnel feature in development">
+  <div class="wind-tunnel-head">
+    <span class="wind-tunnel-label">WIND TUNNEL</span>
+    <span class="wind-tunnel-status">IN DEVELOPMENT</span>
+  </div>
+  <div class="wind-tunnel-visual" aria-hidden="true">
+    <svg viewBox="0 0 320 74" preserveAspectRatio="xMidYMid meet">
+      <path d="M-12 13 C54 13 70 13 112 26 S205 12 332 13"/>
+      <path d="M-12 24 C55 24 74 24 111 31 S218 23 332 24"/>
+      <path d="M-12 37 C55 37 74 37 112 37 S218 37 332 37"/>
+      <path d="M-12 50 C55 50 74 50 111 43 S218 51 332 50"/>
+      <path d="M-12 61 C54 61 70 61 112 48 S205 62 332 61"/>
+      <path class="wind-car" d="M105 42 L119 39 L135 30 Q143 26 157 27 L188 29 Q201 30 211 37 L229 39 L238 43 L238 46 L103 46 Z"/>
+      <path class="wind-car" d="M133 30 L145 22 L176 23 L191 29"/>
+      <path class="wind-car" d="M124 46 A7 7 0 0 0 138 46 M205 46 A7 7 0 0 0 219 46"/>
+    </svg>
+  </div>
+  <div class="wind-tunnel-copy">
+    <strong>Aerodynamics, coming to the viewer.</strong>
+    <p>We're developing a new way to explore airflow around your 3D models. Wind Tunnel tools are not available yet.</p>
+  </div>
+  <div class="wind-tunnel-foot">Feature preview · Not yet available</div>
+</div>
 </div>
 
 <div class="section">
