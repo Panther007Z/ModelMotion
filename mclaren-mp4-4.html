@@ -37,7 +37,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  const allLinks=[...desktopLinks,...mobileLinks];
  const sections=desktopLinks.map(link=>document.getElementById(link.dataset.target)).filter(Boolean);
  const nav=document.getElementById('profile-side-nav');
- const indicator=document.getElementById('profile-side-indicator');
  const railProgress=document.getElementById('profile-side-progress');
  const percentLabel=document.getElementById('profile-scroll-percent');
  const mobileProgress=document.getElementById('profile-mobile-progress-fill');
@@ -80,16 +79,14 @@ document.addEventListener('DOMContentLoaded',()=>{
   const segmentEnd=sectionTops[next]??segmentStart;
   const between=next===segment?0:clamp((focal-segmentStart)/Math.max(1,segmentEnd-segmentStart));
   const navProgress=desktopLinks.length>1?(segment+between)/(desktopLinks.length-1):0;
-  if(nav&&indicator&&railProgress&&window.innerWidth>720){
+  if(nav&&railProgress&&window.innerWidth>720){
    const navRect=nav.getBoundingClientRect();
    const firstRect=desktopLinks[0].getBoundingClientRect();
    const lastRect=desktopLinks[desktopLinks.length-1].getBoundingClientRect();
-   const markerHeight=indicator.offsetHeight;
    const firstCenter=firstRect.top-navRect.top+firstRect.height/2;
    const lastCenter=lastRect.top-navRect.top+lastRect.height/2;
-   const markerCenter=firstCenter+(lastCenter-firstCenter)*navProgress;
-   indicator.style.setProperty('--indicator-y',(markerCenter-markerHeight/2-8).toFixed(3)+'px');
-   const lineProgress=clamp((markerCenter-8)/Math.max(1,nav.clientHeight-16));
+   const progressCenter=firstCenter+(lastCenter-firstCenter)*navProgress;
+   const lineProgress=clamp((progressCenter-8)/Math.max(1,nav.clientHeight-16));
    railProgress.style.setProperty('transform','scaleY('+lineProgress.toFixed(5)+')','important');
   }
   const currentIndex=(next!==segment&&between>=.5)?next:segment;
@@ -3355,7 +3352,7 @@ body{background:#080a0f!important;color:#edf1f7}
     <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
       <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
       <nav class="profile-side-nav" id="profile-side-nav">
-        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span><span class="profile-side-indicator" id="profile-side-indicator"></span>
+        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span>
         <div class="profile-side-group">
           <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>Overview</b></a>
           <a class="profile-side-link" href="#machine" data-target="machine"><span>02</span><b>The machine</b></a>
@@ -4378,6 +4375,25 @@ if(stage&&canvas){
 }
 @media(prefers-reduced-motion:reduce){
  .profile-side-indicator,.profile-side-progress,.profile-side-link,.profile-side-link span,.profile-side-link b,.profile-side-launch,.profile-side-launch svg{transition:none!important;animation:none!important}
+}
+
+/* Keep the thick accent physically attached to the active navigation tile. */
+.profile-side-indicator{display:none!important}
+.profile-side-link.active{
+ background:linear-gradient(90deg,rgba(225,6,0,.12),rgba(225,6,0,.035))!important;
+ border-radius:3px!important;
+ box-shadow:inset 0 0 0 1px rgba(225,6,0,.13)!important;
+}
+.profile-side-link.active::before{
+ content:"";
+ position:absolute;
+ left:0;
+ top:4px;
+ bottom:4px;
+ width:3px;
+ border-radius:3px;
+ background:var(--accent);
+ box-shadow:0 0 12px color-mix(in srgb,var(--accent) 78%,transparent);
 }
 </style>
 
