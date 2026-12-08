@@ -756,15 +756,16 @@ min-height:36px;
 .wind-tunnel-label{font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--text);}
 .wind-tunnel-status{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid color-mix(in srgb,var(--red) 38%,transparent);border-radius:4px;color:var(--red);font-size:7px;font-weight:900;letter-spacing:.1em;white-space:nowrap;}
 .wind-tunnel-status:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);}
-.wind-tunnel-visual{height:104px;position:relative;display:grid;place-items:center;border:1px solid rgba(255,255,255,.075);border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--red) 11%,transparent),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.24),rgba(255,255,255,.012));}
-.wind-tunnel-visual:after{content:"AIRFLOW STUDY / CONCEPT";position:absolute;right:7px;bottom:6px;color:rgba(255,255,255,.34);font:700 6px ui-monospace,monospace;letter-spacing:.1em;}
-.wind-tunnel-visual svg{width:100%;height:100%;display:block;}
-.wind-tunnel-visual .wind-flow{fill:none;stroke:var(--red);stroke-width:1.15;stroke-linecap:round;stroke-dasharray:5 7;opacity:.72;animation:windTunnelFlow 4s linear infinite;}
-.wind-tunnel-visual .wind-flow.soft{opacity:.3;animation-duration:5.5s;}
-.wind-tunnel-visual .wind-surface{fill:rgba(205,218,232,.12);stroke:#d9e2ed;stroke-width:1.1;stroke-linejoin:round;}
-.wind-tunnel-visual .wind-mesh{fill:none;stroke:#9aa9bb;stroke-width:.65;opacity:.55;}
-.wind-tunnel-visual .wind-surface-edge{fill:none;stroke:#e2e8f0;stroke-width:1;opacity:.8;}
-@keyframes windTunnelFlow{to{stroke-dashoffset:-48;}}
+.wind-tunnel-visual{height:124px;position:relative;display:grid;place-items:center;border:1px solid rgba(255,255,255,.09);border-radius:7px;overflow:hidden;background:radial-gradient(ellipse at 50% 52%,color-mix(in srgb,var(--red) 15%,transparent),transparent 66%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(180deg,rgba(0,0,0,.2),rgba(255,255,255,.018));background-size:auto,18px 18px,18px 18px,auto;}
+.wind-tunnel-visual:after{content:"AIRFLOW STUDY / CONCEPT";position:absolute;right:8px;bottom:7px;color:rgba(255,255,255,.48);font:700 6px ui-monospace,monospace;letter-spacing:.12em;}
+.wind-tunnel-visual svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 12px rgba(0,0,0,.38));}
+.wind-tunnel-visual .flow-line{fill:none;stroke:var(--red);stroke-width:1.35;stroke-linecap:round;stroke-dasharray:6 8;opacity:.82;animation:windTunnelFlow 4.5s linear infinite;}
+.wind-tunnel-visual .flow-line.soft{opacity:.34;animation-duration:6s;}
+.wind-tunnel-visual .wing-surface{fill:url(#wingSurface);stroke:#e1eaf4;stroke-width:1.5;stroke-linejoin:round;}
+.wind-tunnel-visual .wing-mesh{fill:none;stroke:#aab8c9;stroke-width:.7;opacity:.58;}
+.wind-tunnel-visual .wing-edge{fill:none;stroke:#f0f5fb;stroke-width:1.25;opacity:.9;}
+.wind-tunnel-visual .guide-line{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1;stroke-dasharray:2 6;}
+@keyframes windTunnelFlow{to{stroke-dashoffset:-72;}}
 .wind-tunnel-copy{display:flex;flex-direction:column;gap:5px;}
 .wind-tunnel-copy strong{font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1.35;}
 .wind-tunnel-copy p{margin:0;color:var(--muted);font-size:9px;line-height:1.55;}
@@ -1067,8 +1068,8 @@ document.documentElement.dataset.theme=mode;
         </svg>
   </div>
   <div class="wind-tunnel-copy">
-    <strong>Study the air around the machine.</strong>
-    <p>Explore the airflow around an aircraft wing with the upcoming Wind Tunnel tools.</p>
+    <strong>See how air moves across a wing.</strong>
+    <p>Explore an aircraft-wing airflow study with the upcoming Wind Tunnel tools.</p>
   </div>
   <div class="wind-tunnel-tags"><span>AERODYNAMICS</span><span>AIRCRAFT WING</span></div>
   <div class="wind-tunnel-foot">Feature preview · Aerodynamic tools in development</div>
