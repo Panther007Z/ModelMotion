@@ -155,7 +155,7 @@ async function getAuthenticatedUser() {
 ------------------------------------------------------- */
 
 const INSPECTION_VIEW_KEY = 'mm_inspection_views';
-const MAX_INSPECTION_VIEWS = 40;
+const MAX_INSPECTION_VIEWS = 12;
 
 export async function getInspectionBookmarks() {
   const user = await getAuthenticatedUser();
@@ -199,8 +199,8 @@ export async function saveInspectionBookmark(bookmark) {
       createdAt: bookmark.createdAt || new Date().toISOString(),
       snapshot: bookmark.snapshot
     };
-    if (JSON.stringify(clean).length > 24000) {
-      throw new Error('This inspection view contains too much state to save.');
+    if (JSON.stringify(clean).length > 6000) {
+      throw new Error('This inspection view is too large to store in account metadata.');
     }
     const next = [clean, ...current.filter(item => item.id !== clean.id)]
       .slice(0, MAX_INSPECTION_VIEWS);
