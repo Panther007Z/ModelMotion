@@ -21,6 +21,10 @@ The 3D viewer requires WebGL 2 and a modern browser. The full vehicle GLB is a l
 
 GitHub Pages is configured to publish the repository root from the `main` branch.
 
+## Front-end structure
+
+Page styles are kept in dedicated CSS files (`site-home.css`, `site-library.css`, `site-viewer.css`, `site-account.css`, `site-admin.css`, `site-resources.css`, and `mp44-profile.css`). Larger page-specific behavior lives in matching JavaScript files, while `site-ui.js` provides shared responsive navigation and accessibility enhancements. Script order and original behavior are preserved when splitting inline code into files.
+
 ## Model attribution
 
 Original 3D model: [“1988 Mclaren MP4/4”](https://skfb.ly/pP69Q) by Dave Love on Sketchfab, licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
