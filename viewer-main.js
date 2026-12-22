@@ -1548,7 +1548,7 @@ applyVisibility();
 updateLists();
 resetClipping();
 fitView();
-applyPreferredCameraView();
+await applyPreferredCameraView();
 
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
@@ -2148,11 +2148,16 @@ camera.updateProjectionMatrix();
 controls.update();
 }
 
-function applyPreferredCameraView(){
+async function applyPreferredCameraView(){
 let preferred='3quarter';
 try{
-const email=currentAuthUser?.email;
-preferred=(email&&localStorage.getItem('mm_pref_camera_'+email))||localStorage.getItem('mm_pref_camera')||'3quarter';
+const user=await getSessionUser();
+const cloudCamera=user?.user_metadata?.mm_viewer_preferences?.camera;
+const email=user?.email;
+preferred=cloudCamera||
+(email&&localStorage.getItem('mm_pref_camera_'+email))||
+localStorage.getItem('mm_pref_camera')||
+'3quarter';
 }catch(error){console.warn('Could not read the preferred camera view:',error);}
 if(preferred==='front')setCameraPosition(new THREE.Vector3(0,.10,1));
 else if(preferred==='side')setCameraPosition(new THREE.Vector3(1,.10,0));
