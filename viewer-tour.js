@@ -5,7 +5,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #mmTourTrigger{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:inherit;border-radius:8px;padding:8px 11px;font:600 12px inherit;cursor:pointer}
+    #mmTourTrigger{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:inherit;border-radius:8px;padding:8px 11px;font:600 12px system-ui,sans-serif;cursor:pointer}
     #mmTourTrigger:hover{border-color:var(--red,#e10600);background:rgba(225,6,0,.12)}
     .mm-tour-backdrop{position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:20px;background:rgba(3,5,9,.76);backdrop-filter:blur(8px)}
     .mm-tour-backdrop[hidden]{display:none}
