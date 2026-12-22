@@ -10,7 +10,9 @@ import {
 supabase,
 updateAccountUI,
 recordRecentlyViewed,
-getSessionUser
+getSessionUser,
+getInspectionBookmarks,
+saveInspectionBookmark
 } from './auth.js';
 
 /* -------------------------------------------------------
@@ -139,6 +141,108 @@ finally{button.disabled=false;}
 }
 $('favoriteModelBtn').addEventListener('click',toggleCurrentModelFavourite);
 loadFavoriteModelIds();
+
+/* Save and restore complete inspection states across signed-in devices. */
+async function saveCurrentInspectionView(){
+  const button=$('saveInspectionViewBtn');
+  if(!currentLoadedCatalogModel){
+    setStatus('Load a catalogue model before saving an inspection view.');
+    return;
+  }
+  const user=await getSessionUser();
+  if(!user){
+    window.location.href='account.html';
+    return;
+  }
+  const suggested=selectedPart()?.name
+    ? 'Inspect '+selectedPart().name
+    : '3D inspection view';
+  const name=window.prompt('Name this inspection view:',suggested);
+  if(name===null)return;
+  if(!name.trim()){
+    setStatus('Enter a name for this inspection view.');
+    return;
+  }
+  button.disabled=true;
+  const snapshot={
+    camera:camera.position.toArray(),
+    target:controls.target.toArray(),
+    selectedPart:selectedPart()?.name||null,
+    display,
+    assembly:assemblyFilter,
+    isolated,
+    exploded:Number($('explodeSlider').value)||0,
+    clipping:{
+      x:Number($('clipX').value),
+      y:Number($('clipY').value),
+      z:Number($('clipZ').value)
+    }
+  };
+  const id=(globalThis.crypto?.randomUUID?.()||('view-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))).replace(/[^a-zA-Z0-9_-]/g,'');
+  const result=await saveInspectionBookmark({
+    id,
+    modelId:currentLoadedCatalogModel.file,
+    name:name.trim(),
+    createdAt:new Date().toISOString(),
+    snapshot
+  });
+  button.disabled=false;
+  if(result.success){
+    setStatus('Inspection view saved to your ModelMotion account.');
+    button.textContent='✓ View Saved';
+    setTimeout(()=>{button.textContent='Save View';},1800);
+  }else if(!result.signedIn){
+    window.location.href='account.html';
+  }else{
+    setStatus(result.error?.message||'Could not save this inspection view.');
+  }
+}
+$('saveInspectionViewBtn')?.addEventListener('click',saveCurrentInspectionView);
+
+async function restoreInspectionView(bookmarkId,modelId){
+  if(!bookmarkId||!modelId)return;
+  try{
+    const bookmarks=await getInspectionBookmarks();
+    const saved=bookmarks.find(item=>item.id===bookmarkId&&item.modelId===modelId);
+    if(!saved)return;
+    const state=saved.snapshot||{};
+    if(['exterior','xray','framework'].includes(state.display)){
+      document.querySelector('[data-display="'+state.display+'"]')?.click();
+    }
+    if(typeof state.assembly==='string'){
+      $('assembly').value=state.assembly;
+      $('assembly').dispatchEvent(new Event('change'));
+    }
+    if(typeof state.selectedPart==='string'){
+      $('part').value=state.selectedPart;
+      $('part').dispatchEvent(new Event('change'));
+    }
+    if(state.isolated&&selectedId>=0)$('isolate').click();
+    if(Number.isFinite(Number(state.exploded))){
+      $('explodeSlider').value=String(Math.max(0,Math.min(100,Number(state.exploded))));
+      $('explodeSlider').dispatchEvent(new Event('input'));
+    }
+    for(const axis of ['x','y','z']){
+      const value=state.clipping?.[axis];
+      if(Number.isFinite(Number(value))){
+        $('clip'+axis.toUpperCase()).value=String(value);
+        $('clip'+axis.toUpperCase()).dispatchEvent(new Event('input'));
+      }
+    }
+    if(Array.isArray(state.camera)&&state.camera.length===3&&state.camera.every(Number.isFinite)){
+      camera.position.fromArray(state.camera);
+    }
+    if(Array.isArray(state.target)&&state.target.length===3&&state.target.every(Number.isFinite)){
+      controls.target.fromArray(state.target);
+    }
+    controls.update();
+    setStatus('Restored inspection view: '+saved.name);
+  }catch(error){
+    console.warn('Could not restore inspection view:',error);
+    setStatus('Could not restore this inspection view.');
+  }
+}
+
 
 /* -------------------------------------------------------
    THREE.JS SCENE
@@ -1484,6 +1588,10 @@ setCurrentLoadedModel(null);
 }
 window.__mmPendingViewerModel=analyticsModelId;
 window.dispatchEvent(new CustomEvent('mm:viewer-loaded',{detail:{modelId:analyticsModelId}}));
+const requestedViewId=new URLSearchParams(location.search).get('view');
+if(requestedViewId&&analyticsModelId!=='custom-upload'){
+  await restoreInspectionView(requestedViewId,analyticsModelId);
+}
 
 }catch(error){
 setCurrentLoadedModel(null);
