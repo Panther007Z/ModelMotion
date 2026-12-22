@@ -149,6 +149,96 @@ async function getAuthenticatedUser() {
   }
 }
 
+
+/* -------------------------------------------------------
+   INSPECTION VIEWS — ACCOUNT-SYNCED USER METADATA
+------------------------------------------------------- */
+
+const INSPECTION_VIEW_KEY = 'mm_inspection_views';
+const MAX_INSPECTION_VIEWS = 40;
+
+export async function getInspectionBookmarks() {
+  const user = await getAuthenticatedUser();
+  if (!user) return [];
+  const saved = user.user_metadata?.[INSPECTION_VIEW_KEY];
+  return Array.isArray(saved)
+    ? saved.filter(item =>
+        item &&
+        typeof item.id === 'string' &&
+        typeof item.modelId === 'string' &&
+        item.snapshot &&
+        typeof item.snapshot === 'object'
+      ).slice(0, MAX_INSPECTION_VIEWS)
+    : [];
+}
+
+export async function saveInspectionBookmark(bookmark) {
+  if (
+    !bookmark ||
+    typeof bookmark.id !== 'string' ||
+    !/^[a-zA-Z0-9_-]{1,80}$/.test(bookmark.id) ||
+    typeof bookmark.modelId !== 'string' ||
+    !/^[a-zA-Z0-9_-]{1,100}$/.test(bookmark.modelId) ||
+    typeof bookmark.name !== 'string' ||
+    !bookmark.name.trim() ||
+    !bookmark.snapshot ||
+    typeof bookmark.snapshot !== 'object'
+  ) {
+    return { success: false, signedIn: false, error: new Error('Invalid inspection view.') };
+  }
+
+  const user = await getAuthenticatedUser();
+  if (!user) return { success: false, signedIn: false, error: null };
+
+  try {
+    const current = await getInspectionBookmarks();
+    const clean = {
+      id: bookmark.id,
+      modelId: bookmark.modelId,
+      name: bookmark.name.trim().slice(0, 60),
+      createdAt: bookmark.createdAt || new Date().toISOString(),
+      snapshot: bookmark.snapshot
+    };
+    if (JSON.stringify(clean).length > 24000) {
+      throw new Error('This inspection view contains too much state to save.');
+    }
+    const next = [clean, ...current.filter(item => item.id !== clean.id)]
+      .slice(0, MAX_INSPECTION_VIEWS);
+    const { data, error } = await supabase.auth.updateUser({
+      data: { [INSPECTION_VIEW_KEY]: next }
+    });
+    if (error) throw error;
+    return {
+      success: true,
+      signedIn: true,
+      bookmarks: data?.user?.user_metadata?.[INSPECTION_VIEW_KEY] || next
+    };
+  } catch (error) {
+    console.error('Could not save inspection view:', error);
+    return { success: false, signedIn: true, error };
+  }
+}
+
+export async function deleteInspectionBookmark(bookmarkId) {
+  if (typeof bookmarkId !== 'string') {
+    return { success: false, signedIn: false, error: new Error('Invalid inspection view ID.') };
+  }
+  const user = await getAuthenticatedUser();
+  if (!user) return { success: false, signedIn: false, error: null };
+  try {
+    const current = await getInspectionBookmarks();
+    const next = current.filter(item => item.id !== bookmarkId);
+    const { error } = await supabase.auth.updateUser({
+      data: { [INSPECTION_VIEW_KEY]: next }
+    });
+    if (error) throw error;
+    return { success: true, signedIn: true, bookmarks: next };
+  } catch (error) {
+    console.error('Could not delete inspection view:', error);
+    return { success: false, signedIn: true, error };
+  }
+}
+
 export async function recordRecentlyViewed(modelId) {
   if (
     typeof modelId !== 'string' ||
