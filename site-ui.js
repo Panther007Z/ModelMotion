@@ -182,7 +182,7 @@
   /* Shared motion timing keeps controls consistent without overriding page-specific states. */
   const motionStyle=document.createElement('style');
   motionStyle.textContent=`
-    :where(button,a,.btn-primary,.btn-secondary,.featured-button,.filter-button,.icon-circle-btn,.resource-actions a){-webkit-tap-highlight-color:transparent;transition-duration:.2s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+    :where(button,a[href],input,select,textarea,[role=button]){-webkit-tap-highlight-color:transparent;transition-duration:.2s!important;transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}
     :where(button:disabled,[aria-disabled=true]){cursor:not-allowed}
     @media(prefers-reduced-motion:reduce){.mm-command-backdrop{backdrop-filter:none}}
   `;
