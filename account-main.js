@@ -593,7 +593,7 @@
       }
 
       renderSavedInspectionViews(normalizedUser);
-      loadPreferences(email);
+      loadPreferences(normalizedUser);
 
       updateAccountButton(normalizedUser);
     }
@@ -1016,13 +1016,16 @@
     // VIEWER PREFERENCES
     // ==========================================
 
-    function loadPreferences(email) {
+    async function loadPreferences(user) {
+      const email = user.email;
+      const cloud = user.user_metadata?.mm_viewer_preferences || {};
       const units =
+        cloud.units ||
         safeGet(`mm_pref_units_${email}`) ||
         safeGet('mm_pref_units') ||
         'mm';
-
       const camera =
+        cloud.camera ||
         safeGet('mm_pref_camera_' + email) ||
         safeGet('mm_pref_camera') ||
         '3quarter';
@@ -1031,40 +1034,62 @@
       $('prefCamera').value = ['3quarter', 'front', 'side', 'top'].includes(camera) ? camera : '3quarter';
     }
 
-    $('savePrefsBtn').addEventListener('click', event => {
+    $('savePrefsBtn').addEventListener('click', async event => {
       event.preventDefault();
+      if (!currentUser?.id) return;
 
-      if (!currentUser) return;
-
-      const email = currentUser.email;
+      const button = $('savePrefsBtn');
       const units = $('prefUnits').value;
       const camera = $('prefCamera').value;
-      const savedAccountSettings =
-        safeSet('mm_pref_units_' + email, units) &&
-        safeSet('mm_pref_camera_' + email, camera);
-      safeSet('mm_pref_units', units);
-      safeSet('mm_pref_camera', camera);
+      button.disabled = true;
+      $('prefsStatus').textContent = 'Syncing preferences to your account…';
 
-      $('prefsStatus').textContent = savedAccountSettings
-        ? 'Preferences saved!'
-        : 'Could not save preferences.';
+      try {
+        const { data, error } = await supabase.auth.updateUser({
+          data: { mm_viewer_preferences: { units, camera } }
+        });
+        if (error) throw error;
+        if (data?.user) currentUser = data.user;
+        safeSet('mm_pref_units_' + currentUser.email, units);
+        safeSet('mm_pref_camera_' + currentUser.email, camera);
+        safeSet('mm_pref_units', units);
+        safeSet('mm_pref_camera', camera);
+        $('prefsStatus').textContent = 'Preferences synced to your account.';
+      } catch (error) {
+        console.error('Preference sync failed:', error);
+        $('prefsStatus').textContent = 'Could not sync preferences: ' + error.message;
+      } finally {
+        button.disabled = false;
+      }
     });
 
-    $('resetDefaultsBtn').addEventListener('click', event => {
+    $('resetDefaultsBtn').addEventListener('click', async event => {
       event.preventDefault();
+      if (!currentUser?.id) return;
 
-      if (!currentUser) return;
-
-      const email = currentUser.email;
-
-      safeRemove('mm_pref_units_' + email);
-      safeRemove('mm_pref_camera_' + email);
+      const button = $('resetDefaultsBtn');
+      button.disabled = true;
       $('prefUnits').value = 'mm';
       $('prefCamera').value = '3quarter';
-      safeSet('mm_pref_units', 'mm');
-      safeSet('mm_pref_camera', '3quarter');
+      $('prefsStatus').textContent = 'Resetting account preferences…';
 
-      $('prefsStatus').textContent = 'Preferences reset to default.';
+      try {
+        const { data, error } = await supabase.auth.updateUser({
+          data: { mm_viewer_preferences: { units: 'mm', camera: '3quarter' } }
+        });
+        if (error) throw error;
+        if (data?.user) currentUser = data.user;
+        safeSet('mm_pref_units_' + currentUser.email, 'mm');
+        safeSet('mm_pref_camera_' + currentUser.email, '3quarter');
+        safeSet('mm_pref_units', 'mm');
+        safeSet('mm_pref_camera', '3quarter');
+        $('prefsStatus').textContent = 'Default preferences synced to your account.';
+      } catch (error) {
+        console.error('Preference reset failed:', error);
+        $('prefsStatus').textContent = 'Could not reset preferences: ' + error.message;
+      } finally {
+        button.disabled = false;
+      }
     });
 
     // ==========================================
