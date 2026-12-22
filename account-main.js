@@ -1232,7 +1232,7 @@
           const actions = document.createElement('div');
           actions.className = 'saved-view-actions';
           const launch = document.createElement('a');
-          launch.href = 'viewer.html?model=' + encodeURIComponent(view.modelId) + '&view=' + encodeURIComponent(view.id);
+          launch.href = 'viewer.html?model=' + encodeURIComponent(view.modelId) + '&autostart=1&view=' + encodeURIComponent(view.id);
           launch.className = 'btn btn-primary';
           launch.textContent = 'Open view';
 
