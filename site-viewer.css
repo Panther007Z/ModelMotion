@@ -2803,3 +2803,10 @@ to {
   }
 
 }
+
+
+/* Account-synced inspection view action */
+#saveInspectionViewBtn{border-color:color-mix(in srgb,var(--accent,#e10600) 52%,var(--line,rgba(255,255,255,.12)));color:#fff}
+#saveInspectionViewBtn:hover:not(:disabled){background:color-mix(in srgb,var(--accent,#e10600) 18%,#101218);border-color:var(--accent,#e10600)}
+#saveInspectionViewBtn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:640px){#saveInspectionViewBtn{font-size:11px;padding-inline:9px}}
