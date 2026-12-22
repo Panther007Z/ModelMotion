@@ -1488,7 +1488,20 @@ window.__mmPendingViewerModel=analyticsModelId;
 window.dispatchEvent(new CustomEvent('mm:viewer-loaded',{detail:{modelId:analyticsModelId}}));
 const requestedViewId=new URLSearchParams(location.search).get('view');
 if(requestedViewId&&analyticsModelId!=='custom-upload'){
-  await restoreInspectionView(requestedViewId,analyticsModelId);
+  try{
+    const savedViews=await getInspectionBookmarks();
+    const requestedView=savedViews.find(view=>
+      view.id===requestedViewId&&view.modelId===analyticsModelId
+    );
+    if(requestedView){
+      await restoreInspectionView(requestedView);
+    }else{
+      setStatus('This saved view was not found in the signed-in account.');
+    }
+  }catch(error){
+    console.error('Could not open the requested saved view:',error);
+    setStatus('Could not load this saved view from your account.');
+  }
 }
 
 }catch(error){
