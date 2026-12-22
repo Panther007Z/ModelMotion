@@ -19,7 +19,7 @@
     #mmMobileNav a[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--accent,#e10600) 13%,transparent)}
     #mmMobileNav .mm-menu-divider{height:1px;margin:6px 4px;background:rgba(255,255,255,.09)}
     @media(max-width:900px){header .nav-links,header nav.nav,header .search-pill{display:none!important}.mm-mobile-menu-trigger{display:inline-flex}.nav-container,.header-inner{position:relative}header{z-index:100}}
-    @media(prefers-reduced-motion:reduce){.mm-mobile-menu-trigger .mm-menu-glyph i{transition:none}html{scroll-behavior:auto!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.mm-mobile-menu-trigger .mm-menu-glyph i{transition:none}}
   `;
   document.head.appendChild(style);
 
