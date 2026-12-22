@@ -107,6 +107,8 @@
     if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) close();
   });
 
+  }
+
   /* Global command palette — intentionally independent of the mobile-nav markup. */
   const destinations = [
     {name:'Home',hint:'Explore the platform',url:'./index.html',terms:'landing start'},
