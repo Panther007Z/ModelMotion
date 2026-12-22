@@ -2952,3 +2952,13 @@ display: none !important;
     display:none
   }
 }
+
+
+/* Account-synced inspection views */
+.saved-view-row{gap:18px;align-items:center}
+.saved-view-info{display:flex;flex-direction:column;gap:5px;min-width:0}
+.saved-view-info strong{color:var(--text-main,#f4f5f7);font-size:.92rem;font-weight:650}
+.saved-view-info span,.saved-views-empty{color:var(--text-muted,#9299a6);font-size:.8rem;line-height:1.55}
+.saved-view-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.saved-view-actions .btn{white-space:nowrap}
+@media(max-width:640px){.saved-view-row{align-items:flex-start;flex-direction:column}.saved-view-actions{width:100%}.saved-view-actions .btn{flex:1;text-align:center}}
