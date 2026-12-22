@@ -142,108 +142,6 @@ finally{button.disabled=false;}
 $('favoriteModelBtn').addEventListener('click',toggleCurrentModelFavourite);
 loadFavoriteModelIds();
 
-/* Save and restore complete inspection states across signed-in devices. */
-async function saveCurrentInspectionView(){
-  const button=$('saveInspectionViewBtn');
-  if(!currentLoadedCatalogModel){
-    setStatus('Load a catalogue model before saving an inspection view.');
-    return;
-  }
-  const user=await getSessionUser();
-  if(!user){
-    window.location.href='account.html';
-    return;
-  }
-  const suggested=selectedPart()?.name
-    ? 'Inspect '+selectedPart().name
-    : '3D inspection view';
-  const name=window.prompt('Name this inspection view:',suggested);
-  if(name===null)return;
-  if(!name.trim()){
-    setStatus('Enter a name for this inspection view.');
-    return;
-  }
-  button.disabled=true;
-  const snapshot={
-    camera:camera.position.toArray(),
-    target:controls.target.toArray(),
-    selectedPart:selectedPart()?.name||null,
-    display,
-    assembly:assemblyFilter,
-    isolated,
-    exploded:Number($('explodeSlider').value)||0,
-    clipping:{
-      x:Number($('clipX').value),
-      y:Number($('clipY').value),
-      z:Number($('clipZ').value)
-    }
-  };
-  const id=(globalThis.crypto?.randomUUID?.()||('view-'+Date.now()+'-'+Math.random().toString(36).slice(2,8))).replace(/[^a-zA-Z0-9_-]/g,'');
-  const result=await saveInspectionBookmark({
-    id,
-    modelId:currentLoadedCatalogModel.file,
-    name:name.trim(),
-    createdAt:new Date().toISOString(),
-    snapshot
-  });
-  button.disabled=false;
-  if(result.success){
-    setStatus('Inspection view saved to your ModelMotion account.');
-    button.textContent='✓ View Saved';
-    setTimeout(()=>{button.textContent='Save View';},1800);
-  }else if(!result.signedIn){
-    window.location.href='account.html';
-  }else{
-    setStatus(result.error?.message||'Could not save this inspection view.');
-  }
-}
-$('saveInspectionViewBtn')?.addEventListener('click',saveCurrentInspectionView);
-
-async function restoreInspectionView(bookmarkId,modelId){
-  if(!bookmarkId||!modelId)return;
-  try{
-    const bookmarks=await getInspectionBookmarks();
-    const saved=bookmarks.find(item=>item.id===bookmarkId&&item.modelId===modelId);
-    if(!saved)return;
-    const state=saved.snapshot||{};
-    if(['exterior','xray','framework'].includes(state.display)){
-      document.querySelector('[data-display="'+state.display+'"]')?.click();
-    }
-    if(typeof state.assembly==='string'){
-      $('assembly').value=state.assembly;
-      $('assembly').dispatchEvent(new Event('change'));
-    }
-    if(typeof state.selectedPart==='string'){
-      $('part').value=state.selectedPart;
-      $('part').dispatchEvent(new Event('change'));
-    }
-    if(state.isolated&&selectedId>=0)$('isolate').click();
-    if(Number.isFinite(Number(state.exploded))){
-      $('explodeSlider').value=String(Math.max(0,Math.min(100,Number(state.exploded))));
-      $('explodeSlider').dispatchEvent(new Event('input'));
-    }
-    for(const axis of ['x','y','z']){
-      const value=state.clipping?.[axis];
-      if(Number.isFinite(Number(value))){
-        $('clip'+axis.toUpperCase()).value=String(value);
-        $('clip'+axis.toUpperCase()).dispatchEvent(new Event('input'));
-      }
-    }
-    if(Array.isArray(state.camera)&&state.camera.length===3&&state.camera.every(Number.isFinite)){
-      camera.position.fromArray(state.camera);
-    }
-    if(Array.isArray(state.target)&&state.target.length===3&&state.target.every(Number.isFinite)){
-      controls.target.fromArray(state.target);
-    }
-    controls.update();
-    setStatus('Restored inspection view: '+saved.name);
-  }catch(error){
-    console.warn('Could not restore inspection view:',error);
-    setStatus('Could not restore this inspection view.');
-  }
-}
-
-
 /* -------------------------------------------------------
    THREE.JS SCENE
 ------------------------------------------------------- */
@@ -1852,122 +1750,186 @@ $('partSnap').onclick=()=>setPartSnap(!partSnapEnabled);
 setPartSnap(true);
 
 /* -------------------------------------------------------
-   SAVED LAYOUTS
+   ACCOUNT-SYNCED SAVED VIEWS
 ------------------------------------------------------- */
 
-$('saveLayout').onclick=async()=>{
-const {data,error}=await supabase.auth.getUser();
-const email=data?.user?.email;
+async function saveCurrentInspectionView(){
+const button=$('saveLayout');
+const status=$('layoutStatus');
+if(!button||button.disabled)return;
 
-if(error||!email){
-alert('Please sign in on the Account page to save layouts.');
+const modelId=currentLoadedCatalogModel?.file||requestedCatalogModel?.file||modelParam;
+if(!modelId){
+status.textContent='Load a catalogue model before saving a view.';
 return;
 }
 
-const layoutData={};
-
-for(const [name,object] of partObjects){
-layoutData[name]={
-pos:[object.position.x,object.position.y,object.position.z],
-rot:[
-object.quaternion.x,
-object.quaternion.y,
-object.quaternion.z,
-object.quaternion.w
-]
-};
+button.disabled=true;
+status.textContent='Saving view to your account…';
+try{
+const user=await getSessionUser();
+if(!user){
+status.textContent='Sign in to your ModelMotion account to save views.';
+window.location.href='account.html';
+return;
 }
 
-const timestamp=new Date().toLocaleTimeString([],{
-hour:'2-digit',
-minute:'2-digit'
+const selectedName=selectedPart()?.name||'3D inspection';
+const now=new Date();
+const time=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const date=now.toLocaleDateString([], {day:'numeric',month:'short'});
+const bookmark={
+id:globalThis.crypto?.randomUUID?.()||('view-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),
+modelId,
+name:selectedName+' · '+date+' '+time,
+createdAt:now.toISOString(),
+snapshot:{
+camera:camera.position.toArray(),
+target:controls.target.toArray(),
+selectedPart:selectedPart()?.name||null,
+display,
+assembly:assemblyFilter,
+isolated,
+exploded:Number($('explodeSlider').value)||0,
+clipping:{
+x:Number($('clipX').value),
+y:Number($('clipY').value),
+z:Number($('clipZ').value)
+}
+}
+};
+const result=await saveInspectionBookmark(bookmark);
+if(!result.success){
+throw result.error||new Error(result.signedIn?'The account could not save this view.':'Sign in to save views.');
+}
+status.textContent='View saved to your account. Open Account → Saved Views to access it on your other devices.';
+setStatus('Inspection view saved: '+bookmark.name);
+button.textContent='✓ View Saved';
+setTimeout(()=>{if(button.isConnected)button.textContent='Save View';},1800);
+}catch(error){
+console.error('Save view failed:',error);
+status.textContent='Could not save view: '+(error?.message||'Unknown error');
+setStatus('Save view failed. Check your connection and account permissions.');
+}finally{
+button.disabled=false;
+}
+}
+
+async function restoreInspectionView(bookmark){
+if(!bookmark?.snapshot)return false;
+const state=bookmark.snapshot;
+try{
+if(['exterior','xray','framework'].includes(state.display)&&state.display!==display){
+document.querySelector('[data-display="'+state.display+'"]')?.click();
+}
+if(typeof state.assembly==='string'&&state.assembly!==assemblyFilter){
+$('assembly').value=state.assembly;
+$('assembly').dispatchEvent(new Event('change'));
+}
+if(typeof state.selectedPart==='string'){
+$('part').value=state.selectedPart;
+$('part').dispatchEvent(new Event('change'));
+}
+if(typeof state.isolated==='boolean'&&state.isolated!==isolated&&selectedId>=0){
+$('isolate').click();
+}
+if(Number.isFinite(Number(state.exploded))){
+$('explodeSlider').value=String(Math.max(0,Math.min(100,Number(state.exploded))));
+$('explodeSlider').dispatchEvent(new Event('input'));
+}
+for(const axis of ['x','y','z']){
+const value=Number(state.clipping?.[axis]);
+if(Number.isFinite(value)){
+const slider=$('clip'+axis.toUpperCase());
+slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),value)));
+slider.dispatchEvent(new Event('input'));
+}
+}
+if(Array.isArray(state.camera)&&state.camera.length===3&&state.camera.every(Number.isFinite)){
+camera.position.fromArray(state.camera);
+}
+if(Array.isArray(state.target)&&state.target.length===3&&state.target.every(Number.isFinite)){
+controls.target.fromArray(state.target);
+}
+controls.update();
+updateInspector();
+setStatus('Restored saved view: '+bookmark.name);
+$('layoutStatus').textContent='Saved view restored.';
+return true;
+}catch(error){
+console.error('Restore view failed:',error);
+$('layoutStatus').textContent='Could not restore this view: '+(error?.message||'Unknown error');
+return false;
+}
+}
+
+$('saveLayout').addEventListener('click',saveCurrentInspectionView);
+
+$('loadLayout').addEventListener('click',async()=>{
+const button=$('loadLayout');
+const list=$('modalLayoutList');
+button.disabled=true;
+list.replaceChildren();
+const loading=document.createElement('p');
+loading.className='hint';
+loading.textContent='Loading your saved views…';
+list.appendChild(loading);
+try{
+const user=await getSessionUser();
+if(!user){
+list.replaceChildren();
+const signIn=document.createElement('p');
+signIn.className='hint';
+signIn.textContent='Sign in to view your saved inspections.';
+list.appendChild(signIn);
+}else{
+const modelId=currentLoadedCatalogModel?.file||requestedCatalogModel?.file||modelParam;
+const views=(await getInspectionBookmarks()).filter(view=>!modelId||view.modelId===modelId);
+list.replaceChildren();
+if(!views.length){
+const empty=document.createElement('p');
+empty.className='hint';
+empty.textContent='No saved views for this model yet. Use Save View to save the current inspection.';
+list.appendChild(empty);
+}else{
+views.forEach(view=>{
+const row=document.createElement('div');
+row.className='layout-choice';
+const name=document.createElement('span');
+name.textContent=view.name;
+const load=document.createElement('button');
+load.type='button';
+load.className='primary';
+load.textContent='Restore';
+load.addEventListener('click',async()=>{
+load.disabled=true;
+load.textContent='Restoring…';
+const ok=await restoreInspectionView(view);
+if(ok)$('layoutModal').classList.remove('open');
+else{load.disabled=false;load.textContent='Retry';}
+});
+row.append(name,load);
+list.appendChild(row);
+});
+}
+}
+$('layoutModal').classList.add('open');
+}catch(error){
+console.error('Could not load saved views:',error);
+list.replaceChildren();
+const message=document.createElement('p');
+message.className='hint';
+message.textContent='Could not load saved views: '+(error?.message||'Unknown error');
+list.appendChild(message);
+$('layoutModal').classList.add('open');
+}finally{
+button.disabled=false;
+}
 });
 
-localStorage.setItem(
-`mm_layout_${email}_${modelParam||'mp4-4'}_${timestamp}`,
-JSON.stringify(layoutData)
-);
-
-$('layoutStatus').textContent='Layout saved!';
-};
-
-$('loadLayout').onclick=async()=>{
-const {data,error}=await supabase.auth.getUser();
-const email=data?.user?.email;
-
-if(error||!email){
-alert('Please sign in on the Account page to load layouts.');
-return;
-}
-
-const list=$('modalLayoutList');
-list.innerHTML='';
-
-let count=0;
-
-for(let index=0;index<localStorage.length;index++){
-const key=localStorage.key(index);
-
-if(key&&key.startsWith(`mm_layout_${email}_${modelParam||'mp4-4'}`)){
-count++;
-
-const layoutName=key.split('_').slice(3).join('_');
-
-const div=document.createElement('div');
-div.className='layout-choice';
-
-div.innerHTML=
-`<span>${escapeHtml(layoutName)}</span><button class="primary" style="padding:4px 8px;font-size:10px;">Load</button>`;
-
-div.querySelector('button').onclick=()=>{
-const saved=localStorage.getItem(key);
-
-if(saved){
-try{
-const layoutData=JSON.parse(saved);
-
-for(const [name,layout] of Object.entries(layoutData)){
-const object=partObjects.get(name);
-
-if(object){
-object.position.fromArray(layout.pos);
-object.quaternion.fromArray(layout.rot);
-}
-}
-
-$('explodeSlider').value=0;
-$('explodeLabel').textContent='0%';
-
-updateInspector();
-$('layoutStatus').textContent='Layout loaded!';
-$('layoutModal').classList.remove('open');
-
-}catch(error){
-console.error('Could not load saved layout:',error);
-$('layoutStatus').textContent='Could not load this layout.';
-}
-}
-};
-
-list.appendChild(div);
-}
-}
-
-if(count===0){
-list.innerHTML='<p style="color:var(--muted);font-size:11px;">No saved layouts for this model.</p>';
-}
-
-$('layoutModal').classList.add('open');
-};
-
-$('modalClose').onclick=()=>{
-$('layoutModal').classList.remove('open');
-};
-
+$('modalClose').onclick=()=>$('layoutModal').classList.remove('open');
 $('layoutModal').addEventListener('click',event=>{
-if(event.target===$('layoutModal')){
-$('layoutModal').classList.remove('open');
-}
+if(event.target===$('layoutModal'))$('layoutModal').classList.remove('open');
 });
 
 /* -------------------------------------------------------
