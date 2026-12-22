@@ -233,7 +233,6 @@ document.documentElement.dataset.theme=mode;
 <button type="button" class="mobile-panel-toggle" id="mobileControlsBtn" aria-expanded="false">Controls</button>
 <button type="button" class="mobile-panel-toggle" id="mobileInspectorBtn" aria-expanded="false">Inspect</button>
 <button type="button" id="favoriteModelBtn" aria-pressed="false" title="Save this model to favourites">☆ Favourite</button>
-<button type="button" id="saveInspectionViewBtn" title="Save this camera and inspection state to your account">Save View</button>
 <button type="button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button>
 <button type="button" id="shortcutHelpBtn" title="Keyboard shortcuts (/)" aria-label="Keyboard shortcuts">?</button>
 </div></div>
@@ -294,12 +293,12 @@ document.documentElement.dataset.theme=mode;
 </div>
 
 <div class="section">
-<h3>User Layouts</h3>
+<h3>Saved Views</h3>
 <div class="btnrow" style="margin-bottom:6px;">
-<button id="saveLayout" class="primary">Save Layout <span class="kbd-badge" data-action="save_layout">B</span></button>
-<button id="loadLayout">Load Layout <span class="kbd-badge" data-action="load_layout">N</span></button>
+<button id="saveLayout" class="primary">Save View <span class="kbd-badge" data-action="save_layout">B</span></button>
+<button id="loadLayout">Load View <span class="kbd-badge" data-action="load_layout">N</span></button>
 </div>
-<p class="hint" id="layoutStatus">Saves custom positions to your account.</p>
+<p class="hint" id="layoutStatus">Saves this camera, component selection and inspection state to your account.</p>
 </div>
 
 <div class="section">
@@ -327,7 +326,7 @@ document.documentElement.dataset.theme=mode;
 <div class="modal-backdrop" id="layoutModal">
 <div class="modal-box">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-<h3 style="margin:0;font-size:1rem;">Select Saved Layout</h3>
+<h3 style="margin:0;font-size:1rem;">Select Saved View</h3>
 <button id="modalClose" style="padding:2px 8px;">✕</button>
 </div>
 <div id="modalLayoutList"><p style="color:var(--muted);font-size:11px;">No saved layouts found.</p></div>
