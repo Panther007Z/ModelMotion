@@ -308,3 +308,100 @@ main {
     transform:none
   }
 }
+
+
+/* Shared ModelMotion header finish: consistent brand mark, spacing and account control. */
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:inherit;
+  letter-spacing:normal;
+}
+.brand svg {
+  width:34px;
+  height:34px;
+  flex:none;
+}
+.brand-wordmark {
+  font-size:1.35rem;
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:-.04em;
+  line-height:1;
+}
+.brand-wordmark span {
+  color:var(--accent);
+}
+.nav {
+  flex-wrap:nowrap;
+  gap:clamp(16px,2vw,24px);
+}
+.nav a {
+  position:relative;
+  padding:8px 0;
+  white-space:nowrap;
+}
+.nav a::after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:2px;
+  left:0;
+  height:1px;
+  background:var(--accent);
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .22s ease;
+}
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform:scaleX(1);
+}
+.icon-circle-btn {
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  flex:none;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:50%;
+  background:rgba(255,255,255,.035);
+  color:#c9ced7;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.icon-circle-btn:hover {
+  background:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.25);
+  color:#fff;
+  transform:translateY(-1px);
+}
+@media(max-width:900px) {
+  .header-inner {
+    min-height:70px;
+    padding:0 24px;
+  }
+  .nav,
+  .icon-circle-btn {
+    display:none!important;
+  }
+}
+@media(max-width:560px) {
+  .header-inner {
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    min-height:68px;
+    padding:0 18px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav a::after,
+  .icon-circle-btn {
+    transition:none;
+  }
+  .icon-circle-btn:hover {
+    transform:none;
+  }
+}
