@@ -1,0 +1,101 @@
+/* ModelMotion shared responsive navigation + accessibility polish.
+   Progressive enhancement: if this file fails to load, the existing page still works. */
+(() => {
+  const style = document.createElement('style');
+  style.textContent = `
+    .mm-skip-link{position:fixed;top:10px;left:10px;z-index:100000;transform:translateY(-160%);padding:11px 15px;border-radius:8px;background:#f4f5f7;color:#08090c;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px #0008}
+    .mm-skip-link:focus{transform:translateY(0)}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent,#e10600);outline-offset:3px}
+    .mm-mobile-menu-trigger{display:none;align-items:center;justify-content:center;gap:8px;min-width:42px;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.045);color:#f4f5f7;font:600 12px/1 inherit;cursor:pointer}
+    .mm-mobile-menu-trigger .mm-menu-glyph{display:grid;gap:4px;width:15px}
+    .mm-mobile-menu-trigger .mm-menu-glyph i{display:block;height:1.5px;width:15px;background:currentColor;border-radius:2px;transition:transform .18s,opacity .18s}
+    .mm-mobile-menu-trigger[aria-expanded="true"] .mm-menu-glyph i:first-child{transform:translateY(5.5px) rotate(45deg)}
+    .mm-mobile-menu-trigger[aria-expanded="true"] .mm-menu-glyph i:nth-child(2){opacity:0}
+    .mm-mobile-menu-trigger[aria-expanded="true"] .mm-menu-glyph i:last-child{transform:translateY(-5.5px) rotate(-45deg)}
+    #mmMobileNav{position:absolute;top:calc(100% + 8px);right:max(16px,calc((100vw - 1440px)/2 + 24px));z-index:1000;width:min(290px,calc(100vw - 28px));padding:8px;background:#101218;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 22px 60px rgba(0,0,0,.62)}
+    #mmMobileNav[hidden]{display:none!important}
+    #mmMobileNav a{display:flex;align-items:center;justify-content:space-between;min-height:45px;padding:11px 13px;border-radius:9px;color:#c5cad3;font:600 13px/1.35 inherit;text-decoration:none}
+    #mmMobileNav a:hover,#mmMobileNav a:focus-visible{background:rgba(255,255,255,.065);color:#fff}
+    #mmMobileNav a[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--accent,#e10600) 13%,transparent)}
+    #mmMobileNav .mm-menu-divider{height:1px;margin:6px 4px;background:rgba(255,255,255,.09)}
+    @media(max-width:900px){header .nav-links,header nav.nav,header .search-pill{display:none!important}.mm-mobile-menu-trigger{display:inline-flex}.nav-container,.header-inner{position:relative}header{z-index:100}}
+    @media(prefers-reduced-motion:reduce){.mm-mobile-menu-trigger .mm-menu-glyph i{transition:none}html{scroll-behavior:auto!important}}
+  `;
+  document.head.appendChild(style);
+
+  const main = document.querySelector('main');
+  if (main) {
+    if (!main.id) main.id = 'main-content';
+    const skip = document.createElement('a');
+    skip.className = 'mm-skip-link';
+    skip.href = '#main-content';
+    skip.textContent = 'Skip to main content';
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
+  const header = document.querySelector('header');
+  const nav = header?.querySelector('nav.nav-links, nav.nav');
+  const container = header?.querySelector('.nav-container, .header-inner');
+  if (!header || !nav || !container || !nav.querySelector('a[href]')) return;
+
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'mm-mobile-menu-trigger';
+  trigger.setAttribute('aria-controls', 'mmMobileNav');
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-label', 'Open site navigation');
+  trigger.innerHTML = '<span class="mm-menu-glyph" aria-hidden="true"><i></i><i></i><i></i></span><span>Menu</span>';
+
+  const panel = document.createElement('nav');
+  panel.id = 'mmMobileNav';
+  panel.setAttribute('aria-label', 'Mobile navigation');
+  panel.hidden = true;
+
+  [...nav.querySelectorAll('a[href]')].forEach(original => {
+    const link = document.createElement('a');
+    link.href = original.href;
+    link.textContent = original.textContent.trim();
+    if (original.classList.contains('active') || original.getAttribute('aria-current') === 'page') {
+      link.setAttribute('aria-current', 'page');
+    }
+    panel.appendChild(link);
+  });
+
+  const account = header.querySelector('a[href="account.html"]');
+  if (account && ![...panel.querySelectorAll('a')].some(a => new URL(a.href, location.href).pathname.endsWith('/account.html'))) {
+    const divider = document.createElement('div');
+    divider.className = 'mm-menu-divider';
+    divider.setAttribute('aria-hidden', 'true');
+    panel.appendChild(divider);
+    const accountLink = document.createElement('a');
+    accountLink.href = account.href;
+    accountLink.textContent = 'Account';
+    panel.appendChild(accountLink);
+  }
+
+  container.appendChild(trigger);
+  header.appendChild(panel);
+
+  const close = (returnFocus = false) => {
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', 'Open site navigation');
+    if (returnFocus) trigger.focus();
+  };
+  trigger.addEventListener('click', () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    trigger.setAttribute('aria-expanded', String(opening));
+    trigger.setAttribute('aria-label', opening ? 'Close site navigation' : 'Open site navigation');
+    if (opening) panel.querySelector('a')?.focus();
+  });
+  panel.addEventListener('click', event => {
+    if (event.target.closest('a')) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) close(true);
+  });
+  document.addEventListener('click', event => {
+    if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) close();
+  });
+})();
