@@ -18,7 +18,7 @@
     #mmMobileNav a:hover,#mmMobileNav a:focus-visible{background:rgba(255,255,255,.065);color:#fff}
     #mmMobileNav a[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--accent,#e10600) 13%,transparent)}
     #mmMobileNav .mm-menu-divider{height:1px;margin:6px 4px;background:rgba(255,255,255,.09)}
-    @media(max-width:900px){header .nav-links,header nav.nav,header .search-pill{display:none!important}.mm-mobile-menu-trigger{display:inline-flex}.nav-container,.header-inner{position:relative}header{z-index:100}}
+    @media(max-width:900px){header .nav-links,header nav.nav,header .search-pill{display:none!important}header .nav-actions #accountTriggerBtn{display:none!important}.mm-mobile-menu-trigger{display:inline-flex}.nav-container,.header-inner{position:relative}header{z-index:100}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.mm-mobile-menu-trigger .mm-menu-glyph i{transition:none}}
   `;
   document.head.appendChild(style);
@@ -62,13 +62,14 @@
   });
 
   const account = header.querySelector('a[href="account.html"]');
-  if (account && ![...panel.querySelectorAll('a')].some(a => new URL(a.href, location.href).pathname.endsWith('/account.html'))) {
+  const accountAlreadyInMenu = [...panel.querySelectorAll('a')].some(a => new URL(a.href, location.href).pathname.endsWith('/account.html'));
+  if (!accountAlreadyInMenu) {
     const divider = document.createElement('div');
     divider.className = 'mm-menu-divider';
     divider.setAttribute('aria-hidden', 'true');
     panel.appendChild(divider);
     const accountLink = document.createElement('a');
-    accountLink.href = account.href;
+    accountLink.href = account?.href || './account.html';
     accountLink.textContent = 'Account';
     panel.appendChild(accountLink);
   }
