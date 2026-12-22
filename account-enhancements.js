@@ -16,7 +16,7 @@
   const preview=document.createElement('div');
   preview.className='mm-preference-preview';
   preview.id='mmPreferencePreview';
-  preview.innerHTML='<div><small>LIVE PREVIEW · UNSAVED</small><strong></strong></div><span></span>';
+  preview.innerHTML='<div><small>VIEWER PREFERENCE PREVIEW</small><strong></strong></div><span></span>';
   const card=save.closest('.card');
   const grid=card?.querySelector('.grid-2');
   if(grid)grid.insertAdjacentElement('afterend',preview);
@@ -24,7 +24,7 @@
     const unitLabel=units.options[units.selectedIndex]?.textContent||units.value;
     const cameraLabel=camera.options[camera.selectedIndex]?.textContent||camera.value;
     preview.querySelector('strong').textContent=unitLabel+' · '+cameraLabel;
-    preview.querySelector('span').textContent='Changes apply after Save Preferences';
+    preview.querySelector('span').textContent='Preview updates as you change the controls';
   };
   units.addEventListener('change',update);
   camera.addEventListener('change',update);
