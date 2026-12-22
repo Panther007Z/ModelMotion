@@ -4,7 +4,9 @@
     import {
       supabase,
       getSessionUser,
-      updateAccountUI
+      updateAccountUI,
+      getInspectionBookmarks,
+      deleteInspectionBookmark
     } from './auth.js';
 
     // ==========================================
@@ -590,7 +592,7 @@
         loadKeybinds(normalizedUser);
       }
 
-      loadSavedLayouts(email);
+      renderSavedInspectionViews(normalizedUser);
       loadPreferences(email);
 
       updateAccountButton(normalizedUser);
@@ -1153,6 +1155,95 @@
         message.textContent =
           'No custom layout configurations saved yet.';
 
+        container.appendChild(message);
+      }
+    }
+
+
+    // ==========================================
+    // ACCOUNT-SYNCED INSPECTION VIEWS
+    // ==========================================
+
+    async function renderSavedInspectionViews(user) {
+      const container = $('savedLayoutsContainer');
+      if (!container) return;
+      container.replaceChildren();
+      if (!user?.id) return;
+
+      const loading = document.createElement('p');
+      loading.className = 'saved-views-empty';
+      loading.textContent = 'Loading saved inspection views…';
+      container.appendChild(loading);
+
+      try {
+        const views = await getInspectionBookmarks();
+        if (currentUser?.id !== user.id) return;
+        container.replaceChildren();
+
+        if (!views.length) {
+          const empty = document.createElement('p');
+          empty.className = 'saved-views-empty';
+          empty.textContent = 'No inspection views saved yet. Open a model in the viewer and use Save View to keep a camera angle, display mode and component selection here.';
+          container.appendChild(empty);
+          return;
+        }
+
+        views.forEach(view => {
+          const row = document.createElement('div');
+          row.className = 'layout-row saved-view-row';
+
+          const info = document.createElement('div');
+          info.className = 'saved-view-info';
+          const title = document.createElement('strong');
+          title.textContent = view.name;
+          const detail = document.createElement('span');
+          const date = view.createdAt ? new Date(view.createdAt) : null;
+          const dateLabel = date && !Number.isNaN(date.getTime())
+            ? date.toLocaleDateString(undefined, {year:'numeric',month:'short',day:'numeric'})
+            : 'Saved view';
+          detail.textContent = (view.modelId === 'mclaren-mp4-4' ? 'McLaren MP4/4' : view.modelId) + ' · ' + dateLabel;
+          info.append(title, detail);
+
+          const actions = document.createElement('div');
+          actions.className = 'saved-view-actions';
+          const launch = document.createElement('a');
+          launch.href = 'viewer.html?model=' + encodeURIComponent(view.modelId) + '&view=' + encodeURIComponent(view.id);
+          launch.className = 'btn btn-primary';
+          launch.textContent = 'Open view';
+
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'btn btn-danger';
+          remove.textContent = 'Delete';
+          remove.addEventListener('click', async () => {
+            remove.disabled = true;
+            remove.textContent = 'Deleting…';
+            const result = await deleteInspectionBookmark(view.id);
+            if (result.success) {
+              row.remove();
+              if (!container.querySelector('.saved-view-row')) {
+                const empty = document.createElement('p');
+                empty.className = 'saved-views-empty';
+                empty.textContent = 'No inspection views saved yet. Save a view from the 3D Viewer to see it here.';
+                container.appendChild(empty);
+              }
+            } else {
+              remove.disabled = false;
+              remove.textContent = 'Delete';
+              setStatus('prefsStatus', result.error?.message || 'Could not delete this inspection view.', 'error');
+            }
+          });
+
+          actions.append(launch, remove);
+          row.append(info, actions);
+          container.appendChild(row);
+        });
+      } catch (error) {
+        console.error('Could not load inspection views:', error);
+        container.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'saved-views-empty';
+        message.textContent = 'Could not load saved inspection views. Refresh the page to try again.';
         container.appendChild(message);
       }
     }
