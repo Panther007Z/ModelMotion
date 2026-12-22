@@ -19,6 +19,7 @@
     #mmMobileNav a[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--accent,#e10600) 13%,transparent);box-shadow:inset 2px 0 var(--accent,#e10600)}
     .mm-mobile-menu-trigger:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.26)}
     .mm-mobile-menu-trigger:active{transform:translateY(1px)}
+    html{scroll-behavior:smooth;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     a,button{-webkit-tap-highlight-color:transparent}
     ::selection{background:color-mix(in srgb,var(--accent,#e10600) 34%,#101218);color:#fff}
     main [id]{scroll-margin-top:108px}
