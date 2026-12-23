@@ -1802,10 +1802,14 @@ const selectedName=selectedPart()?.name||'3D inspection';
 const now=new Date();
 const time=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
 const date=now.toLocaleDateString([], {day:'numeric',month:'short'});
+const defaultViewName=selectedName+' · '+date+' '+time;
+const enteredViewName=window.prompt('Name this inspection view:',defaultViewName);
+if(enteredViewName===null)return;
+const viewName=enteredViewName.trim().slice(0,60)||defaultViewName;
 const bookmark={
 id:globalThis.crypto?.randomUUID?.()||('view-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)),
 modelId,
-name:selectedName+' · '+date+' '+time,
+name:viewName,
 createdAt:now.toISOString(),
 snapshot:{
 camera:camera.position.toArray(),
