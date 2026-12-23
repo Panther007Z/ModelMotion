@@ -6,7 +6,8 @@
       getSessionUser,
       updateAccountUI,
       getInspectionBookmarks,
-      deleteInspectionBookmark
+      deleteInspectionBookmark,
+      saveInspectionBookmark
     } from './auth.js';
 
     // ==========================================
@@ -1228,6 +1229,11 @@
             : 'Saved view';
           detail.textContent = (view.modelId === 'mclaren-mp4-4' ? 'McLaren MP4/4' : view.modelId) + ' · ' + dateLabel;
           info.append(title, detail);
+          const snapshot = view.snapshot || {};
+          const detailState = document.createElement('span');
+          detailState.className = 'saved-view-state';
+          detailState.textContent = [snapshot.selectedPart || 'Full model', (snapshot.display || 'exterior').replace(/^./, c => c.toUpperCase()), snapshot.assembly || 'All assemblies', snapshot.isolated ? 'Isolated' : 'Full context'].join(' · ');
+          info.appendChild(detailState);
 
           const actions = document.createElement('div');
           actions.className = 'saved-view-actions';
@@ -1235,6 +1241,22 @@
           launch.href = 'viewer.html?model=' + encodeURIComponent(view.modelId) + '&autostart=1&view=' + encodeURIComponent(view.id);
           launch.className = 'btn btn-primary';
           launch.textContent = 'Open view';
+
+          const rename = document.createElement('button');
+          rename.type = 'button';
+          rename.className = 'btn';
+          rename.textContent = 'Rename';
+          rename.addEventListener('click', async () => {
+            const nextName = window.prompt('Name this inspection view:', view.name);
+            if (nextName === null) return;
+            const cleanName = nextName.trim().slice(0, 60);
+            if (!cleanName) { setStatus('prefsStatus', 'A saved view needs a name.', 'error'); return; }
+            rename.disabled = true;
+            rename.textContent = 'Saving…';
+            const result = await saveInspectionBookmark({...view, name:cleanName});
+            if (result.success) { title.textContent = cleanName; view.name = cleanName; rename.textContent = 'Rename'; }
+            else { rename.disabled = false; rename.textContent = 'Rename'; setStatus('prefsStatus', result.error?.message || 'Could not rename this view.', 'error'); }
+          });
 
           const remove = document.createElement('button');
           remove.type = 'button';
@@ -1259,7 +1281,7 @@
             }
           });
 
-          actions.append(launch, remove);
+          actions.append(launch, rename, remove);
           row.append(info, actions);
           container.appendChild(row);
         });
