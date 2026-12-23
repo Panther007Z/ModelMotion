@@ -1,0 +1,3 @@
+(()=>{
+const grid=document.getElementById('mp44ComponentMap');const search=document.getElementById('mp44ComponentSearch');const count=document.getElementById('mp44ComponentCount');const empty=document.getElementById('mp44ComponentEmpty');if(!grid||!search)return;const cards=[...grid.querySelectorAll('.mm-component-map-card')];function filter(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const match=!q||(card.dataset.componentSearch+' '+card.textContent).toLowerCase().includes(q);card.hidden=!match;if(match)shown++;});if(count)count.textContent=shown+' inspection topic'+(shown===1?'':'s');if(empty)empty.hidden=shown!==0;}search.addEventListener('input',filter);filter();
+})();
