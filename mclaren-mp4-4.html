@@ -160,260 +160,53 @@
     <a href="#component-map" data-target="component-map"><span>06</span>Component map</a>
   </nav>
 </div>
-<main class="page-wrap" id="modelPage">
-  <aside class="aero-dev-banner" aria-label="McLaren MP4/4 page development update">
-    <span class="aero-dev-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12h14a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 17h7.5a2 2 0 1 1-2 2"/></svg>
-    </span>
-    <div class="aero-dev-copy">
-      <div class="aero-dev-kicker">MODELMOTION · PAGE IN DEVELOPMENT</div>
-      <p><strong>This McLaren MP4/4 page is still being built.</strong> We’re working on the model presentation and page details. Some information and features may change as development continues.</p>
-    </div>
-    <span class="aero-dev-tag">WORK IN PROGRESS</span>
-  </aside>
-  <div class="breadcrumb"><a href="library.html">LIBRARY</a><span class="slash">/</span><span class="breadcrumb-current" id="breadcrumbName">McLAREN MP4/4</span></div>
-
-  <div class="profile-meta">
-    <div class="profile-meta-left">
-      <span class="profile-id" id="profileNumber">MODEL 001</span>
-      <span class="meta-divider"></span>
-      <span class="meta-label" id="profileCategory">MOTORSPORT · FORMULA 1 · 1988</span>
-    </div>
-    <div class="profile-meta-right">
-      <span class="availability"><i class="availability-dot"></i> AVAILABLE IN 3D VIEWER</span>
-      <span class="meta-divider"></span>
-      <span class="meta-label" id="profileYear">1988 SEASON</span>
-    </div>
-  </div>
-
-    <section class="hero" id="profile-top" aria-labelledby="vehicleName">
-    <div class="hero-copy">
-      
-      <div class="hero-copy-main">
-      <div class="eyebrow" id="vehicleKicker">VEHICLE PROFILE · MOTORSPORT</div>
+<main class="page-wrap mm-rebuild" id="modelPage">
+  <div class="mm-topline"><a href="library.html">LIBRARY</a><span> / </span><b id="breadcrumbName">MCLAREN MP4/4</b><span class="mm-topline-right"><span id="profileNumber">MODEL 001</span> · <span id="profileYear">1988 SEASON</span></span></div>
+  <section class="mm-hero" id="profile-top">
+    <div class="mm-hero-copy">
+      <div class="mm-eyebrow"><i></i><span id="vehicleKicker">VEHICLE ARCHIVE / FORMULA 1</span><span class="mm-hero-index">MM — 001</span></div>
       <h1 id="vehicleName">McLaren <span>MP4/4</span></h1>
-      <div class="hero-subtitle" id="vehicleSubtitle">Formula 1 · 1988</div>
-      <p class="hero-description" id="vehicleIntro"></p>
-      <div class="hero-tags" id="vehicleTags"></div>
-      <div class="hero-actions">
-        <a class="btn-primary" id="openViewer" href="viewer.html?model=mclaren-mp4-4&autostart=1">
-          Explore in 3D
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-        <a class="btn-secondary" href="library.html">Back to collection</a>
-      </div>
-      </div>
+      <p class="mm-hero-sub" id="vehicleSubtitle">Formula 1 · 1988</p>
+      <p class="mm-hero-intro" id="vehicleIntro"></p>
+      <div class="mm-tags" id="vehicleTags"></div>
+      <div class="mm-hero-actions"><a class="mm-button mm-button-primary" id="openViewer" href="viewer.html?model=mclaren-mp4-4&autostart=1">OPEN 3D INSPECTION <b>↗</b></a><a class="mm-text-link" href="#machine">EXPLORE THE ENGINEERING ↓</a></div>
+      <div class="mm-hero-foot"><span>1988 FIA FORMULA ONE WORLD CHAMPIONSHIP</span><span>HONDA / MCLAREN</span></div>
     </div>
-
-    <div class="hero-stage">
-      <div class="stage-grid"></div>
-      <div class="stage-glow"></div>
-      <div class="stage-index"><strong id="stageModelNumber">001 / MM</strong><span>VEHICLE PREVIEW</span></div>
-      <div class="stage-image-wrap"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 360-degree 3D preview of the McLaren MP4/4. Drag to rotate."></canvas><img class="stage-image" id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 vehicle preview"><div class="preview-loading" id="previewLoading">LOADING 3D MODEL</div></div><button class="preview-load-btn" id="previewLoadButton" type="button" hidden>Load 360° preview <span>↗</span></button>
-      <div class="preview-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 19.5v-4h4"/></svg>DRAG TO ROTATE · 360°</div>
-      <div class="stage-floor"></div>
-      <div class="stage-caption"><span><strong id="stageVehicleName">McLaren MP4/4</strong> · MODEL PREVIEW</span><button class="rotation-toggle" id="rotationToggle" type="button" aria-pressed="false" aria-label="Automatic rotation is off. Activate to turn it on." hidden><span class="rotation-toggle-dot"></span><span class="rotation-toggle-label">AUTO ROTATE</span><strong data-rotation-state>OFF</strong></button></div>
+    <div class="mm-hero-visual">
+      <div class="mm-visual-top"><span>01 / VEHICLE STUDY</span><span>INTERACTIVE 360°</span></div>
+      <div class="mm-visual-grid"></div><div class="mm-visual-orbit"></div>
+      <div class="mm-stage-wrap hero-stage"><canvas id="vehiclePreviewCanvas" aria-label="Interactive 3D preview of the McLaren MP4/4"></canvas><img id="vehicleImage" src="mp4-4-car.png" alt="McLaren MP4/4 preview"><div id="previewLoading" class="preview-loading">INITIALISING 3D PREVIEW</div></div>
+      <button id="previewLoadButton" class="mm-load-preview" type="button" hidden>LOAD 360° PREVIEW ↗</button>
+      <div class="mm-visual-bottom"><span id="stageVehicleName">McLaren MP4/4</span><button id="rotationToggle" type="button" aria-pressed="false" hidden><i></i><span>AUTO ROTATE</span><b data-rotation-state>OFF</b></button></div>
+      <span id="stageModelNumber" class="mm-watermark">001</span>
     </div>
-    <aside class="hero-intel-rail" aria-label="1988 season snapshot">
-      <div class="intel-rail-head"><span>SEASON FILE</span><i></i><span>1988</span></div>
-      <div class="intel-rail-stat"><span>RACE WINS</span><strong>15<small>/16</small></strong><div class="intel-rail-track"><i></i></div></div>
-      <div class="intel-rail-stat"><span>POLE POSITIONS</span><strong>15</strong><em>OF 16 ROUNDS</em></div>
-      <div class="intel-rail-stat"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><em>CHAMPIONSHIP TOTAL</em></div>
-      <a class="intel-rail-link" href="#season">EXPLORE CAMPAIGN <b>↘</b></a>
-    </aside>
+    <aside class="mm-hero-stats"><div><small>GRAND PRIX WINS</small><strong>15<span>/16</span></strong><i class="mm-stat-track"><b></b></i></div><div><small>POLE POSITIONS</small><strong>15</strong><em>FROM 16 ROUNDS</em></div><div><small>CONSTRUCTORS’ POINTS</small><strong>199</strong><em>1988 CHAMPIONSHIP</em></div></aside>
   </section>
-
-  <section class="facts-strip" id="quickFacts" aria-label="Key vehicle facts"></section>
-
-  <div class="profile-lower-shell">
-    <aside class="profile-scroll-sidebar" aria-label="Vehicle profile navigation">
-      <div class="profile-side-heading"><span>CONTENTS</span><strong id="profile-scroll-percent">0%</strong></div>
-      <nav class="profile-side-nav" id="profile-side-nav">
-        <span class="profile-side-track"></span><span class="profile-side-progress" id="profile-side-progress"></span>
-        <div class="profile-side-group">
-          <a class="profile-side-link active" href="#overview" data-target="overview" aria-current="location"><span>01</span><b>Overview</b></a>
-          <a class="profile-side-link" href="#machine" data-target="machine"><span>02</span><b>The machine</b></a>
-          <a class="profile-side-link" href="#drivers" data-target="drivers"><span>03</span><b>The drivers</b></a>
-          <a class="profile-side-link" href="#season" data-target="season"><span>04</span><b>The season</b></a>
-          <a class="profile-side-link" href="#references" data-target="references"><span>05</span><b>Sources</b></a>
-          <a class="profile-side-link" href="#component-map" data-target="component-map"><span>06</span><b>Component map</b></a>
-        </div>
-      </nav>
-      <div class="profile-side-bottom">
-        <div class="profile-side-model"><span>SELECTED VEHICLE</span><b>McLaren MP4/4</b><small>FORMULA 1 · 1988</small></div>
-        <a class="profile-side-launch btn-primary" href="viewer.html?model=mclaren-mp4-4&autostart=1">Explore in 3D <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      </div>
-    </aside>
-    <div class="profile-lower-content">
-
-
-  <section class="content-section mm-profile-overview mm-simple-overview" id="overview" aria-labelledby="overview-heading">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>01</span><small>THE CAR / AT A GLANCE</small></div>
-      <div class="mm-section-title"><p>OVERVIEW · FORMULA 1 · 1988</p><h2 id="overview-heading">McLaren <em>MP4/4.</em></h2></div>
-      <p class="mm-section-deck">One of Formula 1’s most successful cars. The MP4/4 combined a low, carefully packaged chassis with Honda turbo power to dominate the 1988 World Championship.</p>
-    </div>
-    <div class="mm-simple-overview-body">
-      <div class="mm-simple-overview-copy">
-        <h3 id="storyTitle">A remarkable season.</h3>
-        <div class="mm-overview-prose" id="vehicleStory"></div>
-      </div>
-      <div class="mm-simple-overview-facts" id="vehicleHighlights" aria-label="Key facts"></div>
-    </div>
-  </section>
-
-  <section class="content-section mm-archive-machine mm-vehicle-file mm-simple-machine" id="machine">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>02</span><small>ENGINEERING / VEHICLE FILE</small></div>
-      <div class="mm-section-title"><p>THE MACHINE · SPECIFICATIONS</p><h2>Simple by design.<br><em>Precise in detail.</em></h2></div>
-      <p class="mm-section-deck">A concise look at the MP4/4’s main systems. These are documented specifications—not a representation of hidden geometry inside the 3D model.</p>
-    </div>
-    <div class="mm-simple-specs">
-      <div class="mm-simple-spec-group">
-        <h3>Chassis</h3>
-        <dl><div><dt>Structure</dt><dd>Carbon-fibre monocoque</dd></div><div><dt>Wheelbase</dt><dd>2,875 mm</dd></div><div><dt>Front / rear track</dt><dd>1,824 / 1,670 mm</dd></div><div><dt>Published vehicle weight</dt><dd>540 kg</dd></div></dl>
-      </div>
-      <div class="mm-simple-spec-group">
-        <h3>Power unit</h3>
-        <dl><div><dt>Engine</dt><dd>Honda RA168E</dd></div><div><dt>Configuration</dt><dd>80° V6 · twin turbo</dd></div><div><dt>Displacement</dt><dd>1,494 cc</dd></div><div><dt>Maximum output</dt><dd>685 hp</dd></div></dl>
-      </div>
-      <div class="mm-simple-spec-group">
-        <h3>Running gear</h3>
-        <dl><div><dt>Transmission</dt><dd>McLaren 6-speed</dd></div><div><dt>Front suspension</dt><dd>Double wishbone · pull-rod</dd></div><div><dt>Rear suspension</dt><dd>Double wishbone · push-rod</dd></div><div><dt>Dampers</dt><dd>Showa</dd></div></dl>
-      </div>
-    </div>
-    <p class="mm-simple-source">Specifications sourced from <a href="https://global.honda/en/F1/machine/1988_McLarenHondaMP44/" target="_blank" rel="noopener noreferrer">Honda’s MP4/4 technical record</a> and <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener noreferrer">RA168E engine record</a>. Manufacturer-published figures may reflect specific operating or measurement conditions.</p>
-    <details class="archive-spec-archive mm-vehicle-archive" id="machineSpecArchive">
-      <summary><span><small>FULL VEHICLE DATA</small><strong>Explore the complete technical specification</strong></span><b>18 RECORDS <i>＋</i></b></summary>
-      <div class="archive-spec-content">
-        <div class="archive-spec-summary">
-          <div><span>POWER UNIT</span><div id="machinePowerSpecs"></div></div>
-          <div><span>CHASSIS & RUNNING GEAR</span><div id="machineChassisSpecs"></div></div>
-        </div>
-        <div class="mm-machine-filter" role="group" aria-label="Filter technical specifications">
-          <button type="button" class="active" data-machine-filter="All" aria-pressed="true">All data</button>
-          <button type="button" data-machine-filter="Power unit" aria-pressed="false">Power unit</button>
-          <button type="button" data-machine-filter="Chassis" aria-pressed="false">Chassis</button>
-          <button type="button" data-machine-filter="Regulations" aria-pressed="false">Regulations</button>
-        </div>
-        <div class="mm-machine-record-layout"><div class="archive-spec-records" id="machineChart"></div><aside class="mm-machine-context" id="machineContext" aria-live="polite"><span>ENGINEERING NOTES / 01</span><h3>Reading the <em>specification.</em></h3><p id="machineContextCopy">A complete set of figures covering the RA168E power unit, the MP4/4 chassis and the limits that shaped the 1988 season.</p><div class="mm-machine-context-points"><div><b>01</b><span>Manufacturer and chassis data</span></div><div><b>02</b><span>Published figures and configurations</span></div><div><b>03</b><span>Regulatory limits clearly identified</span></div></div><small id="machineContextFoot">18 RECORDS · 3 CATEGORIES</small></aside></div>
-        <p class="archive-footnote">Turbo boost and fuel capacity are 1988 regulatory limits, not measured engine outputs. Published performance figures vary by operating specification and source.</p>
-      </div>
-    </details>
-  </section>
-
-
-
-
-  <section class="content-section mm-archive-drivers mm-new-drivers" id="drivers">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>03</span><small>THE LINE-UP</small></div>
-      <div class="mm-section-title"><p>THE DRIVERS · TEAM-MATES</p><h2>One garage.<br><em>Two champions.</em></h2></div>
-      <p class="mm-section-deck">Senna and Prost shared the dominant car of 1988, but the Drivers’ Championship was decided by just three counted points.</p>
-    </div>
-    <div class="mm-driver-pair">
-      <details class="mm-driver-card mm-driver-senna" open>
-        <summary><span class="mm-driver-overline">01 / BRAZIL · WORLD CHAMPION</span><b>−</b></summary>
-        <div class="mm-driver-main"><div><small>AYRTON</small><h3>Senna<span>.</span></h3></div><div class="mm-driver-points"><strong>90</strong><span>COUNTED<br>POINTS</span></div></div>
-        <p>Eight victories and thirteen pole positions secured Senna’s first Drivers’ Championship in his first season with McLaren.</p>
-        <div class="mm-driver-stats"><div><strong>08</strong><span>WINS</span></div><div><strong>13</strong><span>POLES</span></div><div><strong>11</strong><span>PODIUMS</span></div><div><strong>50%</strong><span>WIN RATE</span></div></div>
-        <div class="mm-driver-extra">1988 WORLD CHAMPION <span>BEST 11 RESULTS · 90 POINTS</span></div>
-      </details>
-      <div class="mm-title-margin"><small>COUNTED POINTS</small><strong>03</strong><span>POINTS BETWEEN<br>TEAM-MATES</span><i></i><b>BEST 11 RESULTS</b></div>
-      <details class="mm-driver-card mm-driver-prost" open>
-        <summary><span class="mm-driver-overline">02 / FRANCE · RUNNER-UP</span><b>−</b></summary>
-        <div class="mm-driver-main"><div><small>ALAIN</small><h3>Prost<span>.</span></h3></div><div class="mm-driver-points"><strong>87</strong><span>COUNTED<br>POINTS</span></div></div>
-        <p>Seven victories and fourteen podiums left Prost just three counted points behind his team-mate.</p>
-        <div class="mm-driver-stats"><div><strong>07</strong><span>WINS</span></div><div><strong>02</strong><span>POLES</span></div><div><strong>14</strong><span>PODIUMS</span></div><div><strong>43.8%</strong><span>WIN RATE</span></div></div>
-        <div class="mm-driver-extra">CHAMPIONSHIP RUNNER-UP <span>BEST 11 RESULTS · 87 POINTS</span></div>
-      </details>
-    </div>
-
-    <div class="mm-chart-module mm-driver-chart-module">
-      <div class="mm-chart-module-head"><div><span>THE TITLE FIGHT / 16 ROUNDS</span><h3>Points after <em>every race.</em></h3></div><p>Follow the two championship campaigns round by round. Select any marker for the race result and points total.</p></div>
-      <div class="mm-chart-inner"><div class="mm-chart-meta"><span><i class="mm-swatch-senna"></i> AYRTON SENNA</span><span><i class="mm-swatch-prost"></i> ALAIN PROST</span><b>CHAMPIONSHIP POINTS</b></div><div id="driverProgressionChart" class="mm-line-chart mm-line-chart-driver"></div><div class="mm-chart-axis-note"><span>ROUND 01 · BRAZIL</span><span>ROUND 16 · AUSTRALIA</span></div></div>
-      <p class="mm-chart-footnote">Drivers’ standings counted each competitor’s best eleven results, rather than all points scored across the season.</p>
-    </div>
-  </section>
-
-  <section class="content-section mm-archive-season mm-new-season" id="season">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>04</span><small>THE CAMPAIGN</small></div>
-      <div class="mm-section-title"><p>THE SEASON · 1988 FIA FORMULA 1</p><h2>Sixteen rounds.<br><em>One benchmark.</em></h2></div>
-      <p class="mm-section-deck">McLaren won fifteen races, secured both championships and finished the year with a Constructors’ total more than three times its nearest rival.</p>
-    </div>
-    <div class="mm-season-summary">
-      <button type="button" class="mm-season-stat mm-season-stat-feature" data-season-focus="wins"><span>GRAND PRIX WINS</span><strong>15<small>/16</small></strong><i class="mm-win-track" aria-label="15 wins from 16 races"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><small>ONLY NON-WIN · ITALIAN GRAND PRIX</small></button>
-      <button type="button" class="mm-season-stat" data-season-focus="constructors"><span>CONSTRUCTORS’ POINTS</span><strong>199</strong><small>FERRARI · 65</small></button>
-      <button type="button" class="mm-season-stat" data-season-focus="drivers"><span>POLE POSITIONS</span><strong>15</strong><small>FROM 16 ROUNDS</small></button>
-      <button type="button" class="mm-season-stat" data-season-focus="drivers"><span>DRIVERS’ RESULT</span><strong>1—2</strong><small>SENNA / PROST</small></button>
-    </div>
-    <div class="mm-chart-module mm-season-chart-module" id="seasonChartModule">
-      <div class="mm-chart-module-head"><div><span>CHAMPIONSHIP PROGRESSION</span><h3 id="seasonTableTitle">Drivers’ <em>championship.</em></h3></div><span id="seasonTableCount" class="mm-chart-count">TOP 10 DRIVERS</span></div>
-      <div class="mm-season-chart-toolbar"><div class="mm-dash-tabs" role="group" aria-label="Choose championship"><button type="button" class="active" data-season-mode="drivers" aria-pressed="true">Drivers</button><button type="button" data-season-mode="constructors" aria-pressed="false">Constructors</button></div><p id="seasonTableDescription">Cumulative points scored after each Grand Prix.</p></div>
-      <div class="mm-chart-inner"><div id="seasonChart" class="mm-line-chart mm-line-chart-season"></div><div class="mm-chart-axis-note"><span>ROUND 01 · BRAZIL</span><span>ROUND 16 · AUSTRALIA</span></div></div>
-      <div class="mm-season-legend" id="seasonLegend"></div>
-      <p class="mm-chart-footnote">Toggle a team or driver below to isolate their progression. Select a point to inspect their points after that Grand Prix.</p>
-    </div>
-    <div class="mm-championship-winners">
-      <div><span>DRIVERS’ CHAMPION</span><strong>Senna <em>90</em></strong><small>Prost · 87 counted points</small></div>
-      <div><span>CONSTRUCTORS’ CHAMPION</span><strong>McLaren <em>199</em></strong><small>Ferrari · 65 points</small></div>
-    </div>
-    <p class="archive-footnote">Drivers’ standings used each driver’s best eleven results. Constructors’ points counted across all sixteen rounds.</p>
-  </section>
-
-  <section class="content-section mm-archive-sources mm-new-sources" id="references">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>05</span><small>DOCUMENTATION</small></div>
-      <div class="mm-section-title"><p>SOURCES · RESEARCH REGISTER</p><h2>Built on <em>records.</em></h2></div>
-      <p class="mm-section-deck">Manufacturer documentation and championship records behind the vehicle specification and 1988 season data.</p>
-    </div>
-    <div class="archive-source-register" id="vehicleSources"></div>
-    <div class="archive-source-foot"><span>MODEL MOTION / RESEARCH FILE 001</span><span>McLAREN MP4/4 · 1988</span></div>
-  </section>
-  <section class="content-section mm-component-map-section" id="component-map" aria-labelledby="component-map-title">
-    <div class="mm-section-intro">
-      <div class="mm-section-index"><span>06</span><small>MODEL / COMPONENT EXPLORER</small></div>
-      <div class="mm-section-title"><p>COMPONENT MAP · 3D INSPECTION</p><h2 id="component-map-title">Explore the car.<br><em>One system at a time.</em></h2></div>
-      <p class="mm-section-deck">Choose an engineering area to open the 3D viewer and find matching components from the model’s actual names and assembly metadata. Some systems may not be represented as fully detailed internal geometry.</p>
-    </div>
-    <div class="mm-component-map-tools"><label for="mp44ComponentSearch">Find a component</label><input id="mp44ComponentSearch" type="search" placeholder="Search bodywork, wing, wheel, cockpit…" autocomplete="off"><span id="mp44ComponentCount">8 inspection topics</span></div>
-    <div class="mm-component-map-grid" id="mp44ComponentMap">
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=bodywork" data-component-search="bodywork body shell outer panels"><span class="mm-component-map-index">01 / EXTERIOR</span><strong>Bodywork</strong><p>Search the model for body panels and exterior shell components.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=wing" data-component-search="wing front rear aero aerodynamic"><span class="mm-component-map-index">02 / AERODYNAMICS</span><strong>Wings</strong><p>Find wing-related geometry where it is named in the model data.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=wheel" data-component-search="wheel tyre tire rim"><span class="mm-component-map-index">03 / RUNNING GEAR</span><strong>Wheels & tyres</strong><p>Search the component list for wheel and tyre meshes.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=cockpit" data-component-search="cockpit driver seat steering"><span class="mm-component-map-index">04 / DRIVER AREA</span><strong>Cockpit</strong><p>Locate cockpit-related geometry that is present in the digital reconstruction.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=suspension" data-component-search="suspension wishbone push pull rod damper"><span class="mm-component-map-index">05 / MECHANICAL</span><strong>Suspension</strong><p>Search for suspension-related components; hidden or incomplete geometry may not be available.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=chassis" data-component-search="chassis monocoque frame structure"><span class="mm-component-map-index">06 / STRUCTURE</span><strong>Chassis & structure</strong><p>Find structural components and chassis-related labels in the model hierarchy.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=mirror" data-component-search="mirror rear view"><span class="mm-component-map-index">07 / EXTERIOR DETAIL</span><strong>Mirrors</strong><p>Jump to model components matching mirror-related names.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-      <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=framework" data-component-search="framework support construction structure"><span class="mm-component-map-index">08 / MODEL SUPPORT</span><strong>Construction framework</strong><p>Inspect the model’s separately identified framework group, if available.</p><span class="mm-component-map-link">Find in 3D viewer ↗</span></a>
-    </div>
-    <p class="mm-component-map-empty" id="mp44ComponentEmpty" hidden>No matching topic. Try a broader engineering term.</p>
-  </section>
-
-  <section class="profile-endcap" aria-label="Explore the vehicle in 3D">
-  <div class="endcap-rail">
-    <span class="endcap-rail-label">MODEL FILE</span>
-    <strong class="endcap-file-id">001</strong>
-    <span class="endcap-rail-note">INTERACTIVE<br>VEHICLE STUDY</span>
-  </div>
-  <div class="endcap-main">
-    <div class="endcap-kicker"><i></i> BEYOND THE RECORD <span>·</span> CONTINUE EXPLORING</div>
-    <h2>Get closer to<br><em>the engineering.</em></h2>
-    <p>Move beyond the race record. Inspect the MP4/4 as a complete machine in the interactive 3D viewer.</p>
-    <div class="endcap-tools" aria-label="Viewer capabilities">
-      <span><b>01</b> ROTATE</span><span><b>02</b> INSPECT</span><span><b>03</b> EXPLORE</span>
+  <section class="mm-facts" id="quickFacts" aria-label="Key vehicle facts"></section>
+  <div class="mm-progress"><span id="profile-scroll-percent">00%</span><div><i id="profile-mobile-progress-fill"></i></div><span>ARCHIVE PROGRESS</span></div>
+  <div class="mm-layout">
+    <aside class="mm-rail"><div class="mm-rail-title">CONTENTS <b>1988</b></div><nav id="profile-side-nav"><i class="profile-side-track"></i><i id="profile-side-progress" class="profile-side-progress"></i><a class="profile-side-link active" href="#overview" data-target="overview"><span>01</span><b>Overview</b></a><a class="profile-side-link" href="#machine" data-target="machine"><span>02</span><b>Engineering</b></a><a class="profile-side-link" href="#drivers" data-target="drivers"><span>03</span><b>Drivers</b></a><a class="profile-side-link" href="#season" data-target="season"><span>04</span><b>1988 season</b></a><a class="profile-side-link" href="#references" data-target="references"><span>05</span><b>References</b></a><a class="profile-side-link" href="#component-map" data-target="component-map"><span>06</span><b>Component map</b></a></nav><div class="mm-rail-note"><small>MODEL FILE / 001</small><b>McLaren MP4/4</b><a href="viewer.html?model=mclaren-mp4-4&autostart=1" id="navViewerLink">OPEN VIEWER ↗</a></div></aside>
+    <div class="mm-content">
+      <section class="mm-section mm-overview" id="overview" aria-labelledby="overview-heading"><div class="mm-section-head"><div class="mm-section-no">01 <span> / THE CAR</span></div><div><p>THE STORY / 1988</p><h2 id="overview-heading">A season that reset<br><em>the benchmark.</em></h2></div></div><div class="mm-overview-body"><div><h3 id="storyTitle">A season that changed the scale of success.</h3><div id="vehicleStory" class="mm-prose"></div></div><div class="mm-highlights" id="vehicleHighlights"></div></div></section>
+      <section class="mm-section mm-engineering" id="machine"><div class="mm-section-head"><div class="mm-section-no">02 <span> / THE MACHINE</span></div><div><p>ENGINEERING ARCHIVE / TECHNICAL RECORD</p><h2>Designed as<br><em>one system.</em></h2></div></div><p class="mm-section-lead">A technical record of the MP4/4’s documented architecture. Figures are presented as published specifications, not inferred measurements from the 3D asset.</p><div class="mm-spec-grid"><article><small>POWER UNIT / 01</small><h3>Honda RA168E</h3><div id="machinePowerSpecs"></div></article><article><small>CHASSIS & RUNNING GEAR / 02</small><h3>The platform</h3><div id="machineChassisSpecs"></div></article></div><div class="mm-archive" id="machineSpecArchive"><button class="mm-archive-toggle" type="button" aria-expanded="false" onclick="const d=document.getElementById('machineSpecArchive');d.classList.toggle('is-open');this.setAttribute('aria-expanded',d.classList.contains('is-open'))"><span><small>TECHNICAL REGISTER</small><b>Explore all 18 specification records</b></span><i>＋</i></button><div class="mm-archive-inner"><div class="mm-filter" role="group" aria-label="Filter specifications"><button class="active" data-machine-filter="All" aria-pressed="true">ALL</button><button data-machine-filter="Power unit" aria-pressed="false">POWER UNIT</button><button data-machine-filter="Chassis" aria-pressed="false">CHASSIS</button><button data-machine-filter="Regulations" aria-pressed="false">REGULATIONS</button></div><div class="mm-record-head"><span>NO.</span><span>SPECIFICATION</span><span>DOCUMENTED VALUE</span></div><div id="machineChart"></div><span id="machineTableCount" class="mm-record-count"></span><aside class="mm-engineering-note"><span>ENGINEERING NOTE</span><h3>Reading the <em>specification.</em></h3><p id="machineContextCopy">Documented technical data for the car and its power unit.</p><small id="machineContextFoot">18 RECORDS · 3 CATEGORIES</small></aside></div></div><p class="mm-source-note">Sources: <a href="https://global.honda/en/F1/machine/1988_McLarenHondaMP44/" target="_blank" rel="noopener">Honda MP4/4 technical record</a> · <a href="https://global.honda/en/POWEREDbyHONDA/1988_ra168e/" target="_blank" rel="noopener">Honda RA168E engine record</a>.</p></section>
+      <section class="mm-section" id="drivers"><div class="mm-section-head"><div class="mm-section-no">03 <span> / THE LINE-UP</span></div><div><p>TEAM-MATES / TITLE FIGHT</p><h2>Two champions.<br><em>One garage.</em></h2></div></div><p class="mm-section-lead">The 1988 title was decided by the best eleven results rule. Select a driver profile to expand the season summary.</p><div class="mm-driver-grid"><details class="mm-driver" open><summary><span>01 / BRAZIL</span><b>AYRTON SENNA</b><i>−</i></summary><div class="mm-driver-data"><strong>90</strong><span>COUNTED POINTS</span></div><p>Eight victories and thirteen pole positions secured Senna’s first Drivers’ Championship.</p><div class="mm-driver-metrics"><span><b>08</b> WINS</span><span><b>13</b> POLES</span><span><b>11</b> PODIUMS</span></div><small>1988 WORLD CHAMPION</small></details><div class="mm-gap-stat"><small>COUNTED POINTS GAP</small><strong>03</strong><span>POINTS</span></div><details class="mm-driver" open><summary><span>02 / FRANCE</span><b>ALAIN PROST</b><i>−</i></summary><div class="mm-driver-data"><strong>87</strong><span>COUNTED POINTS</span></div><p>Seven victories and fourteen podiums placed Prost just three counted points behind.</p><div class="mm-driver-metrics"><span><b>07</b> WINS</span><span><b>02</b> POLES</span><span><b>14</b> PODIUMS</span></div><small>CHAMPIONSHIP RUNNER-UP</small></details></div><div class="mm-chart-panel"><div class="mm-chart-heading"><div><small>ROUND-BY-ROUND / 16 RACES</small><h3>The title fight, <em>in points.</em></h3></div><p>Cumulative championship points after each Grand Prix. Hover or tap a marker for race details.</p></div><div class="mm-chart-meta"><span><i class="mm-dot-senna"></i> SENNA</span><span><i class="mm-dot-prost"></i> PROST</span></div><div id="driverProgressionChart" class="mm-line-chart"></div><div class="mm-chart-footnote">The Drivers’ Championship counted each driver’s best eleven results.</div></div></section>
+      <section class="mm-section" id="season"><div class="mm-section-head"><div class="mm-section-no">04 <span> / THE CAMPAIGN</span></div><div><p>1988 / FIA FORMULA ONE</p><h2>Sixteen rounds.<br><em>Fifteen victories.</em></h2></div></div><div class="mm-season-record"><button data-season-focus="wins"><small>RACE WINS</small><strong>15<span>/16</span></strong><b>ONLY NON-WIN · ITALY</b></button><button data-season-focus="constructors"><small>CONSTRUCTORS’ POINTS</small><strong>199</strong><b>FERRARI · 65</b></button><button data-season-focus="drivers"><small>POLE POSITIONS</small><strong>15</strong><b>FROM 16 ROUNDS</b></button><button data-season-focus="drivers"><small>DRIVERS’ RESULT</small><strong>1—2</strong><b>SENNA / PROST</b></button></div><div class="mm-chart-panel" id="seasonChartModule"><div class="mm-chart-heading"><div><small>CHAMPIONSHIP PROGRESSION</small><h3 id="seasonTableTitle">Drivers’ championship.</h3></div><span id="seasonTableCount" class="mm-chart-count">TOP 10 DRIVERS</span></div><div class="mm-filter mm-chart-tabs" role="group" aria-label="Choose championship"><button class="active" data-season-mode="drivers" aria-pressed="true">DRIVERS</button><button data-season-mode="constructors" aria-pressed="false">CONSTRUCTORS</button></div><p id="seasonTableDescription" class="mm-chart-description">Cumulative points scored after each Grand Prix.</p><div id="seasonChart" class="mm-line-chart"></div><div id="seasonLegend" class="mm-legend"></div><div class="mm-chart-footnote">Select a legend item to show or hide a competitor’s progression.</div></div><div class="mm-champions"><div><small>DRIVERS’ CHAMPION</small><b>AYRTON SENNA <em>90</em></b></div><div><small>CONSTRUCTORS’ CHAMPION</small><b>MCLAREN <em>199</em></b></div></div></section>
+      <section class="mm-section" id="references"><div class="mm-section-head"><div class="mm-section-no">05 <span> / DOCUMENTATION</span></div><div><p>RESEARCH REGISTER / PRIMARY SOURCES</p><h2>Records over<br><em>recollection.</em></h2></div></div><p class="mm-section-lead">Manufacturer documentation and championship records used for the technical and historical information on this page.</p><div id="vehicleSources" class="mm-sources"></div><div class="mm-source-note">MODEL MOTION / RESEARCH FILE 001 · MCLAREN MP4/4 · 1988</div></section>
+      <section class="mm-section" id="component-map"><div class="mm-section-head"><div class="mm-section-no">06 <span> / 3D MODEL</span></div><div><p>COMPONENT MAP / MODEL HIERARCHY</p><h2>Find the part.<br><em>Inspect the model.</em></h2></div></div><p class="mm-section-lead">Search the component topics below to jump into the viewer. Matching depends on the names present in the 3D model; some internal systems are not represented as complete geometry.</p><div class="mm-component-tools"><label for="mp44ComponentSearch">SEARCH COMPONENT TOPICS</label><input id="mp44ComponentSearch" type="search" placeholder="Bodywork, wings, wheels…" autocomplete="off"><span id="mp44ComponentCount">8 inspection topics</span></div><div id="mp44ComponentMap" class="mm-component-grid">
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=bodywork" data-component-search="bodywork body shell outer panels"><small>01 / EXTERIOR</small><b>Bodywork</b><p>Body panels and exterior shell components.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=wing" data-component-search="wing front rear aero aerodynamic"><small>02 / AERODYNAMICS</small><b>Wings</b><p>Front and rear wing geometry where named.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=wheel" data-component-search="wheel tyre tire rim"><small>03 / RUNNING GEAR</small><b>Wheels & tyres</b><p>Wheel, tyre and rim meshes.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=cockpit" data-component-search="cockpit driver seat steering"><small>04 / DRIVER AREA</small><b>Cockpit</b><p>Driver-area geometry in the reconstruction.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=suspension" data-component-search="suspension wishbone push pull rod damper"><small>05 / MECHANICAL</small><b>Suspension</b><p>Suspension-related components where present.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=chassis" data-component-search="chassis monocoque frame structure"><small>06 / STRUCTURE</small><b>Chassis</b><p>Structural and chassis-related labels.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=mirror" data-component-search="mirror rear view"><small>07 / EXTERIOR DETAIL</small><b>Mirrors</b><p>Mirror components from the model hierarchy.</p><span>OPEN IN VIEWER ↗</span></a>
+        <a class="mm-component-map-card" href="viewer.html?model=mclaren-mp4-4&autostart=1&focus=framework" data-component-search="framework support construction structure"><small>08 / MODEL SUPPORT</small><b>Framework</b><p>Separately identified construction framework.</p><span>OPEN IN VIEWER ↗</span></a>
+      </div><p id="mp44ComponentEmpty" class="mm-empty" hidden>No matching topic. Try a broader term.</p></section>
     </div>
   </div>
-  <a class="endcap-button" id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">
-    <span class="endcap-button-copy"><small>INTERACTIVE 3D</small><strong>OPEN THE MODEL</strong></span>
-    <b aria-hidden="true">↗</b>
-  </a>
-</section>
-  <div hidden aria-hidden="true"><div id="seasonStats"></div></div>
-  <span id="seasonSubtitle" hidden>McLaren · Formula 1 World Championship · 1988</span>
+  <section class="mm-endcap"><small>MODEL MOTION / FILE 001</small><h2>Go beyond<br><em>the archive.</em></h2><p>Inspect the MP4/4 as a complete digital model.</p><a id="bottomViewerLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">LAUNCH 3D INSPECTION <b>↗</b></a></section>
+  <div hidden><span id="seasonSubtitle">McLaren · Formula 1 World Championship · 1988</span><div id="seasonStats"></div><span id="profileCategory">MOTORSPORT · FORMULA 1</span></div>
 </main>
-
 <footer class="site-footer">
   <a class="footer-brand" href="index.html">Model<span>Motion</span></a>
   <span class="footer-description">An interactive platform for exploring engineering.</span>
