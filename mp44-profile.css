@@ -22064,3 +22064,21 @@ transform:none!important;
     font-size:.75rem
   }
 }
+
+/* MP4/4 interactive component map */
+.mm-component-map-section{margin-top:42px;padding-top:38px;border-top:1px solid var(--line)}
+.mm-component-map-tools{display:flex;align-items:center;gap:14px;margin:26px 0 16px;flex-wrap:wrap}
+.mm-component-map-tools label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mm-component-map-tools input{min-width:220px;flex:1;max-width:430px;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;padding:11px 14px;color:var(--text);outline:none}
+.mm-component-map-tools input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+.mm-component-map-tools>span{font-size:.68rem;color:var(--subtle);margin-left:auto}
+.mm-component-map-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mm-component-map-card{display:flex;flex-direction:column;min-height:180px;padding:20px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:13px;transition:border-color .2s,transform .2s,background .2s}
+.mm-component-map-card:hover,.mm-component-map-card:focus-visible{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 5%,var(--surface));transform:translateY(-2px)}
+.mm-component-map-card[hidden]{display:none}
+.mm-component-map-index{font-size:.59rem;letter-spacing:.14em;font-weight:800;color:var(--accent)}
+.mm-component-map-card strong{font-size:1.04rem;margin:10px 0 6px}
+.mm-component-map-card p{font-size:.75rem;line-height:1.7;color:var(--muted);max-width:420px}
+.mm-component-map-link{font-size:.69rem;font-weight:800;color:var(--text);margin-top:auto;padding-top:16px}
+.mm-component-map-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line-strong);border-radius:10px}
+@media(max-width:680px){.mm-component-map-grid{grid-template-columns:1fr}.mm-component-map-card{min-height:150px}.mm-component-map-tools>span{width:100%;margin-left:0}}
