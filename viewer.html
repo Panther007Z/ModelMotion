@@ -132,6 +132,8 @@ document.documentElement.dataset.theme=mode;
 <select id="part"><option value="">Select a part</option></select>
 </div>
 
+<div class="section mm-component-explorer">
+<h3>Component Explorer</h3><p class="hint">Browse the loaded model’s real component names and assembly groups.</p><input id="mmComponentSearch" type="search" placeholder="Search components…" aria-label="Search model components"><div id="mmComponentExplorerStatus" class="hint" role="status">Load a model to browse its components.</div><div id="mmComponentExplorerList" class="mm-component-explorer-list"></div></div>
 <div class="section">
 <h3>Display Mode</h3>
 <div class="btnrow three">
@@ -336,6 +338,7 @@ document.documentElement.dataset.theme=mode;
 <script src="./viewer-controls.js"></script>
 
 <script type="module" src="./viewer-main.js"></script>
+<script type="module" src="./viewer-components.js"></script>
 <script type="module" src="./analytics.js"></script>\n  <script defer src="./site-ui.js"></script>
 <script defer src="./viewer-tour.js"></script>
 </body>
