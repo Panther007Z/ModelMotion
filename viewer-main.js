@@ -660,7 +660,9 @@ transform.detach();
 
 updateInspector();
 updateSelectionHighlight();
+window.dispatchEvent(new CustomEvent('mm:model-part-selected',{detail:{name:part?.name||''}}));
 }
+window.mmSelectViewerPartInternal=name=>{const part=parts.find(item=>item.name===name);if(part)selectPart(part.id);};
 
 /* -------------------------------------------------------
    DISPLAY AND VISIBILITY
@@ -805,6 +807,8 @@ parts
 if(selectedPart()){
 $('part').value=selectedPart().name;
 }
+window.mmViewerPartData=parts.map(part=>({id:part.id,name:part.name,assembly:part.assembly||'Unassigned',dimensions:part.dimensions||[],triangles:part.triangles||0}));
+window.dispatchEvent(new CustomEvent('mm:model-parts-ready',{detail:{parts:window.mmViewerPartData}}));
 }
 
 /* -------------------------------------------------------
@@ -1102,6 +1106,13 @@ $('clip'+axis+'Val').textContent='Off';
 });
 
 updateLists();
+const focusQuery=new URLSearchParams(window.location.search).get('focus');
+if(focusQuery){
+const focusTerms=focusQuery.toLowerCase().split(/[,|]+/).map(term=>term.trim()).filter(Boolean);
+const match=parts.find(part=>focusTerms.some(term=>(part.name+' '+part.assembly).toLowerCase().includes(term)));
+if(match){selectPart(match.id);setStatus('Focused component: '+match.name+' · matched from model metadata.');}
+else{setStatus('Model loaded. No component name matched “'+focusQuery+'”; browse the Component Explorer to inspect available parts.');}
+}
 applyVisibility();
 refreshMaterialClipping();
 makeScaleRows();
