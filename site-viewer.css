@@ -2810,3 +2810,16 @@ to {
 #saveInspectionViewBtn:hover:not(:disabled){background:color-mix(in srgb,var(--accent,#e10600) 18%,#101218);border-color:var(--accent,#e10600)}
 #saveInspectionViewBtn:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:640px){#saveInspectionViewBtn{font-size:11px;padding-inline:9px}}
+
+/* Live component explorer — model metadata backed */
+.mm-component-explorer input{width:100%;margin:8px 0 10px;padding:9px 11px;background:var(--panel,#11141a);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:8px;color:var(--text,#f4f5f7);font:inherit;font-size:12px}
+.mm-component-explorer-list{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto;margin-top:8px}
+.mm-component-group{border:1px solid var(--line,rgba(255,255,255,.08));border-radius:9px;overflow:hidden}
+.mm-component-group-title{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:rgba(255,255,255,.035);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#9299a7)}
+.mm-component-item{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:9px 10px;border:0;border-top:1px solid rgba(255,255,255,.04);background:transparent;color:inherit;cursor:pointer}
+.mm-component-item:hover,.mm-component-item.selected{background:color-mix(in srgb,var(--red,#e10600) 10%,transparent)}
+.mm-component-item.selected{box-shadow:inset 2px 0 var(--red,#e10600)}
+.mm-component-item span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mm-component-item strong{font-size:11px;overflow-wrap:anywhere}
+.mm-component-item small{font-size:9px;color:var(--muted,#9299a7)}
+.mm-component-item i{font-style:normal;color:var(--red,#e10600);flex-shrink:0}
