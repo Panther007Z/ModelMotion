@@ -2962,3 +2962,6 @@ display: none !important;
 .saved-view-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .saved-view-actions .btn{white-space:nowrap}
 @media(max-width:640px){.saved-view-row{align-items:flex-start;flex-direction:column}.saved-view-actions{width:100%}.saved-view-actions .btn{flex:1;text-align:center}}
+
+.saved-view-state{padding:7px 10px;border-left:2px solid var(--accent);background:rgba(255,255,255,.025);border-radius:0 6px 6px 0}
+.saved-view-row{padding:14px 0;border-bottom:1px solid var(--border)}
