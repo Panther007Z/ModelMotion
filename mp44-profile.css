@@ -22129,7 +22129,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;bac
 .btn-primary{background:var(--accent);border:1px solid var(--accent);color:white;box-shadow:0 8px 26px rgba(225,6,0,.15)}
 .btn-primary:hover{background:#ff1c16;transform:translateY(-2px);box-shadow:0 12px 32px rgba(225,6,0,.25)}
 .btn-secondary{border:1px solid var(--line-strong);background:#ffffff03;color:#d9dfe6}
-.btn-secondary:hover{border-color:#fff5;background:#fff08}
+.btn-secondary:hover{border-color:#fff5;background:#ffffff08}
 .hero-stage{position:relative;min-width:0;min-height:440px;background:radial-gradient(ellipse at 50% 56%,rgba(225,6,0,.105),transparent 48%),linear-gradient(145deg,#10141b,#08090c 68%);border:1px solid rgba(255,255,255,.08);overflow:hidden}
 .stage-grid{opacity:.42;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,transparent,#000 25%,#000 85%,transparent)}
 .stage-glow{background:radial-gradient(ellipse,rgba(225,6,0,.17),transparent 66%);opacity:.8}
