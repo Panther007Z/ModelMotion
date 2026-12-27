@@ -288,6 +288,10 @@ document.documentElement.dataset.theme=mode;
 
 <script src="./viewer-controls.js"></script>
 <script>
+const stageTitle=document.querySelector(".stage-model-title");
+const syncStageTitle=()=>{const name=document.getElementById("modelTitle")?.textContent?.trim();if(!stageTitle||!name||name==="Select a model")return;stageTitle.textContent=name;const meta=document.createElement("span");meta.textContent="MODEL INSPECTION";stageTitle.append(meta);};
+new MutationObserver(syncStageTitle).observe(document.getElementById("modelTitle"),{childList:true,subtree:true,characterData:true});
+syncStageTitle();
 document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("click",()=>{
   const target=tab.dataset.toolTab;
   document.querySelectorAll("[data-tool-tab]").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
