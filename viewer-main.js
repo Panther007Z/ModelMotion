@@ -1785,9 +1785,9 @@ partLocked=!!locked;
 const button=$('partLock');
 
 button.innerHTML=
-'Part Lock: '+(partLocked?'ON':'OFF')+
-' <span class="kbd-badge" data-action="toggle_lock">'+
-userKeybinds.toggle_lock.toUpperCase()+'</span>';
+'<span class="dock-icon" aria-hidden="true">⌑</span>'+
+'<span class="dock-label">Part Lock '+(partLocked?'ON':'OFF')+'</span>'+
+'<kbd class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</kbd>';
 
 button.classList.toggle('primary',partLocked);
 button.setAttribute('aria-pressed',String(partLocked));
@@ -1811,7 +1811,10 @@ setPartLock(!partLocked);
 function setPartSnap(enabled){
 partSnapEnabled=!!enabled;
 const button=$('partSnap');
-button.innerHTML='Part Snap: '+(partSnapEnabled?'ON':'OFF')+' <span class="kbd-badge" data-action="toggle_snap">'+userKeybinds.toggle_snap.toUpperCase()+'</span>';
+button.innerHTML=
+'<span class="dock-icon" aria-hidden="true">⌖</span>'+
+'<span class="dock-label">Part Snap '+(partSnapEnabled?'ON':'OFF')+'</span>'+
+'<kbd class="kbd-badge" data-action="toggle_snap">'+userKeybinds.toggle_snap.toUpperCase()+'</kbd>';
 button.classList.toggle('primary',partSnapEnabled);
 button.setAttribute('aria-pressed',String(partSnapEnabled));
 }
