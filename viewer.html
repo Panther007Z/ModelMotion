@@ -283,6 +283,13 @@ document.documentElement.dataset.theme=mode;
 </div>
 
 <script src="./viewer-controls.js"></script>
+<script>
+document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+  const target=tab.dataset.toolTab;
+  document.querySelectorAll("[data-tool-tab]").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+  document.querySelectorAll("[data-tool-pane]").forEach(pane=>pane.classList.toggle("active",pane.dataset.toolPane===target));
+}));
+</script>
 
 <script type="module" src="./viewer-main.js"></script>
 <script type="module" src="./analytics.js"></script>
