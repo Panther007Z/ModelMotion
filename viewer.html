@@ -276,6 +276,23 @@ document.documentElement.dataset.theme=mode;
 <div class="shortcuts-list" id="shortcutsList"></div>
 </div></div>
 </main>
+<script>
+(() => {
+ const sidebar=document.querySelector('.viewer-sidebar');
+ const summary=sidebar?.querySelector('.model-summary');
+ const title=sidebar?.querySelector('.sidebar-heading');
+ if(title)title.remove();
+ if(summary){const heading=document.createElement('div');heading.className='reference-panel-heading';heading.innerHTML='<strong>Model Picker</strong><span>⌄</span>';summary.parentNode.insertBefore(heading,summary);}
+ const hierarchy=sidebar?.querySelector('.sidebar-section .section-heading h3');if(hierarchy)hierarchy.textContent='Component Hierarchy';
+ const pane=document.querySelector('[data-tool-pane="camera"]');
+ const presets=pane?.querySelector('.camera-presets');
+ if(presets){const section=document.createElement('section');section.className='sidebar-section reference-view-controls';section.innerHTML='<div class="section-heading"><h3>View Controls</h3></div>';section.appendChild(presets);const opacity=pane.querySelector('#opacityControl');if(opacity)section.appendChild(opacity);const teasers=sidebar?.querySelector('.teaser-section');if(teasers)sidebar.insertBefore(section,teasers);else sidebar?.appendChild(section);}
+ const cameraTab=document.querySelector('[data-tool-tab="camera"]');if(cameraTab)cameraTab.style.display='none';
+ const wind=document.querySelector('.wind-teaser');const viewport=document.querySelector('#viewport');if(wind&&viewport){wind.classList.add('stage-feature-banner');viewport.appendChild(wind);}
+ document.querySelectorAll('.dock-button').forEach(button=>{const label=[...button.children].find(el=>el.tagName==='SPAN'&&!el.classList.contains('dock-icon'));if(label)label.classList.add('dock-label');});
+})();
+</script>
+
 
 <div class="modal-backdrop" id="layoutModal">
 <div class="modal-box">
