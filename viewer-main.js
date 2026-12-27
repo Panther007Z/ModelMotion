@@ -187,13 +187,13 @@ const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
 scene.environmentIntensity=.7;
 
-scene.add(new THREE.HemisphereLight(0xc9d8f2,0x303744,.5));
+scene.add(new THREE.HemisphereLight(0xe5e2dc,0x242322,.62));
 
-const key=new THREE.DirectionalLight(0xffffff,1.55);
+const key=new THREE.DirectionalLight(0xffffff,1.7);
 key.position.set(3,5,4);
 scene.add(key);
 
-const fill=new THREE.DirectionalLight(0x9bb8ff,.5);
+const fill=new THREE.DirectionalLight(0xd8d4ce,.28);
 fill.position.set(-4,2,-3);
 scene.add(fill);
 
@@ -224,7 +224,7 @@ function updateStudioStage(root){
 
   const floor=new THREE.Mesh(
     new THREE.PlaneGeometry(radius*7,radius*7),
-    new THREE.MeshStandardMaterial({color:0x090b10,roughness:.34,metalness:.48,side:THREE.DoubleSide})
+    new THREE.MeshStandardMaterial({color:0x080808,roughness:.42,metalness:.28,side:THREE.DoubleSide})
   );
   floor.name='Studio floor';
   floor.rotation.x=-Math.PI/2;
@@ -234,7 +234,7 @@ function updateStudioStage(root){
 
   const platform=new THREE.Mesh(
     new THREE.CircleGeometry(radius*1.16,128),
-    new THREE.MeshStandardMaterial({color:0x11151c,roughness:.3,metalness:.52,transparent:true,opacity:.82,side:THREE.DoubleSide})
+    new THREE.MeshStandardMaterial({color:0x101010,roughness:.38,metalness:.36,transparent:true,opacity:.72,side:THREE.DoubleSide})
   );
   platform.name='Subtle display platform';
   platform.rotation.x=-Math.PI/2;
@@ -243,7 +243,7 @@ function updateStudioStage(root){
 
   const outerRing=new THREE.Mesh(
     new THREE.TorusGeometry(radius*1.13,scale*.0022,8,160),
-    new THREE.MeshBasicMaterial({color:0x9f252b,transparent:true,opacity:.78})
+    new THREE.MeshBasicMaterial({color:0x8e2222,transparent:true,opacity:.34})
   );
   outerRing.name='Red perimeter light';
   outerRing.rotation.x=Math.PI/2;
@@ -259,9 +259,7 @@ function updateStudioStage(root){
   innerRing.position.y=floorY+.0025*scale;
   studioStage.add(innerRing);
 
-  const accent=new THREE.PointLight(0x9e1118,.34,scale*4,2);
-  accent.position.set(-radius*.85,scale*.42,-radius*.75);
-  studioStage.add(accent);
+  /* No red point-light spill: the perimeter guide stays a thin graphic accent. */
 }
 
 const transform=new TransformControls(camera,renderer.domElement);
