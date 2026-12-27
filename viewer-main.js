@@ -160,7 +160,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(viewport.clientWidth,viewport.clientHeight,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=.9;
+renderer.toneMappingExposure=1.02;
 renderer.localClippingEnabled=true;
 
 const scene=new THREE.Scene();
@@ -189,7 +189,7 @@ scene.environmentIntensity=.7;
 
 scene.add(new THREE.HemisphereLight(0xc9d8f2,0x303744,.5));
 
-const key=new THREE.DirectionalLight(0xffffff,1.3);
+const key=new THREE.DirectionalLight(0xffffff,1.55);
 key.position.set(3,5,4);
 scene.add(key);
 
@@ -197,17 +197,72 @@ const fill=new THREE.DirectionalLight(0x9bb8ff,.5);
 fill.position.set(-4,2,-3);
 scene.add(fill);
 
-const rim=new THREE.DirectionalLight(0xffffff,.6);
+const rim=new THREE.DirectionalLight(0xffffff,.82);
 rim.position.set(0,3,-5);
 scene.add(rim);
 
-const grid=new THREE.GridHelper(3.2,32,0x303b4b,0x1b2430);
-grid.position.y=-.003;
-scene.add(grid);
+/* Cinematic studio floor: replace the generic engineering grid and axes
+   with a restrained reflective floor and concentric inspection rings. */
+const studioStage=new THREE.Group();
+studioStage.name='ModelMotion Studio Stage';
+scene.add(studioStage);
+function updateStudioStage(root){
+  while(studioStage.children.length){
+    const child=studioStage.children.pop();
+    studioStage.remove(child);
+    child.geometry?.dispose?.();
+    if(Array.isArray(child.material))child.material.forEach(material=>material.dispose?.());
+    else child.material?.dispose?.();
+  }
+  if(!root)return;
+  const bounds=new THREE.Box3().setFromObject(root);
+  if(bounds.isEmpty())return;
+  const size=bounds.getSize(new THREE.Vector3());
+  const scale=Math.max(size.x,size.y,size.z,.01);
+  const radius=Math.max(Math.hypot(size.x,size.z)*.62,scale*.72);
+  const floorY=bounds.min.y-.012*scale;
 
-const axes=new THREE.AxesHelper(.35);
-axes.position.set(-.9,0,-.55);
-scene.add(axes);
+  const floor=new THREE.Mesh(
+    new THREE.PlaneGeometry(radius*7,radius*7),
+    new THREE.MeshStandardMaterial({color:0x090b10,roughness:.34,metalness:.48,side:THREE.DoubleSide})
+  );
+  floor.name='Studio floor';
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=floorY-.012*scale;
+  floor.receiveShadow=true;
+  studioStage.add(floor);
+
+  const platform=new THREE.Mesh(
+    new THREE.CircleGeometry(radius*1.16,128),
+    new THREE.MeshStandardMaterial({color:0x11151c,roughness:.3,metalness:.52,transparent:true,opacity:.82,side:THREE.DoubleSide})
+  );
+  platform.name='Subtle display platform';
+  platform.rotation.x=-Math.PI/2;
+  platform.position.y=floorY;
+  studioStage.add(platform);
+
+  const outerRing=new THREE.Mesh(
+    new THREE.TorusGeometry(radius*1.13,scale*.0022,8,160),
+    new THREE.MeshBasicMaterial({color:0x9f252b,transparent:true,opacity:.78})
+  );
+  outerRing.name='Red perimeter light';
+  outerRing.rotation.x=Math.PI/2;
+  outerRing.position.y=floorY+.002*scale;
+  studioStage.add(outerRing);
+
+  const innerRing=new THREE.Mesh(
+    new THREE.TorusGeometry(radius*.91,scale*.0011,6,144),
+    new THREE.MeshBasicMaterial({color:0x87909e,transparent:true,opacity:.22})
+  );
+  innerRing.name='Inner floor guide';
+  innerRing.rotation.x=Math.PI/2;
+  innerRing.position.y=floorY+.0025*scale;
+  studioStage.add(innerRing);
+
+  const accent=new THREE.PointLight(0x9e1118,.34,scale*4,2);
+  accent.position.set(-radius*.85,scale*.42,-radius*.75);
+  studioStage.add(accent);
+}
 
 const transform=new TransformControls(camera,renderer.domElement);
 scene.add(transform.getHelper());
@@ -1399,6 +1454,7 @@ transform.detach();
 
 gltfRoot=result.scene;
 scene.add(gltfRoot);
+updateStudioStage(gltfRoot);
 
 metadata=
 result.parser?.json?.extras?.dimensionInspector||
