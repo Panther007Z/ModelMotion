@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="./site-viewer.css">
+<link rel="stylesheet" href="./viewer-cinematic.css">
 
 <script>
 (function(){
@@ -181,7 +182,7 @@ document.documentElement.dataset.theme=mode;
   <canvas id="canvas"></canvas>
   <div class="stage-vignette" aria-hidden="true"></div>
   <div class="stage-header">
-    <div class="stage-identity"><span class="stage-overline">MODELMOTION / ENGINEERING VIEWER</span><div class="stage-model-title">McLaren MP4/4 <span>1988</span></div></div>
+    <div class="stage-identity"><span class="stage-overline">MODELMOTION / ENGINEERING VIEWER</span><div class="stage-model-title"><span class="stage-model-name">McLaren MP4/4</span><span class="stage-model-meta">1988 · FORMULA 1</span></div></div>
     <div class="display-switch" role="group" aria-label="Model display mode">
       <button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
       <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
@@ -288,14 +289,37 @@ document.documentElement.dataset.theme=mode;
 
 <script src="./viewer-controls.js"></script>
 <script>
-const stageTitle=document.querySelector(".stage-model-title");
-const syncStageTitle=()=>{const name=document.getElementById("modelTitle")?.textContent?.trim();if(!stageTitle||!name||name==="Select a model")return;stageTitle.textContent=name;const meta=document.createElement("span");meta.textContent="MODEL INSPECTION";stageTitle.append(meta);};
-new MutationObserver(syncStageTitle).observe(document.getElementById("modelTitle"),{childList:true,subtree:true,characterData:true});
-syncStageTitle();
+const stageTitle=document.querySelector(".stage-model-name");
+const stageMeta=document.querySelector(".stage-model-meta");
+const modelTitle=document.getElementById("modelTitle");
+const syncStageTitle=()=>{
+  const name=modelTitle?.textContent?.trim();
+  if(!stageTitle||!name||name==="Select a model")return;
+  stageTitle.textContent=name;
+  if(stageMeta)stageMeta.textContent=name==="McLaren MP4/4"?"1988 · FORMULA 1":"CUSTOM MODEL";
+};
+if(modelTitle){
+  new MutationObserver(syncStageTitle).observe(modelTitle,{childList:true,subtree:true,characterData:true});
+  syncStageTitle();
+}
+const windBanner=document.querySelector(".wind-teaser");
+const viewerStage=document.getElementById("viewport");
+if(windBanner&&viewerStage){
+  windBanner.classList.add("stage-feature-banner");
+  viewerStage.append(windBanner);
+}
 document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("click",()=>{
   const target=tab.dataset.toolTab;
-  document.querySelectorAll("[data-tool-tab]").forEach(item=>{const active=item===tab;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-  document.querySelectorAll("[data-tool-pane]").forEach(pane=>pane.classList.toggle("active",pane.dataset.toolPane===target));
+  document.querySelectorAll("[data-tool-tab]").forEach(item=>{
+    const active=item===tab;
+    item.classList.toggle("active",active);
+    item.setAttribute("aria-pressed",String(active));
+  });
+  document.querySelectorAll("[data-tool-pane]").forEach(pane=>{
+    const active=pane.dataset.toolPane===target;
+    pane.classList.toggle("active",active);
+    pane.setAttribute("aria-hidden",String(!active));
+  });
 }));
 </script>
 
