@@ -208,7 +208,7 @@ studioStage.name='ModelMotion Studio Stage';
 scene.add(studioStage);
 function updateStudioStage(root){
   while(studioStage.children.length){
-    const child=studioStage.children.pop();
+    const child=studioStage.children[studioStage.children.length-1];
     studioStage.remove(child);
     child.geometry?.dispose?.();
     if(Array.isArray(child.material))child.material.forEach(material=>material.dispose?.());
