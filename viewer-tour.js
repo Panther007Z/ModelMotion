@@ -1,6 +1,6 @@
 /* ModelMotion Viewer Field Guide — a guided, hands-on tour of the real controls. */
 (() => {
-  const host = document.querySelector('.viewtop-actions');
+  const host = document.querySelector('.stage-actions');
   if (!host || document.getElementById('mmTourTrigger')) return;
 
   const style = document.createElement('style');
