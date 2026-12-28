@@ -528,3 +528,15 @@ main.viewer-workspace {
     transform: translateX(-50%) !important;
   }
 }
+
+
+/* Recreate the attached reference's backdrop behind the transparent WebGL canvas. */
+.viewer-stage {
+  background:
+    linear-gradient(90deg, transparent 17.6%, rgba(225,6,0,.55) 18%, transparent 18.5%, transparent 80.6%, rgba(225,6,0,.6) 81%, transparent 81.5%),
+    radial-gradient(ellipse 45% 40% at 88% 22%, rgba(150,8,4,.35), transparent),
+    radial-gradient(ellipse 40% 45% at 8% 80%, rgba(150,8,4,.25), transparent),
+    radial-gradient(ellipse 70% 55% at 50% 45%, #1c1a1a, #050505 75%) !important;
+}
+.viewer-stage::before,
+.viewer-stage::after { display: none !important; }
