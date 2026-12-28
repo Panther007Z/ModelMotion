@@ -2962,3 +2962,236 @@ display: none !important;
 .saved-view-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .saved-view-actions .btn{white-space:nowrap}
 @media(max-width:640px){.saved-view-row{align-items:flex-start;flex-direction:column}.saved-view-actions{width:100%}.saved-view-actions .btn{flex:1;text-align:center}}
+
+/* Cinematic account workspace refresh */
+main {
+  width: min(1180px, calc(100% - 64px));
+  max-width: 1180px;
+  padding: 46px 0 34px;
+}
+.account-page-hero {
+  align-items: flex-end;
+  margin-bottom: 28px;
+  padding: 8px 0 25px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.account-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px 2px;
+  color: #ff625d;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+.account-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb,var(--accent) 72%,transparent);
+  animation: accountPulse 2.8s ease-in-out infinite;
+}
+.account-page-hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.03;
+  letter-spacing: -.065em;
+  font-style: normal;
+}
+.account-page-hero p { margin-top: 9px; color: #9097a3; }
+.account-page-hero > div:last-child { padding-bottom: 2px; }
+#loggedOutCard {
+  max-width: 620px;
+  margin: 0 auto;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb,var(--accent) 8%,transparent), transparent 46%),
+    linear-gradient(145deg,rgba(19,21,26,.96),rgba(10,11,14,.96));
+  border-color: rgba(255,255,255,.11);
+}
+#loggedOutCard .card-header { margin-bottom: 22px; }
+#loggedOutCard .badge { color: #ff827d; background: color-mix(in srgb,var(--accent) 10%,transparent); border-color: color-mix(in srgb,var(--accent) 26%,transparent); }
+#authCardTitle { letter-spacing: -.035em; }
+.account-section-nav {
+  position: sticky;
+  top: 82px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 5px;
+  padding: 7px;
+  margin: 0 0 16px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  background: rgba(13,14,17,.92);
+  box-shadow: 0 12px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter: blur(18px);
+}
+.account-nav-label { display:none; }
+.account-section-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 7px 10px;
+  color: #9da3ad;
+  font-size: .72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: color .24s ease,background .24s ease,border-color .24s ease,transform .24s cubic-bezier(.2,.7,.2,1);
+}
+.account-nav-index {
+  color: #686e78;
+  font-variant-numeric: tabular-nums;
+  font-size: .62rem;
+  letter-spacing: .02em;
+  transition: color .24s ease;
+}
+.account-section-nav a:hover,.account-section-nav a:focus-visible {
+  color: #fff;
+  background: color-mix(in srgb,var(--accent) 10%,rgba(255,255,255,.035));
+  border-color: color-mix(in srgb,var(--accent) 28%,transparent);
+  transform: translateY(-1px);
+}
+.account-section-nav a:hover .account-nav-index { color: #ff7772; }
+.account-section-nav a.is-current {
+  color:#fff;
+  background:color-mix(in srgb,var(--accent) 12%,rgba(255,255,255,.025));
+  border-color:color-mix(in srgb,var(--accent) 26%,transparent);
+}
+.account-section-nav a.is-current .account-nav-index { color:#ff7772; }
+#loggedInDashboard > .card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px,3vw,34px);
+  border-radius: 17px;
+  border-color: rgba(255,255,255,.09);
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(225,6,0,.035),transparent 40%),
+    linear-gradient(145deg,rgba(17,19,23,.94),rgba(10,11,14,.96));
+  box-shadow: 0 18px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025);
+  animation: accountCardIn .54s cubic-bezier(.2,.8,.2,1) both;
+  scroll-margin-top: 150px;
+}
+#loggedInDashboard > .card:nth-of-type(2) { animation-delay: 45ms; }
+#loggedInDashboard > .card:nth-of-type(3) { animation-delay: 85ms; }
+#loggedInDashboard > .card:nth-of-type(4) { animation-delay: 125ms; }
+#loggedInDashboard > .card:nth-of-type(5) { animation-delay: 165ms; }
+#loggedInDashboard > .card:nth-of-type(6) { animation-delay: 205ms; }
+#loggedInDashboard > .card:hover { border-color: rgba(255,255,255,.15); }
+.account-profile-card {
+  min-height: 158px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 48%),
+    linear-gradient(135deg,#151619,#0d0e11)!important;
+}
+.account-profile-card::before {
+  content: "ACTIVE WORKSPACE";
+  position: absolute;
+  top: 24px;
+  right: 27px;
+  color: #828894;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.account-profile-card .profile-header { margin: 0; }
+.account-profile-card .avatar-lg {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  border: 1px solid color-mix(in srgb,var(--accent) 55%,white);
+  background: linear-gradient(145deg,color-mix(in srgb,var(--accent) 88%,#ff665d),color-mix(in srgb,var(--accent) 80%,#570400));
+  box-shadow: 0 0 0 6px color-mix(in srgb,var(--accent) 8%,transparent),0 12px 30px color-mix(in srgb,var(--accent) 28%,transparent);
+  letter-spacing: -.06em;
+}
+.profile-meta h3 { font-size: 1.48rem; letter-spacing: -.045em; }
+.profile-meta .profile-email-line { display:flex; align-items:center; gap:7px; color:#8d949f; }
+.copy-email-btn {
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:7px;
+  color:#858c98;
+  background:transparent;
+  cursor:pointer;
+  transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.copy-email-btn svg { width:14px;height:14px; }
+.copy-email-btn:hover { color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);transform:translateY(-1px); }
+.copy-email-btn.is-copied { color:#fff;background:color-mix(in srgb,var(--accent) 20%,transparent);border-color:color-mix(in srgb,var(--accent) 45%,transparent); }
+.account-profile-card .badge { padding:8px 12px; color:#d5d9df; background:rgba(255,255,255,.045); border-color:rgba(255,255,255,.1); }
+.card-header { border-color:rgba(255,255,255,.075); }
+.card-header h2 { font-size:1.12rem; letter-spacing:-.025em; font-style:normal; }
+.field-hint { display:block;margin-top:7px;color:#777f8b;font-size:.73rem;line-height:1.45; }
+.field input,.field select {
+  min-height:46px;
+  border-radius:10px;
+  background:rgba(4,5,7,.62);
+  border-color:rgba(255,255,255,.1);
+  transition:background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s ease;
+}
+.field input:hover,.field select:hover { border-color:rgba(255,255,255,.19); }
+.field input:focus,.field select:focus { background:#0d0f12;transform:translateY(-1px); }
+.keybind-row {
+  border-radius:10px;
+  background:linear-gradient(145deg,rgba(27,28,32,.92),rgba(17,18,21,.92));
+  transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .24s ease,background .24s ease,box-shadow .24s ease;
+}
+.keybind-row:hover { transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 24%,#303138);box-shadow:0 10px 22px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.04); }
+.keybind-row input { transition:border-color .22s ease,box-shadow .22s ease,background .22s ease; }
+.btn {
+  position:relative;
+  overflow:hidden;
+  min-height:40px;
+  border-radius:9px;
+  transition:color .24s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease,transform .24s cubic-bezier(.2,.7,.2,1);
+}
+.btn:not(:disabled):active { transform:translateY(0) scale(.985); }
+.btn-primary { box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 14%,transparent); }
+.btn-primary:hover { box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 25%,transparent); }
+.btn-danger:hover { transform:translateY(-1px); }
+.account-footer { margin-top:36px; }
+@keyframes accountPulse { 0%,100%{opacity:.72;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 20%,transparent),0 0 9px color-mix(in srgb,var(--accent) 50%,transparent)} 50%{opacity:1;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 0%,transparent),0 0 14px color-mix(in srgb,var(--accent) 68%,transparent)} }
+@keyframes accountCardIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@media(max-width:860px) {
+  main { width:min(100% - 36px,720px);padding-top:32px; }
+  .account-section-nav { grid-template-columns:repeat(3,minmax(0,1fr));top:70px; }
+}
+@media(max-width:560px) {
+  main { width:calc(100% - 26px);padding-top:24px; }
+  .account-page-hero { align-items:flex-start;flex-direction:column;gap:18px; }
+  .account-page-hero > div:last-child { width:100%; }
+  .account-page-hero > div:last-child .btn { flex:1; }
+  .account-section-nav { display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;top:64px; }
+  .account-section-nav::-webkit-scrollbar { display:none; }
+  .account-section-nav a { flex:0 0 auto;min-height:36px;padding:7px 10px; }
+  .account-nav-index { display:none; }
+  #loggedInDashboard > .card { padding:20px 16px;border-radius:14px; }
+  .account-profile-card::before { top:15px;right:15px;font-size:.49rem; }
+  .account-profile-card .profile-header { align-items:flex-start; }
+  .account-profile-card .badge { margin-left:82px; }
+  .keybind-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+  .keybind-row { padding:10px;gap:6px; }
+  .keybind-row label { font-size:.72rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .account-live-dot { animation:none; }
+  #loggedInDashboard > .card { animation:none; }
+}
+html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[data-mm-motion="reduced"] *::after {
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+  scroll-behavior:auto!important;
+}
