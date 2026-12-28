@@ -540,3 +540,27 @@ main.viewer-workspace {
 }
 .viewer-stage::before,
 .viewer-stage::after { display: none !important; }
+
+
+/* Match the reference's lighter liquid-glass treatment and large inspector title. */
+header {
+  background: linear-gradient(155deg,rgba(36,36,38,.58),rgba(12,12,13,.56)) !important;
+}
+.viewer-workspace > .panel,
+.viewer-workspace > .viewport {
+  background: linear-gradient(155deg,rgba(30,30,32,.52),rgba(13,13,14,.62)) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(175%) !important;
+  backdrop-filter: blur(30px) saturate(175%) !important;
+}
+.viewer-sidebar .model-summary-image {
+  min-height: 108px !important;
+  height: 108px !important;
+}
+.viewer-sidebar .model-summary {
+  grid-template-rows: 108px auto 42px !important;
+}
+.viewer-inspector { padding: 18px !important; }
+.viewer-inspector #partName {
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+}
