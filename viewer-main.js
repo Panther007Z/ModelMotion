@@ -1629,13 +1629,7 @@ if(autoLaunch && requestedCatalogModel && initialModelUrl){
    MODEL CONTROLS
 ------------------------------------------------------- */
 
-$('reload').onclick=()=>{
-if(requestedCatalogModel&&initialModelUrl){
-loadModel(initialModelUrl);
-}else{
-openModelPicker();
-}
-};
+$('reload').onclick=()=>{window.location.href='./library.html';};
 
 $('file').onchange=event=>{
 const file=event.target.files?.[0];
