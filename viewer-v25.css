@@ -864,3 +864,11 @@ header .nav-container {
 .viewer-workspace > .panel {
   background: linear-gradient(155deg,rgba(24,24,25,.48),rgba(10,10,10,.58)) !important;
 }
+
+
+/* Allow the moved feature card and exploded slider to sit cleanly above the dock. */
+.explosion-control #explodeToggle { flex: 0 0 88px !important; }
+.viewer-workspace .stage-feature-banner { display: grid !important; }
+@media (max-width: 850px) {
+  .explosion-control { width: calc(100vw - 24px) !important; }
+}
