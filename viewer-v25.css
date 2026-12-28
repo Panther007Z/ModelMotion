@@ -1024,6 +1024,155 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   gap:8px !important;
   padding:4px 10px 4px 5px !important;
 }
+
+/* Finish the viewer's reference interaction details. */
+.viewer-workspace .stage-feature-banner {
+  position:fixed !important;
+  isolation:isolate !important;
+  overflow:hidden !important;
+}
+.viewer-workspace .stage-feature-banner::before {
+  content:"" !important;
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  border-radius:inherit !important;
+  pointer-events:none !important;
+  opacity:0 !important;
+  background:radial-gradient(86px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 72%) !important;
+  transition:opacity .28s ease !important;
+}
+.viewer-workspace .stage-feature-banner:hover::before { opacity:1 !important; }
+.viewer-workspace .stage-feature-banner > * { position:relative; z-index:1; }
+.viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn)::before {
+  background:radial-gradient(54px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.15),transparent 72%) !important;
+}
+.viewer-sidebar .mm-tree-node[hidden],
+.viewer-sidebar .mm-tree-group[hidden] { display:none !important; }
+.viewer-sidebar .mm-tree-empty {
+  padding:12px 8px;
+  color:#8f8e91;
+  text-align:center;
+  font-size:10px;
+}
+.viewer-sidebar .viewer-part-search { align-items:center !important; }
+.viewer-sidebar .viewer-part-search input {
+  align-self:stretch !important;
+  height:100% !important;
+  line-height:38px !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  text-align:left !important;
+}
+.viewer-sidebar .model-summary .model-change {
+  display:grid !important;
+  place-items:center !important;
+  padding:0 !important;
+}
+.viewer-sidebar .model-summary .model-change::after { content:none !important; }
+.viewer-sidebar .model-summary .model-change > span {
+  display:grid !important;
+  place-items:center !important;
+  width:100% !important;
+  height:100% !important;
+  font-size:13px !important;
+  line-height:1 !important;
+  transform:none !important;
+}
+.viewer-stage .stage-header {
+  left:278px !important;
+  right:292px !important;
+}
+.viewer-stage .stage-actions {
+  flex-wrap:nowrap !important;
+  justify-self:end !important;
+  align-items:center !important;
+  gap:7px !important;
+  width:max-content !important;
+  max-width:100% !important;
+}
+.viewer-stage .stage-actions #modePill {
+  white-space:nowrap !important;
+  min-width:90px !important;
+  justify-content:center !important;
+}
+.viewer-stage .stage-actions #favoriteModelBtn,
+.viewer-stage .stage-actions #fullscreenBtn,
+.viewer-stage .stage-actions #shortcutHelpBtn {
+  display:grid !important;
+  place-items:center !important;
+  width:34px !important;
+  min-width:34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  padding:0 !important;
+  line-height:1 !important;
+}
+.reference-view-controls .camera-presets button.active,
+.reference-view-controls .camera-presets button[aria-pressed="true"] {
+  color:#fff !important;
+  border-color:rgba(225,6,0,.4) !important;
+  background:linear-gradient(155deg,rgba(225,6,0,.22),rgba(22,14,14,.96)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 13px rgba(225,6,0,.11) !important;
+}
+.reference-view-controls .camera-presets button.active::before,
+.reference-view-controls .camera-presets button[aria-pressed="true"]::before {
+  color:#ff6964 !important;
+  transform:scale(1.14) rotate(-12deg) !important;
+}
+.viewer-workspace .tool-dock .dock-button.dock-toggle {
+  min-height:48px !important;
+  gap:3px !important;
+}
+.dock-toggle-track {
+  position:relative;
+  display:block;
+  width:23px;
+  height:11px;
+  flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  background:rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.48);
+  transition:width .34s cubic-bezier(.22,1,.36,1),background .25s ease,border-color .25s ease;
+}
+.dock-toggle-track i {
+  position:absolute;
+  top:1px;
+  left:1px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#c5c6ca;
+  box-shadow:0 1px 3px rgba(0,0,0,.5);
+  transition:transform .34s cubic-bezier(.22,1,.36,1),background .22s ease,box-shadow .25s ease;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
+  width:32px;
+  border-color:rgba(255,99,92,.46);
+  background:rgba(225,6,0,.46);
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i {
+  transform:translateX(20px);
+  background:#fff;
+  box-shadow:0 0 8px rgba(255,255,255,.34);
+}
+.viewer-workspace .tool-dock .dock-toggle .dock-icon svg {
+  transform-origin:50% 70%;
+  transition:transform .34s cubic-bezier(.22,1,.36,1),filter .24s ease;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-icon svg {
+  transform:rotate(-8deg) scale(1.08);
+  filter:drop-shadow(0 0 4px rgba(255,70,62,.32));
+}
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-stage .stage-header { left:238px !important; right:250px !important; }
+  .viewer-stage .stage-actions #modePill { display:none !important; }
+}
+@media (max-width:850px) {
+  .viewer-stage .stage-header { left:12px !important; right:12px !important; }
+  .viewer-stage .stage-actions { gap:4px !important; }
+}
 .explosion-control #explodeToggle { flex-basis:80px !important; min-width:80px !important; }
 @media (max-width:850px) {
   .viewer-workspace .stage-feature-banner { display:none !important; }
@@ -1516,3 +1665,4 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 /* Match the app panel selector specificity so the inspector can shrink below the workspace height. */
 .viewer-workspace .viewer-inspector { height:430px !important; min-height:0 !important; max-height:calc(100vh - 180px) !important; }
 @media (max-width:850px) { .viewer-workspace .viewer-inspector { height:max-content !important; max-height:calc(100vh - 180px) !important; } }
+
