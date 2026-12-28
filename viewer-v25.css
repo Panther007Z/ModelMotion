@@ -3260,11 +3260,22 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 
 
-/* v45: make the sliding unit highlight fill its own segment cleanly. */
+/* v46: use the utility tray height for the unit track and its sliding highlight. */
 @media (min-width:981px) {
+  .viewer-stage .unit-switch {
+    height:38px !important;
+    min-height:38px !important;
+  }
+  .viewer-stage .unit-segment {
+    height:30px !important;
+    min-height:30px !important;
+  }
   .viewer-stage .unit-segment::before {
     top:2px !important;
     bottom:2px !important;
-    border-radius:7px !important;
+    border-radius:8px !important;
+  }
+  .viewer-stage .unit-segment > button {
+    height:26px !important;
   }
 }
