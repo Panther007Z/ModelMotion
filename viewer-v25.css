@@ -942,7 +942,7 @@ header .nav-container {
 header { font-size:16px !important; }
 header .nav-container { gap:24px !important; }
 header .brand { gap:12px !important; }
-header .brand-wordmark { font-size:1.35rem !important; letter-spacing:-.04em !important; }
+header .brand-wordmark { font-family:var(--font-sans) !important; font-weight:800 !important; font-style:italic !important; font-size:1.35rem !important; letter-spacing:-.04em !important; }
 header .nav-links { height:auto !important; gap:32px !important; }
 header .nav-item { font-size:.88rem !important; }
 header .nav-actions { gap:12px !important; }
