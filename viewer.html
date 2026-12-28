@@ -296,7 +296,7 @@ document.documentElement.dataset.theme=mode;
  const sidebar=document.querySelector('.viewer-sidebar');
  const summary=sidebar?.querySelector('.model-summary');
  const title=sidebar?.querySelector('.sidebar-heading');
- if(title)title.remove();
+ if(title)title.hidden=true; // Keep #modelTitle in the DOM for viewer startup and stage-title synchronization.
  if(summary){const heading=document.createElement('div');heading.className='reference-panel-heading';heading.innerHTML='<strong>Model Picker</strong><span>⌄</span>';summary.parentNode.insertBefore(heading,summary);}
  const hierarchy=sidebar?.querySelector('.sidebar-section .section-heading h3');if(hierarchy)hierarchy.textContent='Component Hierarchy';
  const pane=document.querySelector('[data-tool-pane="camera"]');
