@@ -1378,11 +1378,17 @@ function renderModelPicker(){
 
 function openModelPicker(message){
   renderModelPicker();
-  modelPicker?.classList.add('open');
+  if(!modelPicker)return;
+  modelPicker.hidden=false;
+  modelPicker.setAttribute('aria-hidden','false');
+  modelPicker.classList.add('open');
   if(message)$('modelPickerHint').textContent=message;
 }
 function closeModelPicker(){
-  modelPicker?.classList.remove('open');
+  if(!modelPicker)return;
+  modelPicker.classList.remove('open');
+  modelPicker.setAttribute('aria-hidden','true');
+  modelPicker.hidden=true;
 }
 
 renderModelPicker();
@@ -1511,6 +1517,7 @@ $('progress').value=100;
 
 setStatus(`${partObjects.size} of ${parts.length} components selectable.`);
 setLoading(false);
+closeModelPicker();
 
 /* Record only successfully loaded catalogue models.
    Custom GLB uploads are deliberately excluded. */
