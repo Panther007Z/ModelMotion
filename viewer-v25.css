@@ -3205,3 +3205,28 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   }
   .viewer-stage .unit-segment > button { height:24px !important; }
 }
+
+
+/* v42: keep the sliding unit pill fully inside the unit tray. */
+@media (min-width:981px) {
+  .viewer-stage .unit-switch {
+    height:42px !important;
+    box-sizing:border-box !important;
+    align-items:center !important;
+  }
+  .viewer-stage .unit-segment {
+    height:34px !important;
+    box-sizing:border-box !important;
+    padding:2px !important;
+    overflow:hidden !important;
+  }
+  .viewer-stage .unit-segment::before {
+    top:3px !important;
+    bottom:3px !important;
+    border-radius:8px !important;
+  }
+  .viewer-stage .unit-segment > button {
+    height:26px !important;
+    box-sizing:border-box !important;
+  }
+}
