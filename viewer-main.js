@@ -1811,10 +1811,6 @@ lastCameraExplosionProgress=explosionProgress;
 
 $('explodeSlider').oninput=event=>{
 let value=Number(event.target.value);
-if(partSnapEnabled&&event.isTrusted){
-value=Math.round(value/25)*25;
-event.target.value=String(value);
-}
 $('explodeLabel').textContent=value+'%';
 const assembling=value>50;
 $('explodeToggle').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(assembling?'M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5':'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7')+'"/></svg><span>'+(assembling?'Assemble':'Explode')+'</span>';
