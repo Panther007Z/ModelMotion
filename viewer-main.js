@@ -606,7 +606,10 @@ const object=part?partObjects.get(part.name):gltfRoot;
 const box=object?new THREE.Box3().setFromObject(object):null;
 const boxSize=box?box.getSize(new THREE.Vector3()):null;
 const center=box?box.getCenter(new THREE.Vector3()):null;
-const dimensions=part?.dimensions||(boxSize?[boxSize.z*1000,boxSize.x*1000,boxSize.y*1000]:null);
+const modelBox=gltfRoot?new THREE.Box3().setFromObject(gltfRoot):null;
+const modelSize=modelBox?modelBox.getSize(new THREE.Vector3()):null;
+const modelDimensions=modelSize?[modelSize.z*1000,modelSize.x*1000,modelSize.y*1000]:null;
+const dimensions=part?.dimensions||modelDimensions;
 const position=center?[center.z*1000,center.x*1000,center.y*1000]:null;
 
 $('partName').textContent=part?.name||'Whole car';
@@ -622,7 +625,7 @@ $('posZ').textContent=Number.isFinite(position?.[2])?position[2].toFixed(1):'—
 const totalTriangles=parts.reduce((sum,item)=>sum+(item.triangles||0),0);
 $('inspectorTriangles').textContent=totalTriangles.toLocaleString();
 $('inspectorParts').textContent=parts.length.toLocaleString();
-$('inspectorLength').textContent=Number.isFinite(dimensions?.[0])?dimensions[0].toFixed(1):'—';
+$('inspectorLength').textContent=Number.isFinite(modelDimensions?.[0])?modelDimensions[0].toFixed(1):'—';
 
 $('bounds').textContent=part
 ?'X '+part.min?.[0]?.toFixed(2)+' → '+part.max?.[0]?.toFixed(2)+' · Y '+part.min?.[1]?.toFixed(2)+' → '+part.max?.[1]?.toFixed(2)+' · Z '+part.min?.[2]?.toFixed(2)+' → '+part.max?.[2]?.toFixed(2)+' mm · '+(part.triangles||0).toLocaleString()+' triangles.'
