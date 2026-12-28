@@ -355,7 +355,98 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
 }));
 </script>
 
-<script type="module" src="./viewer-main.js"></script>
+<script>
+/* Keep model selection usable even if the Three.js viewer module fails during startup. */
+(()=>{
+  const picker=document.getElementById('modelPicker');
+  const grid=document.getElementById('modelPickerGrid');
+  const load=document.getElementById('modelPickerLoad');
+  const hint=document.getElementById('modelPickerHint');
+  const custom=document.getElementById('modelPickerCustom');
+  const fileInput=document.getElementById('pickerFile');
+  if(!picker||!grid||!load||!hint||!custom||!fileInput)return;
+
+  let selected=null;
+  let starting=false;
+  const catalog=typeof modelCatalog!=='undefined'?modelCatalog:[{
+    name:'McLaren MP4/4',category:'Motorsport',subtitle:'Formula 1 · 1988',
+    file:'mclaren-mp4-4',image:'mp4-4-car.png'
+  }];
+
+  const render=()=>{
+    grid.innerHTML=catalog.map(model=>`
+      <button type="button" class="model-picker-card ${selected?.file===model.file?'selected':''}"
+        data-picker-model="${model.file}" aria-pressed="${selected?.file===model.file?'true':'false'}">
+        <span class="model-picker-card-top"><span class="model-picker-category">${model.category}</span><span class="model-picker-newest">Newest addition</span></span>
+        <span class="model-picker-image"><img src="${model.image}" alt=""></span>
+        <span class="model-picker-card-copy"><span class="model-picker-card-title">
+          <span class="model-picker-card-name">McLaren</span><span class="model-picker-card-code">MP4/4</span>
+          <span class="model-picker-card-meta">${model.subtitle||''}</span></span><span class="model-picker-card-mark" aria-hidden="true">✓</span></span>
+      </button>`).join('')+`
+      <div class="model-picker-coming-card" aria-label="More models coming soon">
+        <span class="model-picker-coming-tag">COMING SOON</span>
+        <div class="model-picker-coming-copy"><strong>More models.<br>More to explore.</strong>
+        <span>New vehicles and engineering models are in development.</span></div>
+      </div>`;
+    grid.querySelectorAll('[data-picker-model]').forEach(card=>card.addEventListener('click',()=>{
+      if(starting)return;
+      selected=catalog.find(model=>model.file===card.dataset.pickerModel)||null;
+      render();
+    }));
+    load.disabled=!selected||starting;
+    hint.textContent=starting?'Starting the 3D viewer…':selected
+      ?selected.name+' selected. Load it to enter the viewer.'
+      :'Select a model to continue.';
+  };
+
+  render();
+  custom.addEventListener('click',()=>{if(!starting)fileInput.click();});
+  load.addEventListener('click',async()=>{
+    if(!selected||starting)return;
+    starting=true;
+    render();
+    const url=new URL(window.location.href);
+    url.searchParams.set('model',selected.file);
+    url.searchParams.set('autostart','1');
+    window.history.replaceState({},'',url);
+    try{
+      await import('./viewer-main.js');
+    }catch(error){
+      console.error('ModelMotion viewer startup failed:',error);
+      starting=false;
+      load.disabled=false;
+      hint.textContent='Viewer startup failed: '+(error?.message||String(error))+'. Check the browser console for details.';
+      picker.hidden=false;
+      picker.classList.add('open');
+      picker.setAttribute('aria-hidden','false');
+    }
+  });
+  fileInput.addEventListener('change',async event=>{
+    const chosen=event.target.files?.[0];
+    if(!chosen||starting)return;
+    starting=true;
+    hint.textContent='Starting custom model…';
+    try{
+      const viewer=await import('./viewer-main.js');
+      /* The viewer module exposes the normal custom-file control; hand off the selected file. */
+      const transfer=new DataTransfer();
+      transfer.items.add(chosen);
+      const target=document.getElementById('file');
+      target.files=transfer.files;
+      target.dispatchEvent(new Event('change',{bubbles:true}));
+      picker.hidden=true;
+      picker.classList.remove('open');
+    }catch(error){
+      console.error('ModelMotion viewer startup failed:',error);
+      starting=false;
+      render();
+      hint.textContent='Viewer startup failed: '+(error?.message||String(error))+'.';
+    }
+    event.target.value='';
+  });
+})();
+</script>
+<script type="module" src="./analytics.js"></script>
 <script type="module" src="./analytics.js"></script>
 <script defer src="./site-ui.js"></script>
 <script defer src="./viewer-tour.js"></script>
