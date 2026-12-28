@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="./site-viewer.css">
 <link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-39">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-40">
 
 <script>
 (function(){
@@ -189,8 +189,10 @@ document.documentElement.dataset.theme=mode;
     <div class="stage-utility-actions" aria-label="Viewer utilities">
       <div class="unit-switch" role="group" aria-label="Measurement units">
         <span class="unit-caption">UNITS</span>
-        <button type="button" data-measure-unit="mm" aria-pressed="true" class="selected">mm</button>
-        <button type="button" data-measure-unit="in" aria-pressed="false">in</button>
+        <div class="unit-segment">
+          <button type="button" data-measure-unit="mm" aria-pressed="true" class="selected">mm</button>
+          <button type="button" data-measure-unit="in" aria-pressed="false">in</button>
+        </div>
       </div>
       <button type="button" id="favoriteModelBtn" aria-pressed="false" title="Save this model to favourites">☆</button>
       <button type="button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button>
@@ -521,7 +523,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-23');
+      await import('./viewer-main.js?v=20261228-24');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -538,7 +540,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-23');
+      const viewer=await import('./viewer-main.js?v=20261228-24');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
