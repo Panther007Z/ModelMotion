@@ -1397,9 +1397,25 @@ function closeModelPicker(){
   modelPicker.style.setProperty('pointer-events','none','important');
 }
 
+/* The model title is part of the static viewer shell. Recreate it if another
+   page script has removed it before this module finishes initializing. */
+let modelTitleElement=$('modelTitle');
+if(!modelTitleElement){
+  const heading=document.querySelector('.viewer-sidebar .sidebar-heading');
+  if(heading){
+    modelTitleElement=document.createElement('div');
+    modelTitleElement.id='modelTitle';
+    modelTitleElement.className='modelname';
+    heading.appendChild(modelTitleElement);
+    console.warn('ModelMotion: restored missing #modelTitle viewer element.');
+  }else{
+    throw new Error('Viewer shell is incomplete: #modelTitle and .viewer-sidebar .sidebar-heading are missing.');
+  }
+}
+
 renderModelPicker();
 if(requestedCatalogModel){
-  $('modelTitle').textContent=requestedCatalogModel.name;
+  modelTitleElement.textContent=requestedCatalogModel.name;
 }else if(modelParam){
   $('modelTitle').textContent='Unknown Model';
   $('error').textContent='This model is not currently in the ModelMotion catalogue.';
