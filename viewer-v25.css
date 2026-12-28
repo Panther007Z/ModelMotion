@@ -1,163 +1,215 @@
-/* ModelMotion viewer: V2.5 black studio and liquid-glass visual pass. */
+/* ModelMotion V2.5 visual pass for the existing engineering viewer shell. */
 :root {
-  --mm-glass: rgba(25, 25, 27, .58);
-  --mm-glass-soft: rgba(20, 20, 22, .42);
-  --mm-edge: rgba(255, 255, 255, .16);
-  --mm-edge-soft: rgba(255, 255, 255, .09);
+  --mm-glass: rgba(22, 22, 24, .62);
+  --mm-edge: rgba(255, 255, 255, .14);
   --mm-ink: #f4f4f6;
   --mm-muted: #a3a0a0;
   --mm-red: var(--red, #e10600);
 }
 
-html, body { background: #050505; color: var(--mm-ink); }
+html, body { background: #050505 !important; color: var(--mm-ink); }
 header {
-  background: rgba(8, 8, 9, .74);
-  border-bottom-color: rgba(255, 255, 255, .075);
+  background: rgba(8, 8, 9, .8) !important;
+  border-bottom-color: rgba(255,255,255,.075) !important;
   -webkit-backdrop-filter: blur(26px) saturate(170%);
   backdrop-filter: blur(26px) saturate(170%);
 }
-.viewer-workspace {
+main.viewer-workspace {
   background:
-    radial-gradient(ellipse 52% 54% at 50% 49%, rgba(255,255,255,.025), transparent 72%),
-    radial-gradient(ellipse 34% 42% at 5% 78%, rgba(150,8,4,.12), transparent 78%),
-    radial-gradient(ellipse 36% 38% at 96% 18%, rgba(150,8,4,.14), transparent 78%);
+    radial-gradient(ellipse 42% 42% at 4% 78%, rgba(150,8,4,.13), transparent 78%),
+    radial-gradient(ellipse 42% 42% at 96% 18%, rgba(150,8,4,.15), transparent 78%),
+    #050505 !important;
 }
 .viewer-workspace .panel,
 .viewer-workspace .viewport {
-  border: 1px solid rgba(255,255,255,.12);
-  background: linear-gradient(155deg, rgba(30,30,32,.65), rgba(13,13,14,.7));
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(155deg, rgba(30,30,32,.68), rgba(13,13,14,.77)) !important;
   -webkit-backdrop-filter: blur(30px) saturate(175%);
   backdrop-filter: blur(30px) saturate(175%);
-  box-shadow: 0 18px 50px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(255,255,255,.025);
+  box-shadow: 0 18px 50px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.1), inset 0 -1px 0 rgba(255,255,255,.025) !important;
 }
-.viewer-sidebar, .viewer-inspector { gap: 10px; }
-.viewer-card, .feature-teaser, .dimension-cell, .stat, .context-tool-panel {
-  background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
-  border-color: rgba(255,255,255,.1);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.22);
+.viewer-sidebar, .viewer-inspector { gap: 10px !important; }
+.viewer-sidebar .model-summary {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 15px !important;
+  background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
 }
+.viewer-sidebar .model-summary-image { display: grid !important; height: 100px !important; }
+.viewer-sidebar .model-summary-copy { display: grid !important; text-align: left !important; padding: 7px 12px 9px !important; }
+.viewer-sidebar .model-summary .model-change { display: flex !important; width: calc(100% - 18px) !important; margin: 0 9px 9px !important; }
+.viewer-sidebar .custom-model-trigger { display: none !important; }
+
+/* Hierarchy rows stay light and readable inside the glass panel. */
+.viewer-sidebar .mm-reference-tree { display: grid !important; gap: 2px !important; }
+.viewer-sidebar .mm-tree-node {
+  min-height: 27px !important;
+  padding: 4px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #d7d6d8 !important;
+  text-align: left !important;
+  font-size: 10px !important;
+  transform: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.viewer-sidebar .mm-tree-node:hover { background: rgba(255,255,255,.065) !important; border-color: rgba(255,255,255,.06) !important; }
+.viewer-sidebar .mm-tree-node.selected { background: linear-gradient(90deg, rgba(225,6,0,.28), rgba(225,6,0,.05)) !important; border-color: rgba(225,6,0,.22) !important; color: #fff !important; }
+.viewer-sidebar .mm-tree-part { padding-left: 20px !important; color: #aaa8aa !important; }
+
+.viewer-stage {
+  overflow: hidden !important;
+  background:
+    linear-gradient(90deg, transparent 12%, rgba(225,6,0,.13) 12.2%, transparent 12.6%, transparent 87.4%, rgba(225,6,0,.12) 87.8%, transparent 88.2%),
+    radial-gradient(ellipse 68% 58% at 50% 46%, #171718 0%, #09090a 68%, #030303 100%) !important;
+}
+.viewer-stage:before {
+  opacity: .8 !important;
+  background: radial-gradient(ellipse at 50% 70%, rgba(190,190,195,.055), transparent 48%), linear-gradient(180deg,rgba(255,255,255,.025),transparent 38%,rgba(0,0,0,.2)) !important;
+}
+.viewer-stage:after { z-index: 1; pointer-events: none; }
+
+/* Three distinct header zones prevent the action buttons covering the mode switch. */
+.viewer-stage .stage-header {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) max-content minmax(0,1fr) !important;
+  align-items: start !important;
+  gap: 8px !important;
+  left: 16px !important;
+  right: 16px !important;
+}
+.viewer-stage .stage-identity { grid-column: 1 !important; grid-row: 1 !important; min-width: 0 !important; }
+.viewer-stage .display-switch { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; margin: 0 !important; }
+.viewer-stage .stage-actions {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  align-content: flex-start !important;
+  gap: 5px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.viewer-stage .display-switch {
+  padding: 5px !important;
+  gap: 2px !important;
+  border-radius: 999px !important;
+  border-color: rgba(255,255,255,.16) !important;
+  background: rgba(24,24,25,.64) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.34) !important;
+}
+.viewer-stage .display-switch button {
+  min-height: 31px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #d1d0d2 !important;
+}
+.viewer-stage .display-switch button.primary {
+  background: linear-gradient(180deg,#f23b34,#b30600) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 7px 22px rgba(225,6,0,.28) !important;
+  color: white !important;
+}
+.viewer-stage .stage-actions #triPill { display: none !important; }
+.viewer-stage .stage-actions button {
+  border-radius: 999px !important;
+  background: rgba(24,24,26,.64) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+}
+
 .viewer-workspace button,
-.viewer-workspace select,
 .viewer-workspace .glass-button,
 .viewer-workspace .file-trigger {
-  border-color: rgba(255,255,255,.14);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 5px 16px rgba(0,0,0,.22);
+  border-color: rgba(255,255,255,.15) !important;
+  background: linear-gradient(180deg,rgba(255,255,255,.105),rgba(255,255,255,.035)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 5px 16px rgba(0,0,0,.22) !important;
 }
-.viewer-workspace select { border-radius: 12px; }
 .viewer-workspace button:hover,
 .viewer-workspace .glass-button:hover,
 .viewer-workspace .file-trigger:hover {
-  border-color: rgba(255,255,255,.26);
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.055));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 9px 22px rgba(0,0,0,.28);
-  transform: translateY(-1px);
+  border-color: rgba(255,255,255,.25) !important;
+  background: linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.055)) !important;
 }
 .viewer-workspace button.primary,
-.viewer-workspace .context-primary,
-.viewer-workspace .display-switch button.primary {
-  border-color: rgba(255,255,255,.2);
-  background: linear-gradient(180deg, #f23b34, #b30600);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 7px 22px rgba(225,6,0,.28);
+.viewer-workspace .context-primary {
+  border-color: rgba(255,255,255,.2) !important;
+  background: linear-gradient(180deg,#f23b34,#b30600) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 7px 22px rgba(225,6,0,.25) !important;
 }
-.viewer-stage {
-  background:
-    linear-gradient(90deg, transparent 12%, rgba(225,6,0,.2) 12.2%, transparent 12.6%, transparent 87.4%, rgba(225,6,0,.18) 87.8%, transparent 88.2%),
-    radial-gradient(ellipse 70% 62% at 50% 48%, #191919 0%, #090909 68%, #030303 100%);
-}
-.viewer-stage:before {
-  opacity: .8;
-  background:
-    radial-gradient(ellipse at 50% 70%, rgba(180,180,180,.07), transparent 48%),
-    radial-gradient(ellipse at 0% 40%, rgba(150,8,4,.19), transparent 30%),
-    radial-gradient(ellipse at 100% 20%, rgba(150,8,4,.17), transparent 30%),
-    linear-gradient(180deg, rgba(255,255,255,.025), transparent 35%, rgba(0,0,0,.2));
-}
-.viewer-stage:after {
-  content: "";
-  position: absolute;
-  inset: 14% 12% 18%;
-  z-index: 1;
-  pointer-events: none;
-  border: 1px solid rgba(255,255,255,.025);
-  border-radius: 50%;
-  transform: scaleX(1.45);
-  opacity: .55;
-}
-.stage-header { top: 16px; }
-.display-switch {
-  padding: 5px;
-  gap: 2px;
-  border-radius: 999px;
-  background: rgba(24,24,25,.58);
-  border-color: rgba(255,255,255,.16);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.34);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-}
-.viewer-workspace .display-switch button {
-  min-height: 31px;
-  padding: 0 15px;
-  border-radius: 999px;
-  color: #c5c4c6;
-}
-.viewer-workspace .display-switch button.primary { color: #fff; }
-.viewer-workspace .stage-actions .pill {
-  background: rgba(20,20,21,.58);
-  border-color: rgba(255,255,255,.14);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-}
-.stage-bottom-meta { color: rgba(220,220,224,.58); }
-.tool-dock {
-  border-radius: 24px;
-  border-color: rgba(255,255,255,.16);
-  background: linear-gradient(180deg, rgba(36,36,38,.68), rgba(13,13,14,.76));
-  box-shadow: 0 20px 55px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12);
+.viewer-workspace .tool-dock {
+  border-radius: 23px !important;
+  border-color: rgba(255,255,255,.16) !important;
+  background: linear-gradient(180deg,rgba(34,34,36,.78),rgba(12,12,13,.83)) !important;
+  box-shadow: 0 20px 55px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12) !important;
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
 .viewer-workspace .tool-dock .dock-button {
-  border-color: transparent;
-  border-radius: 15px;
-  background: transparent;
-  box-shadow: none;
-  color: #c1c0c3;
+  border-color: transparent !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 .viewer-workspace .tool-dock .dock-button:hover,
 .viewer-workspace .tool-dock .dock-button.active,
 .viewer-workspace .tool-dock .dock-button[aria-pressed="true"] {
-  color: #fff;
-  background: rgba(255,255,255,.09);
-  border-color: rgba(255,255,255,.08);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  background: rgba(255,255,255,.08) !important;
+  color: #fff !important;
 }
-.viewer-workspace .tool-dock .dock-button.primary,
-.viewer-workspace .tool-dock .dock-button.active {
-  color: #ff625a;
-  background: linear-gradient(180deg, rgba(255,69,58,.17), rgba(225,6,0,.07));
-  border-color: rgba(255,69,58,.22);
+.viewer-workspace .tool-dock .dock-toggle.primary { color: #ff625a !important; background: rgba(225,6,0,.13) !important; }
+.viewer-workspace .context-tool-panel {
+  border-radius: 17px !important;
+  border-color: rgba(255,255,255,.14) !important;
+  background: rgba(16,16,18,.78) !important;
 }
-.context-tool-panel { border-radius: 18px; }
-.viewer-workspace .context-tool-pane button { border-radius: 999px; }
+.viewer-workspace .stage-feature-banner {
+  top: 76px !important;
+  bottom: auto !important;
+  right: 15px !important;
+  width: min(295px, 42%) !important;
+  min-height: 82px !important;
+  border-radius: 16px !important;
+  background: linear-gradient(155deg,rgba(28,28,30,.76),rgba(11,11,12,.82)) !important;
+}
 .model-picker-shell {
-  border-color: rgba(255,255,255,.17);
-  background: linear-gradient(155deg, rgba(28,28,30,.82), rgba(10,10,11,.88));
-  box-shadow: 0 30px 90px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);
-  -webkit-backdrop-filter: blur(32px) saturate(170%);
-  backdrop-filter: blur(32px) saturate(170%);
+  border-color: rgba(255,255,255,.17) !important;
+  background: linear-gradient(155deg,rgba(28,28,30,.86),rgba(10,10,11,.91)) !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12) !important;
 }
-.viewer-workspace :focus-visible { outline-color: #ff6b63; }
+.viewer-workspace :focus-visible { outline-color: #ff6b63 !important; }
 
-@media (max-width: 900px) {
-  .viewer-workspace .panel, .viewer-workspace .viewport { border-radius: 16px; }
-  .viewer-stage:after { inset: 17% 9% 22%; }
-  .viewer-workspace .tool-dock { border-radius: 20px; }
+@media (max-width: 1300px) and (min-width: 851px) {
+  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) max-content minmax(140px,.8fr) !important; }
+  .viewer-stage .stage-actions { max-width: 100% !important; }
+  .viewer-stage .stage-actions .pill { font-size: 6px !important; }
+  .viewer-stage .stage-feature-banner { top: 72px !important; width: min(260px,38%) !important; }
+}
+@media (max-width: 1050px) and (min-width: 851px) {
+  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
+  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 !important; max-width: 190px !important; }
+  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; margin-top: 6px !important; }
+}
+@media (max-width: 850px) {
+  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
+  .viewer-stage .stage-identity { grid-column: 1 !important; }
+  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; margin-top: 5px !important; }
+  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 !important; max-width: 150px !important; }
+  .viewer-stage .stage-actions .pill { display: none !important; }
+  .viewer-stage .stage-feature-banner { display: none !important; }
+  .viewer-workspace .tool-dock { overflow-x: auto !important; justify-content: flex-start !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .viewer-workspace *, .viewer-workspace *::before, .viewer-workspace *::after {
-    scroll-behavior: auto !important;
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
