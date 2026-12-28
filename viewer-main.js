@@ -1924,7 +1924,7 @@ applySectionPosition();
 sectionPosition.addEventListener('input',applySectionPosition);
 
 $('sectionToggle').addEventListener('click',()=>{
-const active=!$('sectionToggle').classList.contains('active');
+const active=sectionControls.hidden;
 $('sectionToggle').classList.toggle('active',active);
 $('sectionToggle').setAttribute('aria-pressed',String(active));
 sectionControls.hidden=!active;
