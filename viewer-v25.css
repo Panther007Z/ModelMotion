@@ -2695,3 +2695,115 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .stage-actions { top:0 !important; }
   .viewer-workspace .tool-dock { min-height:64px !important; justify-content:flex-start !important; overflow-x:auto !important; }
 }
+
+
+/* v37: keep display modes and quick actions as separate, aligned trays.
+   Their shared stage row is sized to the usable viewport lane. */
+@media (min-width:901px) {
+  .viewer-stage .stage-header {
+    position:absolute !important;
+    top:76px !important;
+    left:clamp(230px,17vw,270px) !important;
+    right:clamp(240px,18vw,290px) !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:10px !important;
+    pointer-events:none !important;
+    z-index:30 !important;
+  }
+  .viewer-stage .stage-identity { display:none !important; }
+  .viewer-stage .display-switch {
+    position:relative !important;
+    inset:auto !important;
+    transform:none !important;
+    flex:0 0 228px !important;
+    width:228px !important;
+    min-width:228px !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:flex !important;
+    align-items:center !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    pointer-events:auto !important;
+  }
+  .viewer-stage .display-switch > button {
+    height:40px !important;
+    min-height:40px !important;
+    flex:1 1 0 !important;
+    display:grid !important;
+    place-items:center !important;
+    padding:0 8px !important;
+    line-height:1 !important;
+  }
+  .viewer-stage .stage-actions {
+    position:relative !important;
+    inset:auto !important;
+    transform:none !important;
+    flex:0 0 auto !important;
+    width:max-content !important;
+    max-width:none !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+    padding:5px 7px !important;
+    margin:0 !important;
+    box-sizing:border-box !important;
+    pointer-events:auto !important;
+  }
+  .viewer-stage .stage-actions .mobile-panel-toggle { display:none !important; }
+}
+@media (min-width:901px) and (max-width:980px) {
+  .viewer-stage .stage-header { left:230px !important; right:240px !important; gap:7px !important; }
+  .viewer-stage .display-switch { flex-basis:218px !important; width:218px !important; min-width:218px !important; }
+  .viewer-stage .stage-actions { gap:3px !important; padding:4px 5px !important; }
+  .viewer-stage .stage-actions #modePill { flex-basis:76px !important; width:76px !important; min-width:76px !important; font-size:6px !important; }
+  .viewer-stage .stage-actions #triPill { display:none !important; }
+  .viewer-stage .stage-actions > button:not(.mobile-panel-toggle) { flex-basis:30px !important; width:30px !important; min-width:30px !important; height:34px !important; }
+}
+@media (min-width:981px) and (max-width:1100px) {
+  .viewer-stage .stage-header { left:230px !important; right:240px !important; }
+  .viewer-stage .stage-actions #triPill { display:none !important; }
+}
+@media (max-width:900px) {
+  /* Narrow/touch layout: make the model the product surface and remove engineering UI. */
+  .viewer-workspace .panel.left,
+  .viewer-workspace .panel.right,
+  .viewer-stage .stage-header,
+  .viewer-workspace .viewer-tool-area,
+  .viewer-workspace .explosion-control,
+  .viewer-workspace .context-tool-panel,
+  .viewer-workspace .stage-feature-banner,
+  .viewer-workspace .stage-bottom-meta,
+  .viewer-workspace .viewer-tour-card {
+    display:none !important;
+  }
+  .viewer-workspace .viewer-stage {
+    position:fixed !important;
+    inset:62px 0 0 !important;
+    width:100vw !important;
+    height:calc(100vh - 62px) !important;
+    min-height:0 !important;
+    margin:0 !important;
+    overflow:hidden !important;
+    touch-action:none !important;
+  }
+  .viewer-workspace .viewer-stage canvas,
+  .viewer-workspace .viewer-stage .model-canvas,
+  .viewer-workspace .viewer-stage .stage-canvas-wrap {
+    max-width:100% !important;
+    max-height:100% !important;
+    touch-action:none !important;
+  }
+  .viewer-workspace .model-picker,
+  .viewer-workspace #modelPicker {
+    z-index:80 !important;
+  }
+}
