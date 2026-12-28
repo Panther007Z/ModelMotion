@@ -2108,6 +2108,21 @@ const tourSteps=[
 {title:'Every part',text:'The whole car opens into its assemblies. Use the Explode slider to inspect how they fit together.',match:null,mode:'exterior',explode:100}
 ];
 
+/* Build progress is remembered in this browser, stored by part name so it survives model edits. */
+const buildKey=()=>'mm_build_step_'+(currentLoadedCatalogModel?.file||'custom');
+function savedBuildIndex(steps){
+try{
+const name=localStorage.getItem(buildKey());
+return Math.max(0,steps.findIndex(step=>step.part.name===name));
+}catch(error){return 0;}
+}
+function saveBuildStep(name){
+try{
+if(name)localStorage.setItem(buildKey(),name);
+else localStorage.removeItem(buildKey());
+}catch(error){console.warn('Could not save build progress:',error);}
+}
+
 function setStoryMode(mode){
 const button=document.querySelector('[data-display="'+mode+'"]');
 if(button&&!button.classList.contains('primary'))button.click();
@@ -2122,7 +2137,9 @@ function renderViewerStoryStep(){
 if(!viewerStory)return;
 const step=viewerStory.steps[viewerStoryIndex];
 const building=viewerStory.type==='build';
+$('viewerTourRestart').hidden=!building;
 if(building){
+saveBuildStep(step.part.name);
 const rib=/^R\d/.test(step.part.name),size=step.part.dimensions||[];
 step.title='Step '+(step.index+1)+' of '+step.total+': '+step.part.name.split(' / ')[0];
 step.text=(rib?'Glue on the '+step.part.name.split(' / ')[1]+'. Width ':'Cut the floorboard first. Length '+formatMeasurement(size[0])+' '+measurementUnit+', width ')+formatMeasurement(size[1])+' '+measurementUnit+(rib?', height '+formatMeasurement(size[2])+' '+measurementUnit:'')+'.';
@@ -2180,7 +2197,7 @@ steps:frame.map((part,index)=>({part,index,total:frame.length,mode:'framework',e
 };
 $('buildBtn').classList.add('active');
 }
-viewerStoryIndex=0;
+viewerStoryIndex=type==='build'?savedBuildIndex(viewerStory.steps):0;
 $('viewerTourCard').hidden=false;
 requestAnimationFrame(()=>{$('viewerTourCard').classList.add('is-open');});
 renderViewerStoryStep();
@@ -2196,6 +2213,7 @@ renderViewerStoryStep();
 $('viewerTourNext').addEventListener('click',()=>{
 if(!viewerStory)return;
 if(viewerStoryIndex>=viewerStory.steps.length-1){
+if(viewerStory.type==='build')saveBuildStep(null);
 endViewerStory();
 selectPart(-1);
 $('explodeSlider').value='0';
@@ -2205,6 +2223,11 @@ fitView();
 return;
 }
 viewerStoryIndex++;
+renderViewerStoryStep();
+});
+$('viewerTourRestart').addEventListener('click',()=>{
+if(!viewerStory)return;
+viewerStoryIndex=0;
 renderViewerStoryStep();
 });
 $('viewerTourClose').addEventListener('click',()=>{
