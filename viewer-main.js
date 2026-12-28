@@ -1380,6 +1380,9 @@ function openModelPicker(message){
   renderModelPicker();
   if(!modelPicker)return;
   modelPicker.hidden=false;
+  modelPicker.style.removeProperty('display');
+  modelPicker.style.removeProperty('visibility');
+  modelPicker.style.removeProperty('pointer-events');
   modelPicker.setAttribute('aria-hidden','false');
   modelPicker.classList.add('open');
   if(message)$('modelPickerHint').textContent=message;
@@ -1389,6 +1392,9 @@ function closeModelPicker(){
   modelPicker.classList.remove('open');
   modelPicker.setAttribute('aria-hidden','true');
   modelPicker.hidden=true;
+  modelPicker.style.setProperty('display','none','important');
+  modelPicker.style.setProperty('visibility','hidden','important');
+  modelPicker.style.setProperty('pointer-events','none','important');
 }
 
 renderModelPicker();
