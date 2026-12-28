@@ -447,3 +447,66 @@ main.viewer-workspace {
   line-height: 1.05 !important;
   letter-spacing: -.025em !important;
 }
+
+
+/* Put the WebGL canvas behind the floating rails, as in the standalone reference. */
+.viewer-stage {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.viewer-sidebar {
+  grid-column: 1 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+.viewer-inspector {
+  grid-column: 3 !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+.viewer-stage .stage-header {
+  position: absolute !important;
+  top: 86px !important;
+  left: 304px !important;
+  right: 338px !important;
+}
+.viewer-workspace .tool-dock {
+  left: 50% !important;
+  right: auto !important;
+  width: max-content !important;
+  max-width: calc(100vw - 560px) !important;
+  transform: translateX(-50%) !important;
+  justify-content: center !important;
+  gap: 0 !important;
+}
+.viewer-workspace .tool-dock .dock-group {
+  flex: 0 0 auto !important;
+  gap: 3px !important;
+}
+.viewer-workspace .tool-dock .dock-button {
+  flex: 0 0 56px !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  padding: 8px 2px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+.viewer-workspace .tool-dock .dock-label {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  font-size: 8px !important;
+}
+@media (max-width: 1100px) and (min-width: 851px) {
+  .viewer-stage .stage-header { left: 274px !important; right: 302px !important; }
+  .viewer-workspace .tool-dock { max-width: calc(100vw - 500px) !important; }
+}
+@media (max-width: 850px) {
+  .viewer-stage .stage-header { left: 12px !important; right: 12px !important; top: 76px !important; }
+  .viewer-workspace .tool-dock { width: calc(100vw - 20px) !important; max-width: none !important; }
+  .viewer-workspace .tool-dock .dock-button {
+    flex-basis: 48px !important; width: 48px !important; min-width: 48px !important;
+  }
+}
