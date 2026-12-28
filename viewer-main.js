@@ -1523,6 +1523,7 @@ $('progress').value=100;
 setStatus(`${partObjects.size} of ${parts.length} components selectable.`);
 setLoading(false);
 closeModelPicker();
+updateInspector();
 
 /* Record only successfully loaded catalogue models.
    Custom GLB uploads are deliberately excluded. */
