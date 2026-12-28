@@ -3260,11 +3260,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 
 
-/* v44: show a clear lower inset on the sliding unit highlight. */
+/* v45: make the sliding unit highlight fill its own segment cleanly. */
 @media (min-width:981px) {
   .viewer-stage .unit-segment::before {
-    top:5px !important;
-    bottom:5px !important;
-    border-radius:9px !important;
+    top:2px !important;
+    bottom:2px !important;
+    border-radius:7px !important;
   }
 }
