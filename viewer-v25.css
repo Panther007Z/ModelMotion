@@ -872,3 +872,12 @@ header .nav-container {
 @media (max-width: 850px) {
   .explosion-control { width: calc(100vw - 24px) !important; }
 }
+
+
+.explosion-control {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 100px !important;
+  transform: translateX(-50%) !important;
+}
