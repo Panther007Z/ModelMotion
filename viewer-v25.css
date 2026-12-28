@@ -2414,3 +2414,69 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   outline:0 !important;
   box-shadow:none !important;
 }
+
+
+/* Final correction from the live screenshot: move the action capsule clear of the inspector. */
+.viewer-stage .stage-actions { right:360px !important; }
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-stage .stage-actions { right:280px !important; }
+}
+
+/* Remove the oversized dock hover capsule; each button carries its own hover state. */
+.viewer-workspace .tool-dock .dock-hover { display:none !important; opacity:0 !important; }
+
+/* Restore compact vertical Part Lock and Part Snap switches. */
+.viewer-workspace .tool-dock .dock-toggle {
+  flex:0 0 72px !important;
+  width:72px !important;
+  min-width:72px !important;
+  min-height:58px !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px !important;
+  padding:4px 3px !important;
+}
+.viewer-workspace .tool-dock .dock-toggle .dock-icon {
+  flex:0 0 18px !important;
+  width:18px !important;
+  height:18px !important;
+}
+.viewer-workspace .tool-dock .dock-toggle .dock-label {
+  flex:0 0 auto !important;
+  font-size:9px !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+}
+.dock-toggle-track {
+  flex:0 0 auto !important;
+  width:32px !important;
+  height:12px !important;
+  margin:0 !important;
+  border-radius:999px !important;
+}
+.dock-toggle-track i {
+  top:1px !important;
+  left:1px !important;
+  width:8px !important;
+  height:8px !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
+  width:38px !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i {
+  transform:translateX(27px) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle:hover .dock-toggle-track {
+  width:39px !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary:hover .dock-toggle-track i {
+  transform:translateX(28px) !important;
+}
+@media (max-width:850px) {
+  .viewer-workspace .tool-dock .dock-toggle {
+    flex:0 0 70px !important;
+    width:70px !important;
+    min-width:70px !important;
+  }
+}
