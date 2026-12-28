@@ -3230,3 +3230,31 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     box-sizing:border-box !important;
   }
 }
+
+
+/* v43: fit the unit control inside the 48px utility tray. */
+@media (min-width:981px) {
+  .viewer-stage .stage-utility-actions {
+    height:48px !important;
+    min-height:48px !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+  }
+  .viewer-stage .unit-switch {
+    height:34px !important;
+    min-height:34px !important;
+    box-sizing:border-box !important;
+  }
+  .viewer-stage .unit-segment {
+    height:26px !important;
+    box-sizing:border-box !important;
+  }
+  .viewer-stage .unit-segment::before {
+    top:3px !important;
+    bottom:3px !important;
+  }
+  .viewer-stage .unit-segment > button {
+    height:22px !important;
+    box-sizing:border-box !important;
+  }
+}
