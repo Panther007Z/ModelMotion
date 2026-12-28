@@ -1277,3 +1277,16 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .context-tool-panel.is-open { left:50% !important; bottom:145px !important; width:calc(100vw - 24px) !important; }
   .viewer-tour-card { top:128px; left:12px; width:min(280px,calc(100vw - 24px)); }
 }
+
+
+/* Keep controls centered in the open stage lane, not the whole browser. */
+.explosion-control {
+  left:50% !important;
+  transform:translateX(-50%) !important;
+}
+.viewer-tour-card { left:calc(50vw - 368px) !important; }
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-workspace .tool-dock .dock-button { flex-basis:51px !important; width:51px !important; min-width:51px !important; }
+  .viewer-workspace .viewer-tool-area { width:min(660px,calc(100vw - 500px)) !important; }
+  .explosion-control.section-open { width:min(470px,calc(100vw - 500px)) !important; }
+}
