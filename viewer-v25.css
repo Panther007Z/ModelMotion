@@ -350,3 +350,52 @@ main.viewer-workspace {
     grid-template-columns: minmax(0,1fr) !important;
   }
 }
+
+
+/* Finish the left rail and utility controls to follow the supplied mockup. */
+.viewer-sidebar > .reference-panel-heading { display: none !important; }
+.viewer-sidebar .model-summary .summary-status { display: none !important; }
+.viewer-sidebar .sidebar-section:first-of-type { margin-top: 40px !important; }
+#headerSearchForm {
+  position: fixed !important;
+  z-index: 125 !important;
+  left: 32px !important;
+  top: 300px !important;
+  width: 240px !important;
+  height: 38px !important;
+  display: flex !important;
+  padding: 0 12px !important;
+  background: rgba(0,0,0,.36) !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+  border-radius: 999px !important;
+}
+#headerSearchInput {
+  display: block !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  color: #f4f5f7 !important;
+  font-size: 11px !important;
+}
+#favoriteModelBtn {
+  width: 34px !important;
+  min-width: 34px !important;
+  max-width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+}
+#favoriteModelBtn::before {
+  content: "☆";
+  display: block;
+  font-size: 17px;
+  line-height: 1;
+}
+@media (max-width: 1100px) and (min-width: 851px) {
+  #headerSearchForm { left: 24px !important; width: 218px !important; }
+}
+@media (max-width: 850px) {
+  #headerSearchForm { left: 20px !important; top: 282px !important; width: calc(100vw - 40px) !important; }
+  .viewer-sidebar .sidebar-section:first-of-type { margin-top: 40px !important; }
+}
