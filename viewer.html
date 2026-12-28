@@ -207,30 +207,41 @@ document.documentElement.dataset.theme=mode;
     <div class="tool-dock" aria-label="Primary model tools">
       <i class="dock-hover" id="dockHover" aria-hidden="true"></i>
       <div class="dock-group dock-actions">
-        <button id="isolate" class="dock-button"><span class="dock-icon">◇</span><span>Isolate</span><kbd>H</kbd></button>
-        <button id="showAll" class="dock-button"><span class="dock-icon">◎</span><span>Show All</span><kbd>A</kbd></button>
-        <button id="return" class="dock-button"><span class="dock-icon">↶</span><span>Return</span><kbd>U</kbd></button>
-        <button id="reassemble" class="dock-button"><span class="dock-icon">⤢</span><span>Reassemble</span><kbd>R</kbd></button>
+        <button id="isolate" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="3"/></svg></span><span class="dock-label">Isolate</span></button>
+        <button id="showAll" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></span><span class="dock-label">Show all</span></button>
+        <button id="return" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 5 16"/></svg></span><span class="dock-label">Reset view</span></button>
+        <button id="reassemble" class="sr-only" type="button" aria-hidden="true" tabindex="-1">Reassemble model</button>
       </div>
       <span class="dock-separator"></span>
       <div class="dock-group dock-toggles">
-        <button id="partLock" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon">⌑</span><span>Part Lock</span><kbd>L</kbd></button>
-        <button id="partSnap" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon">⌖</span><span>Part Snap</span></button>
+        <button id="partLock" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="dock-label">Part lock</span></button>
+        <button id="partSnap" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></span><span class="dock-label">Part snap</span></button>
       </div>
       <span class="dock-separator"></span>
       <div class="dock-group dock-tools">
-        <button class="dock-button tool-tab active" data-tool-tab="camera" aria-pressed="true"><span class="dock-icon">⌗</span><span>Camera</span></button>
-        <button class="dock-button tool-tab" data-tool-tab="section" aria-pressed="false"><span class="dock-icon">◫</span><span>Cross-Section</span></button>
-        <button class="dock-button tool-tab" data-tool-tab="measure" aria-pressed="false"><span class="dock-icon">↗</span><span>Measure</span></button>
-        <button class="dock-button tool-tab" data-tool-tab="views" aria-pressed="false"><span class="dock-icon">▣</span><span>Saved Views</span></button>
+        <button id="toolMeasure" class="dock-button tool-tab" data-tool-tab="measure" aria-pressed="false"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16 16 4l4 4L8 20zM8 12l2 2M11 9l2 2M14 6l2 2"/></svg></span><span class="dock-label">Measure</span></button>
+        <button id="sectionToggle" class="dock-button tool-tab" data-tool-tab="section" aria-pressed="false"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10"/></svg></span><span class="dock-label">Section</span></button>
+        <button id="rotateToggle" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></svg></span><span class="dock-label">Rotate</span></button>
+        <button id="tourBtn" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span class="dock-label">Tour</span></button>
+        <button id="buildBtn" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9M9.5 20V6M14 20V8M18.5 20v-9"/></svg></span><span class="dock-label">Build</span></button>
+        <button id="photoBtn" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span class="dock-label">Photo</span></button>
       </div>
     </div>
 
-    <div class="explosion-control" role="group" aria-label="Exploded view">
+    <div class="explosion-control" id="explosionControl" role="group" aria-label="Exploded view">
       <button type="button" class="lg" id="explodeToggle" aria-pressed="false">Explode</button>
       <label class="sr-only" for="explodeSlider">Exploded view amount</label>
       <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="Exploded view amount">
       <span id="explodeLabel">0%</span>
+      <div class="reference-section-controls" id="sectionControls" hidden aria-label="Section controls">
+        <div class="section-axis-buttons" role="group" aria-label="Section axis">
+          <button type="button" data-section-axis="x">X</button>
+          <button type="button" data-section-axis="y">Y</button>
+          <button type="button" data-section-axis="z" class="active">Z</button>
+        </div>
+        <label class="sr-only" for="sectionPosition">Section position</label>
+        <input id="sectionPosition" type="range" min="0" max="100" value="50" aria-label="Section position">
+      </div>
     </div>
 
     <div class="context-tool-panel">
@@ -242,10 +253,7 @@ document.documentElement.dataset.theme=mode;
         <div class="opacity-control" id="opacityControl"><label class="fieldlabel">Outer body opacity <span id="opacityLabel">30%</span></label><input class="range" id="opacity" type="range" min="5" max="70" value="30"></div>
       </div>
       <div class="context-tool-pane" data-tool-pane="section">
-        <div class="context-pane-heading"><span>CROSS-SECTION SLICING</span><small>Adjust the clipping plane</small></div>
-        <div class="axis-control"><label for="clipX">X <span id="clipXVal">Off</span></label><input class="range" id="clipX" type="range" min="-1" max="1" step="0.005" value="1"></div>
-        <div class="axis-control"><label for="clipY">Y <span id="clipYVal">Off</span></label><input class="range" id="clipY" type="range" min="-1" max="1" step="0.005" value="1"></div>
-        <div class="axis-control"><label for="clipZ">Z <span id="clipZVal">Off</span></label><input class="range" id="clipZ" type="range" min="-1" max="1" step="0.005" value="1"></div>
+        <div class="context-pane-heading"><span>CROSS-SECTION SLICING</span><small>Use the exploded-view rail to adjust the cut.</small></div>
       </div>
       <div class="context-tool-pane" data-tool-pane="measure">
         <div class="context-pane-heading"><span>MEASUREMENT TOOL</span><small>Point-to-point inspection</small></div>
@@ -259,6 +267,18 @@ document.documentElement.dataset.theme=mode;
       </div>
     </div>
   </div>
+
+  <section class="viewer-tour-card" id="viewerTourCard" hidden aria-live="polite">
+    <div class="viewer-tour-progress"><i id="viewerTourProgress"></i></div>
+    <div class="viewer-tour-kicker">MODEL WALKTHROUGH</div>
+    <h3 id="viewerTourTitle"></h3>
+    <p id="viewerTourText"></p>
+    <div class="viewer-tour-actions">
+      <button type="button" id="viewerTourBack">Back</button>
+      <button type="button" id="viewerTourNext">Next</button>
+      <button type="button" id="viewerTourClose">Close</button>
+    </div>
+  </section>
 
   <div class="loading" id="loading"><div class="loadingbox"><div class="spinner"></div><div class="status" id="loadingText">Loading 3D Model…</div><progress id="loadingProgress" max="100" value="0"></progress></div></div>
 </section>
@@ -437,7 +457,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-11');
+      await import('./viewer-main.js?v=20261228-12');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
