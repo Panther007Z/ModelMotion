@@ -1294,3 +1294,16 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 @media (max-width:850px) {
   .viewer-tour-card { left:12px !important; }
 }
+
+
+/* Final dock fit: keep all tools inside the viewport lane and hide legacy action text. */
+#reassemble { display:none !important; }
+.viewer-workspace .tool-dock .dock-button {
+  flex-basis:53px !important;
+  width:53px !important;
+  min-width:53px !important;
+}
+.viewer-workspace .viewer-tool-area { width:min(700px,calc(100vw - 600px)) !important; }
+@media (max-width:850px) {
+  .viewer-workspace .tool-dock .dock-button { flex-basis:49px !important; width:49px !important; min-width:49px !important; }
+}
