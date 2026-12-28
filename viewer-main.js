@@ -1508,6 +1508,7 @@ assemblyFilter='';
 
 applyVisibility();
 updateLists();
+updateInspector();
 resetClipping();
 fitView();
 await applyPreferredCameraView();
