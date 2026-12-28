@@ -2244,6 +2244,36 @@ button.style.setProperty('--x',(event.clientX-rect.left)+'px');
 button.style.setProperty('--y',(event.clientY-rect.top)+'px');
 });
 
+const displaySwitch=document.querySelector('.display-switch');
+const displayButtons=[...(displaySwitch?.querySelectorAll('button')||[])];
+const syncModeIndicator=()=>{
+if(!displaySwitch||!displayButtons.length)return;
+const active=displayButtons.find(button=>button.classList.contains('primary'))||displayButtons[0];
+displaySwitch.style.setProperty('--mode-offset',(active.offsetLeft-displayButtons[0].offsetLeft)+'px');
+displaySwitch.style.setProperty('--mode-width',active.offsetWidth+'px');
+};
+displayButtons.forEach(button=>button.addEventListener('click',()=>requestAnimationFrame(syncModeIndicator)));
+if(displaySwitch){
+new MutationObserver(syncModeIndicator).observe(displaySwitch,{subtree:true,attributes:true,attributeFilter:['class','aria-pressed']});
+new ResizeObserver(syncModeIndicator).observe(displaySwitch);
+requestAnimationFrame(syncModeIndicator);
+}
+
+const dock=$('dock');
+const dockHover=$('dockHover');
+dock?.addEventListener('pointerover',event=>{
+const button=event.target.closest?.('.dock-button');
+if(!button||!dockHover)return;
+const buttonRect=button.getBoundingClientRect();
+const dockRect=dock.getBoundingClientRect();
+dockHover.style.width=buttonRect.width+'px';
+dockHover.style.transform='translateX('+(buttonRect.left-dockRect.left)+'px)';
+dockHover.style.opacity='1';
+});
+dock?.addEventListener('pointerleave',()=>{
+if(dockHover)dockHover.style.opacity='0';
+});
+
 /* -------------------------------------------------------
    CSV EXPORT
 ------------------------------------------------------- */
