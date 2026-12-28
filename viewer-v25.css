@@ -3348,3 +3348,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   from { transform:translateX(calc(100% + 5px)); }
   to { transform:translateX(0); }
 }
+
+
+/* v60: the unit highlight slides at every window width.
+   It stays on with reduced motion because it is a 30px move that shows which unit changed. */
+.viewer-stage .unit-switch .unit-segment{position:relative!important;isolation:isolate!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;min-width:58px!important}
+.viewer-stage .unit-switch .unit-segment::before{content:""!important;position:absolute!important;z-index:0!important;top:1px!important;bottom:1px!important;left:2px!important;width:calc(50% - 4px)!important;border-radius:8px!important;background:linear-gradient(180deg,#f3231c,#bc0804)!important;transform:translateX(0)!important;animation:none!important;transition:transform .45s cubic-bezier(.34,1.4,.64,1)!important}
+.viewer-stage .unit-switch.unit-is-in .unit-segment::before{transform:translateX(calc(100% + 4px))!important}
+.viewer-stage .unit-switch .unit-segment>button{position:relative!important;z-index:1!important;background:transparent!important;border:0!important}
