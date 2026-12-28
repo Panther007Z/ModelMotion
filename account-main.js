@@ -163,10 +163,13 @@
       if (!email) return;
       try {
         await navigator.clipboard.writeText(email);
+        const defaultIcon = copyEmailButton.innerHTML;
+        copyEmailButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
         copyEmailButton.setAttribute('aria-label', 'Email copied');
         copyEmailButton.title = 'Email copied';
         copyEmailButton.classList.add('is-copied');
         window.setTimeout(() => {
+          copyEmailButton.innerHTML = defaultIcon;
           copyEmailButton.setAttribute('aria-label', 'Copy account email');
           copyEmailButton.title = 'Copy account email';
           copyEmailButton.classList.remove('is-copied');
