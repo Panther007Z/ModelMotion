@@ -121,7 +121,8 @@ const id=currentLoadedCatalogModel?.file;
 const active=!!id&&favoriteModelIds.includes(id);
 button.disabled=!id;button.classList.toggle('favorite-active',active);
 button.setAttribute('aria-pressed',String(active));
-button.textContent=active?'★ Saved':'☆ Favourite';
+button.textContent=active?'★':'☆';
+button.setAttribute('aria-label',active?'Remove model from favourites':'Save model to favourites');
 button.title=id?(active?'Remove from favourites':'Save this model to favourites'):'Load a catalogue model to favourite it';
 }
 async function toggleCurrentModelFavourite(){
@@ -1939,7 +1940,9 @@ partLocked=!!locked;
 const button=$('partLock');
 syncDockToggle(button,'Part lock','toggle_lock',partLocked);
 
-$('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
+const lockPill=$('modePill');
+lockPill.textContent=partLocked?'PART LOCKED':'PART LOCK OFF';
+lockPill.classList.toggle('is-locked',partLocked);
 
 const part=selectedPart();
 const object=part?partObjects.get(part.name):null;
