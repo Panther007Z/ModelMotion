@@ -616,6 +616,17 @@ return measurementUnit==='in'?(value/25.4).toFixed(2):value.toFixed(1);
 }
 function setMeasurementUnit(unit){
 measurementUnit=unit==='in'?'in':'mm';
+const switcher=document.querySelector('.unit-switch');
+const shouldAnimate=!!switcher&&switcher.classList.contains('unit-is-in')!==(measurementUnit==='in');
+if(switcher){
+switcher.classList.toggle('unit-is-in',measurementUnit==='in');
+if(shouldAnimate){
+switcher.classList.remove('is-animating');
+void switcher.offsetWidth;
+switcher.classList.add('is-animating');
+window.setTimeout(()=>switcher.classList.remove('is-animating'),500);
+}
+}
 document.querySelectorAll('[data-measure-unit]').forEach(button=>{
 const active=button.dataset.measureUnit===measurementUnit;
 button.classList.toggle('selected',active);
