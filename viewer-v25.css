@@ -1047,3 +1047,22 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   bottom:7px !important;
   margin:0 !important;
 }
+
+
+/* Grid rows can leave percentage image heights tied to the image's natural ratio. */
+.viewer-sidebar .model-summary-image img {
+  display:block !important;
+  width:100% !important;
+  height:70px !important;
+  min-height:0 !important;
+  max-height:70px !important;
+  object-fit:contain !important;
+}
+#reload.model-change:not(.mm-tree-node):not(#favoriteModelBtn) {
+  position:absolute !important;
+  right:8px !important;
+  left:auto !important;
+  top:auto !important;
+  bottom:7px !important;
+  margin:0 !important;
+}
