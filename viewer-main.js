@@ -2259,7 +2259,7 @@ new ResizeObserver(syncModeIndicator).observe(displaySwitch);
 requestAnimationFrame(syncModeIndicator);
 }
 
-const dock=$('dock');
+const dock=document.querySelector('.tool-dock');
 const dockHover=$('dockHover');
 dock?.addEventListener('pointerover',event=>{
 const button=event.target.closest?.('.dock-button');
