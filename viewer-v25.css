@@ -1506,3 +1506,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-sidebar { overflow:hidden !important; }
   .viewer-sidebar .reference-view-controls { padding-left:8px !important; padding-right:8px !important; }
 }
+
+
+/* The inspector needs only enough height for its measurements and export action. */
+.viewer-inspector { height:430px !important; min-height:0 !important; max-height:calc(100vh - 180px) !important; }
+@media (max-width:850px) { .viewer-inspector { height:max-content !important; max-height:calc(100vh - 180px) !important; } }
