@@ -3083,3 +3083,25 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace .model-picker,
   .viewer-workspace #modelPicker { z-index:80 !important; }
 }
+
+
+/* v39: keep the three new top controls visibly above the stage and panels. */
+@media (min-width:981px) {
+  .viewer-stage .stage-header { overflow:visible !important; }
+  .viewer-stage .stage-utility-actions,
+  .viewer-stage .display-switch,
+  .viewer-stage .stage-actions {
+    z-index:40 !important;
+    opacity:1 !important;
+    visibility:visible !important;
+  }
+  .viewer-stage .stage-utility-actions {
+    display:flex !important;
+  }
+  .viewer-stage .stage-actions {
+    display:flex !important;
+  }
+  .viewer-stage .unit-switch,
+  .viewer-stage .unit-switch > button,
+  .viewer-stage #partSnapPill { visibility:visible !important; }
+}
