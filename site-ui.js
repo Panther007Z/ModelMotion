@@ -23,6 +23,20 @@
     a,button{-webkit-tap-highlight-color:transparent}
     ::selection{background:color-mix(in srgb,var(--accent,#e10600) 34%,#101218);color:#fff}
     main [id]{scroll-margin-top:108px}
+    @media(min-width:901px){
+      header .nav-actions{width:327px!important;min-width:327px!important;flex:0 0 327px!important;justify-content:space-between!important}
+      #headerSearchForm{width:48px!important;min-width:48px!important;flex:0 0 48px!important;gap:0!important;padding:0 14px!important;overflow:hidden!important;transition:width .48s cubic-bezier(.22,1,.36,1),flex-basis .48s cubic-bezier(.22,1,.36,1),padding .35s ease,background .25s ease,border-color .25s ease!important}
+      #headerSearchForm input{min-width:0!important;width:0!important;flex:0 0 0!important;opacity:0!important;padding:0!important;transition:width .42s cubic-bezier(.22,1,.36,1),flex-basis .42s cubic-bezier(.22,1,.36,1),opacity .2s ease!important}
+      #headerSearchForm:hover,#headerSearchForm:focus-within,#headerSearchForm:has(input:not(:placeholder-shown)){width:275px!important;min-width:275px!important;flex-basis:275px!important;gap:11px!important;padding:0 15px!important}
+      #headerSearchForm:hover input,#headerSearchForm:focus-within input,#headerSearchForm:has(input:not(:placeholder-shown)) input{width:auto!important;flex:1 1 auto!important;opacity:1!important}
+    }
+    @media(max-width:900px){
+      header .nav-container{position:relative!important}
+      #headerSearchForm{display:flex!important;position:fixed!important;z-index:102!important;top:12px!important;right:62px!important;left:auto!important;width:44px!important;min-width:44px!important;flex:0 0 44px!important;height:40px!important;gap:0!important;padding:0 13px!important;overflow:hidden!important}
+      #headerSearchForm input{min-width:0!important;width:0!important;flex:0 0 0!important;opacity:0!important;padding:0!important;transition:width .4s cubic-bezier(.22,1,.36,1),opacity .18s ease!important}
+      #headerSearchForm:hover,#headerSearchForm:focus-within,#headerSearchForm:has(input:not(:placeholder-shown)){width:min(275px,calc(100vw - 122px))!important;min-width:min(275px,calc(100vw - 122px))!important;flex-basis:min(275px,calc(100vw - 122px))!important;gap:10px!important;padding:0 13px!important}
+      #headerSearchForm:hover input,#headerSearchForm:focus-within input,#headerSearchForm:has(input:not(:placeholder-shown)) input{width:auto!important;flex:1 1 auto!important;opacity:1!important}
+    }
     #mmMobileNav .mm-menu-divider{height:1px;margin:6px 4px;background:rgba(255,255,255,.09)}
     @media(max-width:900px){header .nav-links,header nav.nav,header .search-pill{display:none!important}header .nav-actions #accountTriggerBtn{display:none!important}.mm-mobile-menu-trigger{display:inline-flex}.nav-container,.header-inner{position:relative}header{z-index:100}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.mm-mobile-menu-trigger .mm-menu-glyph i{transition:none}}
