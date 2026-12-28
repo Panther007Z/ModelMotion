@@ -1930,6 +1930,8 @@ $('sectionToggle').setAttribute('aria-pressed',String(active));
 sectionControls.hidden=!active;
 explosionControl.classList.toggle('section-open',active);
 setViewerToolPane('section',false);
+document.querySelector('[data-tool-pane="section"]')?.classList.remove('active');
+document.querySelector('.context-tool-panel')?.classList.remove('is-open');
 if(active){
 applySectionPosition();
 }else{
