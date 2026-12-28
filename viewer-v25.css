@@ -3284,3 +3284,37 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     height:32px !important;
   }
 }
+
+
+/* v49: let the red unit selector fill the vertical track without clipping. */
+@media (min-width:981px) {
+  .viewer-stage .stage-utility-actions {
+    height:48px !important;
+    min-height:48px !important;
+    padding:3px 7px !important;
+    box-sizing:border-box !important;
+  }
+  .viewer-stage .unit-switch {
+    height:42px !important;
+    min-height:42px !important;
+    padding:2px !important;
+    box-sizing:border-box !important;
+    align-items:center !important;
+  }
+  .viewer-stage .unit-segment {
+    height:36px !important;
+    min-height:36px !important;
+    padding:0 !important;
+    box-sizing:border-box !important;
+    overflow:hidden !important;
+  }
+  .viewer-stage .unit-segment::before {
+    top:0 !important;
+    bottom:0 !important;
+    border-radius:8px !important;
+  }
+  .viewer-stage .unit-segment > button {
+    height:34px !important;
+    box-sizing:border-box !important;
+  }
+}
