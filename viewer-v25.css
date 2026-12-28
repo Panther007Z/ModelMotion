@@ -9,16 +9,7 @@
 
 html, body { background: #050505 !important; color: var(--mm-ink); }
 header {
-  background: rgba(8, 8, 9, .8) !important;
   border-bottom-color: rgba(255,255,255,.075) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(170%);
-  backdrop-filter: blur(26px) saturate(170%);
-}
-main.viewer-workspace {
-  background:
-    radial-gradient(ellipse 42% 42% at 4% 78%, rgba(150,8,4,.13), transparent 78%),
-    radial-gradient(ellipse 42% 42% at 96% 18%, rgba(150,8,4,.15), transparent 78%),
-    #050505 !important;
 }
 .viewer-workspace .panel,
 .viewer-workspace .viewport {
@@ -39,36 +30,19 @@ main.viewer-workspace {
   border-radius: 15px !important;
   background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
 }
-.viewer-sidebar .model-summary-image { display: grid !important; height: 100px !important; }
-.viewer-sidebar .model-summary-copy { display: grid !important; text-align: left !important; padding: 7px 12px 9px !important; }
-.viewer-sidebar .model-summary .model-change { display: flex !important; width: calc(100% - 18px) !important; margin: 0 9px 9px !important; }
+.viewer-sidebar .model-summary-image { display: grid !important; }
+.viewer-sidebar .model-summary-copy { text-align: left !important; }
 .viewer-sidebar .custom-model-trigger { display: none !important; }
 
 /* Hierarchy rows stay light and readable inside the glass panel. */
-.viewer-sidebar .mm-reference-tree { display: grid !important; gap: 2px !important; }
+.viewer-sidebar .mm-reference-tree { gap: 2px !important; }
 .viewer-sidebar .mm-tree-node {
-  min-height: 27px !important;
-  padding: 4px 8px !important;
-  border: 1px solid transparent !important;
-  border-radius: 10px !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: #d7d6d8 !important;
-  text-align: left !important;
-  font-size: 10px !important;
-  transform: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-.viewer-sidebar .mm-tree-node:hover { background: rgba(255,255,255,.065) !important; border-color: rgba(255,255,255,.06) !important; }
-.viewer-sidebar .mm-tree-node.selected { background: linear-gradient(90deg, rgba(225,6,0,.28), rgba(225,6,0,.05)) !important; border-color: rgba(225,6,0,.22) !important; color: #fff !important; }
-.viewer-sidebar .mm-tree-part { padding-left: 20px !important; color: #aaa8aa !important; }
 
 .viewer-stage {
   overflow: hidden !important;
-  background:
-    linear-gradient(90deg, transparent 12%, rgba(225,6,0,.13) 12.2%, transparent 12.6%, transparent 87.4%, rgba(225,6,0,.12) 87.8%, transparent 88.2%),
-    radial-gradient(ellipse 68% 58% at 50% 46%, #171718 0%, #09090a 68%, #030303 100%) !important;
 }
 .viewer-stage:before {
   opacity: .8 !important;
@@ -78,48 +52,28 @@ main.viewer-workspace {
 
 /* Three distinct header zones prevent the action buttons covering the mode switch. */
 .viewer-stage .stage-header {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) max-content minmax(0,1fr) !important;
   align-items: start !important;
   gap: 8px !important;
-  left: 16px !important;
-  right: 16px !important;
 }
-.viewer-stage .stage-identity { grid-column: 1 !important; grid-row: 1 !important; min-width: 0 !important; }
-.viewer-stage .display-switch { grid-column: 2 !important; grid-row: 1 !important; justify-self: center !important; margin: 0 !important; }
+.viewer-stage .stage-identity { min-width: 0 !important; }
+.viewer-stage .display-switch { justify-self: center !important; }
 .viewer-stage .stage-actions {
-  grid-column: 3 !important;
-  grid-row: 1 !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-end !important;
   align-content: flex-start !important;
-  gap: 5px !important;
   min-width: 0 !important;
-  max-width: 100% !important;
 }
 .viewer-stage .display-switch {
-  padding: 5px !important;
-  gap: 2px !important;
   border-radius: 999px !important;
   border-color: rgba(255,255,255,.16) !important;
-  background: rgba(24,24,25,.64) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 12px 30px rgba(0,0,0,.34) !important;
 }
 .viewer-stage .display-switch button {
   min-height: 31px !important;
   padding: 0 13px !important;
   border-radius: 999px !important;
-  background: transparent !important;
-  box-shadow: none !important;
   color: #d1d0d2 !important;
 }
 .viewer-stage .display-switch button.primary {
-  background: linear-gradient(180deg,#f23b34,#b30600) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 7px 22px rgba(225,6,0,.28) !important;
   color: white !important;
 }
-.viewer-stage .stage-actions #triPill { display: none !important; }
 .viewer-stage .stage-actions button {
   border-radius: 999px !important;
   background: rgba(24,24,26,.64) !important;
@@ -147,39 +101,17 @@ main.viewer-workspace {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 7px 22px rgba(225,6,0,.25) !important;
 }
 .viewer-workspace .tool-dock {
-  border-radius: 23px !important;
   border-color: rgba(255,255,255,.16) !important;
-  background: linear-gradient(180deg,rgba(34,34,36,.78),rgba(12,12,13,.83)) !important;
-  box-shadow: 0 20px 55px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.12) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  backdrop-filter: blur(30px) saturate(180%);
 }
 .viewer-workspace .tool-dock .dock-button {
   border-color: transparent !important;
-  border-radius: 14px !important;
   background: transparent !important;
   box-shadow: none !important;
 }
-.viewer-workspace .tool-dock .dock-button:hover,
-.viewer-workspace .tool-dock .dock-button.active,
-.viewer-workspace .tool-dock .dock-button[aria-pressed="true"] {
-  background: rgba(255,255,255,.08) !important;
-  color: #fff !important;
-}
-.viewer-workspace .tool-dock .dock-toggle.primary { color: #ff625a !important; background: rgba(225,6,0,.13) !important; }
 .viewer-workspace .context-tool-panel {
   border-radius: 17px !important;
   border-color: rgba(255,255,255,.14) !important;
   background: rgba(16,16,18,.78) !important;
-}
-.viewer-workspace .stage-feature-banner {
-  top: 76px !important;
-  bottom: auto !important;
-  right: 15px !important;
-  width: min(295px, 42%) !important;
-  min-height: 82px !important;
-  border-radius: 16px !important;
-  background: linear-gradient(155deg,rgba(28,28,30,.76),rgba(11,11,12,.82)) !important;
 }
 .model-picker-shell {
   border-color: rgba(255,255,255,.17) !important;
@@ -195,18 +127,13 @@ main.viewer-workspace {
   .viewer-stage .stage-feature-banner { top: 72px !important; width: min(260px,38%) !important; }
 }
 @media (max-width: 1050px) and (min-width: 851px) {
-  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
-  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 !important; max-width: 190px !important; }
-  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; margin-top: 6px !important; }
+  .viewer-stage .display-switch { justify-self: start !important; margin-top: 6px !important; }
 }
 @media (max-width: 850px) {
-  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
   .viewer-stage .stage-identity { grid-column: 1 !important; }
-  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; margin-top: 5px !important; }
-  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 !important; max-width: 150px !important; }
+  .viewer-stage .display-switch { justify-self: start !important; margin-top: 5px !important; }
   .viewer-stage .stage-actions .pill { display: none !important; }
   .viewer-stage .stage-feature-banner { display: none !important; }
-  .viewer-workspace .tool-dock { overflow-x: auto !important; justify-content: flex-start !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .viewer-workspace *, .viewer-workspace *::before, .viewer-workspace *::after {
@@ -225,7 +152,6 @@ main.viewer-workspace {
 .viewer-stage .stage-actions {
   grid-column: 1 / -1 !important;
   grid-row: 2 !important;
-  justify-self: end !important;
   margin-top: 5px !important;
 }
 .viewer-stage .stage-actions #mmTourTrigger {
@@ -234,8 +160,6 @@ main.viewer-workspace {
   overflow: hidden !important;
   font-size: 0 !important;
 }
-.viewer-stage .stage-actions #triPill { display: none !important; }
-.viewer-workspace .stage-feature-banner { top: 112px !important; bottom: auto !important; }
 @media (max-width: 1050px) and (min-width: 851px) {
   .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) max-content !important; }
   .viewer-stage .stage-identity { grid-column: 1 !important; grid-row: 1 !important; }
@@ -246,54 +170,22 @@ main.viewer-workspace {
   .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
   .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 / span 2 !important; }
   .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; }
-  .viewer-workspace .stage-feature-banner { display: none !important; }
 }
-
-
 
 /* Match the V2.5 reference: an open black studio with red edge light. */
-.viewer-stage {
-  background:
-    linear-gradient(90deg, transparent 12%, rgba(225,6,0,.24) 12.2%, transparent 12.6%, transparent 87.4%, rgba(225,6,0,.24) 87.8%, transparent 88.2%),
-    radial-gradient(ellipse 52% 42% at 50% 46%, #171515 0%, #090809 70%, #030303 100%) !important;
-}
 .viewer-stage::before {
   background:
     radial-gradient(ellipse 38% 30% at 12% 76%, rgba(150,8,4,.12), transparent 76%),
     radial-gradient(ellipse 38% 30% at 88% 20%, rgba(150,8,4,.16), transparent 76%),
     linear-gradient(180deg,rgba(255,255,255,.018),transparent 38%,rgba(0,0,0,.12)) !important;
 }
-.viewer-workspace .stage-feature-banner { display: none !important; }
-.viewer-stage .stage-header { z-index: 4 !important; }
-.viewer-stage .stage-actions { gap: 7px !important; }
 .viewer-stage .stage-actions button { min-width: 34px !important; }
-@media (max-width: 1050px) and (min-width: 851px) {
-  .viewer-stage .stage-actions { max-width: 176px !important; }
-}
 
 .viewer-stage .stage-actions #mmTourTrigger { display: none !important; }
 
-
 /* Port the reference's floating, full-height studio layout into the site shell. */
-header {
-  position: fixed !important;
-  z-index: 120 !important;
-  top: 14px !important;
-  left: 16px !important;
-  right: 16px !important;
-  width: auto !important;
-  height: 58px !important;
-  border: 1px solid rgba(255,255,255,.14) !important;
-  border-radius: 24px !important;
-  background: linear-gradient(155deg,rgba(36,36,38,.78),rgba(12,12,13,.74)) !important;
-  box-shadow: 0 18px 48px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18) !important;
-}
 header .nav-container {
   width: 100% !important;
-  max-width: none !important;
-  height: 58px !important;
-  margin: 0 !important;
-  padding: 0 14px 0 22px !important;
 }
 main.viewer-workspace {
   position: fixed !important;
@@ -313,17 +205,10 @@ main.viewer-workspace {
   border-radius: 24px !important;
 }
 .viewer-sidebar .model-summary {
-  height: auto !important;
-  min-height: 190px !important;
   flex: 0 0 auto !important;
-  grid-template-rows: 100px auto 42px !important;
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
-}
-.viewer-sidebar .model-summary-image {
-  min-height: 100px !important;
-  height: 100px !important;
 }
 .viewer-sidebar .mm-tree-node::before,
 .viewer-sidebar .mm-tree-node::after {
@@ -333,7 +218,6 @@ main.viewer-workspace {
 .viewer-sidebar .mm-tree-node {
   margin: 0 !important;
 }
-.viewer-workspace .stage-feature-banner { display: none !important; }
 
 @media (max-width: 1100px) {
   main.viewer-workspace {
@@ -351,30 +235,18 @@ main.viewer-workspace {
   }
 }
 
-
 /* Finish the left rail and utility controls to follow the supplied mockup. */
 .viewer-sidebar > .reference-panel-heading { display: none !important; }
 .viewer-sidebar .model-summary .summary-status { display: none !important; }
 .viewer-sidebar .sidebar-section:first-of-type { margin-top: 40px !important; }
 #headerSearchForm {
-  position: fixed !important;
   z-index: 125 !important;
-  left: 32px !important;
-  top: 300px !important;
-  width: 240px !important;
-  height: 38px !important;
-  display: flex !important;
-  padding: 0 12px !important;
-  background: rgba(0,0,0,.36) !important;
-  border: 1px solid rgba(255,255,255,.09) !important;
   border-radius: 999px !important;
 }
 #headerSearchInput {
   display: block !important;
-  opacity: 1 !important;
   width: 100% !important;
   min-width: 0 !important;
-  color: #f4f5f7 !important;
   font-size: 11px !important;
 }
 #favoriteModelBtn {
@@ -396,58 +268,23 @@ main.viewer-workspace {
   #headerSearchForm { left: 24px !important; width: 218px !important; }
 }
 @media (max-width: 850px) {
-  #headerSearchForm { left: 20px !important; top: 282px !important; width: calc(100vw - 40px) !important; }
+  #headerSearchForm { width: calc(100vw - 40px) !important; }
   .viewer-sidebar .sidebar-section:first-of-type { margin-top: 40px !important; }
 }
 
-
 /* Keep the left search between the vehicle card and the hierarchy. */
-#headerSearchForm {
-  left: 12px !important;
-  top: 285px !important;
-}
-.viewer-sidebar > .sidebar-section:not(.reference-view-controls):not(.teaser-section):not(.viewer-status-section) {
-  margin-top: 52px !important;
-}
-.viewer-workspace .tool-dock {
-  left: 14px !important;
-  right: 14px !important;
-  width: auto !important;
-  max-width: none !important;
-  transform: none !important;
-  justify-content: space-between !important;
-  gap: 0 !important;
-  padding: 5px 8px !important;
-}
 .viewer-workspace .tool-dock .dock-button {
-  flex: 1 1 0 !important;
-  min-width: 0 !important;
   padding-left: 2px !important;
   padding-right: 2px !important;
-  font-size: 9px !important;
 }
 @media (max-width: 850px) {
   #headerSearchForm { left: 4px !important; top: 269px !important; }
-  .viewer-workspace .tool-dock { left: 8px !important; right: 8px !important; }
-}
-
-
-.viewer-workspace .tool-dock .dock-button {
-  overflow: visible !important;
-  white-space: normal !important;
-  line-height: 1.05 !important;
 }
 .viewer-workspace .tool-dock .dock-label {
   display: block !important;
   max-width: 100% !important;
-  white-space: normal !important;
-  overflow-wrap: anywhere !important;
   text-align: center !important;
-  font-size: 7.5px !important;
-  line-height: 1.05 !important;
-  letter-spacing: -.025em !important;
 }
-
 
 /* Put the WebGL canvas behind the floating rails, as in the standalone reference. */
 .viewer-stage {
@@ -467,53 +304,18 @@ main.viewer-workspace {
   position: relative !important;
   z-index: 2 !important;
 }
-.viewer-stage .stage-header {
-  position: absolute !important;
-  top: 86px !important;
-  left: 304px !important;
-  right: 338px !important;
-}
-.viewer-workspace .tool-dock {
-  left: 50% !important;
-  right: auto !important;
-  width: max-content !important;
-  max-width: calc(100vw - 560px) !important;
-  transform: translateX(-50%) !important;
-  justify-content: center !important;
-  gap: 0 !important;
-}
-.viewer-workspace .tool-dock .dock-group {
-  flex: 0 0 auto !important;
-  gap: 3px !important;
-}
 .viewer-workspace .tool-dock .dock-button {
-  flex: 0 0 56px !important;
-  width: 56px !important;
-  min-width: 56px !important;
-  padding: 8px 2px !important;
-  white-space: nowrap !important;
   overflow: visible !important;
 }
 .viewer-workspace .tool-dock .dock-label {
   white-space: nowrap !important;
   overflow-wrap: normal !important;
-  font-size: 8px !important;
 }
 @media (max-width: 1100px) and (min-width: 851px) {
-  .viewer-stage .stage-header { left: 274px !important; right: 302px !important; }
   .viewer-workspace .tool-dock { max-width: calc(100vw - 500px) !important; }
 }
-@media (max-width: 850px) {
-  .viewer-stage .stage-header { left: 12px !important; right: 12px !important; top: 76px !important; }
-  .viewer-workspace .tool-dock { width: calc(100vw - 20px) !important; max-width: none !important; }
-  .viewer-workspace .tool-dock .dock-button {
-    flex-basis: 48px !important; width: 48px !important; min-width: 48px !important;
-  }
-}
-
 
 .viewer-workspace .tool-dock {
-  position: absolute !important;
   left: 50% !important;
   right: auto !important;
   bottom: 16px !important;
@@ -523,48 +325,25 @@ main.viewer-workspace {
   .viewer-workspace .tool-dock {
     left: 50% !important;
     right: auto !important;
-    width: max-content !important;
-    max-width: calc(100vw - 20px) !important;
     transform: translateX(-50%) !important;
   }
 }
 
-
 /* Recreate the attached reference's backdrop behind the transparent WebGL canvas. */
-.viewer-stage {
-  background:
-    linear-gradient(90deg, transparent 17.6%, rgba(225,6,0,.55) 18%, transparent 18.5%, transparent 80.6%, rgba(225,6,0,.6) 81%, transparent 81.5%),
-    radial-gradient(ellipse 45% 40% at 88% 22%, rgba(150,8,4,.35), transparent),
-    radial-gradient(ellipse 40% 45% at 8% 80%, rgba(150,8,4,.25), transparent),
-    radial-gradient(ellipse 70% 55% at 50% 45%, #1c1a1a, #050505 75%) !important;
-}
 .viewer-stage::before,
 .viewer-stage::after { display: none !important; }
 
-
 /* Match the reference's lighter liquid-glass treatment and large inspector title. */
-header {
-  background: linear-gradient(155deg,rgba(36,36,38,.58),rgba(12,12,13,.56)) !important;
-}
 .viewer-workspace > .panel,
 .viewer-workspace > .viewport {
   background: linear-gradient(155deg,rgba(30,30,32,.52),rgba(13,13,14,.62)) !important;
   -webkit-backdrop-filter: blur(30px) saturate(175%) !important;
   backdrop-filter: blur(30px) saturate(175%) !important;
 }
-.viewer-sidebar .model-summary-image {
-  min-height: 108px !important;
-  height: 108px !important;
-}
-.viewer-sidebar .model-summary {
-  grid-template-rows: 108px auto 42px !important;
-}
-.viewer-inspector { padding: 18px !important; }
 .viewer-inspector #partName {
   font-size: 19px !important;
   line-height: 1.25 !important;
 }
-
 
 /* Keep the global navigation identical to Home and Library. */
 header {
@@ -633,7 +412,6 @@ header .nav-container {
 /* Inspector follows the reference: part summary, dimensions, centre, model stats. */
 .viewer-inspector {
   display: block !important;
-  padding: 18px !important;
 }
 .viewer-inspector .inspector-model-name {
   margin: 0 0 4px !important;
@@ -706,11 +484,7 @@ header .nav-container {
     border-color .3s ease,
     color .25s ease !important;
 }
-.viewer-workspace button:hover:not(.mm-tree-node) {
-  transform: translateY(-2px) scale(1.035) !important;
-}
 .viewer-workspace button:active:not(.mm-tree-node) {
-  transform: scale(.93,.9) !important;
   transition-duration: .1s !important;
 }
 .viewer-sidebar .mm-tree-node {
@@ -726,7 +500,6 @@ header .nav-container {
 
 .viewer-sidebar > .sidebar-section:not(.reference-view-controls):not(.teaser-section):not(.viewer-status-section) { margin-top: 0 !important; }
 
-
 /* V2.5 hover lens: the highlight follows the pointer across each glass control. */
 .viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn) {
   position: relative !important;
@@ -741,7 +514,6 @@ header .nav-container {
   pointer-events: none !important;
   opacity: 0 !important;
   transition: opacity .3s ease !important;
-  background: radial-gradient(70px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.35),transparent 70%) !important;
 }
 .viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn):hover::before {
   opacity: 1 !important;
@@ -753,28 +525,17 @@ header .nav-container {
 
 /* Working exploded-view control above the bottom tool dock. */
 .explosion-control {
-  position: fixed !important;
   z-index: 8 !important;
-  left: 50vw !important;
-  bottom: 100px !important;
-  transform: translateX(-50%) !important;
-  width: min(380px, calc(100vw - 600px)) !important;
-  min-height: 46px;
   display: flex !important;
   align-items: center;
-  gap: 12px;
-  padding: 5px 14px 5px 6px;
   border: 1px solid rgba(255,255,255,.14);
   border-radius: 999px;
-  background: linear-gradient(155deg,rgba(28,28,30,.76),rgba(12,12,13,.78));
   box-shadow: 0 14px 38px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.12);
   -webkit-backdrop-filter: blur(26px) saturate(180%);
   backdrop-filter: blur(26px) saturate(180%);
 }
 .explosion-control #explodeToggle {
-  min-width: 88px;
   border-radius: 999px !important;
-  background: linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04)) !important;
   font-size: 11px !important;
 }
 .explosion-control #explodeToggle[aria-pressed="true"] {
@@ -786,13 +547,10 @@ header .nav-container {
 .explosion-control input[type="range"] {
   flex: 1;
   min-width: 0;
-  accent-color: #e10600;
-  height: 4px;
 }
 .explosion-control #explodeLabel {
   min-width: 34px;
   color: #d3d1d1;
-  text-align: right;
   font-size: 10px;
   font-variant-numeric: tabular-nums;
 }
@@ -808,30 +566,13 @@ header .nav-container {
 /* Show the Wind Tunnel coming-soon card in the open part of the stage. */
 .viewer-sidebar .teaser-section { display: none !important; }
 .viewer-workspace .stage-feature-banner {
-  position: fixed !important;
-  z-index: 5 !important;
-  top: 204px !important;
-  right: 338px !important;
-  bottom: auto !important;
-  width: 280px !important;
-  min-height: 88px !important;
-  display: grid !important;
-  grid-template-columns: 94px minmax(0,1fr) 18px !important;
   align-items: center !important;
-  gap: 10px !important;
-  padding: 10px 12px !important;
   border: 1px solid rgba(255,255,255,.13) !important;
-  border-radius: 20px !important;
-  background: linear-gradient(155deg,rgba(28,28,30,.72),rgba(12,12,13,.78)) !important;
-  box-shadow: 0 18px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12) !important;
   -webkit-backdrop-filter: blur(24px) saturate(175%) !important;
   backdrop-filter: blur(24px) saturate(175%) !important;
 }
 .viewer-workspace .stage-feature-banner .teaser-art {
-  width: 94px !important;
-  height: 62px !important;
   min-height: 0 !important;
-  border-radius: 12px !important;
 }
 .viewer-workspace .stage-feature-banner .teaser-copy { min-width: 0; }
 .viewer-workspace .stage-feature-banner .teaser-kicker {
@@ -845,48 +586,24 @@ header .nav-container {
 .viewer-workspace .stage-feature-banner .teaser-copy strong {
   display: block;
   color: #fff;
-  font-size: 13px;
   line-height: 1.15;
 }
 .viewer-workspace .stage-feature-banner .teaser-copy p {
   margin: 4px 0 0;
   color: #aaa8aa;
-  font-size: 9px;
   line-height: 1.35;
 }
 .viewer-workspace .stage-feature-banner .teaser-arrow { color: #aaa8aa; }
-@media (max-width: 850px) {
-  .explosion-control { width: calc(100vw - 24px) !important; bottom: 88px !important; }
-  .viewer-workspace .stage-feature-banner { display: none !important; }
-}
-
-/* Neutral charcoal glass, like the supplied reference. */
-.viewer-workspace > .panel {
-  background: linear-gradient(155deg,rgba(24,24,25,.48),rgba(10,10,10,.58)) !important;
-}
-
 
 /* Allow the moved feature card and exploded slider to sit cleanly above the dock. */
-.explosion-control #explodeToggle { flex: 0 0 88px !important; }
-.viewer-workspace .stage-feature-banner { display: grid !important; }
-@media (max-width: 850px) {
-  .explosion-control { width: calc(100vw - 24px) !important; }
-}
-
 
 .explosion-control {
   position: absolute !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: 100px !important;
-  transform: translateX(-50%) !important;
 }
-
 
 /* The dock's soft highlight glides underneath the hovered button. */
 .viewer-workspace .tool-dock {
   isolation: isolate;
-  overflow: visible !important;
 }
 .viewer-workspace .tool-dock .dock-hover {
   position: absolute;
@@ -895,22 +612,13 @@ header .nav-container {
   bottom: 7px;
   left: 0;
   width: 56px;
-  border-radius: 17px;
-  background: rgba(255,255,255,.09);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.08);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform .5s cubic-bezier(.34,1.56,.64,1), width .35s cubic-bezier(.22,1,.36,1), opacity .25s ease;
 }
 .viewer-workspace .tool-dock .dock-group,
 .viewer-workspace .tool-dock .dock-separator { position: relative; z-index: 1; }
 
 /* Sliding red capsule for Exterior / X-Ray / Frame. */
 .viewer-stage .display-switch {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-  gap: 0 !important;
   overflow: hidden;
 }
 .viewer-stage .display-switch::before {
@@ -936,7 +644,6 @@ header .nav-container {
   box-shadow: none !important;
 }
 .viewer-stage .display-switch button { flex: 1 1 0 !important; }
-
 
 /* Final alignment pass against the shared Home and Library header. */
 header { font-size:16px !important; }
@@ -967,67 +674,30 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-sidebar .model-summary-copy strong { order:1 !important; }
 .viewer-sidebar .model-summary-copy .micro-label { order:2 !important; }
 .viewer-sidebar .model-summary .model-change {
-  position:absolute !important;
   right:8px !important;
   bottom:7px !important;
-  width:28px !important;
-  min-width:28px !important;
-  height:28px !important;
   min-height:28px !important;
-  margin:0 !important;
-  padding:0 !important;
-  overflow:hidden !important;
   justify-content:center !important;
-  font-size:0 !important;
 }
 .viewer-sidebar .model-summary .model-change::after {
-  content:"↗";
   font-size:13px;
 }
 .viewer-sidebar .model-summary-copy { padding-right:40px !important; }
 
 /* Keep the inspector compact and reserve the lower right for the wind tunnel card. */
-.viewer-inspector {
-  height:auto !important;
-  max-height:calc(100vh - 190px) !important;
-  align-self:start !important;
-  overflow:auto !important;
-}
 .viewer-workspace .stage-feature-banner {
-  position:fixed !important;
-  z-index:5 !important;
   top:auto !important;
   right:16px !important;
   bottom:16px !important;
-  width:306px !important;
-  min-height:78px !important;
-  grid-template-columns:minmax(0,1fr) 82px !important;
-  gap:8px !important;
-  padding:10px 12px !important;
-  border-radius:17px !important;
-  background:linear-gradient(155deg,rgba(28,28,30,.78),rgba(11,11,12,.84)) !important;
 }
 .viewer-workspace .stage-feature-banner .teaser-art {
-  grid-column:2 !important;
-  grid-row:1 / 4 !important;
-  width:82px !important;
-  height:50px !important;
-  margin:0 !important;
   border-radius:10px !important;
   opacity:.88;
 }
 .viewer-workspace .stage-feature-banner .teaser-arrow { display:none !important; }
-.viewer-workspace .stage-feature-banner .teaser-copy p { font-size:9px !important; }
-.explosion-control {
-  width:260px !important;
-  min-height:40px !important;
-  gap:8px !important;
-  padding:4px 10px 4px 5px !important;
-}
 
 /* Finish the viewer's reference interaction details. */
 .viewer-workspace .stage-feature-banner {
-  position:fixed !important;
   isolation:isolate !important;
   overflow:hidden !important;
 }
@@ -1039,10 +709,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   border-radius:inherit !important;
   pointer-events:none !important;
   opacity:0 !important;
-  background:radial-gradient(86px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 72%) !important;
-  transition:opacity .28s ease !important;
 }
-.viewer-workspace .stage-feature-banner:hover::before { opacity:1 !important; }
 .viewer-workspace .stage-feature-banner > * { position:relative; z-index:1; }
 .viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn)::before {
   background:radial-gradient(54px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.15),transparent 72%) !important;
@@ -1055,46 +722,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   text-align:center;
   font-size:10px;
 }
-.viewer-sidebar .viewer-part-search { align-items:center !important; }
 .viewer-sidebar .viewer-part-search input {
   align-self:stretch !important;
-  height:100% !important;
-  line-height:38px !important;
   padding-top:0 !important;
   padding-bottom:0 !important;
-  text-align:left !important;
-}
-.viewer-sidebar .model-summary .model-change {
-  display:grid !important;
-  place-items:center !important;
-  padding:0 !important;
 }
 .viewer-sidebar .model-summary .model-change::after { content:none !important; }
-.viewer-sidebar .model-summary .model-change > span {
-  display:grid !important;
-  place-items:center !important;
-  width:100% !important;
-  height:100% !important;
-  font-size:13px !important;
-  line-height:1 !important;
-  transform:none !important;
-}
-.viewer-stage .stage-header {
-  left:278px !important;
-  right:292px !important;
-}
 .viewer-stage .stage-actions {
-  flex-wrap:nowrap !important;
   justify-self:end !important;
-  align-items:center !important;
-  gap:7px !important;
-  width:max-content !important;
-  max-width:100% !important;
-}
-.viewer-stage .stage-actions #modePill {
-  white-space:nowrap !important;
-  min-width:90px !important;
-  justify-content:center !important;
 }
 .viewer-stage .stage-actions #favoriteModelBtn,
 .viewer-stage .stage-actions #fullscreenBtn,
@@ -1127,33 +762,18 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .dock-toggle-track {
   position:relative;
   display:block;
-  width:23px;
-  height:11px;
-  flex:0 0 auto;
   border:1px solid rgba(255,255,255,.2);
-  border-radius:999px;
-  background:rgba(0,0,0,.3);
   box-shadow:inset 0 1px 3px rgba(0,0,0,.48);
   transition:width .34s cubic-bezier(.22,1,.36,1),background .25s ease,border-color .25s ease;
 }
 .dock-toggle-track i {
   position:absolute;
-  top:1px;
-  left:1px;
-  width:7px;
-  height:7px;
   border-radius:50%;
   background:#c5c6ca;
   box-shadow:0 1px 3px rgba(0,0,0,.5);
   transition:transform .34s cubic-bezier(.22,1,.36,1),background .22s ease,box-shadow .25s ease;
 }
-.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
-  width:32px;
-  border-color:rgba(255,99,92,.46);
-  background:rgba(225,6,0,.46);
-}
 .viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i {
-  transform:translateX(20px);
   background:#fff;
   box-shadow:0 0 8px rgba(255,255,255,.34);
 }
@@ -1162,32 +782,12 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   transition:transform .34s cubic-bezier(.22,1,.36,1),filter .24s ease;
 }
 .viewer-workspace .tool-dock .dock-toggle.primary .dock-icon svg {
-  transform:rotate(-8deg) scale(1.08);
   filter:drop-shadow(0 0 4px rgba(255,70,62,.32));
 }
-@media (max-width:1100px) and (min-width:851px) {
-  .viewer-stage .stage-header { left:238px !important; right:250px !important; }
-  .viewer-stage .stage-actions #modePill { display:none !important; }
-}
-@media (max-width:850px) {
-  .viewer-stage .stage-header { left:12px !important; right:12px !important; }
-  .viewer-stage .stage-actions { gap:4px !important; }
-}
-.explosion-control #explodeToggle { flex-basis:80px !important; min-width:80px !important; }
-@media (max-width:850px) {
-  .viewer-workspace .stage-feature-banner { display:none !important; }
-  .explosion-control { width:calc(100vw - 24px) !important; }
-}
-
+.explosion-control #explodeToggle { flex-basis:80px !important; }
 
 /* Constrain the preview image to its compact tile and keep the model action in place. */
 .viewer-sidebar .model-summary-image { overflow:hidden !important; }
-.viewer-sidebar .model-summary-image img {
-  width:100% !important;
-  height:100% !important;
-  max-height:100% !important;
-  object-fit:contain !important;
-}
 #reload.model-change {
   position:absolute !important;
   right:8px !important;
@@ -1196,7 +796,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   bottom:7px !important;
   margin:0 !important;
 }
-
 
 /* Grid rows can leave percentage image heights tied to the image's natural ratio. */
 .viewer-sidebar .model-summary-image img {
@@ -1215,7 +814,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   bottom:7px !important;
   margin:0 !important;
 }
-
 
 /* V2.5 control rail, icons, and hover motion. */
 .viewer-stage .stage-overline { display:none !important; }
@@ -1247,13 +845,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   stroke-linejoin:round;
 }
 .viewer-workspace .tool-dock .dock-button {
-  flex:0 0 57px !important;
-  width:57px !important;
-  min-width:57px !important;
-  height:52px !important;
-  min-height:52px !important;
-  gap:4px !important;
-  padding:6px 2px !important;
   transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .25s ease,background-color .25s ease !important;
 }
 .viewer-workspace .tool-dock .dock-label {
@@ -1276,23 +867,10 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 
 .viewer-workspace .viewer-tool-area {
   position:fixed !important;
-  left:calc(50vw - 16px) !important;
-  bottom:17px !important;
   transform:translateX(-50%) !important;
-  width:min(760px,calc(100vw - 560px)) !important;
   z-index:8 !important;
 }
-.viewer-workspace .tool-dock {
-  width:max-content !important;
-  max-width:100% !important;
-  justify-content:center !important;
-  padding:5px 8px !important;
-}
 .explosion-control {
-  width:260px !important;
-  min-height:40px !important;
-  left:calc(50vw - 16px) !important;
-  bottom:100px !important;
   gap:8px !important;
   padding:4px 10px 4px 5px !important;
 }
@@ -1358,7 +936,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   position:fixed;
   z-index:9;
   top:150px;
-  left:calc(50vw - 460px);
   width:280px;
   padding:16px;
   border:1px solid rgba(255,255,255,.14);
@@ -1417,25 +994,15 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-tour-actions button:disabled { opacity:.42; }
 @media (max-width:850px) {
-  .viewer-workspace .viewer-tool-area { left:50% !important; bottom:8px !important; width:calc(100vw - 20px) !important; }
-  .viewer-workspace .tool-dock { max-width:100% !important; overflow-x:auto !important; }
-  .viewer-workspace .tool-dock .dock-button { flex-basis:51px !important; width:51px !important; min-width:51px !important; }
-  .explosion-control { left:50% !important; bottom:86px !important; width:calc(100vw - 24px) !important; }
   .explosion-control.section-open { width:calc(100vw - 24px) !important; }
   .reference-section-controls #sectionPosition { width:62px !important; }
   .context-tool-panel.is-open { left:50% !important; bottom:145px !important; width:calc(100vw - 24px) !important; }
-  .viewer-tour-card { top:128px; left:12px; width:min(280px,calc(100vw - 24px)); }
+  .viewer-tour-card { top:128px; width:min(280px,calc(100vw - 24px)); }
 }
-
 
 /* Keep controls centered in the open stage lane, not the whole browser. */
-.explosion-control {
-  left:50% !important;
-  transform:translateX(-50%) !important;
-}
 .viewer-tour-card { left:calc(50vw - 368px) !important; }
 @media (max-width:1100px) and (min-width:851px) {
-  .viewer-workspace .tool-dock .dock-button { flex-basis:51px !important; width:51px !important; min-width:51px !important; }
   .viewer-workspace .viewer-tool-area { width:min(660px,calc(100vw - 500px)) !important; }
   .explosion-control.section-open { width:min(470px,calc(100vw - 500px)) !important; }
 }
@@ -1444,19 +1011,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-tour-card { left:12px !important; }
 }
 
-
 /* Final dock fit: keep all tools inside the viewport lane and hide legacy action text. */
 #reassemble { display:none !important; }
 .viewer-workspace .tool-dock .dock-button {
   flex-basis:53px !important;
-  width:53px !important;
-  min-width:53px !important;
 }
-.viewer-workspace .viewer-tool-area { width:min(700px,calc(100vw - 600px)) !important; }
-@media (max-width:850px) {
-  .viewer-workspace .tool-dock .dock-button { flex-basis:49px !important; width:49px !important; min-width:49px !important; }
-}
-
 
 /* Compact dark engineering layout: scroll the tree while keeping camera presets docked. */
 .viewer-stage {
@@ -1470,8 +1029,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:0 16px 38px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04) !important;
 }
 .viewer-inspector {
-  height:max-content !important;
-  max-height:calc(100vh - 180px) !important;
   overflow:auto !important;
   align-self:start !important;
   padding:15px !important;
@@ -1532,10 +1089,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   background:transparent !important;
   box-shadow:none !important;
   transform:none !important;
-}
-.viewer-sidebar .mm-tree-node:hover {
-  background:rgba(255,255,255,.055) !important;
-  border-color:rgba(255,255,255,.055) !important;
 }
 .viewer-sidebar .mm-tree-node.selected {
   color:#fff !important;
@@ -1651,67 +1204,22 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:0 5px 18px rgba(225,6,0,.4),inset 0 1px rgba(255,255,255,.25) !important;
 }
 @media (max-width:850px) {
-  .viewer-inspector { max-height:calc(100vh - 180px) !important; }
   .viewer-sidebar { overflow:hidden !important; }
   .viewer-sidebar .reference-view-controls { padding-left:8px !important; padding-right:8px !important; }
 }
-
 
 /* The inspector needs only enough height for its measurements and export action. */
 .viewer-inspector { height:430px !important; min-height:0 !important; max-height:calc(100vh - 180px) !important; }
 @media (max-width:850px) { .viewer-inspector { height:max-content !important; max-height:calc(100vh - 180px) !important; } }
 
-
 /* Match the app panel selector specificity so the inspector can shrink below the workspace height. */
-.viewer-workspace .viewer-inspector { height:430px !important; min-height:0 !important; max-height:calc(100vh - 180px) !important; }
 @media (max-width:850px) { .viewer-workspace .viewer-inspector { height:max-content !important; max-height:calc(100vh - 180px) !important; } }
-
-
 
 /* Viewer finishing pass: keep the shell clean and give every control room. */
 .viewer-stage .stage-identity { display:none !important; }
-.viewer-stage .stage-header {
-  left:18px !important;
-  right:18px !important;
-  top:18px !important;
-  display:block !important;
-  min-height:82px !important;
-  pointer-events:none !important;
-}
-.viewer-stage .display-switch {
-  position:absolute !important;
-  top:0 !important;
-  left:50% !important;
-  transform:translateX(-50%) !important;
-  margin:0 !important;
-  z-index:2 !important;
-}
-.viewer-stage .stage-actions {
-  position:absolute !important;
-  top:48px !important;
-  right:0 !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  flex-wrap:nowrap !important;
-  gap:8px !important;
-  width:max-content !important;
-  max-width:min(100%,240px) !important;
-  pointer-events:auto !important;
-}
 .viewer-stage .stage-actions > button {
-  display:grid !important;
-  place-items:center !important;
-  flex:0 0 36px !important;
-  width:36px !important;
-  min-width:36px !important;
-  height:36px !important;
-  min-height:36px !important;
-  padding:0 !important;
-  line-height:1 !important;
   text-align:center !important;
 }
-.viewer-stage .stage-actions .pill { min-height:26px !important; height:26px !important; font-size:7px !important; padding:0 9px !important; }
 .viewer-stage .stage-actions #triPill { display:none !important; }
 
 /* The panel grows with its contents and only scrolls when the viewport requires it. */
@@ -1763,33 +1271,15 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 
 /* Give the dock more space and a soft red response on hover. */
 .viewer-workspace .viewer-tool-area {
-  left:calc(50vw - 16px) !important;
   bottom:16px !important;
-  width:min(820px,calc(100vw - 520px)) !important;
 }
-.viewer-workspace .tool-dock {
-  width:100% !important;
-  min-height:72px !important;
-  justify-content:center !important;
-  gap:5px !important;
-  padding:7px 10px !important;
-}
-.viewer-workspace .tool-dock .dock-group { gap:3px !important; }
 .viewer-workspace .tool-dock .dock-button {
-  flex:1 1 0 !important;
-  width:auto !important;
-  min-width:58px !important;
-  min-height:56px !important;
-  padding:6px 6px !important;
-  gap:4px !important;
   font-size:10px !important;
   line-height:1.05 !important;
   white-space:nowrap !important;
-  border-radius:13px !important;
 }
-.viewer-workspace .tool-dock .dock-button .dock-icon { display:grid !important; place-items:center !important; width:20px !important; height:20px !important; font-size:18px !important; }
-.viewer-workspace .tool-dock .dock-button .dock-icon svg { width:18px !important; height:18px !important; }
-.viewer-workspace .tool-dock .dock-button .dock-label { font-size:10px !important; line-height:1.1 !important; white-space:nowrap !important; }
+.viewer-workspace .tool-dock .dock-button .dock-icon { font-size:18px !important; }
+.viewer-workspace .tool-dock .dock-button .dock-label { white-space:nowrap !important; }
 .viewer-workspace .tool-dock .dock-button:hover,
 .viewer-workspace .tool-dock .dock-button:focus-visible {
   border-color:rgba(225,6,0,.25) !important;
@@ -1798,22 +1288,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   color:#fff !important;
 }
 .viewer-workspace .tool-dock .dock-button:hover .dock-icon { color:#ff7069 !important; }
-.viewer-workspace .tool-dock .dock-toggle {
-  flex:1.2 1 0 !important;
-  min-width:72px !important;
-}
 .viewer-workspace .tool-dock .dock-toggle-track { margin-top:1px !important; }
 #rotateToggle { display:none !important; }
-.viewer-workspace .tool-dock .dock-separator { height:38px !important; margin:0 2px !important; opacity:.72 !important; }
+.viewer-workspace .tool-dock .dock-separator { opacity:.72 !important; }
 
 /* Place the X-Ray opacity slider beside the exploded-view controls in the stage center. */
 .explosion-control {
-  left:calc(50vw - 16px) !important;
   bottom:100px !important;
-  width:260px !important;
   min-height:42px !important;
-  flex-wrap:wrap !important;
-  justify-content:center !important;
   border-color:rgba(255,255,255,.15) !important;
   background:linear-gradient(180deg,rgba(32,32,34,.82),rgba(10,10,11,.88)) !important;
 }
@@ -1821,26 +1303,16 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   flex:0 0 82px !important;
   min-width:82px !important;
   border-color:rgba(225,6,0,.21) !important;
-  background:linear-gradient(180deg,rgba(225,6,0,.13),rgba(225,6,0,.045)) !important;
 }
 .explosion-control #opacityControl {
-  display:none !important;
-  flex:0 0 100% !important;
-  width:100% !important;
-  min-width:0 !important;
-  margin:3px 0 0 !important;
-  padding:8px 10px 4px !important;
-  border:0 !important;
   border-top:1px solid rgba(255,255,255,.09) !important;
 }
 .explosion-control #opacityControl.visible {
-  display:grid !important;
   grid-template-columns:1fr auto !important;
   align-items:center !important;
   gap:6px 10px !important;
 }
-.explosion-control #opacityControl .fieldlabel { grid-column:1 / -1 !important; margin:0 !important; font-size:9px !important; }
-.explosion-control #opacityControl input { width:100% !important; min-width:0 !important; margin:0 !important; accent-color:#e10600 !important; }
+.explosion-control #opacityControl .fieldlabel { grid-column:1 / -1 !important; }
 
 /* Keep the wind-tunnel banner in its own lower-right slot, with a calmer hover glow. */
 .viewer-workspace .stage-feature-banner {
@@ -1854,12 +1326,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   gap:8px !important;
   padding:10px 12px !important;
   border-radius:15px !important;
-  background:linear-gradient(150deg,rgba(24,24,26,.88),rgba(10,10,11,.92)) !important;
-  border-color:rgba(255,255,255,.12) !important;
   box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08) !important;
-}
-.viewer-workspace .stage-feature-banner::before {
-  background:radial-gradient(92px circle at var(--x,50%) var(--y,50%),rgba(225,6,0,.17),transparent 74%) !important;
 }
 .viewer-workspace .stage-feature-banner .teaser-art { grid-column:2 !important; grid-row:1 / 4 !important; width:78px !important; height:48px !important; margin:0 !important; }
 .viewer-workspace .stage-feature-banner .teaser-copy strong { font-size:14px !important; }
@@ -1879,20 +1346,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   transition:border-color .22s ease,box-shadow .22s ease,background .22s ease !important;
 }
 .viewer-sidebar .viewer-part-search:focus-within {
-  border-color:rgba(225,6,0,.72) !important;
   background:rgba(12,9,9,.72) !important;
-  box-shadow:0 0 0 1px rgba(225,6,0,.28),0 0 16px rgba(225,6,0,.1),inset 0 1px rgba(255,255,255,.05) !important;
 }
 .viewer-sidebar .viewer-part-search > span {
   display:grid !important;
   place-items:center !important;
-  flex:0 0 16px !important;
-  width:16px !important;
-  height:18px !important;
   margin:0 !important;
   line-height:1 !important;
   font-size:16px !important;
-  transform:translateY(-.5px) !important;
 }
 .viewer-sidebar .viewer-part-search input {
   height:100% !important;
@@ -1900,8 +1361,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   padding:0 !important;
   text-align:left !important;
 }
-.viewer-sidebar .model-summary .model-change { display:grid !important; place-items:center !important; }
-.viewer-sidebar .model-summary .model-change > span { display:grid !important; place-items:center !important; width:100% !important; height:100% !important; margin:0 !important; line-height:1 !important; transform:none !important; }
+.viewer-sidebar .model-summary .model-change { place-items:center !important; }
+.viewer-sidebar .model-summary .model-change > span { transform:none !important; }
 
 /* Selected camera presets read clearly, then reset on a manual orbit. */
 .viewer-sidebar .reference-view-controls .camera-presets button[aria-pressed="true"],
@@ -1925,14 +1386,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace .tool-dock { justify-content:flex-start !important; overflow-x:auto !important; }
 }
 @media (max-width:850px) {
-  .viewer-stage .stage-header { left:12px !important; right:12px !important; top:12px !important; }
-  .viewer-stage .stage-actions { top:43px !important; right:0 !important; gap:5px !important; }
+  .viewer-stage .stage-actions { gap:5px !important; }
   .viewer-workspace .stage-feature-banner { display:grid !important; inset:auto 10px 10px auto !important; width:min(230px,60vw) !important; min-height:66px !important; }
-  .viewer-workspace .viewer-tool-area { left:50% !important; bottom:10px !important; width:calc(100vw - 20px) !important; transform:translateX(-50%) !important; }
-  .viewer-workspace .tool-dock { min-height:64px !important; justify-content:flex-start !important; overflow-x:auto !important; }
-  .viewer-workspace .tool-dock .dock-button { flex:0 0 56px !important; width:56px !important; min-width:56px !important; min-height:52px !important; font-size:9px !important; }
-  .viewer-workspace .tool-dock .dock-toggle { flex-basis:68px !important; width:68px !important; min-width:68px !important; }
-  .explosion-control { left:50% !important; bottom:92px !important; width:260px !important; }
+  .viewer-workspace .viewer-tool-area { left:50% !important; bottom:10px !important; transform:translateX(-50%) !important; }
+  .viewer-workspace .tool-dock .dock-button { flex:0 0 56px !important; min-height:52px !important; font-size:9px !important; }
+  .explosion-control { bottom:92px !important; width:260px !important; }
 }
 @media (max-width:580px) {
   .viewer-workspace .stage-feature-banner { width:min(210px,58vw) !important; grid-template-columns:minmax(0,1fr) 58px !important; min-height:60px !important; }
@@ -1941,25 +1399,16 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace .tool-dock .dock-toggle { flex-basis:66px !important; width:66px !important; min-width:66px !important; }
 }
 
-
 /* Re-anchor the floating viewer header inside the space between both rails. */
 .viewer-stage .stage-header {
   position:absolute !important;
-  top:76px !important;
-  left:272px !important;
-  right:286px !important;
   display:block !important;
-  min-height:46px !important;
-  z-index:20 !important;
   pointer-events:none !important;
 }
 .viewer-stage .display-switch {
   position:absolute !important;
-  top:0 !important;
-  left:50% !important;
   right:auto !important;
   margin:0 !important;
-  transform:translateX(-50%) !important;
   display:grid !important;
   grid-template-columns:repeat(3,minmax(78px,1fr)) !important;
   width:252px !important;
@@ -1969,39 +1418,15 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-stage .stage-actions {
   position:absolute !important;
-  top:0 !important;
-  left:auto !important;
-  right:16px !important;
-  width:max-content !important;
-  max-width:240px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  flex-wrap:nowrap !important;
-  gap:7px !important;
   pointer-events:auto !important;
 }
-.viewer-stage .stage-actions > button {
-  flex:0 0 34px !important;
-  width:34px !important;
-  min-width:34px !important;
-  height:34px !important;
-  min-height:34px !important;
-  display:grid !important;
-  place-items:center !important;
-  padding:0 !important;
-  line-height:1 !important;
-}
-.viewer-stage .stage-actions .pill { min-height:24px !important; height:24px !important; padding:0 8px !important; }
 @media (max-width:1100px) and (min-width:851px) {
   .viewer-stage .stage-header { left:230px !important; right:240px !important; top:76px !important; }
-  .viewer-stage .stage-actions { right:12px !important; }
   .viewer-stage .display-switch { width:228px !important; min-width:228px !important; grid-template-columns:repeat(3,minmax(68px,1fr)) !important; }
 }
 @media (max-width:850px) {
-  .viewer-stage .stage-header { left:12px !important; right:12px !important; top:76px !important; }
   .viewer-stage .display-switch { left:50% !important; width:228px !important; min-width:228px !important; }
-  .viewer-stage .stage-actions { top:43px !important; right:4px !important; max-width:190px !important; }
+  .viewer-stage .stage-actions { max-width:190px !important; }
 }
 
 /* Deselect a chosen model by clicking its card again. */
@@ -2069,39 +1494,23 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   display:block !important;
   width:100% !important;
   min-width:0 !important;
-  height:4px !important;
   margin:0 !important;
-  accent-color:#e10600 !important;
 }
 
 /* Give the two lock/snap switches a clear, animated track and icon response. */
 .viewer-workspace .tool-dock .dock-toggle {
-  min-width:76px !important;
   flex-basis:76px !important;
-  gap:4px !important;
-  padding:5px 7px !important;
 }
 .dock-toggle-track {
-  width:27px !important;
-  height:14px !important;
-  border-radius:999px !important;
   border-color:rgba(255,255,255,.2) !important;
   background:rgba(255,255,255,.075) !important;
 }
 .dock-toggle-track i {
-  top:1px !important;
-  left:1px !important;
-  width:10px !important;
-  height:10px !important;
   transform:translateX(0) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
-  width:39px !important;
   border-color:rgba(255,79,72,.5) !important;
   background:linear-gradient(90deg,rgba(225,6,0,.55),rgba(255,64,56,.82)) !important;
-}
-.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i {
-  transform:translateX(25px) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle .dock-icon svg {
   transform:rotate(0) scale(1) !important;
@@ -2109,25 +1518,16 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-workspace .tool-dock .dock-toggle.primary .dock-icon svg {
   transform:rotate(-8deg) scale(1.12) !important;
 }
-.viewer-workspace .tool-dock .dock-toggle:hover .dock-icon svg {
-  transform:rotate(7deg) scale(1.16) !important;
-}
 .viewer-workspace .tool-dock .dock-toggle:hover .dock-toggle-track {
-  width:42px !important;
   border-color:rgba(255,100,92,.68) !important;
-}
-.viewer-workspace .tool-dock .dock-toggle.primary:hover .dock-toggle-track i {
-  transform:translateX(28px) !important;
 }
 @media (max-width:850px) {
   .viewer-stage .display-switch { top:0 !important; }
-  .viewer-workspace .tool-dock .dock-toggle { flex-basis:70px !important; width:70px !important; min-width:70px !important; }
   .viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i { transform:translateX(25px) !important; }
   .explosion-control { left:50% !important; transform:translateX(-50%) !important; }
   .explosion-control.opacity-open { width:min(430px,calc(100vw - 30px)) !important; }
   .explosion-control #opacityControl.visible { flex-basis:136px !important; width:136px !important; max-width:136px !important; }
 }
-
 
 /* Compact stage actions inside the open center lane, clear of the right inspector. */
 .viewer-stage .stage-header {
@@ -2143,23 +1543,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   transform:translateX(-50%) !important;
 }
 .viewer-stage .stage-actions {
-  top:0 !important;
-  right:302px !important;
   left:auto !important;
   width:max-content !important;
   max-width:240px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
   flex-wrap:nowrap !important;
-  gap:4px !important;
-  padding:4px !important;
-  border:1px solid rgba(255,255,255,.12) !important;
-  border-radius:999px !important;
-  background:linear-gradient(180deg,rgba(26,26,28,.76),rgba(8,8,9,.82)) !important;
-  box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08) !important;
   -webkit-backdrop-filter:blur(20px) saturate(160%) !important;
-  backdrop-filter:blur(20px) saturate(160%) !important;
 }
 .viewer-stage .stage-actions .mobile-panel-toggle { display:none !important; }
 .viewer-stage .stage-actions .pill {
@@ -2175,11 +1563,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   letter-spacing:.04em !important;
 }
 .viewer-stage .stage-actions > button {
-  flex:0 0 31px !important;
-  width:31px !important;
-  min-width:31px !important;
-  height:31px !important;
-  min-height:31px !important;
   border:1px solid transparent !important;
   border-radius:50% !important;
   background:transparent !important;
@@ -2194,12 +1577,10 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:0 0 12px rgba(225,6,0,.1) !important;
 }
 @media (max-width:1100px) and (min-width:851px) {
-  .viewer-stage .stage-actions { right:258px !important; }
   .viewer-stage .stage-actions .pill { display:none !important; }
 }
 @media (max-width:850px) {
   .viewer-stage .stage-header { top:76px !important; left:0 !important; right:0 !important; }
-  .viewer-stage .stage-actions { top:43px !important; right:12px !important; }
   .viewer-stage .stage-actions .mobile-panel-toggle { display:grid !important; }
 }
 
@@ -2240,17 +1621,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   width:max-content !important;
   min-width:0 !important;
   max-width:100% !important;
-  min-height:68px !important;
-  justify-content:center !important;
-  gap:5px !important;
-  padding:7px 10px !important;
 }
-.viewer-workspace .tool-dock .dock-group { flex:0 0 auto !important; gap:3px !important; }
 .viewer-workspace .tool-dock .dock-button {
-  flex:0 0 54px !important;
-  width:54px !important;
-  min-width:54px !important;
-  min-height:54px !important;
   padding:5px 3px !important;
   gap:4px !important;
 }
@@ -2263,47 +1635,28 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-workspace .tool-dock .dock-button .dock-label { font-size:9px !important; line-height:1.1 !important; }
 .viewer-workspace .tool-dock .dock-toggle {
-  flex:0 0 100px !important;
-  width:100px !important;
-  min-width:100px !important;
-  min-height:44px !important;
-  flex-direction:row !important;
-  justify-content:center !important;
-  gap:6px !important;
-  padding:0 7px !important;
-  background:rgba(255,255,255,.018) !important;
   border-color:rgba(255,255,255,.06) !important;
   color:#dedde0 !important;
 }
 .viewer-workspace .tool-dock .dock-toggle.primary {
-  background:rgba(225,6,0,.075) !important;
-  border-color:rgba(225,6,0,.17) !important;
   color:#ff7770 !important;
 }
-.viewer-workspace .tool-dock .dock-toggle .dock-icon { flex:0 0 18px !important; }
-.viewer-workspace .tool-dock .dock-toggle .dock-label { flex:0 0 auto !important; font-size:9px !important; }
-.dock-toggle-track { flex:0 0 30px !important; width:30px !important; height:13px !important; }
-.dock-toggle-track i { width:9px !important; height:9px !important; }
-.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track { width:38px !important; }
-.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i { transform:translateX(25px) !important; }
 .viewer-workspace .tool-dock .dock-toggle:hover {
   border-color:rgba(225,6,0,.34) !important;
   background:linear-gradient(180deg,rgba(225,6,0,.14),rgba(225,6,0,.045)) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle:hover .dock-icon svg { transform:rotate(7deg) scale(1.12) !important; }
-.viewer-workspace .tool-dock .dock-toggle:hover .dock-toggle-track { width:40px !important; }
-.viewer-workspace .tool-dock .dock-toggle.primary:hover .dock-toggle-track i { transform:translateX(27px) !important; }
 @media (max-width:1100px) and (min-width:851px) {
   .viewer-workspace .viewer-tool-area { max-width:calc(100vw - 500px) !important; }
-  .viewer-workspace .tool-dock { justify-content:flex-start !important; overflow-x:auto !important; }
+  .viewer-workspace .tool-dock { overflow-x:auto !important; }
   .viewer-workspace .tool-dock .dock-button { flex-basis:52px !important; width:52px !important; min-width:52px !important; }
   .viewer-workspace .tool-dock .dock-toggle { flex-basis:96px !important; width:96px !important; min-width:96px !important; }
 }
 @media (max-width:850px) {
   .viewer-workspace .viewer-tool-area { width:calc(100vw - 20px) !important; max-width:none !important; }
-  .viewer-workspace .tool-dock { width:max-content !important; max-width:100% !important; overflow-x:auto !important; justify-content:flex-start !important; }
+  .viewer-workspace .tool-dock { width:max-content !important; max-width:100% !important; }
   .viewer-workspace .tool-dock .dock-button { flex-basis:52px !important; width:52px !important; min-width:52px !important; }
-  .viewer-workspace .tool-dock .dock-toggle { flex-basis:98px !important; width:98px !important; min-width:98px !important; }
+  .viewer-workspace .tool-dock .dock-toggle { flex-basis:98px !important; }
 }
 
 /* Use the same smooth, neutral range control for Explode and X-Ray opacity. */
@@ -2415,28 +1768,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:none !important;
 }
 
-
-/* Final correction from the live screenshot: move the action capsule clear of the inspector. */
-.viewer-stage .stage-actions { right:360px !important; }
-@media (max-width:1100px) and (min-width:851px) {
-  .viewer-stage .stage-actions { right:280px !important; }
-}
-
-/* Remove the oversized dock hover capsule; each button carries its own hover state. */
-.viewer-workspace .tool-dock .dock-hover { display:none !important; opacity:0 !important; }
-
 /* Restore compact vertical Part Lock and Part Snap switches. */
-.viewer-workspace .tool-dock .dock-toggle {
-  flex:0 0 72px !important;
-  width:72px !important;
-  min-width:72px !important;
-  min-height:58px !important;
-  flex-direction:column !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:3px !important;
-  padding:4px 3px !important;
-}
 .viewer-workspace .tool-dock .dock-toggle .dock-icon {
   flex:0 0 18px !important;
   width:18px !important;
@@ -2445,7 +1777,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-workspace .tool-dock .dock-toggle .dock-label {
   flex:0 0 auto !important;
   font-size:9px !important;
-  line-height:1 !important;
   white-space:nowrap !important;
 }
 .dock-toggle-track {
@@ -2481,16 +1812,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   }
 }
 
-
 /* Tray refinement v35: a real dock surface, centered controls, and a compact lock status. */
-.viewer-workspace .tool-dock {
-  background:linear-gradient(180deg,rgba(24,24,26,.97),rgba(9,9,10,.98)) !important;
-  border:1px solid rgba(255,255,255,.16) !important;
-  border-radius:20px !important;
-  box-shadow:inset 0 1px rgba(255,255,255,.09),0 16px 38px rgba(0,0,0,.52) !important;
-  backdrop-filter:blur(24px) saturate(155%) !important;
-  -webkit-backdrop-filter:blur(24px) saturate(155%) !important;
-}
 .viewer-workspace .tool-dock::before,
 .viewer-workspace .tool-dock::after,
 .viewer-workspace .tool-dock .dock-hover,
@@ -2507,11 +1829,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   align-self:center !important;
 }
 .viewer-workspace .tool-dock .dock-toggle {
-  flex:0 0 68px !important;
-  width:68px !important;
-  min-width:68px !important;
-  height:56px !important;
-  min-height:56px !important;
   box-sizing:border-box !important;
   display:flex !important;
   flex-direction:column !important;
@@ -2538,7 +1855,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-stage .stage-actions {
   right:404px !important;
-  top:42px !important;
   display:flex !important;
   align-items:center !important;
   justify-content:center !important;
@@ -2608,9 +1924,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .stage-actions #modePill { display:flex !important; }
 }
 @media (max-width:850px) {
-  .viewer-stage .stage-actions { right:12px !important; top:42px !important; }
+  .viewer-stage .stage-actions { right:12px !important; }
 }
-
 
 /* v36: align both top capsules on the stage header baseline and rebuild the dock surface. */
 .viewer-stage .stage-actions {
@@ -2695,7 +2010,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .stage-actions { top:0 !important; }
   .viewer-workspace .tool-dock { min-height:64px !important; justify-content:flex-start !important; overflow-x:auto !important; }
 }
-
 
 /* v37: keep display modes and quick actions as separate, aligned trays.
    Their shared stage row is sized to the usable viewport lane. */
@@ -2864,7 +2178,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     bottom:auto !important;
     height:48px !important;
     min-height:48px !important;
-    display:flex !important;
     align-items:center !important;
     justify-content:center !important;
     box-sizing:border-box !important;
@@ -2880,17 +2193,12 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     left:calc(50% - 328px) !important;
     width:190px !important;
     gap:6px !important;
-    padding:5px 7px !important;
   }
   .viewer-stage .unit-switch {
-    height:34px !important;
     flex:1 1 auto !important;
     min-width:0 !important;
     display:flex !important;
-    align-items:center !important;
     justify-content:center !important;
-    gap:2px !important;
-    padding:3px !important;
     border:1px solid rgba(255,255,255,.08) !important;
     border-radius:12px !important;
     background:rgba(0,0,0,.28) !important;
@@ -3084,7 +2392,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace #modelPicker { z-index:80 !important; }
 }
 
-
 /* v39: keep the three new top controls visibly above the stage and panels. */
 @media (min-width:981px) {
   .viewer-stage .stage-header { overflow:visible !important; }
@@ -3106,7 +2413,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage #partSnapPill { visibility:visible !important; }
 }
 
-
 /* v40: animated sliding selector for millimetres and inches. */
 @media (min-width:981px) {
   .viewer-stage .unit-switch {
@@ -3117,41 +2423,27 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     isolation:isolate !important;
     flex:1 1 auto !important;
     min-width:58px !important;
-    height:26px !important;
     display:grid !important;
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
     align-items:stretch !important;
-    gap:0 !important;
-    padding:2px !important;
     border:1px solid rgba(255,255,255,.065) !important;
     border-radius:9px !important;
     background:rgba(0,0,0,.32) !important;
-    overflow:hidden !important;
   }
   .viewer-stage .unit-segment::before {
     content:"" !important;
     position:absolute !important;
     z-index:0 !important;
     left:2px !important;
-    top:2px !important;
-    bottom:2px !important;
-    width:calc(50% - 2px) !important;
-    border-radius:7px !important;
     background:linear-gradient(180deg,#f3231c,#bc0804) !important;
     box-shadow:0 2px 8px rgba(225,6,0,.28),inset 0 1px rgba(255,255,255,.18) !important;
-    transform:translateX(0) scaleX(1) !important;
     transform-origin:center !important;
-    transition:transform .38s cubic-bezier(.22,1,.36,1) !important;
-  }
-  .viewer-stage .unit-switch.unit-is-in .unit-segment::before {
-    transform:translateX(100%) scaleX(1) !important;
   }
   .viewer-stage .unit-segment > button {
     position:relative !important;
     z-index:1 !important;
     min-width:0 !important;
     width:100% !important;
-    height:20px !important;
     padding:0 3px !important;
     display:grid !important;
     place-items:center !important;
@@ -3167,12 +2459,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .unit-segment > button.selected {
     color:#fff !important;
     transform:scale(1.04) !important;
-  }
-  .viewer-stage .unit-switch.is-animating:not(.unit-is-in) .unit-segment::before {
-    animation:unitSlideMm .46s cubic-bezier(.22,1,.36,1) both !important;
-  }
-  .viewer-stage .unit-switch.is-animating.unit-is-in .unit-segment::before {
-    animation:unitSlideIn .46s cubic-bezier(.22,1,.36,1) both !important;
   }
 }
 @keyframes unitSlideIn {
@@ -3190,101 +2476,12 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .unit-segment > button { transition:none !important; animation:none !important; }
 }
 
-
-/* v41: add vertical breathing room so the sliding red unit tint is not clipped. */
-@media (min-width:981px) {
-  .viewer-stage .unit-switch { height:38px !important; }
-  .viewer-stage .unit-segment {
-    height:30px !important;
-    overflow:hidden !important;
-  }
-  .viewer-stage .unit-segment::before {
-    top:3px !important;
-    bottom:3px !important;
-    border-radius:7px !important;
-  }
-  .viewer-stage .unit-segment > button { height:24px !important; }
-}
-
-
-/* v42: keep the sliding unit pill fully inside the unit tray. */
-@media (min-width:981px) {
-  .viewer-stage .unit-switch {
-    height:42px !important;
-    box-sizing:border-box !important;
-    align-items:center !important;
-  }
-  .viewer-stage .unit-segment {
-    height:34px !important;
-    box-sizing:border-box !important;
-    padding:2px !important;
-    overflow:hidden !important;
-  }
-  .viewer-stage .unit-segment::before {
-    top:3px !important;
-    bottom:3px !important;
-    border-radius:8px !important;
-  }
-  .viewer-stage .unit-segment > button {
-    height:26px !important;
-    box-sizing:border-box !important;
-  }
-}
-
-
 /* v43: fit the unit control inside the 48px utility tray. */
 @media (min-width:981px) {
   .viewer-stage .stage-utility-actions {
-    height:48px !important;
-    min-height:48px !important;
-    box-sizing:border-box !important;
     overflow:visible !important;
   }
-  .viewer-stage .unit-switch {
-    height:34px !important;
-    min-height:34px !important;
-    box-sizing:border-box !important;
-  }
-  .viewer-stage .unit-segment {
-    height:26px !important;
-    box-sizing:border-box !important;
-  }
-  .viewer-stage .unit-segment::before {
-    top:3px !important;
-    bottom:3px !important;
-  }
-  .viewer-stage .unit-segment > button {
-    height:22px !important;
-    box-sizing:border-box !important;
-  }
 }
-
-
-/* v48: give the unit selector the full available height inside the tray. */
-@media (min-width:981px) {
-  .viewer-stage .stage-utility-actions {
-    height:48px !important;
-    padding:3px 7px !important;
-  }
-  .viewer-stage .unit-switch {
-    height:42px !important;
-    min-height:42px !important;
-  }
-  .viewer-stage .unit-segment {
-    height:34px !important;
-    min-height:34px !important;
-    padding:0 !important;
-  }
-  .viewer-stage .unit-segment::before {
-    top:1px !important;
-    bottom:1px !important;
-    border-radius:8px !important;
-  }
-  .viewer-stage .unit-segment > button {
-    height:32px !important;
-  }
-}
-
 
 /* v49: let the red unit selector fill the vertical track without clipping. */
 @media (min-width:981px) {
@@ -3319,7 +2516,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   }
 }
 
-
 /* v50: separate the unit choices and slide the red selector without stretching. */
 @media (min-width:981px) {
   .viewer-stage .unit-segment {
@@ -3348,7 +2544,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   from { transform:translateX(calc(100% + 5px)); }
   to { transform:translateX(0); }
 }
-
 
 /* v60: the unit highlight slides at every window width.
    It stays on with reduced motion because it is a 30px move that shows which unit changed. */
