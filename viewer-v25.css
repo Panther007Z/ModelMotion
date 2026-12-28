@@ -2807,3 +2807,279 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     z-index:80 !important;
   }
 }
+/* v38: centered display selector, with separate left utilities and right state tray. */
+@media (min-width:981px) {
+  .viewer-stage .stage-header {
+    position:absolute !important;
+    top:76px !important;
+    left:clamp(230px,17vw,270px) !important;
+    right:clamp(240px,18vw,290px) !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:block !important;
+    pointer-events:none !important;
+    z-index:30 !important;
+  }
+  .viewer-stage .stage-identity { display:none !important; }
+  .viewer-stage .display-switch {
+    position:absolute !important;
+    top:0 !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:auto !important;
+    transform:translateX(-50%) !important;
+    width:252px !important;
+    min-width:252px !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:flex !important;
+    align-items:center !important;
+    margin:0 !important;
+    pointer-events:auto !important;
+    box-sizing:border-box !important;
+    background:linear-gradient(180deg,rgba(25,25,27,.96),rgba(9,9,10,.97)) !important;
+    border:1px solid rgba(255,255,255,.15) !important;
+    border-radius:999px !important;
+    box-shadow:inset 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.38) !important;
+    backdrop-filter:blur(20px) saturate(150%) !important;
+  }
+  .viewer-stage .display-switch > button {
+    flex:1 1 0 !important;
+    height:40px !important;
+    min-height:40px !important;
+    padding:0 7px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    white-space:nowrap !important;
+    line-height:1 !important;
+    box-sizing:border-box !important;
+  }
+  .viewer-stage .display-switch .kbd-badge { display:none !important; }
+  .viewer-stage .stage-utility-actions,
+  .viewer-stage .stage-actions {
+    position:absolute !important;
+    top:0 !important;
+    right:auto !important;
+    bottom:auto !important;
+    height:48px !important;
+    min-height:48px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    box-sizing:border-box !important;
+    pointer-events:auto !important;
+    background:linear-gradient(180deg,rgba(25,25,27,.96),rgba(9,9,10,.97)) !important;
+    border:1px solid rgba(255,255,255,.15) !important;
+    border-radius:18px !important;
+    box-shadow:inset 0 1px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.38) !important;
+    backdrop-filter:blur(20px) saturate(150%) !important;
+    -webkit-backdrop-filter:blur(20px) saturate(150%) !important;
+  }
+  .viewer-stage .stage-utility-actions {
+    left:calc(50% - 328px) !important;
+    width:190px !important;
+    gap:6px !important;
+    padding:5px 7px !important;
+  }
+  .viewer-stage .unit-switch {
+    height:34px !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:2px !important;
+    padding:3px !important;
+    border:1px solid rgba(255,255,255,.08) !important;
+    border-radius:12px !important;
+    background:rgba(0,0,0,.28) !important;
+  }
+  .viewer-stage .unit-caption {
+    flex:0 0 auto !important;
+    margin:0 2px 0 1px !important;
+    color:#939398 !important;
+    font-size:7px !important;
+    font-weight:700 !important;
+    letter-spacing:.04em !important;
+  }
+  .viewer-stage .unit-switch > button {
+    flex:1 1 0 !important;
+    min-width:27px !important;
+    height:26px !important;
+    padding:0 5px !important;
+    border:1px solid transparent !important;
+    border-radius:8px !important;
+    background:transparent !important;
+    color:#c8c8cc !important;
+    font-size:9px !important;
+    font-weight:700 !important;
+    line-height:1 !important;
+  }
+  .viewer-stage .unit-switch > button.selected {
+    color:#fff !important;
+    border-color:rgba(225,6,0,.35) !important;
+    background:linear-gradient(180deg,rgba(225,6,0,.36),rgba(225,6,0,.15)) !important;
+  }
+  .viewer-stage .stage-utility-actions > #favoriteModelBtn,
+  .viewer-stage .stage-utility-actions > #fullscreenBtn {
+    flex:0 0 32px !important;
+    width:32px !important;
+    min-width:32px !important;
+    max-width:32px !important;
+    height:32px !important;
+    min-height:32px !important;
+    display:grid !important;
+    place-items:center !important;
+    padding:0 !important;
+    border:1px solid transparent !important;
+    border-radius:50% !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    color:#dedee1 !important;
+    font-size:16px !important;
+    line-height:1 !important;
+  }
+  .viewer-stage .stage-utility-actions > #favoriteModelBtn::before { content:none !important; display:none !important; }
+  .viewer-stage .stage-utility-actions > #favoriteModelBtn:hover,
+  .viewer-stage .stage-utility-actions > #fullscreenBtn:hover,
+  .viewer-stage .stage-utility-actions > #favoriteModelBtn.favorite-active {
+    border-color:rgba(225,6,0,.38) !important;
+    background:rgba(225,6,0,.13) !important;
+    color:#fff !important;
+  }
+  .viewer-stage .stage-actions {
+    left:calc(50% + 138px) !important;
+    width:max-content !important;
+    max-width:none !important;
+    gap:4px !important;
+    padding:5px 7px !important;
+    flex-wrap:nowrap !important;
+  }
+  .viewer-stage .stage-actions #modePill,
+  .viewer-stage .stage-actions #partSnapPill {
+    flex:0 0 88px !important;
+    width:88px !important;
+    min-width:88px !important;
+    height:32px !important;
+    min-height:32px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:6px !important;
+    box-sizing:border-box !important;
+    margin:0 !important;
+    padding:0 6px !important;
+    line-height:1 !important;
+    text-align:center !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    font-size:7px !important;
+  }
+  .viewer-stage .stage-actions #modePill::before,
+  .viewer-stage .stage-actions #partSnapPill::before {
+    content:"" !important;
+    flex:0 0 6px !important;
+    width:6px !important;
+    height:6px !important;
+    border-radius:50% !important;
+    background:#747478 !important;
+    box-shadow:0 0 0 3px rgba(255,255,255,.045) !important;
+  }
+  .viewer-stage .stage-actions #modePill.is-locked::before,
+  .viewer-stage .stage-actions #partSnapPill.is-locked::before {
+    background:#e10600 !important;
+    box-shadow:0 0 0 3px rgba(225,6,0,.14),0 0 10px rgba(225,6,0,.32) !important;
+  }
+  .viewer-stage .stage-actions #triPill,
+  .viewer-stage .stage-actions .mobile-panel-toggle { display:none !important; }
+  .viewer-stage .stage-actions > #shortcutHelpBtn {
+    flex:0 0 30px !important;
+    width:30px !important;
+    min-width:30px !important;
+    height:30px !important;
+    min-height:30px !important;
+    display:grid !important;
+    place-items:center !important;
+    padding:0 !important;
+    border-radius:50% !important;
+  }
+}
+@media (min-width:981px) and (max-width:1239px) {
+  .viewer-stage .stage-header { left:0 !important; right:0 !important; }
+  .viewer-stage .display-switch { width:228px !important; min-width:228px !important; }
+  .viewer-stage .stage-utility-actions {
+    left:calc(50% - 272px) !important;
+    width:146px !important;
+    gap:3px !important;
+    padding:4px 5px !important;
+  }
+  .viewer-stage .unit-caption { display:none !important; }
+  .viewer-stage .unit-switch { max-width:70px !important; }
+  .viewer-stage .stage-utility-actions > #favoriteModelBtn,
+  .viewer-stage .stage-utility-actions > #fullscreenBtn {
+    flex-basis:28px !important;
+    width:28px !important;
+    min-width:28px !important;
+    max-width:28px !important;
+  }
+  .viewer-stage .stage-actions {
+    left:calc(50% + 126px) !important;
+    gap:3px !important;
+    padding:4px 5px !important;
+  }
+  .viewer-stage .stage-actions #modePill,
+  .viewer-stage .stage-actions #partSnapPill {
+    flex-basis:76px !important;
+    width:76px !important;
+    min-width:76px !important;
+    font-size:6px !important;
+  }
+  .viewer-stage .stage-actions > #shortcutHelpBtn {
+    flex-basis:26px !important;
+    width:26px !important;
+    min-width:26px !important;
+  }
+  .viewer-workspace .panel.left,
+  .viewer-workspace .panel.right { top:132px !important; }
+  .viewer-workspace .viewer-tool-area {
+    left:50% !important;
+    width:calc(100vw - 460px) !important;
+    max-width:calc(100vw - 460px) !important;
+    transform:translateX(-50%) !important;
+  }
+  .viewer-workspace .tool-dock {
+    justify-content:flex-start !important;
+    overflow-x:auto !important;
+  }
+}
+@media (max-width:980px) {
+  .viewer-workspace .panel.left,
+  .viewer-workspace .panel.right,
+  .viewer-stage .stage-header,
+  .viewer-workspace .viewer-tool-area,
+  .viewer-workspace .explosion-control,
+  .viewer-workspace .context-tool-panel,
+  .viewer-workspace .stage-feature-banner,
+  .viewer-workspace .stage-bottom-meta,
+  .viewer-workspace .viewer-tour-card { display:none !important; }
+  .viewer-workspace .viewer-stage {
+    position:fixed !important;
+    inset:62px 0 0 !important;
+    width:100vw !important;
+    height:calc(100vh - 62px) !important;
+    min-height:0 !important;
+    margin:0 !important;
+    overflow:hidden !important;
+    touch-action:none !important;
+  }
+  .viewer-workspace .viewer-stage canvas,
+  .viewer-workspace .viewer-stage .model-canvas,
+  .viewer-workspace .viewer-stage .stage-canvas-wrap {
+    max-width:100% !important;
+    max-height:100% !important;
+    touch-action:none !important;
+  }
+  .viewer-workspace .model-picker,
+  .viewer-workspace #modelPicker { z-index:80 !important; }
+}
