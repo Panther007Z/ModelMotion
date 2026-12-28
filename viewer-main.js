@@ -270,7 +270,7 @@ let selectedId=-1;
 let focusTransition=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pulseMaterials=new Set();
-controls.addEventListener('start',()=>{focusTransition=null;});
+controls.addEventListener('start',()=>{focusTransition=null;clearActiveCameraPreset();});
 let partLocked=true;
 let partSnapEnabled=true;
 let display='exterior';
@@ -1634,7 +1634,10 @@ if(autoLaunch && requestedCatalogModel && initialModelUrl){
    MODEL CONTROLS
 ------------------------------------------------------- */
 
-$('reload').onclick=()=>{window.location.href='./library.html';};
+$('reload').onclick=()=>{
+const model=currentLoadedCatalogModel||requestedCatalogModel;
+window.location.href=model?.file?`./${model.file}.html`:'./library.html';
+};
 
 $('file').onchange=event=>{
 const file=event.target.files?.[0];
@@ -1916,18 +1919,29 @@ updateInspector();
    PART LOCK
 ------------------------------------------------------- */
 
+function syncDockToggle(button,label,action,enabled){
+if(!button.querySelector('.dock-toggle-track')){
+const track=document.createElement('span');
+track.className='dock-toggle-track';
+track.setAttribute('aria-hidden','true');
+track.innerHTML='<i></i>';
+button.appendChild(track);
+}
+let badge=button.querySelector('.kbd-badge');
+if(!badge){badge=document.createElement('kbd');badge.className='kbd-badge';button.appendChild(badge);}
+badge.dataset.action=action;
+badge.textContent=(userKeybinds[action]||DEFAULT_KEYBINDS[action]).toUpperCase();
+button.querySelector('.dock-label').textContent=label;
+button.classList.toggle('primary',enabled);
+button.classList.toggle('is-on',enabled);
+button.setAttribute('aria-pressed',String(enabled));
+}
+
 function setPartLock(locked){
 partLocked=!!locked;
 
 const button=$('partLock');
-
-button.innerHTML=
-'<span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'+
-'<span class="dock-label">Part lock</span>'+
-'<kbd class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</kbd>';
-
-button.classList.toggle('primary',partLocked);
-button.setAttribute('aria-pressed',String(partLocked));
+syncDockToggle(button,'Part lock','toggle_lock',partLocked);
 
 $('modePill').textContent='PART LOCK · '+(partLocked?'ON':'OFF');
 
@@ -1944,16 +1958,12 @@ transform.attach(object);
 $('partLock').onclick=()=>{
 setPartLock(!partLocked);
 };
+setPartLock(partLocked);
 
 function setPartSnap(enabled){
 partSnapEnabled=!!enabled;
 const button=$('partSnap');
-button.innerHTML=
-'<span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></span>'+
-'<span class="dock-label">Part snap</span>'+
-'<kbd class="kbd-badge" data-action="toggle_snap">'+userKeybinds.toggle_snap.toUpperCase()+'</kbd>';
-button.classList.toggle('primary',partSnapEnabled);
-button.setAttribute('aria-pressed',String(partSnapEnabled));
+syncDockToggle(button,'Part snap','toggle_snap',partSnapEnabled);
 }
 $('partSnap').onclick=()=>setPartSnap(!partSnapEnabled);
 setPartSnap(true);
@@ -2511,7 +2521,7 @@ const maxDim=Math.max(size.x,size.y,size.z)||1;
 return {center,maxDim};
 }
 
-function setCameraPosition(direction){
+function setCameraPosition(direction,presetId=''){
 const {center,maxDim}=getCameraFrame();
 const distance=maxDim*1.65;
 camera.position.copy(center).add(direction.clone().normalize().multiplyScalar(distance));
@@ -2520,6 +2530,7 @@ camera.near=Math.max(maxDim/1500,.001);
 camera.far=maxDim*80;
 camera.updateProjectionMatrix();
 controls.update();
+ setActiveCameraPreset(presetId);
 }
 
 async function applyPreferredCameraView(){
@@ -2533,32 +2544,39 @@ preferred=cloudCamera||
 localStorage.getItem('mm_pref_camera')||
 '3quarter';
 }catch(error){console.warn('Could not read the preferred camera view:',error);}
-if(preferred==='front')setCameraPosition(new THREE.Vector3(0,.10,1));
-else if(preferred==='side')setCameraPosition(new THREE.Vector3(1,.10,0));
-else if(preferred==='top')setCameraPosition(new THREE.Vector3(0,1,.01));
-// 3/4 intentionally keeps fitView()'s initial model-loading angle and framing.
+if(preferred==='front')setCameraPosition(new THREE.Vector3(0,.10,1),'camFront');
+else if(preferred==='side')setCameraPosition(new THREE.Vector3(1,.10,0),'camSide');
+else if(preferred==='top')setCameraPosition(new THREE.Vector3(0,1,.01),'camTop');
+else setActiveCameraPreset('camIso'); // 3/4 keeps fitView()'s initial angle and framing.
 }
 
-$('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1));
-$('camSide').onclick=()=>setCameraPosition(new THREE.Vector3(1,.10,0));
-$('camTop').onclick=()=>setCameraPosition(new THREE.Vector3(0,1,.01));
-$('camIso').onclick=()=>fitView();
+function setActiveCameraPreset(activeId){
+['camFront','camSide','camTop','camIso'].forEach(id=>{
+const button=$(id),active=id===activeId;
+button.classList.toggle('active',active);
+button.setAttribute('aria-pressed',String(active));
+});
+}
+
+function clearActiveCameraPreset(){setActiveCameraPreset('');}
+
+$('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1),'camFront');
+$('camSide').onclick=()=>setCameraPosition(new THREE.Vector3(1,.10,0),'camSide');
+$('camTop').onclick=()=>setCameraPosition(new THREE.Vector3(0,1,.01),'camTop');
+$('camIso').onclick=()=>{fitView();setActiveCameraPreset('camIso');};
 
 const viewerPartSearch=$('viewerPartSearch');
 viewerPartSearch?.addEventListener('input',()=>{
 const query=viewerPartSearch.value.trim().toLocaleLowerCase();
-document.querySelectorAll('.mm-tree-node').forEach(row=>{
-const matches=!query||row.textContent.toLocaleLowerCase().includes(query);
-row.hidden=!matches;
-});
+window.mmApplyPartTreeSearch?.(query);
 });
 
 document.addEventListener('pointermove',event=>{
-const button=event.target.closest?.('.viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn)');
-if(!button)return;
-const rect=button.getBoundingClientRect();
-button.style.setProperty('--x',(event.clientX-rect.left)+'px');
-button.style.setProperty('--y',(event.clientY-rect.top)+'px');
+const target=event.target.closest?.('.viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn),.viewer-workspace .stage-feature-banner');
+if(!target)return;
+const rect=target.getBoundingClientRect();
+target.style.setProperty('--x',(event.clientX-rect.left)+'px');
+target.style.setProperty('--y',(event.clientY-rect.top)+'px');
 });
 
 const displaySwitch=document.querySelector('.display-switch');
@@ -2666,4 +2684,5 @@ pulseMaterials.forEach(material=>{material.emissiveIntensity=pulse;});
 }
 renderer.render(scene,camera);
 });
+
 
