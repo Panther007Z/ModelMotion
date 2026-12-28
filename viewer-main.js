@@ -264,6 +264,7 @@ let metadata=null;
 let parts=[];
 let partObjects=new Map();
 let initial=new Map();
+let initialModelDimensions=null;
 
 let selectedId=-1;
 let focusTransition=null;
