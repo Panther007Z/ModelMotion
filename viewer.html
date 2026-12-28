@@ -336,7 +336,8 @@ document.documentElement.dataset.theme=mode;
  if(!section||!assembly||!part)return;
  const tree=document.createElement('div');tree.className='mm-reference-tree';tree.setAttribute('aria-label','Component hierarchy');
  let expandedAssembly='';
- const options=()=>[...part.options].filter(option=>option.value);
+ const cachedParts=new Map();
+ const options=()=>{[...part.options].filter(option=>option.value).forEach(option=>cachedParts.set(option.value,{value:option.value,textContent:option.textContent}));return [...cachedParts.values()];};
  const categoryOf=name=>name.split(' / ')[0].trim();
  const makeButton=(className,contents,label)=>{
    const button=document.createElement('button');button.type='button';button.className='mm-tree-node '+className;button.innerHTML=contents;
