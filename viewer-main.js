@@ -266,6 +266,7 @@ let parts=[];
 let partObjects=new Map();
 let initial=new Map();
 let initialModelDimensions=null;
+let measurementUnit='mm';
 
 let selectedId=-1;
 let focusTransition=null;
@@ -609,6 +610,26 @@ refreshMaterialClipping();
    INSPECTOR
 ------------------------------------------------------- */
 
+function formatMeasurement(value){
+if(!Number.isFinite(value))return '—';
+return measurementUnit==='in'?(value/25.4).toFixed(2):value.toFixed(1);
+}
+function setMeasurementUnit(unit){
+measurementUnit=unit==='in'?'in':'mm';
+document.querySelectorAll('[data-measure-unit]').forEach(button=>{
+const active=button.dataset.measureUnit===measurementUnit;
+button.classList.toggle('selected',active);
+button.setAttribute('aria-pressed',String(active));
+});
+$('dimensionHeading').textContent='Size in '+measurementUnit;
+$('positionHeading').textContent='Centre position in '+measurementUnit;
+$('inspectorLengthLabel').textContent='Overall length (target '+(measurementUnit==='in'?(550/25.4).toFixed(2):'550')+' '+measurementUnit+')';
+updateInspector();
+}
+document.querySelectorAll('[data-measure-unit]').forEach(button=>{
+button.addEventListener('click',()=>setMeasurementUnit(button.dataset.measureUnit));
+});
+
 function updateInspector(){
 const part=selectedPart();
 const object=part?partObjects.get(part.name):gltfRoot;
@@ -624,27 +645,27 @@ const position=center?[center.z*1000,center.x*1000,center.y*1000]:null;
 $('partName').textContent=part?.name||'Whole car';
 $('partGroup').textContent=part?.assembly||'Click any part to inspect it';
 
-$('dimX').textContent=Number.isFinite(dimensions?.[0])?dimensions[0].toFixed(1):'—';
-$('dimY').textContent=Number.isFinite(dimensions?.[1])?dimensions[1].toFixed(1):'—';
-$('dimZ').textContent=Number.isFinite(dimensions?.[2])?dimensions[2].toFixed(1):'—';
-$('posX').textContent=Number.isFinite(position?.[0])?position[0].toFixed(1):'—';
-$('posY').textContent=Number.isFinite(position?.[1])?position[1].toFixed(1):'—';
-$('posZ').textContent=Number.isFinite(position?.[2])?position[2].toFixed(1):'—';
+$('dimX').textContent=formatMeasurement(dimensions?.[0]);
+$('dimY').textContent=formatMeasurement(dimensions?.[1]);
+$('dimZ').textContent=formatMeasurement(dimensions?.[2]);
+$('posX').textContent=formatMeasurement(position?.[0]);
+$('posY').textContent=formatMeasurement(position?.[1]);
+$('posZ').textContent=formatMeasurement(position?.[2]);
 
 const totalTriangles=parts.reduce((sum,item)=>sum+(item.triangles||0),0);
 $('inspectorTriangles').textContent=totalTriangles.toLocaleString();
 $('inspectorParts').textContent=parts.length.toLocaleString();
-$('inspectorLength').textContent=Number.isFinite(modelDimensions?.[0])?modelDimensions[0].toFixed(1):'—';
+$('inspectorLength').textContent=formatMeasurement(modelDimensions?.[0]);
 
 $('bounds').textContent=part
-?'X '+part.min?.[0]?.toFixed(2)+' → '+part.max?.[0]?.toFixed(2)+' · Y '+part.min?.[1]?.toFixed(2)+' → '+part.max?.[1]?.toFixed(2)+' · Z '+part.min?.[2]?.toFixed(2)+' → '+part.max?.[2]?.toFixed(2)+' mm · '+(part.triangles||0).toLocaleString()+' triangles.'
+?'X '+formatMeasurement(part.min?.[0])+' → '+formatMeasurement(part.max?.[0])+' · Y '+formatMeasurement(part.min?.[1])+' → '+formatMeasurement(part.max?.[1])+' · Z '+formatMeasurement(part.min?.[2])+' → '+formatMeasurement(part.max?.[2])+' '+measurementUnit+' · '+(part.triangles||0).toLocaleString()+' triangles.'
 :'X = nose-tail; Y = lateral; Z = vertical.';
 
 if(part&&object){
 const worldPosition=object.getWorldPosition(new THREE.Vector3());
 const originalWorldPosition=initialWorld.get(part.name)||worldPosition;
 const displacement=worldPosition.clone().sub(originalWorldPosition).multiplyScalar(1000);
-$('displacement').textContent='Moved: X '+displacement.x.toFixed(1)+', Y '+displacement.y.toFixed(1)+', Z '+displacement.z.toFixed(1)+' mm';
+$('displacement').textContent='Moved: X '+formatMeasurement(displacement.x)+', Y '+formatMeasurement(displacement.y)+', Z '+formatMeasurement(displacement.z)+' '+measurementUnit;
 }else{
 $('displacement').textContent='No component selected.';
 }
@@ -1963,6 +1984,8 @@ function setPartSnap(enabled){
 partSnapEnabled=!!enabled;
 const button=$('partSnap');
 syncDockToggle(button,'Part snap','toggle_snap',partSnapEnabled);
+const status=$('partSnapPill');
+if(status){status.textContent='PART SNAP · '+(partSnapEnabled?'ON':'OFF');status.classList.toggle('is-locked',partSnapEnabled);}
 }
 $('partSnap').onclick=()=>setPartSnap(!partSnapEnabled);
 setPartSnap(true);
@@ -2617,15 +2640,15 @@ const rows=[
 [
 'Component',
 'Assembly',
-'Length X mm',
-'Width Y mm',
-'Height Z mm',
+'Length X '+measurementUnit,
+'Width Y '+measurementUnit,
+'Height Z '+measurementUnit,
 'Triangles'
 ],
 ...parts.map(part=>[
 part.name,
 part.assembly,
-...(part.dimensions||['','','']),
+...(part.dimensions||['','','']).map(value=>Number.isFinite(value)?Number(formatMeasurement(value)):value),
 part.triangles||0
 ])
 ];
@@ -2643,7 +2666,7 @@ new Blob([csv],{type:'text/csv'})
 );
 
 anchor.href=url;
-anchor.download='model-dimensions.csv';
+anchor.download='model-dimensions-'+measurementUnit+'.csv';
 anchor.click();
 
 URL.revokeObjectURL(url);
