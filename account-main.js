@@ -50,6 +50,18 @@
       document.documentElement.style.setProperty('--accent', theme);
     }
 
+    function applyMotionPreference(preference = 'system') {
+      const value = ['system', 'reduced'].includes(preference) ? preference : 'system';
+      safeSet('mm_motion_preference', value);
+      if (typeof window.mmSetMotionPreference === 'function') {
+        window.mmSetMotionPreference(value);
+      } else if (value === 'reduced') {
+        document.documentElement.dataset.mmMotion = 'reduced';
+      } else {
+        delete document.documentElement.dataset.mmMotion;
+      }
+    }
+
     function normalizeUser(result) {
       if (!result) return null;
 
@@ -143,6 +155,44 @@
       );
 
       accountButton.title = `Signed in as ${email || displayName}`;
+    }
+
+    const copyEmailButton = $('copyAccountEmail');
+    copyEmailButton?.addEventListener('click', async () => {
+      const email = $('profileEmail')?.textContent?.trim();
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        copyEmailButton.setAttribute('aria-label', 'Email copied');
+        copyEmailButton.title = 'Email copied';
+        copyEmailButton.classList.add('is-copied');
+        window.setTimeout(() => {
+          copyEmailButton.setAttribute('aria-label', 'Copy account email');
+          copyEmailButton.title = 'Copy account email';
+          copyEmailButton.classList.remove('is-copied');
+        }, 1400);
+      } catch (error) {
+        console.warn('Could not copy account email:', error);
+      }
+    });
+
+    const accountSectionLinks = [...document.querySelectorAll('.account-section-nav a')];
+    const accountSections = accountSectionLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && accountSections.length) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        accountSectionLinks.forEach(link => {
+          const active = link.hash === '#' + visible.target.id;
+          link.classList.toggle('is-current', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-18% 0px -65% 0px', threshold: [0, .2, .5, 1] });
+      accountSections.forEach(section => sectionObserver.observe(section));
     }
 
     // ==========================================
@@ -1029,10 +1079,21 @@
         safeGet('mm_pref_camera_' + email) ||
         safeGet('mm_pref_camera') ||
         '3quarter';
+      const motion =
+        cloud.motion ||
+        safeGet('mm_motion_preference') ||
+        'system';
 
       $('prefUnits').value = ['mm', 'in', 'm'].includes(units) ? units : 'mm';
       $('prefCamera').value = ['3quarter', 'front', 'side', 'top'].includes(camera) ? camera : '3quarter';
+      $('prefMotion').value = ['system', 'reduced'].includes(motion) ? motion : 'system';
+      applyMotionPreference($('prefMotion').value);
     }
+
+    $('prefMotion').addEventListener('change', () => {
+      applyMotionPreference($('prefMotion').value);
+      $('prefsStatus').textContent = 'Motion preview updated. Save preferences to sync this choice to your account.';
+    });
 
     $('savePrefsBtn').addEventListener('click', async event => {
       event.preventDefault();
@@ -1041,12 +1102,13 @@
       const button = $('savePrefsBtn');
       const units = $('prefUnits').value;
       const camera = $('prefCamera').value;
+      const motion = $('prefMotion').value;
       button.disabled = true;
       $('prefsStatus').textContent = 'Syncing preferences to your account…';
 
       try {
         const { data, error } = await supabase.auth.updateUser({
-          data: { mm_viewer_preferences: { units, camera } }
+          data: { mm_viewer_preferences: { units, camera, motion } }
         });
         if (error) throw error;
         if (data?.user) currentUser = data.user;
@@ -1054,6 +1116,7 @@
         safeSet('mm_pref_camera_' + currentUser.email, camera);
         safeSet('mm_pref_units', units);
         safeSet('mm_pref_camera', camera);
+        applyMotionPreference(motion);
         $('prefsStatus').textContent = 'Preferences synced to your account.';
       } catch (error) {
         console.error('Preference sync failed:', error);
@@ -1071,11 +1134,12 @@
       button.disabled = true;
       $('prefUnits').value = 'mm';
       $('prefCamera').value = '3quarter';
+      $('prefMotion').value = 'system';
       $('prefsStatus').textContent = 'Resetting account preferences…';
 
       try {
         const { data, error } = await supabase.auth.updateUser({
-          data: { mm_viewer_preferences: { units: 'mm', camera: '3quarter' } }
+          data: { mm_viewer_preferences: { units: 'mm', camera: '3quarter', motion: 'system' } }
         });
         if (error) throw error;
         if (data?.user) currentUser = data.user;
@@ -1083,6 +1147,7 @@
         safeSet('mm_pref_camera_' + currentUser.email, '3quarter');
         safeSet('mm_pref_units', 'mm');
         safeSet('mm_pref_camera', '3quarter');
+        applyMotionPreference('system');
         $('prefsStatus').textContent = 'Default preferences synced to your account.';
       } catch (error) {
         console.error('Preference reset failed:', error);
