@@ -151,8 +151,6 @@ document.documentElement.dataset.theme=mode;
     <select id="part"><option value="">Select a part</option></select>
   </section>
 
-  <input id="explodeSlider" type="range" min="0" max="100" value="0" hidden>
-  <span id="explodeLabel" hidden>0%</span>
   <span id="keybindStatus" hidden>Loading your saved keybindings…</span>
 
   <section class="sidebar-section teaser-section">
@@ -225,6 +223,13 @@ document.documentElement.dataset.theme=mode;
         <button class="dock-button tool-tab" data-tool-tab="measure" aria-pressed="false"><span class="dock-icon">↗</span><span>Measure</span></button>
         <button class="dock-button tool-tab" data-tool-tab="views" aria-pressed="false"><span class="dock-icon">▣</span><span>Saved Views</span></button>
       </div>
+    </div>
+
+    <div class="explosion-control" role="group" aria-label="Exploded view">
+      <button type="button" class="lg" id="explodeToggle" aria-pressed="false">Explode</button>
+      <label class="sr-only" for="explodeSlider">Exploded view amount</label>
+      <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="Exploded view amount">
+      <span id="explodeLabel">0%</span>
     </div>
 
     <div class="context-tool-panel">
