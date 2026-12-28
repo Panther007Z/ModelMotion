@@ -455,3 +455,9 @@ main.viewer-workspace{width:100%!important;max-width:none!important;height:calc(
 .model-picker-card,.model-picker-custom,.model-picker-load{cursor:pointer!important;touch-action:manipulation!important}
 .model-picker-card:before,.model-picker-custom:before,.model-picker-load:before{pointer-events:none!important}
 .model-picker-load:disabled{cursor:not-allowed!important;opacity:.45!important}
+
+
+/* Model picker visibility state: prevent stale overlay from covering the loaded viewer. */
+.model-picker[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+.model-picker:not(.open){display:none!important;visibility:hidden!important;pointer-events:none!important}
+.model-picker.open:not([hidden]){display:grid!important;visibility:visible!important;pointer-events:auto!important}
