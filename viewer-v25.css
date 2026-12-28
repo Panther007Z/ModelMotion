@@ -3189,3 +3189,19 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .unit-segment::before,
   .viewer-stage .unit-segment > button { transition:none !important; animation:none !important; }
 }
+
+
+/* v41: add vertical breathing room so the sliding red unit tint is not clipped. */
+@media (min-width:981px) {
+  .viewer-stage .unit-switch { height:38px !important; }
+  .viewer-stage .unit-segment {
+    height:30px !important;
+    overflow:hidden !important;
+  }
+  .viewer-stage .unit-segment::before {
+    top:3px !important;
+    bottom:3px !important;
+    border-radius:7px !important;
+  }
+  .viewer-stage .unit-segment > button { height:24px !important; }
+}
