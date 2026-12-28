@@ -222,25 +222,6 @@ function updateStudioStage(root){
   const radius=Math.max(Math.hypot(size.x,size.z)*.62,scale*.72);
   const floorY=bounds.min.y-.012*scale;
 
-  const floor=new THREE.Mesh(
-    new THREE.PlaneGeometry(radius*7,radius*7),
-    new THREE.MeshStandardMaterial({color:0x020202,roughness:.9,metalness:.02,side:THREE.DoubleSide})
-  );
-  floor.name='Studio floor';
-  floor.rotation.x=-Math.PI/2;
-  floor.position.y=floorY-.012*scale;
-  floor.receiveShadow=true;
-  studioStage.add(floor);
-
-  const platform=new THREE.Mesh(
-    new THREE.CircleGeometry(radius*1.16,128),
-    new THREE.MeshStandardMaterial({color:0x060606,roughness:.82,metalness:.04,transparent:true,opacity:.55,side:THREE.DoubleSide})
-  );
-  platform.name='Subtle display platform';
-  platform.rotation.x=-Math.PI/2;
-  platform.position.y=floorY;
-  studioStage.add(platform);
-
   const outerRing=new THREE.Mesh(
     new THREE.TorusGeometry(radius*1.13,scale*.0022,8,160),
     new THREE.MeshBasicMaterial({color:0x8e2222,transparent:true,opacity:.34})
