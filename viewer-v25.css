@@ -2127,3 +2127,290 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .explosion-control.opacity-open { width:min(430px,calc(100vw - 30px)) !important; }
   .explosion-control #opacityControl.visible { flex-basis:136px !important; width:136px !important; max-width:136px !important; }
 }
+
+
+/* Compact stage actions inside the open center lane, clear of the right inspector. */
+.viewer-stage .stage-header {
+  top:76px !important;
+  left:0 !important;
+  right:0 !important;
+  min-height:44px !important;
+  z-index:20 !important;
+}
+.viewer-stage .display-switch {
+  top:0 !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+}
+.viewer-stage .stage-actions {
+  top:0 !important;
+  right:302px !important;
+  left:auto !important;
+  width:max-content !important;
+  max-width:240px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-wrap:nowrap !important;
+  gap:4px !important;
+  padding:4px !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:999px !important;
+  background:linear-gradient(180deg,rgba(26,26,28,.76),rgba(8,8,9,.82)) !important;
+  box-shadow:0 10px 24px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(160%) !important;
+  backdrop-filter:blur(20px) saturate(160%) !important;
+}
+.viewer-stage .stage-actions .mobile-panel-toggle { display:none !important; }
+.viewer-stage .stage-actions .pill {
+  display:flex !important;
+  min-width:0 !important;
+  height:26px !important;
+  min-height:26px !important;
+  padding:0 8px !important;
+  border:0 !important;
+  background:rgba(255,255,255,.04) !important;
+  color:#bdbbbe !important;
+  font-size:7px !important;
+  letter-spacing:.04em !important;
+}
+.viewer-stage .stage-actions > button {
+  flex:0 0 31px !important;
+  width:31px !important;
+  min-width:31px !important;
+  height:31px !important;
+  min-height:31px !important;
+  border:1px solid transparent !important;
+  border-radius:50% !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#d8d7d9 !important;
+}
+.viewer-stage .stage-actions > button:hover,
+.viewer-stage .stage-actions > button:focus-visible {
+  border-color:rgba(225,6,0,.32) !important;
+  background:rgba(225,6,0,.11) !important;
+  color:#fff !important;
+  box-shadow:0 0 12px rgba(225,6,0,.1) !important;
+}
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-stage .stage-actions { right:258px !important; }
+  .viewer-stage .stage-actions .pill { display:none !important; }
+}
+@media (max-width:850px) {
+  .viewer-stage .stage-header { top:76px !important; left:0 !important; right:0 !important; }
+  .viewer-stage .stage-actions { top:43px !important; right:12px !important; }
+  .viewer-stage .stage-actions .mobile-panel-toggle { display:grid !important; }
+}
+
+/* Make the card action's arrow the only visible, centered child. */
+.viewer-sidebar .model-summary .model-change {
+  position:relative !important;
+  display:block !important;
+  width:36px !important;
+  height:36px !important;
+  min-width:36px !important;
+  margin:0 9px 9px auto !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  font-size:0 !important;
+  line-height:0 !important;
+}
+.viewer-sidebar .model-summary .model-change > span {
+  position:absolute !important;
+  inset:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  font-size:14px !important;
+  line-height:1 !important;
+  text-align:center !important;
+}
+
+/* Keep the dock as compact as its controls while preserving icon size. */
+.viewer-workspace .viewer-tool-area {
+  left:calc(50vw - 16px) !important;
+  width:max-content !important;
+  max-width:calc(100vw - 560px) !important;
+}
+.viewer-workspace .tool-dock {
+  width:max-content !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  min-height:68px !important;
+  justify-content:center !important;
+  gap:5px !important;
+  padding:7px 10px !important;
+}
+.viewer-workspace .tool-dock .dock-group { flex:0 0 auto !important; gap:3px !important; }
+.viewer-workspace .tool-dock .dock-button {
+  flex:0 0 54px !important;
+  width:54px !important;
+  min-width:54px !important;
+  min-height:54px !important;
+  padding:5px 3px !important;
+  gap:4px !important;
+}
+.viewer-workspace .tool-dock .dock-button .dock-icon,
+.viewer-workspace .tool-dock .dock-button .dock-icon svg {
+  display:grid !important;
+  place-items:center !important;
+  width:18px !important;
+  height:18px !important;
+}
+.viewer-workspace .tool-dock .dock-button .dock-label { font-size:9px !important; line-height:1.1 !important; }
+.viewer-workspace .tool-dock .dock-toggle {
+  flex:0 0 100px !important;
+  width:100px !important;
+  min-width:100px !important;
+  min-height:44px !important;
+  flex-direction:row !important;
+  justify-content:center !important;
+  gap:6px !important;
+  padding:0 7px !important;
+  background:rgba(255,255,255,.018) !important;
+  border-color:rgba(255,255,255,.06) !important;
+  color:#dedde0 !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary {
+  background:rgba(225,6,0,.075) !important;
+  border-color:rgba(225,6,0,.17) !important;
+  color:#ff7770 !important;
+}
+.viewer-workspace .tool-dock .dock-toggle .dock-icon { flex:0 0 18px !important; }
+.viewer-workspace .tool-dock .dock-toggle .dock-label { flex:0 0 auto !important; font-size:9px !important; }
+.dock-toggle-track { flex:0 0 30px !important; width:30px !important; height:13px !important; }
+.dock-toggle-track i { width:9px !important; height:9px !important; }
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track { width:38px !important; }
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i { transform:translateX(25px) !important; }
+.viewer-workspace .tool-dock .dock-toggle:hover {
+  border-color:rgba(225,6,0,.34) !important;
+  background:linear-gradient(180deg,rgba(225,6,0,.14),rgba(225,6,0,.045)) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle:hover .dock-icon svg { transform:rotate(7deg) scale(1.12) !important; }
+.viewer-workspace .tool-dock .dock-toggle:hover .dock-toggle-track { width:40px !important; }
+.viewer-workspace .tool-dock .dock-toggle.primary:hover .dock-toggle-track i { transform:translateX(27px) !important; }
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-workspace .viewer-tool-area { max-width:calc(100vw - 500px) !important; }
+  .viewer-workspace .tool-dock { justify-content:flex-start !important; overflow-x:auto !important; }
+  .viewer-workspace .tool-dock .dock-button { flex-basis:52px !important; width:52px !important; min-width:52px !important; }
+  .viewer-workspace .tool-dock .dock-toggle { flex-basis:96px !important; width:96px !important; min-width:96px !important; }
+}
+@media (max-width:850px) {
+  .viewer-workspace .viewer-tool-area { width:calc(100vw - 20px) !important; max-width:none !important; }
+  .viewer-workspace .tool-dock { width:max-content !important; max-width:100% !important; overflow-x:auto !important; justify-content:flex-start !important; }
+  .viewer-workspace .tool-dock .dock-button { flex-basis:52px !important; width:52px !important; min-width:52px !important; }
+  .viewer-workspace .tool-dock .dock-toggle { flex-basis:98px !important; width:98px !important; min-width:98px !important; }
+}
+
+/* Use the same smooth, neutral range control for Explode and X-Ray opacity. */
+.explosion-control #explodeToggle {
+  border:1px solid rgba(255,255,255,.1) !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.025)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 4px 12px rgba(0,0,0,.2) !important;
+}
+.explosion-control #explodeToggle:hover,
+.explosion-control #explodeToggle:focus-visible {
+  border-color:rgba(225,6,0,.32) !important;
+  background:linear-gradient(180deg,rgba(225,6,0,.15),rgba(225,6,0,.045)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.24) !important;
+}
+.explosion-control #explodeToggle:active { transform:scale(.97) !important; }
+.explosion-control #explodeSlider,
+.explosion-control #opacityControl input {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  height:4px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:rgba(255,255,255,.24) !important;
+  accent-color:#fff !important;
+  outline:none !important;
+}
+.explosion-control #explodeSlider::-webkit-slider-thumb,
+.explosion-control #opacityControl input::-webkit-slider-thumb {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  width:18px !important;
+  height:14px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#f5f5f6 !important;
+  box-shadow:0 1px 5px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.2) !important;
+  cursor:grab !important;
+}
+.explosion-control #explodeSlider::-moz-range-thumb,
+.explosion-control #opacityControl input::-moz-range-thumb {
+  width:18px !important;
+  height:14px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#f5f5f6 !important;
+  box-shadow:0 1px 5px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.2) !important;
+  cursor:grab !important;
+}
+.explosion-control #explodeSlider::-moz-range-track,
+.explosion-control #opacityControl input::-moz-range-track {
+  height:4px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:rgba(255,255,255,.24) !important;
+}
+
+/* Hover tint follows the whole control, not a cursor-sized spotlight. */
+.viewer-workspace .stage-feature-banner {
+  background:linear-gradient(150deg,rgba(23,23,25,.89),rgba(10,10,11,.94)) !important;
+  border-color:rgba(255,255,255,.13) !important;
+  transition:background .28s ease,border-color .28s ease,box-shadow .3s ease !important;
+}
+.viewer-workspace .stage-feature-banner::before {
+  background:linear-gradient(125deg,rgba(225,6,0,.18),rgba(225,6,0,.08) 58%,rgba(225,6,0,.15)) !important;
+  transition:opacity .28s ease !important;
+}
+.viewer-workspace .stage-feature-banner:hover {
+  background:linear-gradient(150deg,rgba(54,24,24,.94),rgba(26,12,12,.96)) !important;
+  border-color:rgba(225,6,0,.38) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 20px rgba(225,6,0,.1),inset 0 1px rgba(255,255,255,.1) !important;
+}
+.viewer-workspace .stage-feature-banner:hover::before { opacity:.9 !important; }
+
+/* Highlight component rows on hover and remove the duplicate inner search outline. */
+.viewer-sidebar .mm-tree-node:hover {
+  border-color:rgba(225,6,0,.16) !important;
+  background:linear-gradient(90deg,rgba(225,6,0,.13),rgba(225,6,0,.025)) !important;
+  color:#fff !important;
+}
+.viewer-sidebar .viewer-part-search:focus-within {
+  outline:0 !important;
+  border-color:rgba(225,6,0,.72) !important;
+  box-shadow:0 0 0 1px rgba(225,6,0,.28),0 0 14px rgba(225,6,0,.08),inset 0 1px rgba(255,255,255,.05) !important;
+}
+.viewer-sidebar .viewer-part-search input,
+.viewer-sidebar .viewer-part-search input:focus,
+.viewer-sidebar .viewer-part-search input:focus-visible {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+.viewer-sidebar .viewer-part-search > span {
+  flex:0 0 17px !important;
+  width:17px !important;
+  height:17px !important;
+  transform:none !important;
+}
+.viewer-sidebar .viewer-part-search > span svg { display:block !important; width:16px !important; height:16px !important; }
+#headerSearchForm:focus-within {
+  outline:0 !important;
+  border-color:rgba(225,6,0,.62) !important;
+  box-shadow:0 0 0 1px rgba(225,6,0,.24),0 0 14px rgba(225,6,0,.08) !important;
+}
+#headerSearchForm input,
+#headerSearchForm input:focus,
+#headerSearchForm input:focus-visible {
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
