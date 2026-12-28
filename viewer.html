@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./site-viewer.css">
-<link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-60">
+<link rel="stylesheet" href="./site-viewer.css?v=20261228-70">
+<link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-70">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-70">
 
 <script>
 (function(){
@@ -286,6 +286,7 @@ document.documentElement.dataset.theme=mode;
     <div class="viewer-tour-actions">
       <button type="button" id="viewerTourBack">Back</button>
       <button type="button" id="viewerTourNext">Next</button>
+      <button type="button" id="viewerTourRestart" hidden>Start over</button>
       <button type="button" id="viewerTourClose">Close</button>
     </div>
   </section>
@@ -510,7 +511,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
   const params=new URLSearchParams(location.search);
   if(params.get('autostart')==='1'&&catalog.some(model=>model.file===params.get('model'))){
     picker.classList.remove('open');picker.hidden=true;picker.style.display='none';
-    import('./viewer-main.js?v=20261228-60').catch(error=>{
+    import('./viewer-main.js?v=20261228-70').catch(error=>{
       console.error('ModelMotion viewer startup failed:',error);
       picker.hidden=false;picker.style.display='';picker.classList.add('open');
       hint.textContent='Viewer startup failed: '+(error?.message||error)+'.';
@@ -526,7 +527,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-60');
+      await import('./viewer-main.js?v=20261228-70');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -543,7 +544,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-60');
+      const viewer=await import('./viewer-main.js?v=20261228-70');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
