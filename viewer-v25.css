@@ -430,3 +430,20 @@ main.viewer-workspace {
   #headerSearchForm { left: 4px !important; top: 269px !important; }
   .viewer-workspace .tool-dock { left: 8px !important; right: 8px !important; }
 }
+
+
+.viewer-workspace .tool-dock .dock-button {
+  overflow: visible !important;
+  white-space: normal !important;
+  line-height: 1.05 !important;
+}
+.viewer-workspace .tool-dock .dock-label {
+  display: block !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  text-align: center !important;
+  font-size: 7.5px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -.025em !important;
+}
