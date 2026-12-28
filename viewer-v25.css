@@ -564,3 +564,162 @@ header {
   font-size: 19px !important;
   line-height: 1.25 !important;
 }
+
+
+/* Keep the global navigation identical to Home and Library. */
+header {
+  position: sticky !important;
+  z-index: 100 !important;
+  top: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  width: auto !important;
+  height: 70px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(255,255,255,.065) !important;
+  border-radius: 0 !important;
+  background: rgba(8,9,12,.88) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+}
+header .nav-container {
+  max-width: 1440px !important;
+  height: 70px !important;
+  margin: 0 auto !important;
+  padding: 0 36px !important;
+}
+#headerSearchForm {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 275px !important;
+  height: 43px !important;
+  padding: 0 15px !important;
+  display: flex !important;
+  background: rgba(255,255,255,.045) !important;
+  border: 1px solid rgba(255,255,255,.09) !important;
+}
+#headerSearchInput { opacity: 1 !important; color: var(--text) !important; }
+
+/* The left rail has its own part filter, separate from the site model search. */
+.viewer-part-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  flex: 0 0 38px;
+  margin: 0 0 0;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  color: #a3a0a0;
+}
+.viewer-part-search > span { font-size: 19px; line-height: 1; }
+.viewer-part-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 11px;
+}
+.viewer-part-search input::placeholder { color: #a3a0a0; }
+
+/* Inspector follows the reference: part summary, dimensions, centre, model stats. */
+.viewer-inspector {
+  display: block !important;
+  padding: 18px !important;
+}
+.viewer-inspector .inspector-model-name {
+  margin: 0 0 4px !important;
+  font-size: 19px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em;
+}
+.viewer-inspector .inspector-subtitle {
+  margin: 0 0 16px !important;
+  color: var(--mm-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+.viewer-inspector h4 {
+  margin: 14px 0 8px !important;
+  color: var(--mm-muted) !important;
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+}
+.viewer-inspector .tri {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+}
+.viewer-inspector .dimension-cell {
+  min-width: 0;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 10px !important;
+  background: rgba(0,0,0,.28) !important;
+  color: var(--mm-muted) !important;
+  font-size: 10px !important;
+}
+.viewer-inspector .dimension-cell label {
+  display: block;
+  color: var(--mm-muted);
+  font-size: 10px;
+}
+.viewer-inspector .dimension-cell strong {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.viewer-inspector .model-stats .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color: var(--mm-muted);
+  font-size: 12px;
+}
+.viewer-inspector .model-stats .row b { color: #fff; font-weight: 500; }
+.viewer-inspector #export {
+  width: 100% !important;
+  margin-top: 14px !important;
+}
+.viewer-inspector .inspector-internals { display: none !important; }
+
+/* Restore the reference's spring response on viewer controls. */
+.viewer-workspace button,
+.viewer-workspace .glass-button,
+.viewer-workspace .file-trigger {
+  transition:
+    transform .45s cubic-bezier(.34,1.56,.64,1),
+    box-shadow .3s ease,
+    background-color .3s ease,
+    border-color .3s ease,
+    color .25s ease !important;
+}
+.viewer-workspace button:hover:not(.mm-tree-node) {
+  transform: translateY(-2px) scale(1.035) !important;
+}
+.viewer-workspace button:active:not(.mm-tree-node) {
+  transform: scale(.93,.9) !important;
+  transition-duration: .1s !important;
+}
+.viewer-sidebar .mm-tree-node {
+  transition:
+    transform .4s cubic-bezier(.34,1.56,.64,1),
+    background-color .25s ease,
+    border-color .25s ease,
+    padding .35s cubic-bezier(.22,1,.36,1) !important;
+}
+.viewer-sidebar .mm-tree-node:hover {
+  transform: translateX(3px) !important;
+}
