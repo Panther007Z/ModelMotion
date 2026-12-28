@@ -3318,3 +3318,33 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     box-sizing:border-box !important;
   }
 }
+
+
+/* v50: separate the unit choices and slide the red selector without stretching. */
+@media (min-width:981px) {
+  .viewer-stage .unit-segment {
+    gap:4px !important;
+  }
+  .viewer-stage .unit-segment::before {
+    width:calc(50% - 4px) !important;
+    transform:translateX(0) !important;
+    transition:transform .42s cubic-bezier(.2,.8,.2,1) !important;
+  }
+  .viewer-stage .unit-switch.unit-is-in .unit-segment::before {
+    transform:translateX(calc(100% + 5px)) !important;
+  }
+  .viewer-stage .unit-switch.is-animating:not(.unit-is-in) .unit-segment::before {
+    animation:unitSlideMmV50 .42s cubic-bezier(.2,.8,.2,1) both !important;
+  }
+  .viewer-stage .unit-switch.is-animating.unit-is-in .unit-segment::before {
+    animation:unitSlideInV50 .42s cubic-bezier(.2,.8,.2,1) both !important;
+  }
+}
+@keyframes unitSlideInV50 {
+  from { transform:translateX(0); }
+  to { transform:translateX(calc(100% + 5px)); }
+}
+@keyframes unitSlideMmV50 {
+  from { transform:translateX(calc(100% + 5px)); }
+  to { transform:translateX(0); }
+}
