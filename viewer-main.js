@@ -178,7 +178,10 @@ camera.position.set(1.7,1.05,2.4);
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
-controls.dampingFactor=.075;
+controls.dampingFactor=.045;
+controls.rotateSpeed=.62;
+controls.zoomSpeed=.82;
+controls.panSpeed=.72;
 controls.screenSpacePanning=true;
 controls.minDistance=.12;
 controls.maxDistance=20;
@@ -263,6 +266,9 @@ let partObjects=new Map();
 let initial=new Map();
 
 let selectedId=-1;
+let focusTransition=null;
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pulseMaterials=new Set();
 let partLocked=true;
 let partSnapEnabled=true;
 let display='exterior';
@@ -646,33 +652,57 @@ $('displacement').textContent='No component selected.';
 ------------------------------------------------------- */
 
 function updateSelectionHighlight(){
+pulseMaterials.clear();
 for(const part of parts){
 const object=partObjects.get(part.name);
-
 if(!object)continue;
-
 const selected=part.id===selectedId;
-
 object.traverse(node=>{
 if(!node.isMesh)return;
-
 (Array.isArray(node.material)?node.material:[node.material]).forEach(material=>{
 if(!material||!material.emissive)return;
-
 if(material.userData.mmEH===undefined){
 material.userData.mmEH=material.emissive.getHex();
 material.userData.mmEI=material.emissiveIntensity;
 }
-
 if(selected){
 material.emissive.setHex(0xe10600);
-material.emissiveIntensity=.6;
+material.emissiveIntensity=.38;
+pulseMaterials.add(material);
 }else{
 material.emissive.setHex(material.userData.mmEH);
 material.emissiveIntensity=material.userData.mmEI;
 }
 });
 });
+}
+}
+
+function focusOnObject(object){
+if(!object)return;
+const box=new THREE.Box3().setFromObject(object);
+if(box.isEmpty())return;
+const size=box.getSize(new THREE.Vector3());
+const center=box.getCenter(new THREE.Vector3());
+const maxDim=Math.max(size.x,size.y,size.z);
+const direction=camera.position.clone().sub(controls.target);
+if(direction.lengthSq()<1e-8)direction.set(.82,.52,1.12);
+direction.normalize();
+const distance=Math.max(size.length()*2.2,maxDim*3.4,controls.minDistance*1.5);
+const destination=center.clone().addScaledVector(direction,distance);
+focusTransition={
+start:performance.now(),
+duration:reducedMotion?0:680,
+fromPosition:camera.position.clone(),
+toPosition:destination,
+fromTarget:controls.target.clone(),
+toTarget:center
+};
+if(reducedMotion){
+camera.position.copy(destination);
+controls.target.copy(center);
+controls.update();
+focusTransition=null;
 }
 }
 
@@ -698,6 +728,7 @@ transform.detach();
 
 updateInspector();
 updateSelectionHighlight();
+if(object)focusOnObject(object);
 }
 
 /* -------------------------------------------------------
@@ -873,7 +904,7 @@ const maxDim=Math.max(size.x,size.y,size.z);
 controls.target.copy(center);
 
 const viewDirection=new THREE.Vector3(.82,.52,1.12).normalize();
-const viewDistance=Math.max(size.length()*1.55,maxDim*1.8);
+const viewDistance=Math.max(size.length()*1.34,maxDim*1.58);
 camera.position.copy(center).add(viewDirection.multiplyScalar(viewDistance));
 
 camera.near=Math.max(maxDim/1000,.001);
@@ -1758,18 +1789,22 @@ fitView();
 };
 
 $('return').onclick=()=>{
-if(selectedId>=0){
-const part=parts[selectedId];
-const object=partObjects.get(part.name);
-const saved=initial.get(part.name);
-
-if(object&&saved){
-object.position.copy(saved.position);
-object.quaternion.copy(saved.quaternion);
-object.scale.copy(saved.scale);
-updateInspector();
-}
-}
+endViewerStory();
+isolated=false;
+assemblyFilter='';
+updateLists();
+applyVisibility();
+selectPart(-1);
+$('explodeSlider').value='0';
+$('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
+$('sectionToggle').classList.remove('active');
+$('sectionToggle').setAttribute('aria-pressed','false');
+$('sectionControls').hidden=true;
+$('explosionControl').classList.remove('section-open');
+resetClipping();
+setPartLock(true);
+setMode('exterior');
+fitView();
 };
 
 $('reassemble').onclick=()=>{
@@ -1808,8 +1843,8 @@ partLocked=!!locked;
 const button=$('partLock');
 
 button.innerHTML=
-'<span class="dock-icon" aria-hidden="true">⌑</span>'+
-'<span class="dock-label">Part Lock '+(partLocked?'ON':'OFF')+'</span>'+
+'<span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'+
+'<span class="dock-label">Part lock</span>'+
 '<kbd class="kbd-badge" data-action="toggle_lock">'+userKeybinds.toggle_lock.toUpperCase()+'</kbd>';
 
 button.classList.toggle('primary',partLocked);
@@ -1835,14 +1870,207 @@ function setPartSnap(enabled){
 partSnapEnabled=!!enabled;
 const button=$('partSnap');
 button.innerHTML=
-'<span class="dock-icon" aria-hidden="true">⌖</span>'+
-'<span class="dock-label">Part Snap '+(partSnapEnabled?'ON':'OFF')+'</span>'+
+'<span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></span>'+
+'<span class="dock-label">Part snap</span>'+
 '<kbd class="kbd-badge" data-action="toggle_snap">'+userKeybinds.toggle_snap.toUpperCase()+'</kbd>';
 button.classList.toggle('primary',partSnapEnabled);
 button.setAttribute('aria-pressed',String(partSnapEnabled));
 }
 $('partSnap').onclick=()=>setPartSnap(!partSnapEnabled);
 setPartSnap(true);
+
+/* Reference-style dock tools, section controls, and guided walkthrough. */
+const toolDock=document.querySelector('.tool-dock');
+const explosionControl=$('explosionControl');
+const sectionControls=$('sectionControls');
+const sectionPosition=$('sectionPosition');
+let sectionAxis='z';
+let viewerStory=null;
+let viewerStoryIndex=0;
+let storyFocusTimeout=0;
+
+function setViewerToolPane(name,showPanel){
+document.querySelectorAll('[data-tool-tab]').forEach(button=>{
+const active=button.dataset.toolTab===name;
+button.classList.toggle('active',active);
+button.setAttribute('aria-pressed',String(active));
+});
+document.querySelectorAll('[data-tool-pane]').forEach(pane=>{
+pane.classList.toggle('active',pane.dataset.toolPane===name);
+});
+document.querySelector('.context-tool-panel')?.classList.toggle('is-open',!!showPanel);
+}
+
+function applySectionPosition(){
+if(!$('sectionToggle').classList.contains('active'))return;
+const axes=['x','y','z'];
+axes.forEach(axis=>{
+const slider=$('clip'+axis.toUpperCase());
+const index=axes.indexOf(axis);
+if(axis!==sectionAxis){
+slider.value=slider.max;
+updateClipAxis(axis.toUpperCase(),index);
+return;
+}
+const min=Number(slider.min);
+const max=Number(slider.max);
+slider.value=String(min+(max-min)*Number(sectionPosition.value)/100);
+updateClipAxis(axis.toUpperCase(),index);
+});
+}
+
+document.querySelectorAll('[data-section-axis]').forEach(button=>{
+button.addEventListener('click',()=>{
+sectionAxis=button.dataset.sectionAxis;
+document.querySelectorAll('[data-section-axis]').forEach(item=>item.classList.toggle('active',item===button));
+applySectionPosition();
+});
+});
+sectionPosition.addEventListener('input',applySectionPosition);
+
+$('sectionToggle').addEventListener('click',()=>{
+const active=!$('sectionToggle').classList.contains('active');
+$('sectionToggle').classList.toggle('active',active);
+$('sectionToggle').setAttribute('aria-pressed',String(active));
+sectionControls.hidden=!active;
+explosionControl.classList.toggle('section-open',active);
+setViewerToolPane('section',false);
+if(active){
+applySectionPosition();
+}else{
+resetClipping();
+}
+});
+
+$('toolMeasure').addEventListener('click',()=>{
+setViewerToolPane('measure',true);
+$('measureBtn').click();
+});
+
+$('rotateToggle').addEventListener('click',()=>{
+const active=!controls.autoRotate;
+controls.autoRotate=active;
+controls.autoRotateSpeed=.7;
+$('rotateToggle').classList.toggle('active',active);
+$('rotateToggle').setAttribute('aria-pressed',String(active));
+});
+
+const tourSteps=[
+{title:'McLaren MP4/4',text:'Start with the complete 1988 Formula 1 car and its overall proportions.',match:null,mode:'exterior',explode:0},
+{title:'Front wing',text:'The front wing guides airflow and creates load over the front tyres.',match:/front wing/i,mode:'exterior',explode:0},
+{title:'Cockpit',text:'The steering wheel, instruments and cockpit surround sit low inside the tub.',match:/steering wheel|dashboard|cockpit surround/i,mode:'xray',explode:14},
+{title:'Honda turbo V6',text:'The engine, exhaust and gearbox form the compact power unit behind the driver.',match:/v6 turbo engine block|engine block|gearbox/i,mode:'xray',explode:28},
+{title:'Every part',text:'The whole car opens into its assemblies. Use the Explode slider to inspect how they fit together.',match:null,mode:'exterior',explode:100}
+];
+
+function setStoryMode(mode){
+const button=document.querySelector('[data-display="'+mode+'"]');
+if(button&&!button.classList.contains('primary'))button.click();
+}
+
+function findStoryPart(match){
+if(!match)return null;
+return parts.find(part=>match.test(part.name)||match.test(part.assembly))||null;
+}
+
+function renderViewerStoryStep(){
+if(!viewerStory)return;
+const step=viewerStory.steps[viewerStoryIndex];
+$('viewerTourTitle').textContent=step.title;
+$('viewerTourText').textContent=step.text;
+$('viewerTourProgress').style.width=((viewerStoryIndex+1)/viewerStory.steps.length*100)+'%';
+$('viewerTourBack').disabled=viewerStoryIndex===0;
+$('viewerTourNext').textContent=viewerStoryIndex===viewerStory.steps.length-1?'Finish':'Next';
+setStoryMode(step.mode||'exterior');
+$('explodeSlider').value=String(step.explode||0);
+$('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
+const part=step.part||findStoryPart(step.match);
+if(part){
+selectPart(part.id);
+}else{
+selectPart(-1);
+fitView();
+}
+}
+
+function endViewerStory(){
+clearTimeout(storyFocusTimeout);
+viewerStory=null;
+$('viewerTourCard').hidden=true;
+$('tourBtn').classList.remove('active');
+$('buildBtn').classList.remove('active');
+}
+
+function startViewerStory(type){
+if(viewerStory?.type===type){
+endViewerStory();
+return;
+}
+endViewerStory();
+if(type==='tour'){
+viewerStory={type,steps:tourSteps};
+$('tourBtn').classList.add('active');
+}else{
+const assemblies=[...new Set(parts.map(part=>part.assembly).filter(Boolean))].slice(0,7);
+if(!assemblies.length)return;
+viewerStory={
+type,
+steps:assemblies.map(assembly=>({
+title:assembly,
+text:'Inspect the '+assembly.toLowerCase()+' assembly, then continue to the next part of the car.',
+part:parts.find(part=>part.assembly===assembly),
+mode:/construction framework/i.test(assembly)?'framework':'xray',
+explode:0
+}))
+};
+$('buildBtn').classList.add('active');
+}
+viewerStoryIndex=0;
+$('viewerTourCard').hidden=false;
+requestAnimationFrame(()=>{$('viewerTourCard').classList.add('is-open');});
+renderViewerStoryStep();
+}
+
+$('tourBtn').addEventListener('click',()=>startViewerStory('tour'));
+$('buildBtn').addEventListener('click',()=>startViewerStory('build'));
+$('viewerTourBack').addEventListener('click',()=>{
+if(!viewerStory)return;
+viewerStoryIndex=Math.max(0,viewerStoryIndex-1);
+renderViewerStoryStep();
+});
+$('viewerTourNext').addEventListener('click',()=>{
+if(!viewerStory)return;
+if(viewerStoryIndex>=viewerStory.steps.length-1){
+endViewerStory();
+selectPart(-1);
+$('explodeSlider').value='0';
+$('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
+setStoryMode('exterior');
+fitView();
+return;
+}
+viewerStoryIndex++;
+renderViewerStoryStep();
+});
+$('viewerTourClose').addEventListener('click',()=>{
+endViewerStory();
+selectPart(-1);
+$('explodeSlider').value='0';
+$('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
+setStoryMode('exterior');
+fitView();
+});
+
+$('photoBtn').addEventListener('click',()=>{
+try{
+const anchor=document.createElement('a');
+anchor.href=renderer.domElement.toDataURL('image/png');
+anchor.download='modelmotion-inspection.png';
+anchor.click();
+}catch(error){
+setStatus('Could not capture the model image in this browser.');
+}
+});
 
 /* -------------------------------------------------------
    ACCOUNT-SYNCED SAVED VIEWS
@@ -2151,8 +2379,10 @@ $('showAll').click();
 }else if(matches('return')){
 $('return').click();
 }else if(matches('save_layout')){
+setViewerToolPane('views',true);
 $('saveLayout').click();
 }else if(matches('load_layout')){
+setViewerToolPane('views',true);
 $('loadLayout').click();
 }else if(matches('mode_exterior')){
 document.querySelector('[data-display="exterior"]').click();
@@ -2333,8 +2563,19 @@ camera.updateProjectionMatrix();
 
 resizeObserver.observe(viewport);
 
-renderer.setAnimationLoop(()=>{
+renderer.setAnimationLoop(time=>{
+if(focusTransition){
+const raw=focusTransition.duration?Math.min(1,(time-focusTransition.start)/focusTransition.duration):1;
+const eased=raw>=1?1:1-Math.pow(1-raw,3);
+camera.position.lerpVectors(focusTransition.fromPosition,focusTransition.toPosition,eased);
+controls.target.lerpVectors(focusTransition.fromTarget,focusTransition.toTarget,eased);
+if(raw>=1)focusTransition=null;
+}
 controls.update();
+if(!reducedMotion&&pulseMaterials.size){
+const pulse=.30+.18*(.5+.5*Math.sin(time*.0045));
+pulseMaterials.forEach(material=>{material.emissiveIntensity=pulse;});
+}
 renderer.render(scene,camera);
 });
 
