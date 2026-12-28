@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="./site-viewer.css">
 <link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-50">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-60">
 
 <script>
 (function(){
@@ -155,11 +155,6 @@ document.documentElement.dataset.theme=mode;
 
   <section class="sidebar-section teaser-section">
     <div class="section-heading"><span>02</span><h3>In development</h3></div>
-    <article class="feature-teaser exploded-teaser">
-      <div class="teaser-art exploded-art" aria-hidden="true"><span class="teaser-wire"></span><span class="teaser-wire"></span><span class="teaser-wire"></span></div>
-      <div class="teaser-copy"><span class="teaser-kicker">COMING SOON</span><strong>Exploded View</strong><p>Explore the MP4/4's components in greater detail.</p></div>
-      <span class="teaser-arrow" aria-hidden="true">↗</span>
-    </article>
     <article class="feature-teaser wind-teaser">
       <div class="teaser-art wind-teaser-art" aria-hidden="true">
         <svg viewBox="0 70 620 185" preserveAspectRatio="xMidYMid meet">
@@ -220,8 +215,7 @@ document.documentElement.dataset.theme=mode;
       <div class="dock-group dock-actions">
         <button id="isolate" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="3"/></svg></span><span class="dock-label">Isolate</span></button>
         <button id="showAll" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></span><span class="dock-label">Show all</span></button>
-        <button id="return" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 5 16"/></svg></span><span class="dock-label">Reset view</span></button>
-        <button id="reassemble" class="sr-only" type="button" aria-hidden="true" tabindex="-1">Reassemble model</button>
+        <button id="return" class="dock-button"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.5 10A8 8 0 1 1 5 16"/></svg></span><span class="dock-label">Reassemble</span></button>
       </div>
       <span class="dock-separator"></span>
       <div class="dock-group dock-toggles">
@@ -349,7 +343,7 @@ document.documentElement.dataset.theme=mode;
  let expandedAssembly='',searchQuery='';
  const cachedParts=new Map();
  const options=()=>{[...part.options].filter(option=>option.value).forEach(option=>cachedParts.set(option.value,{value:option.value,textContent:option.textContent}));return [...cachedParts.values()];};
- const categoryOf=name=>name.split(' / ')[0].trim();
+ const categoryOf=name=>/^(floorboard|r\d\d)\b/i.test(name)?'Construction framework':name.split(' / ')[0].trim();
  const makeButton=(className,contents,label)=>{
    const button=document.createElement('button');button.type='button';button.className='mm-tree-node '+className;button.innerHTML=contents;
    if(label)button.setAttribute('aria-label',label);return button;
@@ -377,7 +371,7 @@ document.documentElement.dataset.theme=mode;
        const visibleChildren=searchQuery&&!name.toLocaleLowerCase().includes(searchQuery)?children.filter(item=>item.textContent.toLocaleLowerCase().includes(searchQuery)):children;
        visibleChildren.forEach((item,index)=>{
          const child=makeButton('mm-tree-part'+(part.value===item.value?' selected':''),'<span class="mm-tree-branch" aria-hidden="true">'+(index===visibleChildren.length-1?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>',item.textContent);
-         child.dataset.part=item.value;child.querySelector('.mm-tree-name').textContent=item.textContent.slice(name.length+3);
+         child.dataset.part=item.value;child.querySelector('.mm-tree-name').textContent=(name==='Construction framework'?item.textContent:item.textContent.slice(name.length+3));
          child.addEventListener('click',()=>{selectPart(item.value);});childList.append(child);
        });
        group.append(childList);
@@ -513,6 +507,15 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
   };
 
   render();
+  const params=new URLSearchParams(location.search);
+  if(params.get('autostart')==='1'&&catalog.some(model=>model.file===params.get('model'))){
+    picker.classList.remove('open');picker.hidden=true;picker.style.display='none';
+    import('./viewer-main.js?v=20261228-60').catch(error=>{
+      console.error('ModelMotion viewer startup failed:',error);
+      picker.hidden=false;picker.style.display='';picker.classList.add('open');
+      hint.textContent='Viewer startup failed: '+(error?.message||error)+'.';
+    });
+  }
   custom.addEventListener('click',()=>{if(!starting)fileInput.click();});
   load.addEventListener('click',async()=>{
     if(!selected||starting)return;
@@ -523,7 +526,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-25');
+      await import('./viewer-main.js?v=20261228-60');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -540,7 +543,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-25');
+      const viewer=await import('./viewer-main.js?v=20261228-60');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
