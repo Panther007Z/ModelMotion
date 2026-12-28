@@ -1,6 +1,15 @@
 /* ModelMotion shared responsive navigation + accessibility polish.
    Progressive enhancement: if this file fails to load, the existing page still works. */
 (() => {
+  const setMotionPreference = preference => {
+    const value = ['system', 'reduced'].includes(preference) ? preference : 'system';
+    try { localStorage.setItem('mm_motion_preference', value); } catch {}
+    if (value === 'reduced') document.documentElement.dataset.mmMotion = 'reduced';
+    else delete document.documentElement.dataset.mmMotion;
+  };
+  window.mmSetMotionPreference = setMotionPreference;
+  try { setMotionPreference(localStorage.getItem('mm_motion_preference') || 'system'); } catch { setMotionPreference('system'); }
+
   const style = document.createElement('style');
   style.textContent = `
     .mm-skip-link{position:fixed;top:10px;left:10px;z-index:100000;transform:translateY(-160%);padding:11px 15px;border-radius:8px;background:#f4f5f7;color:#08090c;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px #0008}
@@ -132,8 +141,9 @@
   /* Shared motion timing keeps controls consistent without overriding page-specific states. */
   const motionStyle=document.createElement('style');
   motionStyle.textContent=`
-    :where(button,a[href],input,select,textarea,[role=button]){-webkit-tap-highlight-color:transparent;transition-duration:.2s!important;transition-timing-function:cubic-bezier(.2,.7,.2,1)!important}
+    button,a[href],input,select,textarea,[role=button]{-webkit-tap-highlight-color:transparent;transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:.22s;transition-timing-function:cubic-bezier(.2,.7,.2,1)}
     :where(button:disabled,[aria-disabled=true]){cursor:not-allowed}
+    html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[data-mm-motion="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   `;
   document.head.appendChild(motionStyle);
