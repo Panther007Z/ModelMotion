@@ -224,7 +224,7 @@ function updateStudioStage(root){
 
   const floor=new THREE.Mesh(
     new THREE.PlaneGeometry(radius*7,radius*7),
-    new THREE.MeshStandardMaterial({color:0x080808,roughness:.42,metalness:.28,side:THREE.DoubleSide})
+    new THREE.MeshStandardMaterial({color:0x020202,roughness:.9,metalness:.02,side:THREE.DoubleSide})
   );
   floor.name='Studio floor';
   floor.rotation.x=-Math.PI/2;
@@ -234,7 +234,7 @@ function updateStudioStage(root){
 
   const platform=new THREE.Mesh(
     new THREE.CircleGeometry(radius*1.16,128),
-    new THREE.MeshStandardMaterial({color:0x101010,roughness:.38,metalness:.36,transparent:true,opacity:.72,side:THREE.DoubleSide})
+    new THREE.MeshStandardMaterial({color:0x060606,roughness:.82,metalness:.04,transparent:true,opacity:.55,side:THREE.DoubleSide})
   );
   platform.name='Subtle display platform';
   platform.rotation.x=-Math.PI/2;
@@ -887,9 +887,9 @@ const maxDim=Math.max(size.x,size.y,size.z);
 
 controls.target.copy(center);
 
-camera.position.copy(center).add(
-new THREE.Vector3(maxDim*.82,maxDim*.52,maxDim*1.12)
-);
+const viewDirection=new THREE.Vector3(.82,.52,1.12).normalize();
+const viewDistance=Math.max(size.length()*1.55,maxDim*1.8);
+camera.position.copy(center).add(viewDirection.multiplyScalar(viewDistance));
 
 camera.near=Math.max(maxDim/1000,.001);
 camera.far=maxDim*100;
@@ -2200,7 +2200,7 @@ return {center,maxDim};
 
 function setCameraPosition(direction){
 const {center,maxDim}=getCameraFrame();
-const distance=maxDim*1.28;
+const distance=maxDim*1.65;
 camera.position.copy(center).add(direction.clone().normalize().multiplyScalar(distance));
 controls.target.copy(center);
 camera.near=Math.max(maxDim/1500,.001);
