@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="./site-viewer.css">
 <link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-31">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-33">
 
 <script>
 (function(){
@@ -139,7 +139,7 @@ document.documentElement.dataset.theme=mode;
     <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
   </section>
   <label class="viewer-part-search">
-    <span aria-hidden="true">⌕</span>
+    <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg></span>
     <input id="viewerPartSearch" type="search" placeholder="Search parts (press /)" aria-label="Search parts">
   </label>
 
@@ -231,7 +231,7 @@ document.documentElement.dataset.theme=mode;
     <div class="explosion-control" id="explosionControl" role="group" aria-label="Exploded view">
       <button type="button" class="lg" id="explodeToggle" aria-pressed="false">Explode</button>
       <label class="sr-only" for="explodeSlider">Exploded view amount</label>
-      <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="Exploded view amount">
+      <input id="explodeSlider" type="range" min="0" max="100" step="0.1" value="0" aria-label="Exploded view amount">
       <span id="explodeLabel">0%</span>
       <div class="reference-section-controls" id="sectionControls" hidden aria-label="Section controls">
         <div class="section-axis-buttons" role="group" aria-label="Section axis">
@@ -250,7 +250,7 @@ document.documentElement.dataset.theme=mode;
         <div class="camera-presets">
           <button id="camFront" type="button" aria-pressed="false">Front <kbd>V</kbd></button><button id="camSide" type="button" aria-pressed="false">Side <kbd>S</kbd></button><button id="camTop" type="button" aria-pressed="false">Top <kbd>T</kbd></button><button id="camIso" type="button" aria-pressed="false">3/4 <kbd>I</kbd></button>
         </div>
-        <div class="opacity-control" id="opacityControl"><label class="fieldlabel">Outer body opacity <span id="opacityLabel">30%</span></label><input class="range" id="opacity" type="range" min="5" max="70" value="30"></div>
+        <div class="opacity-control" id="opacityControl"><label class="fieldlabel">Outer body opacity <span id="opacityLabel">30%</span></label><input class="range" id="opacity" type="range" min="5" max="70" step="0.1" value="30"></div>
       </div>
       <div class="context-tool-pane" data-tool-pane="section">
         <div class="context-pane-heading"><span>CROSS-SECTION SLICING</span><small>Use the exploded-view rail to adjust the cut.</small></div>
@@ -512,7 +512,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-20');
+      await import('./viewer-main.js?v=20261228-21');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -529,7 +529,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-20');
+      const viewer=await import('./viewer-main.js?v=20261228-21');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
