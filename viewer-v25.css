@@ -215,3 +215,37 @@ main.viewer-workspace {
   }
 }
 
+/* Keep model title, display selector, and utility buttons on separate rows. */
+.viewer-stage .stage-header {
+  grid-template-columns: minmax(0,1fr) max-content minmax(0,1fr) !important;
+  grid-template-rows: auto auto !important;
+}
+.viewer-stage .stage-identity { grid-column: 1 !important; grid-row: 1 !important; }
+.viewer-stage .display-switch { grid-column: 2 !important; grid-row: 1 !important; }
+.viewer-stage .stage-actions {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  justify-self: end !important;
+  margin-top: 5px !important;
+}
+.viewer-stage .stage-actions #mmTourTrigger {
+  width: 30px !important;
+  min-width: 30px !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+}
+.viewer-stage .stage-actions #triPill { display: none !important; }
+.viewer-workspace .stage-feature-banner { top: 112px !important; bottom: auto !important; }
+@media (max-width: 1050px) and (min-width: 851px) {
+  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) max-content !important; }
+  .viewer-stage .stage-identity { grid-column: 1 !important; grid-row: 1 !important; }
+  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; }
+  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 / span 2 !important; align-self: start !important; }
+}
+@media (max-width: 850px) {
+  .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) auto !important; }
+  .viewer-stage .stage-actions { grid-column: 2 !important; grid-row: 1 / span 2 !important; }
+  .viewer-stage .display-switch { grid-column: 1 !important; grid-row: 2 !important; }
+  .viewer-workspace .stage-feature-banner { display: none !important; }
+}
+
