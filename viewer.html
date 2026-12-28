@@ -276,6 +276,21 @@ document.documentElement.dataset.theme=mode;
 <div class="shortcuts-list" id="shortcutsList"></div>
 </div></div>
 </main>
+
+<script>
+/* Live hierarchy view: labels and selectable items are sourced from viewer dropdowns. */
+(()=>{
+ const sidebar=document.querySelector('.viewer-sidebar'),assembly=document.getElementById('assembly'),part=document.getElementById('part'),section=sidebar?.querySelector('.sidebar-section');
+ if(!section||!assembly||!part)return;
+ const tree=document.createElement('div');tree.className='mm-reference-tree';tree.setAttribute('aria-label','Live component hierarchy');
+ const build=()=>{tree.replaceChildren();const root=document.createElement('button');root.type='button';root.className='mm-tree-node mm-tree-root';root.innerHTML='<span class="mm-tree-glyph">▰</span><span>Model</span><span class="mm-tree-count">'+Math.max(assembly.options.length-1,0)+'</span>';root.addEventListener('click',()=>{assembly.value='';assembly.dispatchEvent(new Event('change',{bubbles:true}));});tree.append(root);
+ [...assembly.options].filter(o=>o.value).forEach((option,index)=>{const row=document.createElement('button');row.type='button';row.className='mm-tree-node mm-tree-assembly';row.dataset.value=option.value;row.innerHTML='<span class="mm-tree-branch">'+(index===assembly.options.length-2?'└':'├')+'</span><span class="mm-tree-glyph">▱</span><span class="mm-tree-name"></span>';row.querySelector('.mm-tree-name').textContent=option.textContent;row.addEventListener('click',()=>{assembly.value=option.value;assembly.dispatchEvent(new Event('change',{bubbles:true}));});tree.append(row);});
+ [...part.options].filter(o=>o.value).slice(0,8).forEach((option,index)=>{const row=document.createElement('button');row.type='button';row.className='mm-tree-node mm-tree-part';row.dataset.part=option.value;row.innerHTML='<span class="mm-tree-branch">'+(index===7?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>';row.querySelector('.mm-tree-name').textContent=option.textContent;row.addEventListener('click',()=>{part.value=option.value;part.dispatchEvent(new Event('change',{bubbles:true}));});tree.append(row);});
+ tree.querySelectorAll('.mm-tree-assembly').forEach(row=>row.classList.toggle('selected',row.dataset.value===assembly.value));tree.querySelectorAll('.mm-tree-part').forEach(row=>row.classList.toggle('selected',row.dataset.part===part.value));};
+ section.insertBefore(tree,section.querySelector('.fieldlabel'));assembly.addEventListener('change',()=>setTimeout(build,0));part.addEventListener('change',()=>setTimeout(build,0));new MutationObserver(build).observe(assembly,{childList:true});new MutationObserver(build).observe(part,{childList:true});build();
+})();
+</script>
+
 <script>
 (() => {
  const sidebar=document.querySelector('.viewer-sidebar');
