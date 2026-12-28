@@ -602,37 +602,37 @@ refreshMaterialClipping();
 
 function updateInspector(){
 const part=selectedPart();
+const object=part?partObjects.get(part.name):gltfRoot;
+const box=object?new THREE.Box3().setFromObject(object):null;
+const boxSize=box?box.getSize(new THREE.Vector3()):null;
+const center=box?box.getCenter(new THREE.Vector3()):null;
+const dimensions=part?.dimensions||(boxSize?[boxSize.z*1000,boxSize.x*1000,boxSize.y*1000]:null);
+const position=center?[center.z*1000,center.x*1000,center.y*1000]:null;
 
-$('partName').textContent=part?.name||'No component selected';
+$('partName').textContent=part?.name||'Whole car';
+$('partGroup').textContent=part?.assembly||'Click any part to inspect it';
 
-$('dimX').textContent=Number.isFinite(part?.dimensions?.[0])
-?part.dimensions[0].toFixed(2)
-:'—';
+$('dimX').textContent=Number.isFinite(dimensions?.[0])?dimensions[0].toFixed(1):'—';
+$('dimY').textContent=Number.isFinite(dimensions?.[1])?dimensions[1].toFixed(1):'—';
+$('dimZ').textContent=Number.isFinite(dimensions?.[2])?dimensions[2].toFixed(1):'—';
+$('posX').textContent=Number.isFinite(position?.[0])?position[0].toFixed(1):'—';
+$('posY').textContent=Number.isFinite(position?.[1])?position[1].toFixed(1):'—';
+$('posZ').textContent=Number.isFinite(position?.[2])?position[2].toFixed(1):'—';
 
-$('dimY').textContent=Number.isFinite(part?.dimensions?.[1])
-?part.dimensions[1].toFixed(2)
-:'—';
-
-$('dimZ').textContent=Number.isFinite(part?.dimensions?.[2])
-?part.dimensions[2].toFixed(2)
-:'—';
+const totalTriangles=parts.reduce((sum,item)=>sum+(item.triangles||0),0);
+$('inspectorTriangles').textContent=totalTriangles.toLocaleString();
+$('inspectorParts').textContent=parts.length.toLocaleString();
+$('inspectorLength').textContent=Number.isFinite(dimensions?.[0])?dimensions[0].toFixed(1):'—';
 
 $('bounds').textContent=part
-?`X ${part.min?.[0]?.toFixed(2)} → ${part.max?.[0]?.toFixed(2)} · Y ${part.min?.[1]?.toFixed(2)} → ${part.max?.[1]?.toFixed(2)} · Z ${part.min?.[2]?.toFixed(2)} → ${part.max?.[2]?.toFixed(2)} mm · ${(part.triangles||0).toLocaleString()} triangles.`
+?'X '+part.min?.[0]?.toFixed(2)+' → '+part.max?.[0]?.toFixed(2)+' · Y '+part.min?.[1]?.toFixed(2)+' → '+part.max?.[1]?.toFixed(2)+' · Z '+part.min?.[2]?.toFixed(2)+' → '+part.max?.[2]?.toFixed(2)+' mm · '+(part.triangles||0).toLocaleString()+' triangles.'
 :'X = nose-tail; Y = lateral; Z = vertical.';
-
-const object=part?partObjects.get(part.name):null;
 
 if(part&&object){
 const worldPosition=object.getWorldPosition(new THREE.Vector3());
 const originalWorldPosition=initialWorld.get(part.name)||worldPosition;
-
-const displacement=worldPosition.clone()
-.sub(originalWorldPosition)
-.multiplyScalar(1000);
-
-$('displacement').textContent=
-`Moved: X ${displacement.x.toFixed(1)}, Y ${displacement.y.toFixed(1)}, Z ${displacement.z.toFixed(1)} mm`;
+const displacement=worldPosition.clone().sub(originalWorldPosition).multiplyScalar(1000);
+$('displacement').textContent='Moved: X '+displacement.x.toFixed(1)+', Y '+displacement.y.toFixed(1)+', Z '+displacement.z.toFixed(1)+' mm';
 }else{
 $('displacement').textContent='No component selected.';
 }
@@ -2212,6 +2212,15 @@ $('camFront').onclick=()=>setCameraPosition(new THREE.Vector3(0,.10,1));
 $('camSide').onclick=()=>setCameraPosition(new THREE.Vector3(1,.10,0));
 $('camTop').onclick=()=>setCameraPosition(new THREE.Vector3(0,1,.01));
 $('camIso').onclick=()=>fitView();
+
+const viewerPartSearch=$('viewerPartSearch');
+viewerPartSearch?.addEventListener('input',()=>{
+const query=viewerPartSearch.value.trim().toLocaleLowerCase();
+document.querySelectorAll('.mm-tree-node').forEach(row=>{
+const matches=!query||row.textContent.toLocaleLowerCase().includes(query);
+row.hidden=!matches;
+});
+});
 
 /* -------------------------------------------------------
    CSV EXPORT
