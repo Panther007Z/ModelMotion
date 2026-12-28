@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="./site-viewer.css">
 <link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-28">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-29">
 
 <script>
 (function(){
@@ -214,8 +214,8 @@ document.documentElement.dataset.theme=mode;
       </div>
       <span class="dock-separator"></span>
       <div class="dock-group dock-toggles">
-        <button id="partLock" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="dock-label">Part lock</span></button>
-        <button id="partSnap" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></span><span class="dock-label">Part snap</span></button>
+        <button id="partLock" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="dock-label">Part lock</span><span class="dock-toggle-track" aria-hidden="true"><i></i></span></button>
+        <button id="partSnap" class="dock-button dock-toggle primary" aria-pressed="true"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/></svg></span><span class="dock-label">Part snap</span><span class="dock-toggle-track" aria-hidden="true"><i></i></span></button>
       </div>
       <span class="dock-separator"></span>
       <div class="dock-group dock-tools">
@@ -248,7 +248,7 @@ document.documentElement.dataset.theme=mode;
       <div class="context-tool-pane active" data-tool-pane="camera">
         <div class="context-pane-heading"><span>CAMERA PRESETS</span><small>Choose a viewing angle</small></div>
         <div class="camera-presets">
-          <button id="camFront">Front <kbd>V</kbd></button><button id="camSide">Side <kbd>S</kbd></button><button id="camTop">Top <kbd>T</kbd></button><button id="camIso">3/4 <kbd>I</kbd></button>
+          <button id="camFront" type="button" aria-pressed="false">Front <kbd>V</kbd></button><button id="camSide" type="button" aria-pressed="false">Side <kbd>S</kbd></button><button id="camTop" type="button" aria-pressed="false">Top <kbd>T</kbd></button><button id="camIso" type="button" aria-pressed="false">3/4 <kbd>I</kbd></button>
         </div>
         <div class="opacity-control" id="opacityControl"><label class="fieldlabel">Outer body opacity <span id="opacityLabel">30%</span></label><input class="range" id="opacity" type="range" min="5" max="70" value="30"></div>
       </div>
@@ -335,7 +335,7 @@ document.documentElement.dataset.theme=mode;
  const sidebar=document.querySelector('.viewer-sidebar'),assembly=document.getElementById('assembly'),part=document.getElementById('part'),section=sidebar?.querySelector('.sidebar-section');
  if(!section||!assembly||!part)return;
  const tree=document.createElement('div');tree.className='mm-reference-tree';tree.setAttribute('aria-label','Component hierarchy');
- let expandedAssembly='';
+ let expandedAssembly='',searchQuery='';
  const cachedParts=new Map();
  const options=()=>{[...part.options].filter(option=>option.value).forEach(option=>cachedParts.set(option.value,{value:option.value,textContent:option.textContent}));return [...cachedParts.values()];};
  const categoryOf=name=>name.split(' / ')[0].trim();
@@ -348,20 +348,24 @@ document.documentElement.dataset.theme=mode;
    tree.replaceChildren();
    const root=makeButton('mm-tree-root','<span class="mm-tree-glyph">▰</span><span class="mm-tree-name">Model</span><span class="mm-tree-count">'+Math.max(assembly.options.length-1,0)+'</span>','Show the whole model');
    root.addEventListener('click',()=>{expandedAssembly='';assembly.value='';assembly.dispatchEvent(new Event('change',{bubbles:true}));build();});
+   root.hidden=!!searchQuery&&!('model'.includes(searchQuery));
    tree.append(root);
    const partOptions=options(),known=new Set();
    [...assembly.options].filter(option=>option.value).forEach((option,index)=>{
      const name=option.textContent.trim(),children=partOptions.filter(item=>categoryOf(item.textContent)===name);
+     const groupMatches=!searchQuery||name.toLocaleLowerCase().includes(searchQuery)||children.some(item=>item.textContent.toLocaleLowerCase().includes(searchQuery));
      children.forEach(item=>known.add(item.value));
      const group=document.createElement('div');group.className='mm-tree-group'+(expandedAssembly===name?' is-expanded':'');
+     group.hidden=!groupMatches;
      const row=makeButton('mm-tree-assembly'+(assembly.value===option.value?' selected':''),'<span class="mm-tree-chevron" aria-hidden="true">'+(expandedAssembly===name?'⌄':'›')+'</span><span class="mm-tree-glyph">▱</span><span class="mm-tree-name"></span><span class="mm-tree-count">'+children.length+'</span>',name+' assembly');
      row.dataset.value=option.value;row.querySelector('.mm-tree-name').textContent=name;row.setAttribute('aria-expanded',String(expandedAssembly===name));
      row.addEventListener('click',()=>{expandedAssembly=expandedAssembly===name?'':name;assembly.value=option.value;assembly.dispatchEvent(new Event('change',{bubbles:true}));build();});
      group.append(row);
-     if(expandedAssembly===name){
+     if(expandedAssembly===name||!!searchQuery){
        const childList=document.createElement('div');childList.className='mm-tree-children';
-       children.forEach((item,index)=>{
-         const child=makeButton('mm-tree-part'+(part.value===item.value?' selected':''),'<span class="mm-tree-branch" aria-hidden="true">'+(index===children.length-1?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>',item.textContent);
+       const visibleChildren=searchQuery&&!name.toLocaleLowerCase().includes(searchQuery)?children.filter(item=>item.textContent.toLocaleLowerCase().includes(searchQuery)):children;
+       visibleChildren.forEach((item,index)=>{
+         const child=makeButton('mm-tree-part'+(part.value===item.value?' selected':''),'<span class="mm-tree-branch" aria-hidden="true">'+(index===visibleChildren.length-1?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>',item.textContent);
          child.dataset.part=item.value;child.querySelector('.mm-tree-name').textContent=item.textContent.slice(name.length+3);
          child.addEventListener('click',()=>{selectPart(item.value);});childList.append(child);
        });
@@ -372,12 +376,15 @@ document.documentElement.dataset.theme=mode;
    const additional=partOptions.filter(item=>!known.has(item.value));
    if(additional.length){
      const name='Additional components',group=document.createElement('div');group.className='mm-tree-group'+(expandedAssembly===name?' is-expanded':'');
+     group.hidden=!!searchQuery&&!name.toLocaleLowerCase().includes(searchQuery)&&!additional.some(item=>item.textContent.toLocaleLowerCase().includes(searchQuery));
      const row=makeButton('mm-tree-assembly'+(expandedAssembly===name?' selected':''),'<span class="mm-tree-chevron" aria-hidden="true">'+(expandedAssembly===name?'⌄':'›')+'</span><span class="mm-tree-glyph">▱</span><span class="mm-tree-name">'+name+'</span><span class="mm-tree-count">'+additional.length+'</span>',name);
      row.setAttribute('aria-expanded',String(expandedAssembly===name));row.addEventListener('click',()=>{expandedAssembly=expandedAssembly===name?'':name;build();});group.append(row);
-     if(expandedAssembly===name){const childList=document.createElement('div');childList.className='mm-tree-children';additional.forEach((item,index)=>{const child=makeButton('mm-tree-part'+(part.value===item.value?' selected':''),'<span class="mm-tree-branch" aria-hidden="true">'+(index===additional.length-1?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>',item.textContent);child.dataset.part=item.value;child.querySelector('.mm-tree-name').textContent=item.textContent;child.addEventListener('click',()=>selectPart(item.value));childList.append(child);});group.append(childList);}
+     if(expandedAssembly===name||!!searchQuery){const childList=document.createElement('div');childList.className='mm-tree-children';const visibleAdditional=searchQuery&&!name.toLocaleLowerCase().includes(searchQuery)?additional.filter(item=>item.textContent.toLocaleLowerCase().includes(searchQuery)):additional;visibleAdditional.forEach((item,index)=>{const child=makeButton('mm-tree-part'+(part.value===item.value?' selected':''),'<span class="mm-tree-branch" aria-hidden="true">'+(index===visibleAdditional.length-1?'└':'│')+'</span><span class="mm-tree-glyph">◇</span><span class="mm-tree-name"></span>',item.textContent);child.dataset.part=item.value;child.querySelector('.mm-tree-name').textContent=item.textContent;child.addEventListener('click',()=>selectPart(item.value));childList.append(child);});group.append(childList);}
      tree.append(group);
    }
+   if(searchQuery&&!tree.querySelector('.mm-tree-group:not([hidden])')&&root.hidden){const empty=document.createElement('div');empty.className='mm-tree-empty';empty.setAttribute('role','status');empty.textContent='No matching parts';tree.append(empty);}
  };
+ window.mmApplyPartTreeSearch=value=>{searchQuery=String(value||'').trim().toLocaleLowerCase();build();};
  section.insertBefore(tree,section.querySelector('.fieldlabel'));
  assembly.addEventListener('change',()=>setTimeout(build,0));
  part.addEventListener('change',()=>{const selected=part.value;if(selected){const category=categoryOf(selected);if([...assembly.options].some(option=>option.value===category))expandedAssembly=category;}setTimeout(build,0);});
@@ -505,7 +512,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-19');
+      await import('./viewer-main.js?v=20261228-20');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -522,7 +529,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-19');
+      const viewer=await import('./viewer-main.js?v=20261228-20');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
@@ -542,7 +549,8 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
 })();
 </script>
 <script type="module" src="./analytics.js"></script>
-<script defer src="./site-ui.js?v=20261228-3"></script>
+<script defer src="./site-ui.js?v=20261228-4"></script>
 <script defer src="./viewer-tour.js"></script>
 </body>
 </html>
+
