@@ -269,6 +269,7 @@ let selectedId=-1;
 let focusTransition=null;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pulseMaterials=new Set();
+controls.addEventListener('start',()=>{focusTransition=null;});
 let partLocked=true;
 let partSnapEnabled=true;
 let display='exterior';
@@ -1803,7 +1804,7 @@ $('sectionControls').hidden=true;
 $('explosionControl').classList.remove('section-open');
 resetClipping();
 setPartLock(true);
-setMode('exterior');
+setStoryMode('exterior');
 fitView();
 };
 
@@ -1943,6 +1944,11 @@ resetClipping();
 });
 
 $('toolMeasure').addEventListener('click',()=>{
+$('sectionToggle').classList.remove('active');
+$('sectionToggle').setAttribute('aria-pressed','false');
+sectionControls.hidden=true;
+explosionControl.classList.remove('section-open');
+resetClipping();
 setViewerToolPane('measure',true);
 $('measureBtn').click();
 });
@@ -1996,6 +2002,7 @@ fitView();
 function endViewerStory(){
 clearTimeout(storyFocusTimeout);
 viewerStory=null;
+$('viewerTourCard').classList.remove('is-open');
 $('viewerTourCard').hidden=true;
 $('tourBtn').classList.remove('active');
 $('buildBtn').classList.remove('active');
