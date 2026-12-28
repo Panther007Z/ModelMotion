@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./site-account.css">
+  <link rel="stylesheet" href="./site-account.css?v=20261228-6">
 
   <script>
     (function () {
@@ -92,8 +92,9 @@
 
 <main>
 
-    <div class="page-header">
+    <div class="page-header account-page-hero">
       <div>
+        <div class="account-eyebrow"><span class="account-live-dot"></span> MODELMOTION / WORKSPACE</div>
         <h1>Account</h1>
         <p>Manage your profile, personalisation and 3D viewer settings.</p>
       </div>
@@ -204,7 +205,17 @@
     <!-- LOGGED IN DASHBOARD -->
     <div id="loggedInDashboard" style="display:none;">
 
-      <div class="card">
+      <nav class="account-section-nav" aria-label="Account settings sections">
+        <span class="account-nav-label">WORKSPACE</span>
+        <a href="#profile-overview"><span class="account-nav-index">01</span> Overview</a>
+        <a href="#personalisation"><span class="account-nav-index">02</span> Personalisation</a>
+        <a href="#keybinds"><span class="account-nav-index">03</span> Keybinds</a>
+        <a href="#access-key"><span class="account-nav-index">04</span> Access key</a>
+        <a href="#viewer-preferences"><span class="account-nav-index">05</span> Viewer</a>
+        <a href="#saved-views"><span class="account-nav-index">06</span> Saved views</a>
+      </nav>
+
+      <div class="card account-profile-card" id="profile-overview">
 
         <div class="profile-header">
 
@@ -213,7 +224,7 @@
 
             <div class="profile-meta">
               <h3 id="profileName">User Name</h3>
-              <span id="profileEmail">user@example.com</span>
+              <span class="profile-email-line"><span id="profileEmail">user@example.com</span><button type="button" class="copy-email-btn" id="copyAccountEmail" aria-label="Copy account email" title="Copy account email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></span>
             </div>
           </div>
 
@@ -232,7 +243,7 @@
       </div>
 
       <!-- WORKSPACE CUSTOMIZATION -->
-      <div class="card">
+      <div class="card" id="personalisation">
 
         <div class="card-header">
           <h2>Personalisation</h2>
@@ -284,7 +295,7 @@
       </div>
 
       <!-- KEYBINDINGS -->
-      <div class="card">
+      <div class="card" id="keybinds">
 
         <div class="card-header">
           <h2>3D Viewer Keybinds</h2>
@@ -393,7 +404,7 @@
       </div>
 
       <!-- PASSWORD -->
-      <div class="card">
+      <div class="card" id="access-key">
 
         <div class="card-header">
           <h2>Access Key</h2>
@@ -462,7 +473,7 @@
       </div>
 
       <!-- VIEWER PREFERENCES -->
-      <div class="card">
+      <div class="card" id="viewer-preferences">
 
         <div class="card-header">
           <h2>3D Viewer Preferences</h2>
@@ -488,6 +499,16 @@
               <option value="side">Side</option>
               <option value="top">Top</option>
             </select>
+          </div>
+
+          <div class="field">
+            <label for="prefMotion">Interface Motion</label>
+            <select id="prefMotion">
+              <option value="system">Follow device setting</option>
+              <option value="smooth">Full motion</option>
+              <option value="reduced">Reduced motion</option>
+            </select>
+            <span class="field-hint">Sets the animation level across ModelMotion on this device.</span>
           </div>
 
         </div>
@@ -517,7 +538,7 @@
       </div>
 
       <!-- SAVED LAYOUTS -->
-      <div class="card">
+      <div class="card" id="saved-views">
 
         <div class="card-header">
           <h2>Saved Inspection Views</h2>
@@ -548,6 +569,7 @@
 
   <script type="module" src="./account-main.js"></script>
 
-  <script type="module" src="./analytics.js"></script>\n  <script defer src="./site-ui.js?v=20261228-5"></script>
+  <script type="module" src="./analytics.js"></script>
+  <script defer src="./site-ui.js?v=20261228-6"></script>
 </body>
 </html>
