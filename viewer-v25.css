@@ -3258,3 +3258,13 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     box-sizing:border-box !important;
   }
 }
+
+
+/* v44: show a clear lower inset on the sliding unit highlight. */
+@media (min-width:981px) {
+  .viewer-stage .unit-segment::before {
+    top:5px !important;
+    bottom:5px !important;
+    border-radius:9px !important;
+  }
+}
