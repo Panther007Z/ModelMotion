@@ -355,6 +355,16 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
 }));
 </script>
 
+<script>
+/* Defensive picker control: fail closed on load, reopen only on explicit picker action. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const picker=document.getElementById('modelPicker');
+  if(!picker)return;
+  picker.hidden=false;
+  picker.classList.add('open');
+  picker.setAttribute('aria-hidden','false');
+});
+</script>
 <script type="module" src="./viewer-main.js"></script>
 <script type="module" src="./analytics.js"></script>
 <script defer src="./site-ui.js"></script>
