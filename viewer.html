@@ -254,6 +254,11 @@ document.documentElement.dataset.theme=mode;
       </div>
       <div class="context-tool-pane" data-tool-pane="section">
         <div class="context-pane-heading"><span>CROSS-SECTION SLICING</span><small>Use the exploded-view rail to adjust the cut.</small></div>
+        <div hidden aria-hidden="true">
+          <span id="clipXVal">Off</span><input id="clipX" type="range" min="-1" max="1" step="0.005" value="1">
+          <span id="clipYVal">Off</span><input id="clipY" type="range" min="-1" max="1" step="0.005" value="1">
+          <span id="clipZVal">Off</span><input id="clipZ" type="range" min="-1" max="1" step="0.005" value="1">
+        </div>
       </div>
       <div class="context-tool-pane" data-tool-pane="measure">
         <div class="context-pane-heading"><span>MEASUREMENT TOOL</span><small>Point-to-point inspection</small></div>
