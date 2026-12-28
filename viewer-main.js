@@ -152,7 +152,7 @@ const viewport=$('viewport');
 const renderer=new THREE.WebGLRenderer({
 canvas,
 antialias:true,
-alpha:false,
+alpha:true,
 powerPreference:'high-performance'
 });
 
@@ -164,7 +164,8 @@ renderer.toneMappingExposure=1.02;
 renderer.localClippingEnabled=true;
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x060709);
+scene.background=null;
+renderer.setClearColor(0x000000,0);
 
 const camera=new THREE.PerspectiveCamera(
 42,
