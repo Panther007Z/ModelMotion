@@ -1891,7 +1891,7 @@ button.classList.toggle('active',active);
 button.setAttribute('aria-pressed',String(active));
 });
 document.querySelectorAll('[data-tool-pane]').forEach(pane=>{
-pane.classList.toggle('active',pane.dataset.toolPane===name);
+pane.classList.toggle('active',pane.dataset.toolPane===name&&showPanel);
 });
 document.querySelector('.context-tool-panel')?.classList.toggle('is-open',!!showPanel);
 }
