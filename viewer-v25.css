@@ -1029,3 +1029,21 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace .stage-feature-banner { display:none !important; }
   .explosion-control { width:calc(100vw - 24px) !important; }
 }
+
+
+/* Constrain the preview image to its compact tile and keep the model action in place. */
+.viewer-sidebar .model-summary-image { overflow:hidden !important; }
+.viewer-sidebar .model-summary-image img {
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+}
+#reload.model-change {
+  position:absolute !important;
+  right:8px !important;
+  left:auto !important;
+  top:auto !important;
+  bottom:7px !important;
+  margin:0 !important;
+}
