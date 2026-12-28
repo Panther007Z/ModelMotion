@@ -186,17 +186,26 @@ document.documentElement.dataset.theme=mode;
   <div class="stage-vignette" aria-hidden="true"></div>
   <div class="stage-header">
     <div class="stage-identity"><span class="stage-overline">MODELMOTION / ENGINEERING VIEWER</span><div class="stage-model-title"><span class="stage-model-name">McLaren MP4/4</span><span class="stage-model-meta">1988 · FORMULA 1</span></div></div>
+    <div class="stage-utility-actions" aria-label="Viewer utilities">
+      <div class="unit-switch" role="group" aria-label="Measurement units">
+        <span class="unit-caption">UNITS</span>
+        <button type="button" data-measure-unit="mm" aria-pressed="true" class="selected">mm</button>
+        <button type="button" data-measure-unit="in" aria-pressed="false">in</button>
+      </div>
+      <button type="button" id="favoriteModelBtn" aria-pressed="false" title="Save this model to favourites">☆</button>
+      <button type="button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button>
+    </div>
     <div class="display-switch" role="group" aria-label="Model display mode">
       <button data-display="exterior" class="primary" aria-pressed="true">Exterior <span class="kbd-badge" data-action="mode_exterior">1</span></button>
       <button data-display="xray" aria-pressed="false">X-Ray <span class="kbd-badge" data-action="mode_xray">2</span></button>
       <button data-display="framework" aria-pressed="false">Frame <span class="kbd-badge" data-action="mode_framework">3</span></button>
     </div>
-    <div class="stage-actions">
-      <span class="pill" id="modePill">PART LOCK · ON</span><span class="pill" id="triPill">Awaiting model</span>
+    <div class="stage-actions" aria-label="Model state">
+      <span class="pill" id="modePill">PART LOCK · ON</span>
+      <span class="pill" id="partSnapPill">PART SNAP · ON</span>
+      <span class="pill" id="triPill" hidden>Awaiting model</span>
       <button type="button" class="mobile-panel-toggle" id="mobileControlsBtn" aria-expanded="false">Controls</button>
       <button type="button" class="mobile-panel-toggle" id="mobileInspectorBtn" aria-expanded="false">Inspect</button>
-      <button type="button" id="favoriteModelBtn" aria-pressed="false" title="Save this model to favourites">☆</button>
-      <button type="button" id="fullscreenBtn" title="Enter fullscreen" aria-label="Enter fullscreen">⛶</button>
       <button type="button" id="shortcutHelpBtn" title="Keyboard shortcuts (/)" aria-label="Keyboard shortcuts">?</button>
     </div>
   </div>
@@ -292,14 +301,14 @@ document.documentElement.dataset.theme=mode;
   <h3 class="inspector-model-name" id="partName">Whole car</h3>
   <p class="inspector-subtitle" id="partGroup">Click any part to inspect it</p>
 
-  <h4>Size in mm</h4>
+  <h4 id="dimensionHeading">Size in mm</h4>
   <div class="tri dimension-grid">
     <div class="dimension-cell"><label>Length X</label><strong id="dimX">—</strong></div>
     <div class="dimension-cell"><label>Width Y</label><strong id="dimY">—</strong></div>
     <div class="dimension-cell"><label>Height Z</label><strong id="dimZ">—</strong></div>
   </div>
 
-  <h4>Centre position in mm</h4>
+  <h4 id="positionHeading">Centre position in mm</h4>
   <div class="tri position-grid">
     <div class="dimension-cell"><label>X</label><strong id="posX">—</strong></div>
     <div class="dimension-cell"><label>Y</label><strong id="posY">—</strong></div>
@@ -310,7 +319,7 @@ document.documentElement.dataset.theme=mode;
   <div class="model-stats">
     <div class="row"><span>Triangles</span><b id="inspectorTriangles">—</b></div>
     <div class="row"><span>Parts</span><b id="inspectorParts">—</b></div>
-    <div class="row"><span>Overall length (target 550)</span><b id="inspectorLength">—</b></div>
+    <div class="row"><span id="inspectorLengthLabel">Overall length (target 550 mm)</span><b id="inspectorLength">—</b></div>
   </div>
   <button class="lg inspector-export" id="export">Export parts to CSV</button>
 
