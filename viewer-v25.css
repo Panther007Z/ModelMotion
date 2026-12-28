@@ -3356,3 +3356,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-stage .unit-switch .unit-segment::before{content:""!important;position:absolute!important;z-index:0!important;top:1px!important;bottom:1px!important;left:2px!important;width:calc(50% - 4px)!important;border-radius:8px!important;background:linear-gradient(180deg,#f3231c,#bc0804)!important;transform:translateX(0)!important;animation:none!important;transition:transform .45s cubic-bezier(.34,1.4,.64,1)!important}
 .viewer-stage .unit-switch.unit-is-in .unit-segment::before{transform:translateX(calc(100% + 4px))!important}
 .viewer-stage .unit-switch .unit-segment>button{position:relative!important;z-index:1!important;background:transparent!important;border:0!important}
+
+/* Keep the Reassemble label contained in its compact dock button. */
+#reassemble.dock-button .dock-label {
+  font-size: 8px !important;
+  letter-spacing: -.25px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.05 !important;
+  text-align: center !important;
+  padding-inline: 1px !important;
+}
