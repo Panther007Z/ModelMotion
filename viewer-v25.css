@@ -936,3 +936,96 @@ header .nav-container {
   box-shadow: none !important;
 }
 .viewer-stage .display-switch button { flex: 1 1 0 !important; }
+
+
+/* Final alignment pass against the shared Home and Library header. */
+header { font-size:16px !important; }
+header .nav-container { gap:24px !important; }
+header .brand { gap:12px !important; }
+header .brand-wordmark { font-size:1.35rem !important; letter-spacing:-.04em !important; }
+header .nav-links { height:auto !important; gap:32px !important; }
+header .nav-item { font-size:.88rem !important; }
+header .nav-actions { gap:12px !important; }
+header #accountTriggerBtn { width:40px !important; height:40px !important; min-width:40px !important; }
+
+.viewer-sidebar .model-summary {
+  position:relative !important;
+  grid-template-rows:80px auto !important;
+  min-height:0 !important;
+  height:auto !important;
+}
+.viewer-sidebar .model-summary-image {
+  min-height:80px !important;
+  height:80px !important;
+}
+.viewer-sidebar .model-summary-copy {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:2px !important;
+  padding:7px 12px 9px !important;
+}
+.viewer-sidebar .model-summary-copy strong { order:1 !important; }
+.viewer-sidebar .model-summary-copy .micro-label { order:2 !important; }
+.viewer-sidebar .model-summary .model-change {
+  position:absolute !important;
+  right:8px !important;
+  bottom:7px !important;
+  width:28px !important;
+  min-width:28px !important;
+  height:28px !important;
+  min-height:28px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  justify-content:center !important;
+  font-size:0 !important;
+}
+.viewer-sidebar .model-summary .model-change::after {
+  content:"↗";
+  font-size:13px;
+}
+.viewer-sidebar .model-summary-copy { padding-right:40px !important; }
+
+/* Keep the inspector compact and reserve the lower right for the wind tunnel card. */
+.viewer-inspector {
+  height:auto !important;
+  max-height:calc(100vh - 190px) !important;
+  align-self:start !important;
+  overflow:auto !important;
+}
+.viewer-workspace .stage-feature-banner {
+  position:fixed !important;
+  z-index:5 !important;
+  top:auto !important;
+  right:16px !important;
+  bottom:16px !important;
+  width:306px !important;
+  min-height:78px !important;
+  grid-template-columns:minmax(0,1fr) 82px !important;
+  gap:8px !important;
+  padding:10px 12px !important;
+  border-radius:17px !important;
+  background:linear-gradient(155deg,rgba(28,28,30,.78),rgba(11,11,12,.84)) !important;
+}
+.viewer-workspace .stage-feature-banner .teaser-art {
+  grid-column:2 !important;
+  grid-row:1 / 4 !important;
+  width:82px !important;
+  height:50px !important;
+  margin:0 !important;
+  border-radius:10px !important;
+  opacity:.88;
+}
+.viewer-workspace .stage-feature-banner .teaser-arrow { display:none !important; }
+.viewer-workspace .stage-feature-banner .teaser-copy p { font-size:9px !important; }
+.explosion-control {
+  width:260px !important;
+  min-height:40px !important;
+  gap:8px !important;
+  padding:4px 10px 4px 5px !important;
+}
+.explosion-control #explodeToggle { flex-basis:80px !important; min-width:80px !important; }
+@media (max-width:850px) {
+  .viewer-workspace .stage-feature-banner { display:none !important; }
+  .explosion-control { width:calc(100vw - 24px) !important; }
+}
