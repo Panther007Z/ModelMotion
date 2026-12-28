@@ -1940,3 +1940,190 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-workspace .tool-dock .dock-button { flex-basis:52px !important; width:52px !important; min-width:52px !important; }
   .viewer-workspace .tool-dock .dock-toggle { flex-basis:66px !important; width:66px !important; min-width:66px !important; }
 }
+
+
+/* Re-anchor the floating viewer header inside the space between both rails. */
+.viewer-stage .stage-header {
+  position:absolute !important;
+  top:76px !important;
+  left:272px !important;
+  right:286px !important;
+  display:block !important;
+  min-height:46px !important;
+  z-index:20 !important;
+  pointer-events:none !important;
+}
+.viewer-stage .display-switch {
+  position:absolute !important;
+  top:0 !important;
+  left:50% !important;
+  right:auto !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(78px,1fr)) !important;
+  width:252px !important;
+  min-width:252px !important;
+  z-index:2 !important;
+  pointer-events:auto !important;
+}
+.viewer-stage .stage-actions {
+  position:absolute !important;
+  top:0 !important;
+  left:auto !important;
+  right:16px !important;
+  width:max-content !important;
+  max-width:240px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-wrap:nowrap !important;
+  gap:7px !important;
+  pointer-events:auto !important;
+}
+.viewer-stage .stage-actions > button {
+  flex:0 0 34px !important;
+  width:34px !important;
+  min-width:34px !important;
+  height:34px !important;
+  min-height:34px !important;
+  display:grid !important;
+  place-items:center !important;
+  padding:0 !important;
+  line-height:1 !important;
+}
+.viewer-stage .stage-actions .pill { min-height:24px !important; height:24px !important; padding:0 8px !important; }
+@media (max-width:1100px) and (min-width:851px) {
+  .viewer-stage .stage-header { left:230px !important; right:240px !important; top:76px !important; }
+  .viewer-stage .stage-actions { right:12px !important; }
+  .viewer-stage .display-switch { width:228px !important; min-width:228px !important; grid-template-columns:repeat(3,minmax(68px,1fr)) !important; }
+}
+@media (max-width:850px) {
+  .viewer-stage .stage-header { left:12px !important; right:12px !important; top:76px !important; }
+  .viewer-stage .display-switch { left:50% !important; width:228px !important; min-width:228px !important; }
+  .viewer-stage .stage-actions { top:43px !important; right:4px !important; max-width:190px !important; }
+}
+
+/* Deselect a chosen model by clicking its card again. */
+.model-picker-card { cursor:pointer !important; }
+.model-picker-card:focus-visible { outline:2px solid rgba(225,6,0,.8) !important; outline-offset:3px !important; }
+
+/* Keep explode centered; open X-Ray opacity as a smooth side-by-side slider. */
+.explosion-control {
+  left:50% !important;
+  right:auto !important;
+  transform:translateX(-50%) !important;
+  width:260px !important;
+  max-width:calc(100vw - 30px) !important;
+  flex-wrap:nowrap !important;
+  justify-content:center !important;
+  overflow:visible !important;
+  transition:width .48s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,border-color .3s ease !important;
+}
+.explosion-control.opacity-open { width:430px !important; }
+.explosion-control.section-open.opacity-open { width:min(600px,calc(100vw - 30px)) !important; }
+.explosion-control #explodeSlider { flex:1 1 98px !important; min-width:75px !important; }
+.explosion-control #explodeLabel { flex:0 0 24px !important; text-align:center !important; }
+.explosion-control #opacityControl {
+  display:grid !important;
+  flex:0 0 0 !important;
+  width:0 !important;
+  max-width:0 !important;
+  min-width:0 !important;
+  height:40px !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-left:1px solid transparent !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  align-content:center !important;
+  gap:5px !important;
+  opacity:0 !important;
+  overflow:hidden !important;
+  transform:translateX(-16px) !important;
+  pointer-events:none !important;
+  transition:flex-basis .48s cubic-bezier(.22,1,.36,1),width .48s cubic-bezier(.22,1,.36,1),max-width .48s cubic-bezier(.22,1,.36,1),opacity .24s ease,transform .48s cubic-bezier(.22,1,.36,1),padding .35s ease,border-color .35s ease !important;
+}
+.explosion-control #opacityControl.visible {
+  display:grid !important;
+  flex:0 0 154px !important;
+  width:154px !important;
+  max-width:154px !important;
+  padding:0 0 0 12px !important;
+  border-left-color:rgba(255,255,255,.12) !important;
+  opacity:1 !important;
+  transform:translateX(0) !important;
+  pointer-events:auto !important;
+}
+.explosion-control #opacityControl .fieldlabel {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:7px !important;
+  margin:0 !important;
+  color:#bdbbbe !important;
+  font-size:8px !important;
+  white-space:nowrap !important;
+}
+.explosion-control #opacityControl input {
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:4px !important;
+  margin:0 !important;
+  accent-color:#e10600 !important;
+}
+
+/* Give the two lock/snap switches a clear, animated track and icon response. */
+.viewer-workspace .tool-dock .dock-toggle {
+  min-width:76px !important;
+  flex-basis:76px !important;
+  gap:4px !important;
+  padding:5px 7px !important;
+}
+.dock-toggle-track {
+  width:27px !important;
+  height:14px !important;
+  border-radius:999px !important;
+  border-color:rgba(255,255,255,.2) !important;
+  background:rgba(255,255,255,.075) !important;
+}
+.dock-toggle-track i {
+  top:1px !important;
+  left:1px !important;
+  width:10px !important;
+  height:10px !important;
+  transform:translateX(0) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
+  width:39px !important;
+  border-color:rgba(255,79,72,.5) !important;
+  background:linear-gradient(90deg,rgba(225,6,0,.55),rgba(255,64,56,.82)) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i {
+  transform:translateX(25px) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle .dock-icon svg {
+  transform:rotate(0) scale(1) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary .dock-icon svg {
+  transform:rotate(-8deg) scale(1.12) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle:hover .dock-icon svg {
+  transform:rotate(7deg) scale(1.16) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle:hover .dock-toggle-track {
+  width:42px !important;
+  border-color:rgba(255,100,92,.68) !important;
+}
+.viewer-workspace .tool-dock .dock-toggle.primary:hover .dock-toggle-track i {
+  transform:translateX(28px) !important;
+}
+@media (max-width:850px) {
+  .viewer-stage .display-switch { top:0 !important; }
+  .viewer-workspace .tool-dock .dock-toggle { flex-basis:70px !important; width:70px !important; min-width:70px !important; }
+  .viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track i { transform:translateX(25px) !important; }
+  .explosion-control { left:50% !important; transform:translateX(-50%) !important; }
+  .explosion-control.opacity-open { width:min(430px,calc(100vw - 30px)) !important; }
+  .explosion-control #opacityControl.visible { flex-basis:136px !important; width:136px !important; max-width:136px !important; }
+}
