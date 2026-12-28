@@ -464,7 +464,13 @@ initializeCloudKeybinds();
    TRANSFORM CONTROLS
 ------------------------------------------------------- */
 
+let suppressNextTransformClick=false;
 transform.addEventListener('dragging-changed',event=>{
+if(event.value){
+suppressNextTransformClick=true;
+}else if(suppressNextTransformClick){
+window.setTimeout(()=>{suppressNextTransformClick=false;},0);
+}
 controls.enabled=!event.value;
 
 if(!event.value&&transform.object&&partSnapEnabled){
@@ -1293,6 +1299,10 @@ $('measureResult').textContent='Click two surface points.';
 }
 
 function handleCanvasClick(event){
+if(suppressNextTransformClick){
+suppressNextTransformClick=false;
+return;
+}
 if(!gltfRoot)return;
 
 const rect=canvas.getBoundingClientRect();
