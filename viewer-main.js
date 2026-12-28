@@ -1535,6 +1535,7 @@ triangles:Math.round(triangles)
    display modes, or the inspector. */
 
 setupParts();
+buildExplosionPlan();
 
 selectedId=-1;
 isolated=false;
@@ -1671,65 +1672,145 @@ applyVisibility();
 }
 };
 
-const explosionDirections=new Map();
+const explosionPlan=new Map();
 let explosionScale=0;
-function buildExplosionDirections(){
-explosionDirections.clear();
-if(initialCenters.size===0)cacheInitialCenters();
-const bounds=new THREE.Box3();
-for(const center of initialCenters.values())bounds.expandByPoint(center);
-const modelCenter=bounds.getCenter(new THREE.Vector3());
-const size=bounds.getSize(new THREE.Vector3());
-const scale=Math.max(size.x,size.y,size.z,.001);
-for(const [name,center] of initialCenters){
-const part=parts.find(item=>item.name===name);
-const assembly=(part?.assembly||'').toLowerCase();
-const radial=center.clone().sub(modelCenter);
-if(radial.lengthSq()<scale*scale*.00001)radial.set(0,0,1);
-radial.normalize();
-let hash=0;
-for(let i=0;i<name.length;i++)hash=(hash*31+name.charCodeAt(i))|0;
-const phase=((Math.abs(hash)%1000)/1000)*Math.PI*2;
-const tangent=new THREE.Vector3(-radial.z,0,radial.x);
-if(tangent.lengthSq()<.0001)tangent.set(Math.cos(phase),0,Math.sin(phase));
-tangent.normalize().multiplyScalar(.16*Math.sin(phase));
-const direction=radial.clone().multiplyScalar(.82).add(tangent);
-if(/cockpit|seat|dashboard|roll bar/.test(assembly))direction.y+=.32;
-if(/floor|diffuser/.test(assembly))direction.y-=.28;
-if(/engine|gearbox|exhaust/.test(assembly))direction.z+=.22;
-direction.normalize();
-explosionDirections.set(name,direction);
+let explosionProgress=0;
+let explosionTarget=0;
+let lastExplosionFrameTime=0;
+let lastCameraExplosionProgress=0;
+
+const smoothExplosion=(a,b,value)=>{
+const t=THREE.MathUtils.clamp((value-a)/(b-a),0,1);
+return t*t*t*(t*(t*6-15)+10);
+};
+
+function localExplosionOffset(object,worldPosition,offset){
+if(!object.parent)return offset.clone();
+const origin=object.parent.worldToLocal(worldPosition.clone());
+const shifted=object.parent.worldToLocal(worldPosition.clone().add(offset));
+return shifted.sub(origin);
 }
-explosionScale=scale;
-return scale;
-}
-function applyExplodedView(rawValue){
-const value=THREE.MathUtils.clamp(Number(rawValue)||0,0,1);
-if(initialCenters.size===0)cacheInitialCenters();
-if(!explosionDirections.size)buildExplosionDirections();
-const maxTravel=explosionScale*.085;
+
+/* Use the reference's two-stage assembly offsets:
+   stage one separates the large assemblies, then stage two opens
+   each assembly into its individual components. */
+function buildExplosionPlan(){
+explosionPlan.clear();
+if(!gltfRoot||!partObjects.size)return;
+gltfRoot.updateMatrixWorld(true);
+const partByName=new Map(parts.map(part=>[part.name,part]));
+const groups=new Map();
+const modelBounds=new THREE.Box3();
+
 for(const [name,object] of partObjects){
-const saved=initial.get(name);
-const direction=explosionDirections.get(name);
-if(!saved||!direction)continue;
-const part=parts.find(item=>item.name===name);
-const assembly=(part?.assembly||'').toLowerCase();
-let delay=.06;
-if(/bodywork|nose|intake/.test(assembly))delay=.02;
-else if(/wheel|suspension/.test(assembly))delay=.09;
-else if(/engine|gearbox|exhaust/.test(assembly))delay=.16;
-else if(/cockpit|seat|dashboard/.test(assembly))delay=.22;
-else if(/floor|diffuser/.test(assembly))delay=.13;
-const local=THREE.MathUtils.clamp((value-delay)/(1-delay),0,1);
-const eased=local*local*(3-2*local);
-object.position.copy(saved.position).addScaledVector(direction,maxTravel*eased);
+const part=partByName.get(name);
+const nameGroup=name.split(' / ')[0]?.trim()||'Other';
+let group=part?.assembly?.trim()||nameGroup;
+if(/^(floorboard|r\d{2})\b/i.test(name))group='Cardboard frame';
+const box=new THREE.Box3().setFromObject(object);
+modelBounds.union(box);
+if(!groups.has(group))groups.set(group,[]);
+groups.get(group).push({name,object,box});
+}
+
+const size=modelBounds.getSize(new THREE.Vector3());
+const modelLength=Math.max(size.x,size.y,size.z,.001);
+/* The reference GLB is scaled to a 5.492 unit vehicle length.
+   Keep the same separation proportions for this viewer's GLB scale. */
+explosionScale=modelLength/5.492;
+const layer={
+'Bodywork':[0,2.5,0],'Intakes':[0,3.5,0],'Cockpit':[0,1.45,0],
+'Chassis':[0,.55,0],'Cardboard frame':[0,.55,0],
+'Engine':[0,1.35,-1.3],'Gearbox':[0,.8,-2.2],'Exhaust':[1.5,.8,-1.5],
+'Nose cone':[0,1.3,1.7],'Front wing':[0,.35,2.6],'Rear wing':[0,2.1,-2.6],
+'Floor':[0,0,0],'Sidepods':[2,.9,0],'Cooling':[1.3,1,0],
+'Front suspension':[1,.6,0],'Rear suspension':[1,.6,-.5],
+'Front left wheel':[1.6,.3,.4],'Front right wheel':[1.6,.3,.4],
+'Rear left wheel':[1.6,.3,-.4],'Rear right wheel':[1.6,.3,-.4]
+};
+const wheelStack={'hub and upright':0,'brake disc':.4,'brake caliper':.75,'rim':1.2,'tyre':2};
+const componentSpread=new THREE.Vector3(.8,1.1,.6);
+
+for(const [group,list] of groups){
+const groupBounds=new THREE.Box3();
+list.forEach(item=>groupBounds.union(item.box));
+const groupCenter=groupBounds.getCenter(new THREE.Vector3());
+for(const item of list){
+const center=item.box.getCenter(new THREE.Vector3());
+const side=center.x<-.02?-1:1;
+const values=layer[group]||[0,1,0];
+const offA=new THREE.Vector3(values[0],values[1],values[2]).multiplyScalar(explosionScale);
+const offB=new THREE.Vector3();
+offA.x*=/wheel/i.test(group)?(groupCenter.x<0?-1:1):side;
+const label=item.name.includes(' / ')?item.name.split(' / ').slice(1).join(' / ').trim().toLowerCase():item.name.toLowerCase();
+
+if(/wheel/i.test(group)){
+offB.x=(wheelStack[label]??0)*explosionScale*(groupCenter.x<0?-1:1);
+}else if(group==='Cardboard frame'){
+offB.z=center.z*.9;
+}else{
+offB.copy(center).sub(groupCenter).multiply(componentSpread);
+}
+if(group==='Floor')offB.set(0,0,0);
+
+const worldPosition=item.object.getWorldPosition(new THREE.Vector3());
+const saved=initial.get(item.name);
+explosionPlan.set(item.name,{
+base:saved?.position.clone()||item.object.position.clone(),
+offA:localExplosionOffset(item.object,worldPosition,offA),
+offB:localExplosionOffset(item.object,worldPosition,offB)
+});
+}
+}
+explosionProgress=0;
+explosionTarget=0;
+lastExplosionFrameTime=0;
+lastCameraExplosionProgress=0;
+}
+
+function applyExplodedView(rawValue){
+if(!explosionPlan.size)buildExplosionPlan();
+explosionTarget=THREE.MathUtils.clamp(Number(rawValue)||0,0,1);
+}
+
+function animateExplodedView(time){
+if(!explosionPlan.size)return;
+const dt=lastExplosionFrameTime?Math.min(.05,(time-lastExplosionFrameTime)/1000):1/60;
+lastExplosionFrameTime=time;
+const blend=reducedMotion?1:1-Math.exp(-dt*3.2);
+explosionProgress+=(explosionTarget-explosionProgress)*blend;
+if(Math.abs(explosionTarget-explosionProgress)<.0005)explosionProgress=explosionTarget;
+const firstStage=smoothExplosion(0,.62,explosionProgress);
+const secondStage=smoothExplosion(.45,1,explosionProgress);
+
+for(const [name,plan] of explosionPlan){
+const object=partObjects.get(name);
+if(!object)continue;
+object.position.copy(plan.base).addScaledVector(plan.offA,firstStage).addScaledVector(plan.offB,secondStage);
+}
+
+const cameraDelta=explosionProgress-lastCameraExplosionProgress;
+if(Math.abs(cameraDelta)>.00001){
+const oldDistanceFactor=1+lastCameraExplosionProgress*.75;
+const newDistanceFactor=1+explosionProgress*.75;
+const orbit=camera.position.clone().sub(controls.target).multiplyScalar(newDistanceFactor/oldDistanceFactor);
+camera.position.copy(controls.target).add(orbit);
+const lift=cameraDelta*1.1*explosionScale;
+camera.position.y+=lift;
+controls.target.y+=lift;
+lastCameraExplosionProgress=explosionProgress;
 }
 }
 
 $('explodeSlider').oninput=event=>{
-const value=Number(event.target.value);
+let value=Number(event.target.value);
+if(partSnapEnabled&&event.isTrusted){
+value=Math.round(value/25)*25;
+event.target.value=String(value);
+}
 $('explodeLabel').textContent=value+'%';
-$('explodeToggle').textContent=value>50?'Reassemble':'Explode';
+const assembling=value>50;
+$('explodeToggle').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(assembling?'M4 4l6 6M10 5v5H5M20 20l-6-6M14 19v-5h5':'M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7')+'"/></svg><span>'+(assembling?'Assemble':'Explode')+'</span>';
 $('explodeToggle').setAttribute('aria-pressed',String(value>0));
 applyExplodedView(value/100);
 updateInspector();
@@ -1739,7 +1820,6 @@ const nextValue=Number($('explodeSlider').value)>50?0:100;
 $('explodeSlider').value=String(nextValue);
 $('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
 };
-
 /* -------------------------------------------------------
    CLIPPING CONTROLS
 ------------------------------------------------------- */
@@ -2575,6 +2655,7 @@ controls.target.lerpVectors(focusTransition.fromTarget,focusTransition.toTarget,
 if(raw>=1)focusTransition=null;
 }
 controls.update();
+animateExplodedView(time);
 if(!reducedMotion&&pulseMaterials.size){
 const pulse=.30+.18*(.5+.5*Math.sin(time*.0045));
 pulseMaterials.forEach(material=>{material.emissiveIntensity=pulse;});
