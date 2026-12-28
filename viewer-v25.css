@@ -510,3 +510,21 @@ main.viewer-workspace {
     flex-basis: 48px !important; width: 48px !important; min-width: 48px !important;
   }
 }
+
+
+.viewer-workspace .tool-dock {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: 16px !important;
+  transform: translateX(-50%) !important;
+}
+@media (max-width: 850px) {
+  .viewer-workspace .tool-dock {
+    left: 50% !important;
+    right: auto !important;
+    width: max-content !important;
+    max-width: calc(100vw - 20px) !important;
+    transform: translateX(-50%) !important;
+  }
+}
