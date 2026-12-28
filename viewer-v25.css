@@ -723,3 +723,5 @@ header .nav-container {
 .viewer-sidebar .mm-tree-node:hover {
   transform: translateX(3px) !important;
 }
+
+.viewer-sidebar > .sidebar-section:not(.reference-view-controls):not(.teaser-section):not(.viewer-status-section) { margin-top: 0 !important; }
