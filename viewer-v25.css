@@ -1066,3 +1066,214 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   bottom:7px !important;
   margin:0 !important;
 }
+
+
+/* V2.5 control rail, icons, and hover motion. */
+.viewer-stage .stage-overline { display:none !important; }
+.viewer-stage .stage-model-title {
+  margin:0 !important;
+  font-size:20px !important;
+  line-height:1.14 !important;
+  letter-spacing:-.045em !important;
+}
+.viewer-stage .stage-model-title .stage-model-meta {
+  margin-top:5px !important;
+  font-size:10px !important;
+  line-height:1.35 !important;
+}
+.viewer-workspace button:hover:not(.mm-tree-node) {
+  transform:translateY(-1px) scale(1.015) !important;
+}
+.viewer-workspace button:active:not(.mm-tree-node) {
+  transform:scale(.975) !important;
+}
+.viewer-workspace .tool-dock .dock-icon svg {
+  display:block;
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.viewer-workspace .tool-dock .dock-button {
+  flex:0 0 57px !important;
+  width:57px !important;
+  min-width:57px !important;
+  height:52px !important;
+  min-height:52px !important;
+  gap:4px !important;
+  padding:6px 2px !important;
+  transition:transform .5s cubic-bezier(.34,1.56,.64,1),color .25s ease,background-color .25s ease !important;
+}
+.viewer-workspace .tool-dock .dock-label {
+  font-size:8px !important;
+  line-height:1.05 !important;
+  letter-spacing:0 !important;
+}
+.viewer-workspace .tool-dock .dock-button.active,
+.viewer-workspace .tool-dock .dock-button[aria-pressed="true"] {
+  color:#ff655e !important;
+  background:rgba(225,6,0,.14) !important;
+  border-color:rgba(225,6,0,.2) !important;
+}
+.viewer-workspace .tool-dock .dock-hover {
+  border-radius:15px !important;
+  background:rgba(255,255,255,.075) !important;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),width .35s ease,opacity .22s ease !important;
+}
+.viewer-workspace .tool-dock .dock-button:hover { transform:translateY(-1px) scale(1.02) !important; }
+
+.viewer-workspace .viewer-tool-area {
+  position:fixed !important;
+  left:calc(50vw - 16px) !important;
+  bottom:17px !important;
+  transform:translateX(-50%) !important;
+  width:min(760px,calc(100vw - 560px)) !important;
+  z-index:8 !important;
+}
+.viewer-workspace .tool-dock {
+  width:max-content !important;
+  max-width:100% !important;
+  justify-content:center !important;
+  padding:5px 8px !important;
+}
+.explosion-control {
+  width:260px !important;
+  min-height:40px !important;
+  left:calc(50vw - 16px) !important;
+  bottom:100px !important;
+  gap:8px !important;
+  padding:4px 10px 4px 5px !important;
+}
+.explosion-control input[type="range"] {
+  height:4px !important;
+  accent-color:#fff !important;
+}
+.explosion-control input[type="range"]::-webkit-slider-thumb {
+  width:20px !important;
+  height:14px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#fff !important;
+}
+.explosion-control input[type="range"]::-moz-range-thumb {
+  width:20px !important;
+  height:14px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#fff !important;
+}
+.explosion-control.section-open {
+  width:min(470px,calc(100vw - 600px)) !important;
+}
+.reference-section-controls {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  padding-left:9px;
+  border-left:1px solid rgba(255,255,255,.12);
+}
+.reference-section-controls[hidden] { display:none !important; }
+.section-axis-buttons { display:flex; align-items:center; gap:3px; flex:0 0 auto; }
+.section-axis-buttons button {
+  width:24px !important;
+  min-width:24px !important;
+  height:24px !important;
+  min-height:24px !important;
+  padding:0 !important;
+  border-radius:999px !important;
+  font-size:9px !important;
+}
+.section-axis-buttons button.active {
+  color:#ff6b63 !important;
+  border-color:rgba(225,6,0,.32) !important;
+  background:rgba(225,6,0,.16) !important;
+}
+.reference-section-controls #sectionPosition { width:92px !important; flex:1 1 92px; }
+.context-tool-panel { display:none !important; }
+.context-tool-panel.is-open {
+  display:block !important;
+  position:fixed !important;
+  z-index:9 !important;
+  left:calc(50vw - 16px) !important;
+  bottom:108px !important;
+  width:min(560px,calc(100vw - 600px)) !important;
+  transform:translateX(-50%) !important;
+}
+.context-tool-panel.is-open .context-tool-pane.active { display:flex !important; }
+
+.viewer-tour-card {
+  position:fixed;
+  z-index:9;
+  top:150px;
+  left:calc(50vw - 460px);
+  width:280px;
+  padding:16px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:17px;
+  background:linear-gradient(155deg,rgba(26,26,28,.9),rgba(10,10,11,.94));
+  box-shadow:0 18px 48px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.11);
+  -webkit-backdrop-filter:blur(24px) saturate(175%);
+  backdrop-filter:blur(24px) saturate(175%);
+  opacity:0;
+  transform:translateY(8px) scale(.985);
+  transition:opacity .28s ease,transform .52s cubic-bezier(.22,1,.36,1);
+}
+.viewer-tour-card[hidden] { display:none !important; }
+.viewer-tour-card.is-open { opacity:1; transform:none; }
+.viewer-tour-progress {
+  height:2px;
+  margin-bottom:12px;
+  overflow:hidden;
+  border-radius:2px;
+  background:rgba(255,255,255,.11);
+}
+.viewer-tour-progress i {
+  display:block;
+  width:0;
+  height:100%;
+  background:var(--red,#e10600);
+  box-shadow:0 0 12px rgba(225,6,0,.55);
+  transition:width .6s cubic-bezier(.22,1,.36,1);
+}
+.viewer-tour-kicker {
+  margin-bottom:6px;
+  color:#ff6962;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+.viewer-tour-card h3 {
+  margin:0;
+  color:#f5f5f6;
+  font-size:15px;
+  line-height:1.25;
+}
+.viewer-tour-card p {
+  min-height:31px;
+  margin:6px 0 12px;
+  color:#aaa8aa;
+  font-size:10px;
+  line-height:1.45;
+}
+.viewer-tour-actions { display:flex; gap:7px; }
+.viewer-tour-actions button {
+  min-height:30px !important;
+  padding:0 11px !important;
+  border-radius:999px !important;
+  font-size:9px !important;
+}
+.viewer-tour-actions button:disabled { opacity:.42; }
+@media (max-width:850px) {
+  .viewer-workspace .viewer-tool-area { left:50% !important; bottom:8px !important; width:calc(100vw - 20px) !important; }
+  .viewer-workspace .tool-dock { max-width:100% !important; overflow-x:auto !important; }
+  .viewer-workspace .tool-dock .dock-button { flex-basis:51px !important; width:51px !important; min-width:51px !important; }
+  .explosion-control { left:50% !important; bottom:86px !important; width:calc(100vw - 24px) !important; }
+  .explosion-control.section-open { width:calc(100vw - 24px) !important; }
+  .reference-section-controls #sectionPosition { width:62px !important; }
+  .context-tool-panel.is-open { left:50% !important; bottom:145px !important; width:calc(100vw - 24px) !important; }
+  .viewer-tour-card { top:128px; left:12px; width:min(280px,calc(100vw - 24px)); }
+}
