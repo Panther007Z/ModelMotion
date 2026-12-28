@@ -14,7 +14,7 @@
 
 <link rel="stylesheet" href="./site-viewer.css">
 <link rel="stylesheet" href="./viewer-cinematic.css?v=20261228-3">
-<link rel="stylesheet" href="./viewer-v25.css?v=20261228-30">
+<link rel="stylesheet" href="./viewer-v25.css?v=20261228-31">
 
 <script>
 (function(){
@@ -403,7 +403,7 @@ document.documentElement.dataset.theme=mode;
  const hierarchy=sidebar?.querySelector('.sidebar-section .section-heading h3');if(hierarchy)hierarchy.textContent='Component Hierarchy';
  const pane=document.querySelector('[data-tool-pane="camera"]');
  const presets=pane?.querySelector('.camera-presets');
- if(presets){const section=document.createElement('section');section.className='sidebar-section reference-view-controls';section.innerHTML='<div class="section-heading"><h3>View Controls</h3></div>';section.appendChild(presets);const opacity=pane.querySelector('#opacityControl');if(opacity)document.getElementById('explosionControl')?.appendChild(opacity);const teasers=sidebar?.querySelector('.teaser-section');if(teasers)sidebar.insertBefore(section,teasers);else sidebar?.appendChild(section);}
+ if(presets){const section=document.createElement('section');section.className='sidebar-section reference-view-controls';section.innerHTML='<div class="section-heading"><h3>View Controls</h3></div>';section.appendChild(presets);const opacity=pane.querySelector('#opacityControl');const control=document.getElementById('explosionControl');if(opacity&&control){control.appendChild(opacity);const syncOpacityDock=()=>control.classList.toggle('opacity-open',opacity.classList.contains('visible'));new MutationObserver(syncOpacityDock).observe(opacity,{attributes:true,attributeFilter:['class']});syncOpacityDock();}const teasers=sidebar?.querySelector('.teaser-section');if(teasers)sidebar.insertBefore(section,teasers);else sidebar?.appendChild(section);}
  const cameraTab=document.querySelector('[data-tool-tab="camera"]');if(cameraTab)cameraTab.style.display='none';
  const wind=document.querySelector('.wind-teaser');const viewport=document.querySelector('#viewport');if(wind&&viewport){wind.classList.add('stage-feature-banner');viewport.appendChild(wind);}
  document.querySelectorAll('.dock-button').forEach(button=>{const label=[...button.children].find(el=>el.tagName==='SPAN'&&!el.classList.contains('dock-icon'));if(label)label.classList.add('dock-label');});
@@ -492,7 +492,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
       </div>`;
     grid.querySelectorAll('[data-picker-model]').forEach(card=>card.addEventListener('click',()=>{
       if(starting)return;
-      selected=catalog.find(model=>model.file===card.dataset.pickerModel)||null;
+      selected=selected?.file===card.dataset.pickerModel?null:(catalog.find(model=>model.file===card.dataset.pickerModel)||null);
       render();
     }));
     load.disabled=!selected||starting;
