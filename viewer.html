@@ -504,7 +504,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     url.searchParams.set('autostart','1');
     window.history.replaceState({},'',url);
     try{
-      await import('./viewer-main.js?v=20261228-15');
+      await import('./viewer-main.js?v=20261228-16');
     }catch(error){
       console.error('ModelMotion viewer startup failed:',error);
       starting=false;
@@ -521,7 +521,7 @@ document.querySelectorAll("[data-tool-tab]").forEach(tab=>tab.addEventListener("
     starting=true;
     hint.textContent='Starting custom model…';
     try{
-      const viewer=await import('./viewer-main.js?v=20261228-15');
+      const viewer=await import('./viewer-main.js?v=20261228-16');
       /* The viewer module exposes the normal custom-file control; hand off the selected file. */
       const transfer=new DataTransfer();
       transfer.items.add(chosen);
