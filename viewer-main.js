@@ -615,7 +615,7 @@ const boxSize=box?box.getSize(new THREE.Vector3()):null;
 const center=box?box.getCenter(new THREE.Vector3()):null;
 const modelBox=gltfRoot?new THREE.Box3().setFromObject(gltfRoot):null;
 const modelSize=modelBox?modelBox.getSize(new THREE.Vector3()):null;
-const modelDimensions=modelSize?[modelSize.z*1000,modelSize.x*1000,modelSize.y*1000]:null;
+const modelDimensions=initialModelDimensions|| (modelSize?[modelSize.z*1000,modelSize.x*1000,modelSize.y*1000]:null);
 const dimensions=part?.dimensions||modelDimensions;
 const position=center?[center.z*1000,center.x*1000,center.y*1000]:null;
 
@@ -1535,6 +1535,9 @@ triangles:Math.round(triangles)
    display modes, or the inspector. */
 
 setupParts();
+const originalModelBox=new THREE.Box3().setFromObject(gltfRoot);
+const originalModelSize=originalModelBox.getSize(new THREE.Vector3());
+initialModelDimensions=[originalModelSize.z*1000,originalModelSize.x*1000,originalModelSize.y*1000];
 buildExplosionPlan();
 
 selectedId=-1;
