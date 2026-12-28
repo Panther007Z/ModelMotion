@@ -3260,15 +3260,20 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 
 
-/* v47: seat the unit highlight cleanly inside the taller track. */
+/* v48: give the unit selector the full available height inside the tray. */
 @media (min-width:981px) {
+  .viewer-stage .stage-utility-actions {
+    height:48px !important;
+    padding:3px 7px !important;
+  }
   .viewer-stage .unit-switch {
-    height:38px !important;
-    min-height:38px !important;
+    height:42px !important;
+    min-height:42px !important;
   }
   .viewer-stage .unit-segment {
-    height:30px !important;
-    min-height:30px !important;
+    height:34px !important;
+    min-height:34px !important;
+    padding:0 !important;
   }
   .viewer-stage .unit-segment::before {
     top:1px !important;
@@ -3276,6 +3281,6 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     border-radius:8px !important;
   }
   .viewer-stage .unit-segment > button {
-    height:26px !important;
+    height:32px !important;
   }
 }
