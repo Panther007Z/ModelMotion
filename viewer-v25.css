@@ -270,3 +270,5 @@ main.viewer-workspace {
 @media (max-width: 1050px) and (min-width: 851px) {
   .viewer-stage .stage-actions { max-width: 176px !important; }
 }
+
+.viewer-stage .stage-actions #mmTourTrigger { display: none !important; }
