@@ -138,6 +138,10 @@ document.documentElement.dataset.theme=mode;
     <label for="file" class="glass-button custom-model-trigger">Load custom GLB</label>
     <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
   </section>
+  <label class="viewer-part-search">
+    <span aria-hidden="true">⌕</span>
+    <input id="viewerPartSearch" type="search" placeholder="Search parts (press /)" aria-label="Search parts">
+  </label>
 
   <section class="sidebar-section">
     <div class="section-heading"><span>01</span><h3>Component hierarchy</h3></div>
@@ -254,20 +258,36 @@ document.documentElement.dataset.theme=mode;
 </section>
 
 <aside class="panel right viewer-inspector">
-  <div class="inspector-header"><div><div class="eyebrow">Engineering inspector</div><div class="modelname" id="partName">No component selected</div></div><span class="inspector-indicator"></span></div>
-  <div class="inspector-selection"><span class="selection-dot"></span><span>SELECTED COMPONENT</span></div>
-  <div class="dimension-grid">
-    <div class="dimension-cell"><label>Length X</label><strong id="dimX">—</strong><small>mm</small></div>
-    <div class="dimension-cell"><label>Width Y</label><strong id="dimY">—</strong><small>mm</small></div>
-    <div class="dimension-cell"><label>Height Z</label><strong id="dimZ">—</strong><small>mm</small></div>
+  <h3 class="inspector-model-name" id="partName">Whole car</h3>
+  <p class="inspector-subtitle" id="partGroup">Click any part to inspect it</p>
+
+  <h4>Size in mm</h4>
+  <div class="tri dimension-grid">
+    <div class="dimension-cell"><label>Length X</label><strong id="dimX">—</strong></div>
+    <div class="dimension-cell"><label>Width Y</label><strong id="dimY">—</strong></div>
+    <div class="dimension-cell"><label>Height Z</label><strong id="dimZ">—</strong></div>
   </div>
-  <p class="axisnote" id="bounds">X = nose-tail; Y = lateral; Z = vertical.</p>
-  <div class="inspector-section"><div class="section-heading"><span>01</span><h3>Component state</h3></div><div class="status" id="displacement">No component selected.</div></div>
-  <div class="inspector-section"><div class="section-heading"><span>02</span><h3>Scale verification</h3></div>
-    <table class="table"><thead><tr><th>Dimension</th><th>Target</th><th>Mesh</th></tr></thead><tbody id="scaleRows"><tr><td>Model</td><td>—</td><td>—</td></tr></tbody></table>
+
+  <h4>Centre position in mm</h4>
+  <div class="tri position-grid">
+    <div class="dimension-cell"><label>X</label><strong id="posX">—</strong></div>
+    <div class="dimension-cell"><label>Y</label><strong id="posY">—</strong></div>
+    <div class="dimension-cell"><label>Z</label><strong id="posZ">—</strong></div>
   </div>
-  <div class="inspector-section inspector-export"><div class="section-heading"><span>03</span><h3>Data export</h3></div><button class="glass-button export-button" id="export">Export component data <span aria-hidden="true">↓</span></button></div>
-  <div class="inspector-footer"><span>ENGINEERING DATA</span><span>MM / SI</span></div>
+
+  <h4>Model</h4>
+  <div class="model-stats">
+    <div class="row"><span>Triangles</span><b id="inspectorTriangles">—</b></div>
+    <div class="row"><span>Parts</span><b id="inspectorParts">—</b></div>
+    <div class="row"><span>Overall length (target 550)</span><b id="inspectorLength">—</b></div>
+  </div>
+  <button class="lg inspector-export" id="export">Export parts to CSV</button>
+
+  <div class="inspector-internals" hidden>
+    <p id="bounds">X = nose-tail; Y = lateral; Z = vertical.</p>
+    <div id="displacement">No component selected.</div>
+    <table><tbody id="scaleRows"></tbody></table>
+  </div>
 </aside>
 
 <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
