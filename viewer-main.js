@@ -1703,8 +1703,15 @@ object.position.copy(saved.position).addScaledVector(direction,maxTravel*eased);
 $('explodeSlider').oninput=event=>{
 const value=Number(event.target.value);
 $('explodeLabel').textContent=value+'%';
+$('explodeToggle').textContent=value>50?'Reassemble':'Explode';
+$('explodeToggle').setAttribute('aria-pressed',String(value>0));
 applyExplodedView(value/100);
 updateInspector();
+};
+$('explodeToggle').onclick=()=>{
+const nextValue=Number($('explodeSlider').value)>50?0:100;
+$('explodeSlider').value=String(nextValue);
+$('explodeSlider').dispatchEvent(new Event('input',{bubbles:true}));
 };
 
 /* -------------------------------------------------------
@@ -1785,6 +1792,8 @@ fitView();
 
 $('explodeSlider').value=0;
 $('explodeLabel').textContent='0%';
+$('explodeToggle').textContent='Explode';
+$('explodeToggle').setAttribute('aria-pressed','false');
 
 updateInspector();
 };
@@ -2225,6 +2234,14 @@ document.querySelectorAll('.mm-tree-node').forEach(row=>{
 const matches=!query||row.textContent.toLocaleLowerCase().includes(query);
 row.hidden=!matches;
 });
+});
+
+document.addEventListener('pointermove',event=>{
+const button=event.target.closest?.('.viewer-workspace button:not(.mm-tree-node):not(#favoriteModelBtn)');
+if(!button)return;
+const rect=button.getBoundingClientRect();
+button.style.setProperty('--x',(event.clientX-rect.left)+'px');
+button.style.setProperty('--y',(event.clientY-rect.top)+'px');
 });
 
 /* -------------------------------------------------------
