@@ -294,6 +294,7 @@ let measureMode=false;
 let measurePoints=[];
 let measureMarkers=[];
 let measureLine=null;
+let measuredMm=null;
 
 /* -------------------------------------------------------
    KEYBINDINGS
@@ -473,21 +474,22 @@ window.setTimeout(()=>{suppressNextTransformClick=false;},0);
 }
 controls.enabled=!event.value;
 
-if(!event.value&&transform.object&&partSnapEnabled){
+if(!event.value&&transform.object){
 const activeObj=transform.object;
 const partName=activeObj.userData.mmPartName;
-const initialTransform=initial.get(partName);
-const initialWPos=initialWorld.get(partName);
-
-if(initialTransform&&initialWPos){
-const currentWPos=activeObj.getWorldPosition(new THREE.Vector3());
-
-if(currentWPos.distanceTo(initialWPos)<.015){
-activeObj.position.copy(initialTransform.position);
-activeObj.quaternion.copy(initialTransform.quaternion);
-activeObj.scale.copy(initialTransform.scale);
-updateInspector();
+const saved=initial.get(partName);
+const plan=explosionPlan.get(partName);
+if(saved&&plan){
+plan.manual.copy(activeObj.position).sub(plan.home);
+const current=activeObj.getWorldPosition(new THREE.Vector3());
+const home=activeObj.parent.localToWorld(plan.home.clone());
+if(partSnapEnabled&&current.distanceTo(home)<.015){
+plan.manual.set(0,0,0);
+activeObj.position.copy(plan.home);
+activeObj.quaternion.copy(saved.quaternion);
+activeObj.scale.copy(saved.scale);
 }
+updateInspector();
 }
 }
 });
@@ -641,6 +643,7 @@ button.setAttribute('aria-pressed',String(active));
 $('dimensionHeading').textContent='Size in '+measurementUnit;
 $('positionHeading').textContent='Centre position in '+measurementUnit;
 $('inspectorLengthLabel').textContent='Overall length (target '+(measurementUnit==='in'?(550/25.4).toFixed(2):'550')+' '+measurementUnit+')';
+if(measuredMm!==null)$('measureResult').textContent=`Distance: ${formatMeasurement(measuredMm)} ${measurementUnit}`;
 updateInspector();
 }
 document.querySelectorAll('[data-measure-unit]').forEach(button=>{
@@ -669,7 +672,7 @@ $('posX').textContent=formatMeasurement(position?.[0]);
 $('posY').textContent=formatMeasurement(position?.[1]);
 $('posZ').textContent=formatMeasurement(position?.[2]);
 
-const totalTriangles=parts.reduce((sum,item)=>sum+(item.triangles||0),0);
+const totalTriangles=part?(part.triangles||0):parts.reduce((sum,item)=>sum+(item.triangles||0),0);
 $('inspectorTriangles').textContent=totalTriangles.toLocaleString();
 $('inspectorParts').textContent=parts.length.toLocaleString();
 $('inspectorLength').textContent=formatMeasurement(modelDimensions?.[0]);
@@ -760,6 +763,10 @@ $('part').value='';
 }
 
 const object=part?partObjects.get(part.name):null;
+if(isolated){
+if(!part)isolated=false;
+applyVisibility();
+}
 
 if(object&&!partLocked){
 transform.attach(object);
@@ -798,8 +805,12 @@ if(!object)continue;
 object.visible=
 !isInnerLiningPart(part)&&
 visiblePart(part)&&
-(display==='xray'||(!isolated||part.id===selectedId))&&
-(display==='xray'||(!assemblyFilter||part.assembly===assemblyFilter));
+(!isolated||part.id===selectedId)&&
+(!assemblyFilter||part.assembly===assemblyFilter);
+if(viewerStory?.type==='build'){
+const step=viewerStory.steps.findIndex(item=>item.part.id===part.id);
+object.visible=step>=0&&step<=viewerStoryIndex;
+}
 
 const isFrame=part.assembly==='Construction framework';
 const ghost=display==='xray'&&!isFrame;
@@ -887,6 +898,8 @@ button.setAttribute('aria-pressed',String(active));
 });
 
 if(opacityControl)opacityControl.classList.toggle('visible',display==='xray');
+$('isolate').classList.toggle('active',isolated);
+$('isolate').setAttribute('aria-pressed',String(isolated));
 
 updateSelectionHighlight();
 }
@@ -1290,6 +1303,7 @@ scene.remove(marker);
 disposeMeasurementObject(marker);
 });
 measureMarkers=[];
+measuredMm=null;
 if(measureLine){
 scene.remove(measureLine);
 disposeMeasurementObject(measureLine);
@@ -1338,7 +1352,8 @@ new THREE.LineBasicMaterial({color:0xffffff,depthTest:false,depthWrite:false})
 );
 measureLine.renderOrder=999;
 scene.add(measureLine);
-$('measureResult').textContent=`Distance: ${distanceMm.toFixed(1)} mm`;
+measuredMm=distanceMm;
+$('measureResult').textContent=`Distance: ${formatMeasurement(measuredMm)} ${measurementUnit}`;
 }
 
 return;
@@ -1708,6 +1723,8 @@ selectPart(id);
 document.querySelectorAll('[data-display]').forEach(button=>{
 button.onclick=()=>{
 display=button.dataset.display;
+isolated=false;
+if(viewerStory?.type==='build'&&display!=='framework')endViewerStory();
 applyVisibility();
 fitView();
 };
@@ -1808,7 +1825,9 @@ const saved=initial.get(item.name);
 explosionPlan.set(item.name,{
 base:saved?.position.clone()||item.object.position.clone(),
 offA:localExplosionOffset(item.object,worldPosition,offA),
-offB:localExplosionOffset(item.object,worldPosition,offB)
+offB:localExplosionOffset(item.object,worldPosition,offB),
+manual:new THREE.Vector3(),
+home:new THREE.Vector3()
 });
 }
 }
@@ -1836,7 +1855,10 @@ const secondStage=smoothExplosion(.45,1,explosionProgress);
 for(const [name,plan] of explosionPlan){
 const object=partObjects.get(name);
 if(!object)continue;
-object.position.copy(plan.base).addScaledVector(plan.offA,firstStage).addScaledVector(plan.offB,secondStage);
+plan.home.copy(plan.base).addScaledVector(plan.offA,firstStage).addScaledVector(plan.offB,secondStage);
+/* keep wherever the user dragged the part, on top of the exploded position */
+if(transform.dragging&&transform.object===object)plan.manual.copy(object.position).sub(plan.home);
+else object.position.copy(plan.home).add(plan.manual);
 }
 
 const cameraDelta=explosionProgress-lastCameraExplosionProgress;
@@ -1895,7 +1917,7 @@ clearMeasurements();
 
 $('isolate').onclick=()=>{
 if(selectedId>=0){
-isolated=true;
+isolated=!isolated;
 applyVisibility();
 fitView();
 }
@@ -1911,6 +1933,15 @@ fitView();
 
 $('return').onclick=()=>{
 endViewerStory();
+for(const [name,object] of partObjects){
+const saved=initial.get(name),plan=explosionPlan.get(name);
+if(!saved)continue;
+plan?.manual.set(0,0,0);
+object.position.copy(plan?plan.home:saved.position);
+object.quaternion.copy(saved.quaternion);
+object.scale.copy(saved.scale);
+}
+clearMeasurements();
 isolated=false;
 assemblyFilter='';
 updateLists();
@@ -1926,32 +1957,6 @@ resetClipping();
 setPartLock(true);
 setStoryMode('exterior');
 fitView();
-};
-
-$('reassemble').onclick=()=>{
-for(const [name,object] of partObjects){
-const saved=initial.get(name);
-
-if(saved){
-object.position.copy(saved.position);
-object.quaternion.copy(saved.quaternion);
-object.scale.copy(saved.scale);
-}
-}
-
-isolated=false;
-assemblyFilter='';
-
-updateLists();
-applyVisibility();
-fitView();
-
-$('explodeSlider').value=0;
-$('explodeLabel').textContent='0%';
-$('explodeToggle').textContent='Explode';
-$('explodeToggle').setAttribute('aria-pressed','false');
-
-updateInspector();
 };
 
 /* -------------------------------------------------------
@@ -2082,7 +2087,8 @@ $('sectionToggle').setAttribute('aria-pressed','false');
 sectionControls.hidden=true;
 explosionControl.classList.remove('section-open');
 resetClipping();
-setViewerToolPane('measure',true);
+const opening=!measureMode;
+setViewerToolPane(opening?'measure':'camera',opening);
 $('measureBtn').click();
 });
 
@@ -2115,6 +2121,12 @@ return parts.find(part=>match.test(part.name)||match.test(part.assembly))||null;
 function renderViewerStoryStep(){
 if(!viewerStory)return;
 const step=viewerStory.steps[viewerStoryIndex];
+const building=viewerStory.type==='build';
+if(building){
+const rib=/^R\d/.test(step.part.name),size=step.part.dimensions||[];
+step.title='Step '+(step.index+1)+' of '+step.total+': '+step.part.name.split(' / ')[0];
+step.text=(rib?'Glue on the '+step.part.name.split(' / ')[1]+'. Width ':'Cut the floorboard first. Length '+formatMeasurement(size[0])+' '+measurementUnit+', width ')+formatMeasurement(size[1])+' '+measurementUnit+(rib?', height '+formatMeasurement(size[2])+' '+measurementUnit:'')+'.';
+}
 $('viewerTourTitle').textContent=step.title;
 $('viewerTourText').textContent=step.text;
 $('viewerTourProgress').style.width=((viewerStoryIndex+1)/viewerStory.steps.length*100)+'%';
@@ -2130,11 +2142,18 @@ selectPart(part.id);
 selectPart(-1);
 fitView();
 }
+if(building){
+applyVisibility();
+focusTransition=null;
+setCameraPosition(new THREE.Vector3(1,.8,.9));
+}
 }
 
 function endViewerStory(){
 clearTimeout(storyFocusTimeout);
+const wasBuilding=viewerStory?.type==='build';
 viewerStory=null;
+if(wasBuilding)applyVisibility();
 $('viewerTourCard').classList.remove('is-open');
 $('viewerTourCard').hidden=true;
 $('tourBtn').classList.remove('active');
@@ -2151,17 +2170,13 @@ if(type==='tour'){
 viewerStory={type,steps:tourSteps};
 $('tourBtn').classList.add('active');
 }else{
-const assemblies=[...new Set(parts.map(part=>part.assembly).filter(Boolean))].slice(0,7);
-if(!assemblies.length)return;
+const frame=parts
+.filter(part=>part.assembly==='Construction framework')
+.sort((a,b)=>/^R\d/.test(a.name)-/^R\d/.test(b.name)||a.name.localeCompare(b.name));
+if(!frame.length){setStatus('This model has no construction framework to build.');return;}
 viewerStory={
 type,
-steps:assemblies.map(assembly=>({
-title:assembly,
-text:'Inspect the '+assembly.toLowerCase()+' assembly, then continue to the next part of the car.',
-part:parts.find(part=>part.assembly===assembly),
-mode:/construction framework/i.test(assembly)?'framework':'xray',
-explode:0
-}))
+steps:frame.map((part,index)=>({part,index,total:frame.length,mode:'framework',explode:0}))
 };
 $('buildBtn').classList.add('active');
 }
@@ -2204,7 +2219,15 @@ fitView();
 $('photoBtn').addEventListener('click',()=>{
 try{
 const anchor=document.createElement('a');
-anchor.href=renderer.domElement.toDataURL('image/png');
+renderer.render(scene,camera);
+const shot=document.createElement('canvas');
+shot.width=renderer.domElement.width;
+shot.height=renderer.domElement.height;
+const paint=shot.getContext('2d');
+paint.fillStyle='#000';
+paint.fillRect(0,0,shot.width,shot.height);
+paint.drawImage(renderer.domElement,0,0);
+anchor.href=shot.toDataURL('image/png');
 anchor.download='modelmotion-inspection.png';
 anchor.click();
 }catch(error){
@@ -2405,7 +2428,7 @@ const shortcutDescriptions={
 isolate:'Isolate selected component',fit:'Fit model to view',toggle_lock:'Toggle part lock',
 reassemble:'Reassemble model',measure:'Point-to-point measure',mode_exterior:'Exterior display',
 mode_xray:'X-Ray display',mode_framework:'Framework display',show_all:'Show all components',
-return:'Return selected component',view_front:'Front camera',view_side:'Side camera',
+return:'Reassemble model',view_front:'Front camera',view_side:'Side camera',
 view_top:'Top camera',view_iso:'Isometric camera',save_layout:'Save layout',
 load_layout:'Load layout',toggle_snap:'Toggle part snap',toggle_fullscreen:'Toggle fullscreen view'
 };
@@ -2511,7 +2534,7 @@ fitView();
 window.dispatchEvent(new CustomEvent('mm:viewer-feature',{detail:{feature:'part_lock'}}));
 setPartLock(!partLocked);
 }else if(matches('reassemble')){
-$('reassemble').click();
+$('return').click();
 }else if(matches('measure')){
 $('measureBtn').click();
 }else if(matches('show_all')){
