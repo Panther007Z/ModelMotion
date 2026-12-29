@@ -5924,7 +5924,7 @@ body {
   overflow:hidden;
   border:1px solid rgba(177,190,211,.13);
   border-radius:5px;
-  background:radial-gradient(ellipse at 54% 54%,rgba(225,6,0,.13),transparent 37%),linear-gradient(145deg,#171d27,#0c1017 72%)
+  background:radial-gradient(ellipse at 54% 54%,color-mix(in srgb,var(--mm-theme-color) 13%,transparent),transparent 37%),linear-gradient(145deg,#171d27,#0c1017 72%)
 }
 
 .mm-stage-backdrop {
@@ -6033,7 +6033,7 @@ body {
 .mm-stage-axis i {
   height:1px;
   flex:1;
-  background:linear-gradient(90deg,rgba(225,6,0,.65),rgba(255,255,255,.12),rgba(225,6,0,.65))
+  background:linear-gradient(90deg,color-mix(in srgb,var(--mm-theme-color) 65%,transparent),rgba(255,255,255,.12),color-mix(in srgb,var(--mm-theme-color) 65%,transparent))
 }
 
 .mm-stage-bottom {
@@ -6322,7 +6322,7 @@ body {
   color:#8794a6
 }
 .mm-metric-tabs button.active {
-  background:rgba(225,6,0,.09);
+  background:color-mix(in srgb,var(--mm-theme-color) 9%,transparent);
   color:white;
   box-shadow:inset 0 -2px var(--accent)
 }
@@ -6390,7 +6390,7 @@ body {
 }
 .mm-round-bars i.on {
   background:var(--accent);
-  border-color:#f13a34;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%);
   box-shadow:inset 0 0 10px rgba(255,255,255,.1)
 }
 .mm-chart-legend {
@@ -6491,7 +6491,7 @@ body {
   border:0
 }
 .mm-system-tabs button.active {
-  background:rgba(225,6,0,.09);
+  background:color-mix(in srgb,var(--mm-theme-color) 9%,transparent);
   color:white;
   box-shadow:inset 0 -2px var(--accent)
 }
@@ -6509,15 +6509,15 @@ body {
   place-items:center;
   overflow:hidden;
   border:1px solid rgba(177,190,211,.13);
-  background:radial-gradient(circle,rgba(225,6,0,.15),transparent 62%),#0c1118
+  background:radial-gradient(circle,color-mix(in srgb,var(--mm-theme-color) 15%,transparent),transparent 62%),#0c1118
 }
 .mm-system-art-ring {
   position:absolute;
   width:135px;
   height:135px;
-  border:1px solid rgba(225,6,0,.4);
+  border:1px solid color-mix(in srgb,var(--mm-theme-color) 40%,transparent);
   border-radius:50%;
-  box-shadow:0 0 0 17px rgba(225,6,0,.035),0 0 0 36px rgba(225,6,0,.02)
+  box-shadow:0 0 0 17px color-mix(in srgb,var(--mm-theme-color) 3.5000000000000004%,transparent),0 0 0 36px color-mix(in srgb,var(--mm-theme-color) 2%,transparent)
 }
 .mm-system-art-core {
   position:relative;
@@ -6649,9 +6649,9 @@ body {
   top:-60px;
   width:180px;
   height:180px;
-  border:1px solid rgba(225,6,0,.17);
+  border:1px solid color-mix(in srgb,var(--mm-theme-color) 17%,transparent);
   border-radius:50%;
-  box-shadow:0 0 0 20px rgba(225,6,0,.025),0 0 0 42px rgba(225,6,0,.018)
+  box-shadow:0 0 0 20px color-mix(in srgb,var(--mm-theme-color) 2.5%,transparent),0 0 0 42px color-mix(in srgb,var(--mm-theme-color) 1.7999999999999998%,transparent)
 }
 .mm-driver-grid .driver-chip strong {
   position:relative;
@@ -6784,8 +6784,8 @@ body {
   margin-top:76px;
   padding:29px 30px;
   overflow:hidden;
-  border:1px solid rgba(225,6,0,.27);
-  background:radial-gradient(ellipse at 83% 50%,rgba(225,6,0,.13),transparent 40%),#111721
+  border:1px solid color-mix(in srgb,var(--mm-theme-color) 27%,transparent);
+  background:radial-gradient(ellipse at 83% 50%,color-mix(in srgb,var(--mm-theme-color) 13%,transparent),transparent 40%),#111721
 }
 .mm-final-launch>div:first-child {
   position:relative;
@@ -10561,7 +10561,7 @@ body {
   font-size:.49rem
 }
 .il-metric-tabs button.active {
-  background:rgba(225,6,0,.1);
+  background:color-mix(in srgb,var(--mm-theme-color) 10%,transparent);
   box-shadow:inset 2px 0 var(--accent);
   color:white
 }
@@ -10668,7 +10668,7 @@ body {
   border:0
 }
 .il-system-tabs button.active {
-  background:rgba(225,6,0,.12);
+  background:color-mix(in srgb,var(--mm-theme-color) 12%,transparent);
   color:white;
   box-shadow:inset 0 -2px var(--accent)
 }
@@ -13321,7 +13321,7 @@ background:transparent;
   display:block;
   height:100%;
   border-radius:4px;
-  background:linear-gradient(90deg,var(--accent),#ff655f);
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 76%,white 24%));
   box-shadow:0 0 12px color-mix(in srgb,var(--accent) 40%,transparent)
 }
 
@@ -13748,7 +13748,7 @@ background:transparent;
 }
 
 .mm-driver-bar-track i.senna {
-  background:linear-gradient(90deg,var(--accent),#ff6962)
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 76%,white 24%))
 }
 
 .mm-driver-bar-track i.prost {
@@ -13924,7 +13924,7 @@ background:transparent;
 }
 
 .mm-season-entry.featured .mm-season-entry-track i {
-  background:linear-gradient(90deg,var(--accent),#ff6b64);
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 76%,white 24%));
   box-shadow:0 0 10px color-mix(in srgb,var(--accent) 25%,transparent)
 }
 
@@ -14207,7 +14207,7 @@ background:transparent;
   display:block;
   width:100%;
   height:100%;
-  background:linear-gradient(90deg,#8c2526,var(--accent),#ff8b67);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 62%,black 38%),var(--accent),color-mix(in srgb,var(--accent) 70%,white 30%));
   box-shadow:0 0 13px color-mix(in srgb,var(--accent) 45%,transparent)
 }
 
@@ -15485,7 +15485,7 @@ to {
 .mm-machine-index i {
   width:24px;
   height:1px;
-  background:#e10600
+  background:var(--accent)
 }
 
 .mm-machine-intro-title h2 {
@@ -15498,7 +15498,7 @@ to {
 }
 
 .mm-machine-intro-title h2 em,.mm-machine-system-head h3 em,.mm-machine-technical-head h3 em {
-  color:#e10600;
+  color:var(--accent);
   font-style:normal
 }
 
@@ -15508,7 +15508,7 @@ to {
 }
 
 .mm-machine-intro-copy>span {
-  color:#e10600
+  color:var(--accent)
 }
 
 .mm-machine-intro-copy p {
@@ -15537,7 +15537,7 @@ to {
 }
 
 .mm-machine-label span:last-child {
-  color:#e10600
+  color:var(--accent)
 }
 
 .mm-machine-power-name {
@@ -15571,7 +15571,7 @@ to {
 .mm-machine-power-rule i {
   width:25px;
   height:2px;
-  background:#e10600
+  background:var(--accent)
 }
 
 .mm-machine-power-copy>p {
@@ -15594,7 +15594,7 @@ to {
 }
 
 .mm-machine-power-copy>a b {
-  color:#e10600;
+  color:var(--accent);
   font-size:.9rem
 }
 
@@ -15605,7 +15605,7 @@ to {
   align-items:flex-start;
   padding:28px clamp(22px,3vw,38px);
   border-left:1px solid rgba(255,255,255,.1);
-  background:radial-gradient(ellipse at 70% 48%,rgba(225,6,0,.13),transparent 58%)
+  background:radial-gradient(ellipse at 70% 48%,color-mix(in srgb,var(--mm-theme-color) 13%,transparent),transparent 58%)
 }
 
 .mm-machine-power-output>span {
@@ -15625,7 +15625,7 @@ to {
 }
 
 .mm-machine-power-output>i {
-  color:#e10600;
+  color:var(--accent);
   font-size:1.25rem;
   font-style:normal;
   font-weight:800;
@@ -15682,7 +15682,7 @@ to {
 .mm-machine-system-mark {
   padding:6px 8px;
   border:1px solid rgba(255,255,255,.12);
-  color:#e10600;
+  color:var(--accent);
   font-size:.43rem;
   font-weight:800;
   letter-spacing:.12em
@@ -15743,7 +15743,7 @@ to {
 }
 
 .mm-machine-count {
-  color:#e10600;
+  color:var(--accent);
   font-size:.48rem;
   font-weight:800;
   letter-spacing:.12em
@@ -15773,13 +15773,13 @@ to {
 }
 
 .mm-machine-filter button.active {
-  border-color:rgba(225,6,0,.42);
-  background:rgba(225,6,0,.1);
+  border-color:color-mix(in srgb,var(--mm-theme-color) 42%,transparent);
+  background:color-mix(in srgb,var(--mm-theme-color) 10%,transparent);
   color:#f4f5f6
 }
 
 .mm-machine-filter button i {
-  color:#e10600;
+  color:var(--accent);
   font-size:.44rem;
   font-style:normal
 }
@@ -15802,7 +15802,7 @@ to {
 }
 
 .mm-machine-record-list .mm-data-row-index {
-  color:#e10600;
+  color:var(--accent);
   font-size:.44rem;
   font-weight:800
 }
@@ -21850,9 +21850,9 @@ position:absolute;
 border-left:3px solid var(--accent);
   border-radius:3px;
   
-background:linear-gradient(90deg,rgba(225,6,0,.105),rgba(225,6,0,.025));
+background:linear-gradient(90deg,color-mix(in srgb,var(--mm-theme-color) 10.5%,transparent),color-mix(in srgb,var(--mm-theme-color) 2.5%,transparent));
   
-box-shadow:inset 0 0 0 1px rgba(225,6,0,.10),0 2px 12px rgba(0,0,0,.08);
+box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mm-theme-color) 10%,transparent),0 2px 12px rgba(0,0,0,.08);
   
 opacity:0;
   pointer-events:none;

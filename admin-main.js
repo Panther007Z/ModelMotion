@@ -58,9 +58,10 @@ function renderRankings(target, rows, key, valueKey, formatter) {
     return;
   }
   const max = Math.max(1, ...rows.map(row => Number(row[valueKey] || 0)));
-  rows.forEach(row => {
+  rows.forEach((row, index) => {
     const wrapper = document.createElement('div');
     wrapper.className = 'rank-row-wrap';
+    wrapper.style.setProperty('--rank-delay', Math.min(index, 9) * 55 + 'ms');
     const rowEl = document.createElement('div');
     rowEl.className = 'rank-row';
     const name = document.createElement('div');
@@ -95,6 +96,7 @@ function renderDaily(rows) {
   recent.forEach((row, index) => {
     const column = document.createElement('div');
     column.className = 'chart-column';
+    column.style.setProperty('--chart-delay', Math.min(index, 22) * 18 + 'ms');
     const bars = document.createElement('div');
     bars.className = 'chart-bars';
     const signups = document.createElement('div');

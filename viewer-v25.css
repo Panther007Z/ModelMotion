@@ -97,8 +97,8 @@ header {
 .viewer-workspace button.primary,
 .viewer-workspace .context-primary {
   border-color: rgba(255,255,255,.2) !important;
-  background: linear-gradient(180deg,#f23b34,#b30600) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 7px 22px rgba(225,6,0,.25) !important;
+  background: linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),#b30600) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 7px 22px color-mix(in srgb,var(--mm-theme-color) 25%,transparent) !important;
 }
 .viewer-workspace .tool-dock {
   border-color: rgba(255,255,255,.16) !important;
@@ -118,7 +118,7 @@ header {
   background: linear-gradient(155deg,rgba(28,28,30,.86),rgba(10,10,11,.91)) !important;
   box-shadow: 0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.12) !important;
 }
-.viewer-workspace :focus-visible { outline-color: #ff6b63 !important; }
+.viewer-workspace :focus-visible { outline-color: color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important; }
 
 @media (max-width: 1300px) and (min-width: 851px) {
   .viewer-stage .stage-header { grid-template-columns: minmax(0,1fr) max-content minmax(140px,.8fr) !important; }
@@ -540,9 +540,9 @@ header .nav-container {
 }
 .explosion-control #explodeToggle[aria-pressed="true"] {
   color: #fff !important;
-  border-color: rgba(225,6,0,.55) !important;
-  background: linear-gradient(180deg,#ff3a32,#b30500) !important;
-  box-shadow: 0 6px 20px rgba(225,6,0,.35) !important;
+  border-color: color-mix(in srgb,var(--mm-theme-color) 55.00000000000001%,transparent) !important;
+  background: linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),#b30500) !important;
+  box-shadow: 0 6px 20px color-mix(in srgb,var(--mm-theme-color) 35%,transparent) !important;
 }
 .explosion-control input[type="range"] {
   flex: 1;
@@ -578,7 +578,7 @@ header .nav-container {
 .viewer-workspace .stage-feature-banner .teaser-kicker {
   display: block;
   margin-bottom: 4px;
-  color: #ff6b63;
+  color: color-mix(in srgb,var(--mm-theme-color) 76%,white 24%);
   font-size: 8px;
   letter-spacing: .12em;
   font-weight: 800;
@@ -630,8 +630,8 @@ header .nav-container {
   left: 5px;
   width: var(--mode-width, calc((100% - 10px)/3));
   border-radius: 999px;
-  background: linear-gradient(180deg,#ff3a32,#b30500);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 20px rgba(225,6,0,.4);
+  background: linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),#b30500);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 20px color-mix(in srgb,var(--mm-theme-color) 40%,transparent);
   transform: translateX(var(--mode-offset,0px));
   transition: transform .6s cubic-bezier(.34,1.56,.64,1), width .3s ease;
   pointer-events: none;
@@ -746,13 +746,13 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .reference-view-controls .camera-presets button.active,
 .reference-view-controls .camera-presets button[aria-pressed="true"] {
   color:#fff !important;
-  border-color:rgba(225,6,0,.4) !important;
-  background:linear-gradient(155deg,rgba(225,6,0,.22),rgba(22,14,14,.96)) !important;
-  box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 13px rgba(225,6,0,.11) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 40%,transparent) !important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--mm-theme-color) 22%,transparent),rgba(22,14,14,.96)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 13px color-mix(in srgb,var(--mm-theme-color) 11%,transparent) !important;
 }
 .reference-view-controls .camera-presets button.active::before,
 .reference-view-controls .camera-presets button[aria-pressed="true"]::before {
-  color:#ff6964 !important;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important;
   transform:scale(1.14) rotate(-12deg) !important;
 }
 .viewer-workspace .tool-dock .dock-button.dock-toggle {
@@ -854,9 +854,9 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-workspace .tool-dock .dock-button.active,
 .viewer-workspace .tool-dock .dock-button[aria-pressed="true"] {
-  color:#ff655e !important;
-  background:rgba(225,6,0,.14) !important;
-  border-color:rgba(225,6,0,.2) !important;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important;
+  background:color-mix(in srgb,var(--mm-theme-color) 14.000000000000002%,transparent) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 20%,transparent) !important;
 }
 .viewer-workspace .tool-dock .dock-hover {
   border-radius:15px !important;
@@ -915,9 +915,9 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   font-size:9px !important;
 }
 .section-axis-buttons button.active {
-  color:#ff6b63 !important;
-  border-color:rgba(225,6,0,.32) !important;
-  background:rgba(225,6,0,.16) !important;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 32%,transparent) !important;
+  background:color-mix(in srgb,var(--mm-theme-color) 16%,transparent) !important;
 }
 .reference-section-controls #sectionPosition { width:92px !important; flex:1 1 92px; }
 .context-tool-panel { display:none !important; }
@@ -961,13 +961,13 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   display:block;
   width:0;
   height:100%;
-  background:var(--red,#e10600);
-  box-shadow:0 0 12px rgba(225,6,0,.55);
+  background:var(--red,var(--mm-theme-color));
+  box-shadow:0 0 12px color-mix(in srgb,var(--mm-theme-color) 55.00000000000001%,transparent);
   transition:width .6s cubic-bezier(.22,1,.36,1);
 }
 .viewer-tour-kicker {
   margin-bottom:6px;
-  color:#ff6962;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%);
   font-size:8px;
   font-weight:800;
   letter-spacing:.13em;
@@ -1042,9 +1042,9 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   transition:transform .32s cubic-bezier(.22,1,.36,1),border-color .25s ease,box-shadow .3s ease,background .25s ease !important;
 }
 .viewer-inspector #export:hover {
-  border-color:rgba(225,6,0,.4) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 40%,transparent) !important;
   background:linear-gradient(180deg,rgba(48,27,27,.9),rgba(24,16,16,.95)) !important;
-  box-shadow:0 0 18px rgba(225,6,0,.12),inset 0 1px rgba(255,255,255,.08) !important;
+  box-shadow:0 0 18px color-mix(in srgb,var(--mm-theme-color) 12%,transparent),inset 0 1px rgba(255,255,255,.08) !important;
 }
 .viewer-sidebar {
   overflow:hidden !important;
@@ -1092,8 +1092,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-sidebar .mm-tree-node.selected {
   color:#fff !important;
-  background:linear-gradient(90deg,rgba(225,6,0,.2),rgba(225,6,0,.045)) !important;
-  border-color:rgba(225,6,0,.16) !important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--mm-theme-color) 20%,transparent),color-mix(in srgb,var(--mm-theme-color) 4.5%,transparent)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 16%,transparent) !important;
 }
 .viewer-sidebar .mm-tree-chevron {
   display:inline-grid;
@@ -1104,14 +1104,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   line-height:1;
   transition:transform .25s ease,color .2s ease;
 }
-.viewer-sidebar .mm-tree-group.is-expanded > .mm-tree-assembly .mm-tree-chevron { color:#ff5f58; }
+.viewer-sidebar .mm-tree-group.is-expanded > .mm-tree-assembly .mm-tree-chevron { color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%); }
 .viewer-sidebar .mm-tree-glyph {
   width:15px;
   color:#999799;
   font-size:12px;
   text-align:center;
 }
-.viewer-sidebar .mm-tree-root .mm-tree-glyph { color:#e10600; }
+.viewer-sidebar .mm-tree-root .mm-tree-glyph { color:var(--mm-theme-color); }
 .viewer-sidebar .mm-tree-name {
   overflow:hidden;
   flex:1 1 auto;
@@ -1170,9 +1170,9 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-sidebar .reference-view-controls .camera-presets button:hover {
   transform:translateY(-2px) !important;
-  border-color:rgba(225,6,0,.35) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 35%,transparent) !important;
   background:linear-gradient(155deg,rgba(43,24,24,.98),rgba(18,14,14,.98)) !important;
-  box-shadow:0 6px 16px rgba(0,0,0,.28),0 0 14px rgba(225,6,0,.12) !important;
+  box-shadow:0 6px 16px rgba(0,0,0,.28),0 0 14px color-mix(in srgb,var(--mm-theme-color) 12%,transparent) !important;
 }
 .viewer-stage .display-switch {
   gap:2px !important;
@@ -1194,14 +1194,14 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   color:#fff !important;
 }
 .viewer-stage .display-switch > button[aria-pressed="true"] {
-  border-color:rgba(225,6,0,.35) !important;
-  background:linear-gradient(180deg,#ef211a,#c30803) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 35%,transparent) !important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),color-mix(in srgb,var(--mm-theme-color) 76%,black 24%)) !important;
   color:#fff !important;
-  box-shadow:0 4px 14px rgba(225,6,0,.3),inset 0 1px rgba(255,255,255,.22) !important;
+  box-shadow:0 4px 14px color-mix(in srgb,var(--mm-theme-color) 30%,transparent),inset 0 1px rgba(255,255,255,.22) !important;
 }
 .viewer-stage .display-switch > button[aria-pressed="true"]:hover {
   border-color:rgba(255,90,82,.6) !important;
-  box-shadow:0 5px 18px rgba(225,6,0,.4),inset 0 1px rgba(255,255,255,.25) !important;
+  box-shadow:0 5px 18px color-mix(in srgb,var(--mm-theme-color) 40%,transparent),inset 0 1px rgba(255,255,255,.25) !important;
 }
 @media (max-width:850px) {
   .viewer-sidebar { overflow:hidden !important; }
@@ -1282,12 +1282,12 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-workspace .tool-dock .dock-button .dock-label { white-space:nowrap !important; }
 .viewer-workspace .tool-dock .dock-button:hover,
 .viewer-workspace .tool-dock .dock-button:focus-visible {
-  border-color:rgba(225,6,0,.25) !important;
-  background:linear-gradient(180deg,rgba(225,6,0,.11),rgba(225,6,0,.035)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 25%,transparent) !important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 11%,transparent),color-mix(in srgb,var(--mm-theme-color) 3.5000000000000004%,transparent)) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 16px rgba(0,0,0,.2) !important;
   color:#fff !important;
 }
-.viewer-workspace .tool-dock .dock-button:hover .dock-icon { color:#ff7069 !important; }
+.viewer-workspace .tool-dock .dock-button:hover .dock-icon { color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important; }
 .viewer-workspace .tool-dock .dock-toggle-track { margin-top:1px !important; }
 #rotateToggle { display:none !important; }
 .viewer-workspace .tool-dock .dock-separator { opacity:.72 !important; }
@@ -1302,7 +1302,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .explosion-control #explodeToggle {
   flex:0 0 82px !important;
   min-width:82px !important;
-  border-color:rgba(225,6,0,.21) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 21%,transparent) !important;
 }
 .explosion-control #opacityControl {
   border-top:1px solid rgba(255,255,255,.09) !important;
@@ -1367,10 +1367,10 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 /* Selected camera presets read clearly, then reset on a manual orbit. */
 .viewer-sidebar .reference-view-controls .camera-presets button[aria-pressed="true"],
 .viewer-sidebar .reference-view-controls .camera-presets button.active {
-  border-color:rgba(225,6,0,.55) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 55.00000000000001%,transparent) !important;
   color:#fff !important;
-  background:linear-gradient(155deg,rgba(225,6,0,.24),rgba(22,12,12,.96)) !important;
-  box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 14px rgba(225,6,0,.12) !important;
+  background:linear-gradient(155deg,color-mix(in srgb,var(--mm-theme-color) 24%,transparent),rgba(22,12,12,.96)) !important;
+  box-shadow:inset 0 1px rgba(255,255,255,.1),0 0 14px color-mix(in srgb,var(--mm-theme-color) 12%,transparent) !important;
 }
 @media (min-width:851px) {
   .viewer-workspace .viewer-inspector { width:100% !important; }
@@ -1431,7 +1431,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 
 /* Deselect a chosen model by clicking its card again. */
 .model-picker-card { cursor:pointer !important; }
-.model-picker-card:focus-visible { outline:2px solid rgba(225,6,0,.8) !important; outline-offset:3px !important; }
+.model-picker-card:focus-visible { outline:2px solid color-mix(in srgb,var(--mm-theme-color) 80%,transparent) !important; outline-offset:3px !important; }
 
 /* Keep explode centered; open X-Ray opacity as a smooth side-by-side slider. */
 .explosion-control {
@@ -1510,7 +1510,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-workspace .tool-dock .dock-toggle.primary .dock-toggle-track {
   border-color:rgba(255,79,72,.5) !important;
-  background:linear-gradient(90deg,rgba(225,6,0,.55),rgba(255,64,56,.82)) !important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--mm-theme-color) 55.00000000000001%,transparent),color-mix(in srgb,var(--mm-theme-color) 78%,white 22%)) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle .dock-icon svg {
   transform:rotate(0) scale(1) !important;
@@ -1571,10 +1571,10 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .viewer-stage .stage-actions > button:hover,
 .viewer-stage .stage-actions > button:focus-visible {
-  border-color:rgba(225,6,0,.32) !important;
-  background:rgba(225,6,0,.11) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 32%,transparent) !important;
+  background:color-mix(in srgb,var(--mm-theme-color) 11%,transparent) !important;
   color:#fff !important;
-  box-shadow:0 0 12px rgba(225,6,0,.1) !important;
+  box-shadow:0 0 12px color-mix(in srgb,var(--mm-theme-color) 10%,transparent) !important;
 }
 @media (max-width:1100px) and (min-width:851px) {
   .viewer-stage .stage-actions .pill { display:none !important; }
@@ -1639,11 +1639,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   color:#dedde0 !important;
 }
 .viewer-workspace .tool-dock .dock-toggle.primary {
-  color:#ff7770 !important;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle:hover {
-  border-color:rgba(225,6,0,.34) !important;
-  background:linear-gradient(180deg,rgba(225,6,0,.14),rgba(225,6,0,.045)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 34%,transparent) !important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 14.000000000000002%,transparent),color-mix(in srgb,var(--mm-theme-color) 4.5%,transparent)) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle:hover .dock-icon svg { transform:rotate(7deg) scale(1.12) !important; }
 @media (max-width:1100px) and (min-width:851px) {
@@ -1667,8 +1667,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 }
 .explosion-control #explodeToggle:hover,
 .explosion-control #explodeToggle:focus-visible {
-  border-color:rgba(225,6,0,.32) !important;
-  background:linear-gradient(180deg,rgba(225,6,0,.15),rgba(225,6,0,.045)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 32%,transparent) !important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 15%,transparent),color-mix(in srgb,var(--mm-theme-color) 4.5%,transparent)) !important;
   box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 16px rgba(0,0,0,.24) !important;
 }
 .explosion-control #explodeToggle:active { transform:scale(.97) !important; }
@@ -1720,26 +1720,26 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   transition:background .28s ease,border-color .28s ease,box-shadow .3s ease !important;
 }
 .viewer-workspace .stage-feature-banner::before {
-  background:linear-gradient(125deg,rgba(225,6,0,.18),rgba(225,6,0,.08) 58%,rgba(225,6,0,.15)) !important;
+  background:linear-gradient(125deg,color-mix(in srgb,var(--mm-theme-color) 18%,transparent),color-mix(in srgb,var(--mm-theme-color) 8%,transparent) 58%,color-mix(in srgb,var(--mm-theme-color) 15%,transparent)) !important;
   transition:opacity .28s ease !important;
 }
 .viewer-workspace .stage-feature-banner:hover {
   background:linear-gradient(150deg,rgba(54,24,24,.94),rgba(26,12,12,.96)) !important;
-  border-color:rgba(225,6,0,.38) !important;
-  box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 20px rgba(225,6,0,.1),inset 0 1px rgba(255,255,255,.1) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 38%,transparent) !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 20px color-mix(in srgb,var(--mm-theme-color) 10%,transparent),inset 0 1px rgba(255,255,255,.1) !important;
 }
 .viewer-workspace .stage-feature-banner:hover::before { opacity:.9 !important; }
 
 /* Highlight component rows on hover and remove the duplicate inner search outline. */
 .viewer-sidebar .mm-tree-node:hover {
-  border-color:rgba(225,6,0,.16) !important;
-  background:linear-gradient(90deg,rgba(225,6,0,.13),rgba(225,6,0,.025)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 16%,transparent) !important;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--mm-theme-color) 13%,transparent),color-mix(in srgb,var(--mm-theme-color) 2.5%,transparent)) !important;
   color:#fff !important;
 }
 .viewer-sidebar .viewer-part-search:focus-within {
   outline:0 !important;
-  border-color:rgba(225,6,0,.72) !important;
-  box-shadow:0 0 0 1px rgba(225,6,0,.28),0 0 14px rgba(225,6,0,.08),inset 0 1px rgba(255,255,255,.05) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 72%,transparent) !important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mm-theme-color) 28.000000000000004%,transparent),0 0 14px color-mix(in srgb,var(--mm-theme-color) 8%,transparent),inset 0 1px rgba(255,255,255,.05) !important;
 }
 .viewer-sidebar .viewer-part-search input,
 .viewer-sidebar .viewer-part-search input:focus,
@@ -1757,8 +1757,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 .viewer-sidebar .viewer-part-search > span svg { display:block !important; width:16px !important; height:16px !important; }
 #headerSearchForm:focus-within {
   outline:0 !important;
-  border-color:rgba(225,6,0,.62) !important;
-  box-shadow:0 0 0 1px rgba(225,6,0,.24),0 0 14px rgba(225,6,0,.08) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 62%,transparent) !important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--mm-theme-color) 24%,transparent),0 0 14px color-mix(in srgb,var(--mm-theme-color) 8%,transparent) !important;
 }
 #headerSearchForm input,
 #headerSearchForm input:focus,
@@ -1894,8 +1894,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:0 0 0 3px rgba(255,255,255,.045) !important;
 }
 .viewer-stage .stage-actions #modePill.is-locked::before {
-  background:#e10600 !important;
-  box-shadow:0 0 0 3px rgba(225,6,0,.14),0 0 10px rgba(225,6,0,.34) !important;
+  background:var(--mm-theme-color) !important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--mm-theme-color) 14.000000000000002%,transparent),0 0 10px color-mix(in srgb,var(--mm-theme-color) 34%,transparent) !important;
 }
 .viewer-stage .stage-actions > button,
 .viewer-stage .stage-actions #favoriteModelBtn {
@@ -1989,8 +1989,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   box-shadow:none !important;
 }
 .viewer-workspace .tool-dock .dock-toggle.primary {
-  border-color:rgba(225,6,0,.27) !important;
-  background:linear-gradient(180deg,rgba(225,6,0,.13),rgba(225,6,0,.045)) !important;
+  border-color:color-mix(in srgb,var(--mm-theme-color) 27%,transparent) !important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 13%,transparent),color-mix(in srgb,var(--mm-theme-color) 4.5%,transparent)) !important;
   box-shadow:inset 0 1px rgba(255,255,255,.045) !important;
 }
 .viewer-workspace .tool-dock .dock-toggle:not(.primary) {
@@ -2226,8 +2226,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   }
   .viewer-stage .unit-switch > button.selected {
     color:#fff !important;
-    border-color:rgba(225,6,0,.35) !important;
-    background:linear-gradient(180deg,rgba(225,6,0,.36),rgba(225,6,0,.15)) !important;
+    border-color:color-mix(in srgb,var(--mm-theme-color) 35%,transparent) !important;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 36%,transparent),color-mix(in srgb,var(--mm-theme-color) 15%,transparent)) !important;
   }
   .viewer-stage .stage-utility-actions > #favoriteModelBtn,
   .viewer-stage .stage-utility-actions > #fullscreenBtn {
@@ -2252,8 +2252,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   .viewer-stage .stage-utility-actions > #favoriteModelBtn:hover,
   .viewer-stage .stage-utility-actions > #fullscreenBtn:hover,
   .viewer-stage .stage-utility-actions > #favoriteModelBtn.favorite-active {
-    border-color:rgba(225,6,0,.38) !important;
-    background:rgba(225,6,0,.13) !important;
+    border-color:color-mix(in srgb,var(--mm-theme-color) 38%,transparent) !important;
+    background:color-mix(in srgb,var(--mm-theme-color) 13%,transparent) !important;
     color:#fff !important;
   }
   .viewer-stage .stage-actions {
@@ -2296,8 +2296,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   }
   .viewer-stage .stage-actions #modePill.is-locked::before,
   .viewer-stage .stage-actions #partSnapPill.is-locked::before {
-    background:#e10600 !important;
-    box-shadow:0 0 0 3px rgba(225,6,0,.14),0 0 10px rgba(225,6,0,.32) !important;
+    background:var(--mm-theme-color) !important;
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--mm-theme-color) 14.000000000000002%,transparent),0 0 10px color-mix(in srgb,var(--mm-theme-color) 32%,transparent) !important;
   }
   .viewer-stage .stage-actions #triPill,
   .viewer-stage .stage-actions .mobile-panel-toggle { display:none !important; }
@@ -2435,8 +2435,8 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
     position:absolute !important;
     z-index:0 !important;
     left:2px !important;
-    background:linear-gradient(180deg,#f3231c,#bc0804) !important;
-    box-shadow:0 2px 8px rgba(225,6,0,.28),inset 0 1px rgba(255,255,255,.18) !important;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),color-mix(in srgb,var(--mm-theme-color) 76%,black 24%)) !important;
+    box-shadow:0 2px 8px color-mix(in srgb,var(--mm-theme-color) 28.000000000000004%,transparent),inset 0 1px rgba(255,255,255,.18) !important;
     transform-origin:center !important;
   }
   .viewer-stage .unit-segment > button {
@@ -2548,7 +2548,7 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
 /* v60: the unit highlight slides at every window width.
    It stays on with reduced motion because it is a 30px move that shows which unit changed. */
 .viewer-stage .unit-switch .unit-segment{position:relative!important;isolation:isolate!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;min-width:58px!important}
-.viewer-stage .unit-switch .unit-segment::before{content:""!important;position:absolute!important;z-index:0!important;top:1px!important;bottom:1px!important;left:2px!important;width:calc(50% - 4px)!important;border-radius:8px!important;background:linear-gradient(180deg,#f3231c,#bc0804)!important;transform:translateX(0)!important;animation:none!important;transition:transform .45s cubic-bezier(.34,1.4,.64,1)!important}
+.viewer-stage .unit-switch .unit-segment::before{content:""!important;position:absolute!important;z-index:0!important;top:1px!important;bottom:1px!important;left:2px!important;width:calc(50% - 4px)!important;border-radius:8px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--mm-theme-color) 76%,white 24%),color-mix(in srgb,var(--mm-theme-color) 76%,black 24%))!important;transform:translateX(0)!important;animation:none!important;transition:transform .45s cubic-bezier(.34,1.4,.64,1)!important}
 .viewer-stage .unit-switch.unit-is-in .unit-segment::before{transform:translateX(calc(100% + 4px))!important}
 .viewer-stage .unit-switch .unit-segment>button{position:relative!important;z-index:1!important;background:transparent!important;border:0!important}
 

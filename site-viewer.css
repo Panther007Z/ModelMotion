@@ -24,7 +24,7 @@ color-scheme:dark;
   
 --red:#e10600;
   
---red2:#ff1e17;
+--red2:color-mix(in srgb,var(--red) 82%,white 18%);
   
 --logo-light:#f4f5f7;
   
@@ -1035,7 +1035,7 @@ border-radius:2px;
 }
 
 .error {
-  color:#ff7772;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%);
   font-size:10px;
   line-height:1.4;
   margin-top:6px;
@@ -2275,7 +2275,7 @@ button.primary:hover{
   min-height:0;
   border-radius:10px;
   border-color:rgba(255,255,255,.10);
-  background:linear-gradient(110deg,rgba(225,6,0,.075),rgba(255,255,255,.025) 55%,rgba(255,255,255,.015));
+  background:linear-gradient(110deg,color-mix(in srgb,var(--mm-theme-color) 7.5%,transparent),rgba(255,255,255,.025) 55%,rgba(255,255,255,.015));
 }
 .coming-soon-tag{
   display:inline-flex;

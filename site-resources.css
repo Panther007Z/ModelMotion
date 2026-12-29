@@ -24,7 +24,7 @@ html {
 body {
   margin:0;
   min-height:100vh;
-  background:radial-gradient(ellipse at 50% -18%,rgba(225,6,0,.11),transparent 42%),var(--bg);
+  background:radial-gradient(ellipse at 50% -18%,color-mix(in srgb,var(--mm-theme-color) 11%,transparent),transparent 42%),var(--bg);
   color:var(--text);
   font:14px/1.65 var(--font)
 }
@@ -155,7 +155,7 @@ h1 {
 }
 
 .resource-card:hover {
-  border-color:rgba(225,6,0,.4);
+  border-color:color-mix(in srgb,var(--mm-theme-color) 40%,transparent);
   transform:translateY(-2px)
 }
 
@@ -240,7 +240,7 @@ h1 {
 .credits a {
   color:#dfe3eb;
   text-decoration:underline;
-  text-decoration-color:rgba(225,6,0,.6);
+  text-decoration-color:color-mix(in srgb,var(--mm-theme-color) 60%,transparent);
   text-underline-offset:3px
 }
 

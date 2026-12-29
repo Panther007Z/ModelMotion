@@ -10,6 +10,18 @@
   window.mmSetMotionPreference = setMotionPreference;
   try { setMotionPreference(localStorage.getItem('mm_motion_preference') || 'system'); } catch { setMotionPreference('system'); }
 
+  const theme = (() => { try { return localStorage.getItem('mm_global_theme') || ''; } catch { return ''; } })();
+  if (theme) {
+    document.documentElement.style.setProperty('--accent', theme);
+    document.documentElement.style.setProperty('--red', theme);
+  }
+  window.addEventListener('storage', event => {
+    if (event.key !== 'mm_global_theme') return;
+    const next = event.newValue || '#e10600';
+    document.documentElement.style.setProperty('--accent', next);
+    document.documentElement.style.setProperty('--red', next);
+  });
+
   const style = document.createElement('style');
   style.textContent = `
     .mm-skip-link{position:fixed;top:10px;left:10px;z-index:100000;transform:translateY(-160%);padding:11px 15px;border-radius:8px;background:#f4f5f7;color:#08090c;font:700 13px/1.2 system-ui,sans-serif;box-shadow:0 6px 24px #0008}
@@ -28,6 +40,7 @@
     #mmMobileNav a[aria-current="page"]{color:#fff;background:color-mix(in srgb,var(--accent,#e10600) 13%,transparent);box-shadow:inset 2px 0 var(--accent,#e10600)}
     .mm-mobile-menu-trigger:hover{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.26)}
     .mm-mobile-menu-trigger:active{transform:translateY(1px)}
+    :root{--mm-theme-color:var(--red,var(--accent,#e10600));--accent-hover:color-mix(in srgb,var(--mm-theme-color) 82%,white 18%);--red2:color-mix(in srgb,var(--mm-theme-color) 82%,white 18%)}
     html{scroll-behavior:smooth;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
     a,button{-webkit-tap-highlight-color:transparent}
     ::selection{background:color-mix(in srgb,var(--accent,#e10600) 34%,#101218);color:#fff}

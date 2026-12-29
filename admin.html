@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site-admin.css">
+<link rel="stylesheet" href="./site-admin.css?v=20261228-7">
 <script>
   (function(){
     try{
@@ -34,9 +34,15 @@
     </svg>
     <span class="brand-wordmark">Model<span>Motion</span></span>
   </a>
+  <nav class="admin-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="library.html">Library</a>
+    <a href="viewer.html">Viewer</a>
+    <span class="admin-nav-current" aria-current="page">Admin</span>
+  </nav>
   <div class="topbar-right">
     <a class="back-link" href="account.html">← Account</a>
-    <button class="refresh-btn" id="refreshBtn" type="button">Refresh data ↻</button>
+    <button class="refresh-btn" id="refreshBtn" type="button">Refresh data <span aria-hidden="true">↻</span></button>
   </div>
 </header>
 <main>
@@ -57,7 +63,7 @@
   <p class="last-updated" id="lastUpdated" aria-live="polite">Waiting for analytics data…</p>
 
   <div class="status" id="statusBox" role="status"></div>
-  <div id="loading">Loading ModelMotion analytics…</div>
+  <div id="loading" role="status" aria-live="polite">Loading ModelMotion analytics…</div>
 
   <section id="dashboard" hidden>
     <div class="stats-grid">
@@ -107,7 +113,7 @@
   <span class="admin-footer-slogan">Explore beyond the surface.</span>
 </footer>
 
-<script type="module" src="./admin-main.js"></script>
-  <script defer src="./site-ui.js?v=20261228-6"></script>
+<script type="module" src="./admin-main.js?v=20261228-1"></script>
+  <script defer src="./site-ui.js?v=20261228-7"></script>
 </body>
 </html>

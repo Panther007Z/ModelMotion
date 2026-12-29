@@ -14,7 +14,7 @@
   
 --accent: #e10600;
   
---accent-hover: #ff1e17;
+--accent-hover:color-mix(in srgb,var(--accent) 82%,white 18%);
   
 --text-main: #f4f5f7;
   
@@ -3641,7 +3641,7 @@ to {
   padding:6px 9px;
   border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);
   border-radius:5px;
-  color:#ff6b66;
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%);
   font-size:.62rem;
   font-weight:900;
   letter-spacing:.13em

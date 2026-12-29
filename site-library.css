@@ -1252,8 +1252,8 @@ color-scheme:dark;
 }
 
 .favorite-remove:hover {
-  border-color:rgba(225,6,0,.5);
-  color:#ff817c
+  border-color:color-mix(in srgb,var(--mm-theme-color) 50%,transparent);
+  color:color-mix(in srgb,var(--mm-theme-color) 76%,white 24%)
 }
 
 .recent-section {

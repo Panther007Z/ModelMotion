@@ -48,6 +48,7 @@
 
     function applyTheme(theme = getAccent()) {
       document.documentElement.style.setProperty('--accent', theme);
+      document.documentElement.style.setProperty('--red', theme);
     }
 
     function applyMotionPreference(preference = 'system') {
@@ -179,24 +180,71 @@
       }
     });
 
-    const accountSectionLinks = [...document.querySelectorAll('.account-section-nav a')];
+    const accountNav = document.querySelector('.account-section-nav');
+    const accountSectionLinks = [...(accountNav?.querySelectorAll('a[href^="#"]') || [])];
     const accountSections = accountSectionLinks
-      .map(link => document.querySelector(link.getAttribute('href')))
+      .map(link => document.getElementById(link.hash.slice(1)))
       .filter(Boolean);
-    if ('IntersectionObserver' in window && accountSections.length) {
-      const sectionObserver = new IntersectionObserver(entries => {
-        const visible = entries.filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        accountSectionLinks.forEach(link => {
-          const active = link.hash === '#' + visible.target.id;
-          link.classList.toggle('is-current', active);
-          if (active) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
+    let accountScrollQueued = false;
+
+    function setCurrentAccountSection(id, reveal = false) {
+      let activeLink = null;
+      accountSectionLinks.forEach(link => {
+        const active = link.hash === '#' + id;
+        link.classList.toggle('is-current', active);
+        if (active) {
+          link.setAttribute('aria-current', 'location');
+          activeLink = link;
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+      if (reveal && activeLink) {
+        const reduced = document.documentElement.dataset.mmMotion === 'reduced'
+          || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        activeLink.scrollIntoView({
+          block: 'nearest',
+          inline: 'nearest',
+          behavior: reduced ? 'auto' : 'smooth'
         });
-      }, { rootMargin: '-18% 0px -65% 0px', threshold: [0, .2, .5, 1] });
-      accountSections.forEach(section => sectionObserver.observe(section));
+      }
     }
+
+    function updateCurrentAccountSection() {
+      if (!accountNav || !accountSections.length) return;
+      const navRect = accountNav.getBoundingClientRect();
+      const markerY = Math.max(navRect.bottom + 14, Math.min(window.innerHeight * .24, 180));
+      const visibleSections = accountSections
+        .map(section => ({ section, rect: section.getBoundingClientRect() }))
+        .filter(item => item.rect.height > 0);
+      if (!visibleSections.length) return;
+      const current = visibleSections
+        .filter(item => item.rect.top <= markerY)
+        .at(-1)?.section || visibleSections[0].section;
+      setCurrentAccountSection(current.id);
+    }
+
+    function scheduleAccountSectionUpdate() {
+      if (accountScrollQueued) return;
+      accountScrollQueued = true;
+      window.requestAnimationFrame(() => {
+        accountScrollQueued = false;
+        updateCurrentAccountSection();
+      });
+    }
+
+    accountSectionLinks.forEach(link => {
+      link.addEventListener('click', () => setCurrentAccountSection(link.hash.slice(1), true));
+    });
+    window.addEventListener('scroll', scheduleAccountSectionUpdate, { passive: true });
+    window.addEventListener('resize', scheduleAccountSectionUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleAccountSectionUpdate);
+    const dashboard = document.getElementById('loggedInDashboard');
+    if (dashboard && 'MutationObserver' in window) {
+      new MutationObserver(scheduleAccountSectionUpdate)
+        .observe(dashboard, { attributes: true, attributeFilter: ['style', 'class'] });
+    }
+    scheduleAccountSectionUpdate();
 
     // ==========================================
     // Shared model search used across the ModelMotion pages.
