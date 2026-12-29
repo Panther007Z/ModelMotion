@@ -3369,3 +3369,11 @@ html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[d
   color:var(--accent);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent);
 }
+
+
+/* Keep keyboard focus on the pill; avoid a second square input outline. */
+.search-pill input:focus,
+.search-pill input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
