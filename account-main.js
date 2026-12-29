@@ -302,8 +302,12 @@
     });
     const dashboard = document.getElementById('loggedInDashboard');
     if (dashboard && 'MutationObserver' in window) {
-      new MutationObserver(scheduleAccountSectionUpdate)
-        .observe(dashboard, { attributes: true, attributeFilter: ['style', 'class'] });
+      new MutationObserver(() => {
+        scheduleAccountSectionUpdate();
+        // The dashboard starts with display:none, so keybind measurements made
+        // during startup are zero. Re-measure after auth reveals the layout.
+        window.requestAnimationFrame(() => updateKeybindGridHeight());
+      }).observe(dashboard, { attributes: true, attributeFilter: ['style', 'class'] });
     }
     scheduleAccountSectionUpdate();
 
