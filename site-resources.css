@@ -421,3 +421,79 @@ main {
 .site-header #headerSearchForm{font-family:"Plus Jakarta Sans",sans-serif}
 @media(max-width:900px){.site-header .header-inner{width:calc(100% - 36px);min-height:68px}.site-header .nav{display:none}.site-header .nav-actions{display:none}}
 @media(max-width:560px){.site-header .header-inner{padding:0}}
+
+/* Align the Resources page header and search with the shared site navigation. */
+.site-header .header-inner{
+  max-width:1440px;
+  min-height:70px;
+  padding:0 36px;
+  gap:24px;
+}
+.site-header .brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex:0 0 auto;
+}
+.site-header .brand-wordmark{
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:1.35rem;
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:-.04em;
+}
+.site-header .nav{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  flex-wrap:nowrap;
+}
+.site-header .nav a{
+  position:relative;
+  padding:22px 0;
+  color:#a0a6b0;
+  font-size:.88rem;
+  font-weight:600;
+}
+.site-header .nav a:hover,
+.site-header .nav a:focus-visible{color:#fff}
+.site-header .nav-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.site-header .search-pill{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:275px;
+  height:43px;
+  padding:0 15px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;
+  background:rgba(255,255,255,.045);
+  transition:border-color .2s,background .2s,box-shadow .2s;
+}
+.site-header .search-pill:focus-within{
+  border-color:color-mix(in srgb,var(--accent) 70%,transparent);
+  background:#11141b;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+.site-header .search-icon{width:17px;height:17px;flex:0 0 17px;color:#9299a7}
+.site-header .search-pill input{
+  width:100%;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#f4f5f7;
+  font:500 .79rem "Plus Jakarta Sans",sans-serif;
+}
+.site-header .search-pill input::placeholder{color:#737b89}
+.site-header .icon-circle-btn{width:40px;height:40px;flex:0 0 40px}
+@media(max-width:900px){
+  .site-header .header-inner{padding:0 20px}
+  .site-header .nav,.site-header .search-pill{display:none}
+  .site-header .nav-actions{display:flex}
+}
+@media(max-width:640px){
+  .site-header .header-inner{min-height:64px}
+  .site-header .brand-wordmark{font-size:1.18rem}
+}
