@@ -252,8 +252,10 @@
 
       const targetId = accountNavigationTarget;
       const targetSection = document.getElementById(targetId);
+      const atDocumentBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
       const landedOnTarget = targetSection
-        && Math.abs(targetSection.getBoundingClientRect().top - 88) <= 48;
+        && (Math.abs(targetSection.getBoundingClientRect().top - 88) <= 48
+          || (atDocumentBottom && accountSections.at(-1)?.id === targetId));
 
       if (landedOnTarget) {
         window.clearTimeout(accountNavigationTimer);
@@ -268,7 +270,9 @@
       accountNavigationTimer = window.setTimeout(() => {
         if (!accountNavigationTarget || sequence !== accountNavigationSequence) return;
         const top = document.getElementById(targetId)?.getBoundingClientRect().top;
-        if (Number.isFinite(top) && Math.abs(top - 88) <= 48) {
+        if (Number.isFinite(top) && (Math.abs(top - 88) <= 48
+          || (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24
+            && accountSections.at(-1)?.id === targetId))) {
           accountNavigationTarget = null;
           setCurrentAccountSection(targetId);
         } else {
@@ -287,9 +291,11 @@
       });
     }
 
+    let accountScrollSpyTimer = 0;
     function handleAccountScroll() {
       if (!accountNavigationTarget) {
-        scheduleAccountSectionUpdate();
+        window.clearTimeout(accountScrollSpyTimer);
+        accountScrollSpyTimer = window.setTimeout(scheduleAccountSectionUpdate, 120);
         return;
       }
       window.clearTimeout(accountNavigationTimer);
