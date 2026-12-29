@@ -235,7 +235,23 @@ async function loadAnalytics() {
   $('dashboard').hidden = false;
   $('lastUpdated').textContent = 'LAST UPDATED · ' + new Date().toLocaleString([], {dateStyle:'medium',timeStyle:'short'});
 }
-$('periodSelect').addEventListener('change', loadAnalytics);
+function syncPeriodChoice() {
+  document.querySelectorAll('input[name="periodChoice"]').forEach(input => {
+    input.checked = input.value === $('periodSelect').value;
+  });
+}
+document.querySelectorAll('input[name="periodChoice"]').forEach(input => {
+  input.addEventListener('change', () => {
+    if (!input.checked) return;
+    $('periodSelect').value = input.value;
+    loadAnalytics();
+  });
+});
+$('periodSelect').addEventListener('change', () => {
+  syncPeriodChoice();
+  loadAnalytics();
+});
+syncPeriodChoice();
 $('refreshBtn').addEventListener('click', async () => {
   const button = $('refreshBtn');
   button.disabled = true;
