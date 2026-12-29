@@ -187,14 +187,15 @@
       .map(link => document.getElementById(link.hash.slice(1)))
       .filter(Boolean);
     const accountSectionSearch = $('accountSectionSearch');
+    let accountScrollQueued = false;
+    let accountNavigationTarget = null;
+    let accountNavigationTimer = 0;
 
     function filterAccountSections() {
       if (!accountSectionSearch) return;
       const query = accountSectionSearch.value.trim().toLowerCase();
       accountSectionLinks.forEach(link => {
-        const matches = !query || link.textContent.toLowerCase().includes(query);
-        link.hidden = !matches;
-
+        link.hidden = !!query && !link.textContent.toLowerCase().includes(query);
       });
       accountSectionSearch.setAttribute('aria-controls', 'account-settings-nav');
       accountNav?.setAttribute('id', 'account-settings-nav');
@@ -224,52 +225,35 @@
         accountSectionSearch.focus();
       }
     });
-    let accountScrollQueued = false;
 
-    function setCurrentAccountSection(id, reveal = false) {
-      let activeLink = null;
+    function setCurrentAccountSection(id) {
       accountSectionLinks.forEach(link => {
         const active = link.hash === '#' + id;
         link.classList.toggle('is-current', active);
-        if (active) {
-          link.setAttribute('aria-current', 'location');
-          activeLink = link;
-        } else {
-          link.removeAttribute('aria-current');
-        }
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       });
-      if (reveal && activeLink) {
-        const reduced = document.documentElement.dataset.mmMotion === 'reduced'
-          || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        activeLink.scrollIntoView({
-          block: 'nearest',
-          inline: 'nearest',
-          behavior: reduced ? 'auto' : 'smooth'
-        });
-      }
     }
 
-    accountSectionLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        setCurrentAccountSection(link.hash.slice(1));
-      });
-    });
-
     function updateCurrentAccountSection() {
-      if (!accountNav || !accountSections.length) return;
-      const markerY = Math.max(128, Math.min(window.innerHeight * .42, 380));
-      const visibleSections = accountSections
-        .map(section => ({ section, rect: section.getBoundingClientRect() }))
-        .filter(item => item.rect.height > 0);
-      if (!visibleSections.length) return;
-      const current = visibleSections
-        .filter(item => item.rect.top <= markerY)
-        .sort((a, b) => a.rect.top - b.rect.top)
-        .at(-1)?.section || visibleSections.sort((a, b) => a.rect.top - b.rect.top)[0].section;
-      setCurrentAccountSection(current.id);
+      if (!accountNav || !accountSections.length || accountNavigationTarget) return;
+      const markerY = Math.max(120, Math.min(window.innerHeight * .28, 230));
+      const ordered = accountSections
+        .map(section => ({ section, top: section.getBoundingClientRect().top }))
+        .filter(item => Number.isFinite(item.top));
+      const current = ordered.filter(item => item.top <= markerY).at(-1)?.section || ordered[0]?.section;
+      if (current) setCurrentAccountSection(current.id);
     }
 
     function scheduleAccountSectionUpdate() {
+      if (accountNavigationTarget) {
+        window.clearTimeout(accountNavigationTimer);
+        accountNavigationTimer = window.setTimeout(() => {
+          accountNavigationTarget = null;
+          updateCurrentAccountSection();
+        }, 180);
+        return;
+      }
       if (accountScrollQueued) return;
       accountScrollQueued = true;
       window.requestAnimationFrame(() => {
@@ -279,11 +263,31 @@
     }
 
     accountSectionLinks.forEach(link => {
-      link.addEventListener('click', () => setCurrentAccountSection(link.hash.slice(1), true));
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const sectionId = link.hash.slice(1);
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+        accountNavigationTarget = sectionId;
+        window.clearTimeout(accountNavigationTimer);
+        setCurrentAccountSection(sectionId);
+        history.replaceState(history.state, '', link.hash);
+        const reduced = document.documentElement.dataset.mmMotion === 'reduced'
+          || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        section.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+        if (reduced) {
+          accountNavigationTarget = null;
+          updateCurrentAccountSection();
+        }
+      });
     });
+
     window.addEventListener('scroll', scheduleAccountSectionUpdate, { passive: true });
     window.addEventListener('resize', scheduleAccountSectionUpdate, { passive: true });
-    window.addEventListener('hashchange', scheduleAccountSectionUpdate);
+    window.addEventListener('hashchange', () => {
+      accountNavigationTarget = null;
+      scheduleAccountSectionUpdate();
+    });
     const dashboard = document.getElementById('loggedInDashboard');
     if (dashboard && 'MutationObserver' in window) {
       new MutationObserver(scheduleAccountSectionUpdate)
@@ -291,7 +295,6 @@
     }
     scheduleAccountSectionUpdate();
 
-    // ==========================================
     // Shared model search used across the ModelMotion pages.
     const searchForm = document.getElementById('headerSearchForm');
     const searchInput = document.getElementById('headerSearchInput');
@@ -866,6 +869,10 @@
       refreshRecentModelCard();
 
       updateAccountButton(normalizedUser);
+      window.requestAnimationFrame(() => {
+        updateKeybindGridHeight();
+        scheduleAccountSectionUpdate();
+      });
     }
 
     // ==========================================
