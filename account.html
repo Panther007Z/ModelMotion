@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./site-account.css?v=20261229-3">
+  <link rel="stylesheet" href="./site-account.css?v=20261229-4">
 
   <script>
     (function () {
@@ -220,7 +220,7 @@
       <div class="account-workspace-layout">
         <aside class="account-settings-rail" aria-label="Account settings navigation">
           <div class="account-rail-heading">
-            <span class="account-rail-kicker">CONTROL ROOM</span>
+            <span class="account-rail-kicker">CONTROL PANEL</span>
             <strong>Workspace settings</strong>
             <p>Personalise your inspection setup.</p>
           </div>
@@ -239,31 +239,16 @@
             <a href="#keybinds"><span class="account-nav-index">05</span><span class="account-nav-copy"><strong>Keyboard controls</strong><small>Custom viewer shortcuts</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
             <a href="#access-key"><span class="account-nav-index">06</span><span class="account-nav-copy"><strong>Access key</strong><small>Update sign-in key</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
           </nav>
-          <div class="account-rail-model">
-            <div class="account-rail-model-art"><img src="mp4-4-car.png" alt="" loading="lazy"></div>
-            <span class="account-rail-kicker">READY TO INSPECT</span>
-            <strong>McLaren MP4/4</strong>
-            <span>1988 · Formula 1</span>
-            <a href="viewer.html?model=mclaren-mp4-4&autostart=1">Open the viewer <span aria-hidden="true">↗</span></a>
+          <div class="account-rail-model" id="accountRecentModelCard">
+            <div class="account-rail-model-art"><img id="accountRecentModelImage" src="mp4-4-car.png" alt="" loading="lazy"></div>
+            <span class="account-rail-kicker" id="accountRecentModelKicker">START EXPLORING</span>
+            <strong id="accountRecentModelName">McLaren MP4/4</strong>
+            <span id="accountRecentModelMeta">1988 · Formula 1</span>
+            <a id="accountRecentModelLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">Open in 3D viewer <span aria-hidden="true">↗</span></a>
           </div>
         </aside>
 
         <div class="account-settings-content">
-          <section class="account-workspace-overview" aria-labelledby="accountWorkspaceTitle">
-            <div class="account-overview-copy">
-              <span class="account-rail-kicker">YOUR MODELMOTION WORKSPACE</span>
-              <h2 id="accountWorkspaceTitle">Your setup, <em>your way.</em></h2>
-              <p>Keep your visual theme, viewer defaults and controls in sync wherever you inspect a model.</p>
-              <div class="account-overview-status"><i aria-hidden="true"></i><span>Workspace ready</span><span class="account-overview-divider"></span><span id="accountIdentitySummary">Signed in</span></div>
-            </div>
-            <div class="account-overview-stats">
-              <div class="account-overview-stat"><span>Default units</span><strong id="accountSummaryUnits">Millimeters</strong></div>
-              <div class="account-overview-stat"><span>Camera view</span><strong id="accountSummaryCamera">3/4 view</strong></div>
-              <div class="account-overview-stat"><span>Motion</span><strong id="accountSummaryMotion">System motion</strong></div>
-              <div class="account-overview-stat"><span>Saved views</span><strong id="accountSummarySavedViews">Loading</strong></div>
-              <a class="account-overview-edit" href="#viewer-preferences">Review viewer setup <span aria-hidden="true">→</span></a>
-            </div>
-          </section>
 
       <div class="card account-profile-card" id="profile-overview">
 
@@ -361,7 +346,7 @@
           <h2>3D Viewer Keybinds</h2>
 
           <span style="font-size:0.78rem; color:var(--text-muted);">
-            Synced directly to viewer.html
+            Changes apply in the 3D viewer
           </span>
         </div>
 
@@ -454,6 +439,7 @@
           </div>
 
         </div>
+        <button type="button" class="account-keybind-expand" id="keybindExpand" aria-expanded="false" aria-controls="keybindForm">Show all shortcuts <span aria-hidden="true">⌄</span></button>
         <p class="account-keybind-empty" id="keybindSearchEmpty" hidden>No shortcuts match that search.</p>
 
         <div style="display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap;">
@@ -635,9 +621,9 @@
 
   </main>
 
-  <script type="module" src="./account-main.js?v=20261229-3"></script>
+  <script type="module" src="./account-main.js?v=20261229-4"></script>
 
   <script type="module" src="./analytics.js"></script>
-  <script defer src="./site-ui.js?v=20261228-7"></script>
+  <script defer src="./site-ui.js?v=20261229-1"></script>
 </body>
 </html>
