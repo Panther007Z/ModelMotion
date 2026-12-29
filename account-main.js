@@ -443,6 +443,10 @@
       if(!keybindGrid)return;
       const hasQuery=!!keybindSearch?.value.trim();
       const target=hasQuery||keybindsExpanded?keybindGrid.scrollHeight:keybindCollapsedHeight();
+      if(keybindGrid.style.maxHeight==='none'&&target<keybindGrid.scrollHeight){
+        keybindGrid.style.maxHeight=keybindGrid.scrollHeight+'px';
+        keybindGrid.offsetHeight;
+      }
       keybindGrid.style.maxHeight=target+'px';
       keybindGrid.classList.toggle('is-collapsed',!hasQuery&&!keybindsExpanded);
       if(keybindExpand){
