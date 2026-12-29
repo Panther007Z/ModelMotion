@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site-admin.css?v=20261228-8">
+<link rel="stylesheet" href="./site-admin.css?v=20261229-1">
 <script>
   (function(){
     try{
@@ -93,8 +93,13 @@
         <div class="rank-list" id="featureRanking"><div class="empty">No feature usage recorded yet.</div></div>
       </section>
       <section class="panel">
-        <div class="panel-heading"><h2>Recent activity</h2><span class="panel-tag">Latest events</span></div>
-        <div style="overflow-x:auto">
+        <div class="panel-heading activity-heading"><div><h2>Recent activity</h2><span class="panel-tag">Latest events</span></div><button class="activity-export" id="exportActivityBtn" type="button" disabled>Export visible CSV <span aria-hidden="true">↓</span></button></div>
+        <div class="activity-tools">
+          <label class="activity-search"><span aria-hidden="true">⌕</span><input id="activitySearch" type="search" placeholder="Search events…" aria-label="Search recent activity"></label>
+          <label class="activity-filter"><span class="sr-only">Filter activity type</span><select id="activityType" aria-label="Filter activity type"><option value="all">All activity</option><option value="viewer">Viewer</option><option value="pages">Page visits</option><option value="accounts">Accounts</option><option value="sessions">Sessions</option></select></label>
+          <span class="activity-count" id="activityCount" aria-live="polite">No events loaded</span>
+        </div>
+        <div class="activity-table-wrap">
           <table class="activity-table">
             <thead><tr><th>Activity</th><th>Details</th><th>Time</th></tr></thead>
             <tbody id="activityRows"><tr><td colspan="3" class="empty">No recent activity.</td></tr></tbody>
@@ -113,7 +118,7 @@
   <span class="admin-footer-slogan">Explore beyond the surface.</span>
 </footer>
 
-<script type="module" src="./admin-main.js?v=20261228-1"></script>
+<script type="module" src="./admin-main.js?v=20261229-1"></script>
   <script defer src="./site-ui.js?v=20261228-7"></script>
 </body>
 </html>
