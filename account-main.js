@@ -6,7 +6,8 @@
       getSessionUser,
       updateAccountUI,
       getInspectionBookmarks,
-      deleteInspectionBookmark
+      deleteInspectionBookmark,
+      getRecentlyViewed
     } from './auth.js';
 
     // ==========================================
@@ -297,6 +298,21 @@
     const searchPopup = document.getElementById('headerSearchPopup');
     const searchClearBtn = document.getElementById('searchClearBtn');
     const modelCatalog = [{name:'McLaren MP4/4',category:'Motorsport',subtitle:'Formula 1 · 1988',image:'mp4-4-car.png',file:'mclaren-mp4-4'}];
+    async function refreshRecentModelCard(){
+      const image=$('accountRecentModelImage'),kicker=$('accountRecentModelKicker');
+      const name=$('accountRecentModelName'),meta=$('accountRecentModelMeta'),link=$('accountRecentModelLink');
+      if(!image||!name||!meta||!link)return;
+      try{
+        const recent=await getRecentlyViewed(8);
+        const recentIds=Array.isArray(recent)?recent.map(row=>row.model_id):[];
+        const model=modelCatalog.find(item=>recentIds.includes(item.file))||modelCatalog[0];
+        if(!model)return;
+        image.src=model.image;image.alt=model.name+' preview';
+        name.textContent=model.name;meta.textContent=model.category+' · '+model.subtitle;
+        link.href='viewer.html?model='+encodeURIComponent(model.file)+'&autostart=1';
+        if(kicker)kicker.textContent=recentIds.includes(model.file)?'LAST VIEWED':'START EXPLORING';
+      }catch(error){console.warn('Could not load the last viewed model:',error);}
+    }
     function closeSearch(){if(!searchPopup)return;searchPopup.style.display='none';searchInput?.setAttribute('aria-expanded','false');}
     function renderSearchResults(query){
       if(!searchInput||!searchPopup)return;
@@ -409,20 +425,56 @@
     }
 
     const keybindSearch = $('keybindSearch');
+    const keybindGrid = $('keybindForm');
     const keybindRows = [...document.querySelectorAll('#keybindForm .keybind-row')];
     const keybindSearchEmpty = $('keybindSearchEmpty');
-    function filterKeybinds() {
-      if (!keybindSearch) return;
-      const query = keybindSearch.value.trim().toLowerCase();
-      let visible = 0;
-      keybindRows.forEach(row => {
-        const match = !query || row.textContent.toLowerCase().includes(query);
-        row.hidden = !match;
-        if (match) visible += 1;
-      });
-      if (keybindSearchEmpty) keybindSearchEmpty.hidden = visible > 0;
+    const keybindExpand = $('keybindExpand');
+    let keybindsExpanded = false;
+    function keybindCollapsedHeight(){
+      if(!keybindGrid||keybindRows.length<=6)return keybindGrid?.scrollHeight||0;
+      const gridTop=keybindGrid.getBoundingClientRect().top;
+      return Math.max(0,Math.ceil(keybindRows[5].getBoundingClientRect().bottom-gridTop));
     }
-    keybindSearch?.addEventListener('input', filterKeybinds);
+    function updateKeybindGridHeight(){
+      if(!keybindGrid)return;
+      const hasQuery=!!keybindSearch?.value.trim();
+      const target=hasQuery||keybindsExpanded?keybindGrid.scrollHeight:keybindCollapsedHeight();
+      keybindGrid.style.maxHeight=target+'px';
+      keybindGrid.classList.toggle('is-collapsed',!hasQuery&&!keybindsExpanded);
+      if(keybindExpand){
+        keybindExpand.hidden=hasQuery||keybindRows.length<=6;
+        keybindExpand.setAttribute('aria-expanded',String(keybindsExpanded||hasQuery));
+        keybindExpand.innerHTML=(keybindsExpanded?'Show fewer shortcuts':'Show all shortcuts')+' <span aria-hidden="true">'+(keybindsExpanded?'⌃':'⌄')+'</span>';
+      }
+      keybindRows.forEach((row,index)=>{
+        const clipped=!hasQuery&&!keybindsExpanded&&index>=6;
+        row.inert=clipped||row.hidden;
+        row.setAttribute('aria-hidden',String(clipped||row.hidden));
+      });
+    }
+    keybindGrid?.addEventListener('transitionend',event=>{
+      if(event.propertyName==='max-height'&&(keybindsExpanded||keybindSearch?.value.trim()))keybindGrid.style.maxHeight='none';
+    });
+    function filterKeybinds(){
+      if(!keybindSearch)return;
+      const query=keybindSearch.value.trim().toLowerCase();
+      let visible=0;
+      keybindRows.forEach(row=>{
+        const match=!query||row.textContent.toLowerCase().includes(query);
+        row.hidden=!match;
+        if(match)visible++;
+      });
+      if(keybindSearchEmpty)keybindSearchEmpty.hidden=visible>0;
+      updateKeybindGridHeight();
+    }
+    keybindExpand?.addEventListener('click',()=>{
+      if(keybindGrid?.style.maxHeight==='none')keybindGrid.style.maxHeight=keybindGrid.scrollHeight+'px';
+      keybindsExpanded=!keybindsExpanded;
+      updateKeybindGridHeight();
+    });
+    keybindSearch?.addEventListener('input',filterKeybinds);
+    window.addEventListener('resize',()=>{if(!keybindSearch?.value.trim())updateKeybindGridHeight();},{passive:true});
+    updateKeybindGridHeight();
 
     function validateKeybinds() {
       const keybinds = {};
@@ -811,6 +863,7 @@
       renderSavedInspectionViews(normalizedUser);
       loadPreferences(normalizedUser);
       renderViewerSummary();
+      refreshRecentModelCard();
 
       updateAccountButton(normalizedUser);
     }
