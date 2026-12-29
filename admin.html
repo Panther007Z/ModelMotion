@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./site-admin.css?v=20261229-1">
+<link rel="stylesheet" href="./site-admin.css?v=20261229-2">
 <script>
   (function(){
     try{
@@ -53,7 +53,13 @@
       <p class="heading-sub">A clear view of platform activity, model engagement and visitor behaviour.</p>
     </div>
     <div class="controls">
-      <select id="periodSelect" aria-label="Analytics period">
+      <fieldset class="period-switch">
+        <legend class="sr-only">Analytics period</legend>
+        <label><input type="radio" name="periodChoice" value="7"><span>7D</span></label>
+        <label><input type="radio" name="periodChoice" value="30" checked><span>30D</span></label>
+        <label><input type="radio" name="periodChoice" value="90"><span>90D</span></label>
+      </fieldset>
+      <select id="periodSelect" class="period-source" aria-hidden="true" tabindex="-1">
         <option value="7">Last 7 days</option>
         <option value="30" selected>Last 30 days</option>
         <option value="90">Last 90 days</option>
@@ -65,7 +71,7 @@
   <div class="status" id="statusBox" role="status"></div>
   <div id="loading" role="status" aria-live="polite">Loading ModelMotion analytics…</div>
 
-  <section id="dashboard" hidden>
+  <section id="dashboard" class="admin-dashboard" hidden>
     <div class="stats-grid">
       <article class="stat-card"><div class="stat-label">Total accounts</div><div class="stat-value" id="totalAccounts">—</div><div class="stat-note">All registered accounts</div></article>
       <article class="stat-card"><div class="stat-label">Explore visitors</div><div class="stat-value" id="exploreVisitors">—</div><div class="stat-note">Unique visitors to Explore</div></article>
@@ -118,7 +124,7 @@
   <span class="admin-footer-slogan">Explore beyond the surface.</span>
 </footer>
 
-<script type="module" src="./admin-main.js?v=20261229-2"></script>
+<script type="module" src="./admin-main.js?v=20261229-3"></script>
   <script defer src="./site-ui.js?v=20261228-7"></script>
 </body>
 </html>
