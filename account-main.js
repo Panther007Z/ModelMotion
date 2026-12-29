@@ -248,8 +248,17 @@
     function finishAccountNavigation() {
       if (!accountNavigationTarget) return;
       window.clearTimeout(accountNavigationTimer);
+      const targetId = accountNavigationTarget;
+      const targetSection = document.getElementById(targetId);
       accountNavigationTarget = null;
-      updateCurrentAccountSection();
+
+      // Keep the clicked destination selected when the smooth scroll lands there.
+      // If the user interrupted the scroll, reflect the section actually in view.
+      const expectedTop = 88;
+      const landedOnTarget = targetSection
+        && Math.abs(targetSection.getBoundingClientRect().top - expectedTop) <= 48;
+      if (landedOnTarget) setCurrentAccountSection(targetId);
+      else updateCurrentAccountSection();
     }
 
     function scheduleAccountSectionUpdate() {
@@ -277,7 +286,9 @@
         if (reduced) {
           finishAccountNavigation();
         } else {
-          accountNavigationTimer = window.setTimeout(finishAccountNavigation, 2200);
+          const travelDistance = Math.abs(section.getBoundingClientRect().top - 88);
+          const settleDelay = Math.min(6500, Math.max(1400, travelDistance * 0.9 + 900));
+          accountNavigationTimer = window.setTimeout(finishAccountNavigation, settleDelay);
         }
       });
     });
