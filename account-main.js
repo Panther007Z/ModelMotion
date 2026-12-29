@@ -248,6 +248,12 @@
       }
     }
 
+    accountSectionLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        setCurrentAccountSection(link.hash.slice(1));
+      });
+    });
+
     function updateCurrentAccountSection() {
       if (!accountNav || !accountSections.length) return;
       const markerY = Math.max(112, Math.min(window.innerHeight * .24, 180));
