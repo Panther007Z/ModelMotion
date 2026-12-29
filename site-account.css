@@ -3377,3 +3377,59 @@ html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[d
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Account workspace refinements: compact keybinds and an interactive recent model. */
+#keybinds .keybind-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:4px!important;
+}
+#keybinds .keybind-row{min-width:0;gap:10px}
+#keybinds .keybind-row label{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#keybinds .keybind-row input{flex:0 0 40px;width:40px;min-width:40px}
+.account-keybind-expand{margin-top:4px;min-height:36px}
+.account-keybind-expand svg{
+  display:block;
+  flex:0 0 13px;
+  width:13px;
+  height:13px;
+  color:var(--accent);
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.account-keybind-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+#keybinds .card-header{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.account-rail-model{
+  position:relative;
+  overflow:hidden;
+  transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .24s ease,background .24s ease,box-shadow .24s ease;
+}
+.account-rail-model:hover,.account-rail-model:focus-within{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--accent) 28%,rgba(255,255,255,.1));
+  background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 7%,rgba(255,255,255,.035)),rgba(255,255,255,.012));
+  box-shadow:0 12px 24px rgba(0,0,0,.24);
+}
+.account-rail-model-art img{transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.account-rail-model:hover .account-rail-model-art img,.account-rail-model:focus-within .account-rail-model-art img{transform:scale(1.045)}
+.account-rail-model>a span{display:inline-block;transition:transform .2s ease}
+.account-rail-model:hover>a span,.account-rail-model:focus-within>a span{transform:translateX(3px)}
+.icon-circle-btn.is-current-page{
+  border-color:var(--accent);
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+}
+@media(max-width:560px){
+  #keybinds .keybind-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .account-rail-model,.account-rail-model-art img,.account-rail-model>a span,.account-keybind-expand svg{transition:none!important}
+  .account-rail-model:hover,.account-rail-model:focus-within{transform:none}
+}
