@@ -1267,8 +1267,8 @@ html[data-mm-motion="reduced"] .period-switch span { transition:none; }
 .topbar .nav-container{width:100%;max-width:1440px;margin:0 auto;padding:0 36px;box-sizing:border-box}
 .topbar .brand{gap:12px}
 .topbar .brand svg{width:34px;height:34px}
-.topbar .brand-wordmark{font-family:var(--font);font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1;color:#fff}
+.topbar .brand-wordmark{font-family:var(--font);font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.04em;line-height:1.5;color:#fff}
 .topbar .nav-links{gap:32px}
-.topbar .nav-item{font-size:.9rem;font-weight:500}
+.topbar .nav-item{font-size:.88rem;font-weight:600;padding:22px 0}
 .topbar .icon-circle-btn{width:40px;height:40px;flex-basis:40px}
 @media(max-width:900px){.topbar .nav-container{padding-inline:18px}}
