@@ -502,7 +502,7 @@
       if(keybindExpand){
         keybindExpand.hidden=hasQuery||keybindRows.length<=6;
         keybindExpand.setAttribute('aria-expanded',String(keybindsExpanded||hasQuery));
-        keybindExpand.innerHTML=(keybindsExpanded?'Show fewer shortcuts':'Show all shortcuts')+' <span aria-hidden="true">'+(keybindsExpanded?'⌃':'⌄')+'</span>';
+        keybindExpand.innerHTML=(keybindsExpanded?'Show fewer shortcuts':'Show all shortcuts')+' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
       }
       keybindRows.forEach((row,index)=>{
         const clipped=!hasQuery&&!keybindsExpanded&&index>=6;
