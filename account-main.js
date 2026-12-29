@@ -367,7 +367,7 @@
     const modelCatalog = [{name:'McLaren MP4/4',category:'Motorsport',subtitle:'Formula 1 · 1988',image:'mp4-4-car.png',file:'mclaren-mp4-4'}];
     async function refreshRecentModelCard(){
       const image=$('accountRecentModelImage'),kicker=$('accountRecentModelKicker');
-      const name=$('accountRecentModelName'),meta=$('accountRecentModelMeta'),link=$('accountRecentModelLink');
+      const name=$('accountRecentModelName'),meta=$('accountRecentModelMeta'),link=$('accountRecentModelCard');
       if(!image||!name||!meta||!link)return;
       try{
         const recent=await getRecentlyViewed(8);
