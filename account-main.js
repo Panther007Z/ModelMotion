@@ -250,8 +250,7 @@
 
     function updateCurrentAccountSection() {
       if (!accountNav || !accountSections.length) return;
-      const navRect = accountNav.getBoundingClientRect();
-      const markerY = Math.max(navRect.bottom + 14, Math.min(window.innerHeight * .24, 180));
+      const markerY = Math.max(112, Math.min(window.innerHeight * .24, 180));
       const visibleSections = accountSections
         .map(section => ({ section, rect: section.getBoundingClientRect() }))
         .filter(item => item.rect.height > 0);
