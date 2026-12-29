@@ -906,6 +906,6 @@ html[data-mm-motion="reduced"] .brand { transition:none; }
   background:var(--accent);
   box-shadow:0 0 12px color-mix(in srgb,var(--accent) 45%,transparent);
 }
-@media(max-width:980px) {
+@media(max-width:760px) {
   .admin-nav { display:none; }
 }
