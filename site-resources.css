@@ -497,3 +497,11 @@ main {
   .site-header .header-inner{min-height:64px}
   .site-header .brand-wordmark{font-size:1.18rem}
 }
+
+
+/* Keep keyboard focus on the pill; avoid a second square input outline. */
+.site-header .search-pill input:focus,
+.site-header .search-pill input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
