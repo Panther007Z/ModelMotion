@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./site-account.css?v=20261229-12">
+  <link rel="stylesheet" href="./site-account.css?v=20261229-13">
 
   <script>
     (function () {
@@ -239,13 +239,13 @@
             <a href="#keybinds"><span class="account-nav-index">05</span><span class="account-nav-copy"><strong>Keyboard controls</strong><small>Custom viewer shortcuts</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
             <a href="#access-key"><span class="account-nav-index">06</span><span class="account-nav-copy"><strong>Access key</strong><small>Update sign-in key</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
           </nav>
-          <div class="account-rail-model" id="accountRecentModelCard">
+          <a class="account-rail-model account-rail-model-link" id="accountRecentModelCard" href="viewer.html?model=mclaren-mp4-4&autostart=1" aria-label="Open McLaren MP4/4 in the 3D viewer">
             <div class="account-rail-model-art"><img id="accountRecentModelImage" src="mp4-4-car.png" alt="" loading="lazy"></div>
             <span class="account-rail-kicker" id="accountRecentModelKicker">START EXPLORING</span>
             <strong id="accountRecentModelName">McLaren MP4/4</strong>
             <span id="accountRecentModelMeta">1988 · Formula 1</span>
-            <a id="accountRecentModelLink" href="viewer.html?model=mclaren-mp4-4&autostart=1">Open in 3D viewer <span aria-hidden="true">↗</span></a>
-          </div>
+            <span class="account-rail-model-action" id="accountRecentModelLink">Open in 3D viewer <span aria-hidden="true">↗</span></span>
+          </a>
         </aside>
 
         <div class="account-settings-content">
@@ -621,7 +621,7 @@
 
   </main>
 
-  <script type="module" src="./account-main.js?v=20261229-15"></script>
+  <script type="module" src="./account-main.js?v=20261229-16"></script>
 
   <script type="module" src="./analytics.js"></script>
   <script defer src="./site-ui.js?v=20261229-1"></script>
