@@ -1206,3 +1206,12 @@ html[data-mm-motion="reduced"] .period-switch span { transition:none; }
 .topbar .nav-item:hover::after{opacity:.5;transform:scaleX(1)}
 .controls .refresh-btn{min-height:38px;padding:0 13px;border-radius:999px}
 @media(max-width:900px){.topbar{height:68px;padding:0 18px}.topbar .nav-container{display:flex;justify-content:space-between}.topbar .nav-links,.topbar .search-pill{display:none}.topbar .nav-actions{display:none}}
+
+
+/* Keep the admin page in the shared navigation system, with a clear current tab. */
+.topbar .nav-item.is-active{color:#f4f5f7}
+.topbar .nav-item.is-active::after{opacity:1;transform:scaleX(1)}
+@media(max-width:1100px){
+  .topbar .nav-links{gap:clamp(16px,2.2vw,30px)}
+  .topbar .nav-container{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)}
+}
