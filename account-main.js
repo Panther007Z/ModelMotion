@@ -190,6 +190,7 @@
     let accountScrollQueued = false;
     let accountNavigationTarget = null;
     let accountNavigationTimer = 0;
+    let accountNavigationSequence = 0;
 
     function filterAccountSections() {
       if (!accountSectionSearch) return;
@@ -245,20 +246,36 @@
       if (current) setCurrentAccountSection(current.id);
     }
 
-    function finishAccountNavigation() {
-      if (!accountNavigationTarget) return;
-      window.clearTimeout(accountNavigationTimer);
+    function finishAccountNavigation(sequence = accountNavigationSequence, previousScrollY = window.scrollY) {
+      if (!accountNavigationTarget || sequence !== accountNavigationSequence) return;
+
       const targetId = accountNavigationTarget;
       const targetSection = document.getElementById(targetId);
-      accountNavigationTarget = null;
-
-      // Keep the clicked destination selected when the smooth scroll lands there.
-      // If the user interrupted the scroll, reflect the section actually in view.
       const expectedTop = 88;
       const landedOnTarget = targetSection
         && Math.abs(targetSection.getBoundingClientRect().top - expectedTop) <= 48;
-      if (landedOnTarget) setCurrentAccountSection(targetId);
-      else updateCurrentAccountSection();
+
+      if (landedOnTarget) {
+        window.clearTimeout(accountNavigationTimer);
+        accountNavigationTarget = null;
+        setCurrentAccountSection(targetId);
+        return;
+      }
+
+      // A quick second click can cancel one smooth scroll and emit scrollend
+      // before the new scroll starts. Keep the requested item selected until
+      // the new scroll lands, or the page has actually been idle.
+      window.clearTimeout(accountNavigationTimer);
+      accountNavigationTimer = window.setTimeout(() => {
+        if (!accountNavigationTarget || sequence !== accountNavigationSequence) return;
+        const currentScrollY = window.scrollY;
+        if (Math.abs(currentScrollY - previousScrollY) > 1) {
+          finishAccountNavigation(sequence, currentScrollY);
+          return;
+        }
+        accountNavigationTarget = null;
+        updateCurrentAccountSection();
+      }, 260);
     }
 
     function scheduleAccountSectionUpdate() {
@@ -270,12 +287,27 @@
       });
     }
 
+    function handleAccountScroll() {
+      if (!accountNavigationTarget) {
+        scheduleAccountSectionUpdate();
+        return;
+      }
+      window.clearTimeout(accountNavigationTimer);
+      const sequence = accountNavigationSequence;
+      const currentScrollY = window.scrollY;
+      accountNavigationTimer = window.setTimeout(
+        () => finishAccountNavigation(sequence, currentScrollY),
+        260
+      );
+    }
+
     accountSectionLinks.forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
         const sectionId = link.hash.slice(1);
         const section = document.getElementById(sectionId);
         if (!section) return;
+        accountNavigationSequence++;
         accountNavigationTarget = sectionId;
         window.clearTimeout(accountNavigationTimer);
         setCurrentAccountSection(sectionId);
@@ -284,19 +316,21 @@
           || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         section.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
         if (reduced) {
-          finishAccountNavigation();
+          finishAccountNavigation(accountNavigationSequence);
         } else {
-          const travelDistance = Math.abs(section.getBoundingClientRect().top - 88);
-          const settleDelay = Math.min(6500, Math.max(1400, travelDistance * 0.9 + 900));
-          accountNavigationTimer = window.setTimeout(finishAccountNavigation, settleDelay);
+          finishAccountNavigation(accountNavigationSequence);
         }
       });
     });
 
-    window.addEventListener('scroll', scheduleAccountSectionUpdate, { passive: true });
-    window.addEventListener('scrollend', finishAccountNavigation, { passive: true });
+    window.addEventListener('scroll', handleAccountScroll, { passive: true });
+    window.addEventListener('scrollend', () => {
+      finishAccountNavigation(accountNavigationSequence);
+    }, { passive: true });
     window.addEventListener('resize', scheduleAccountSectionUpdate, { passive: true });
     window.addEventListener('hashchange', () => {
+      accountNavigationSequence++;
+      window.clearTimeout(accountNavigationTimer);
       accountNavigationTarget = null;
       scheduleAccountSectionUpdate();
     });
