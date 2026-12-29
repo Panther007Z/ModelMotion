@@ -241,7 +241,8 @@
       const markerY = Math.max(120, Math.min(window.innerHeight * .28, 230));
       const ordered = accountSections
         .map(section => ({ section, top: section.getBoundingClientRect().top }))
-        .filter(item => Number.isFinite(item.top));
+        .filter(item => Number.isFinite(item.top))
+        .sort((a, b) => a.top - b.top);
       const current = ordered.filter(item => item.top <= markerY).at(-1)?.section || ordered[0]?.section;
       if (current) setCurrentAccountSection(current.id);
     }
