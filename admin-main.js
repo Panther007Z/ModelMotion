@@ -117,35 +117,88 @@ function renderDaily(rows) {
     chart.appendChild(column);
   });
 }
+let recentActivityRows = [];
+function activityDescription(item) {
+  const activity = ({
+    page_view:'Page visit',viewer_open:'Viewer opened',viewer_exit:'Viewer session ended',
+    viewer_feature:'Viewer feature',signup_completed:'New registration',session_start:'New session',
+    session_end:'Session ended'
+  })[item.event_name] || item.event_name || 'Activity';
+  const details = item.model_id ? modelLabel(item.model_id) : item.feature ? featureLabel(item.feature) : item.page || '—';
+  return {activity, details, time:timeLabel(item.created_at)};
+}
+function activityGroup(item) {
+  const name = String(item.event_name || '');
+  if (name.startsWith('viewer_')) return 'viewer';
+  if (name.startsWith('session_')) return 'sessions';
+  if (name === 'signup_completed') return 'accounts';
+  return 'pages';
+}
 function renderActivity(rows) {
+  recentActivityRows = Array.isArray(rows) ? rows : [];
   const body = $('activityRows');
   body.replaceChildren();
-  if (!rows?.length) {
+  const query = ($('activitySearch')?.value || '').trim().toLowerCase();
+  const type = $('activityType')?.value || 'all';
+  const visible = recentActivityRows.filter(item => {
+    if (type !== 'all' && activityGroup(item) !== type) return false;
+    const desc = activityDescription(item);
+    return !query || [desc.activity, desc.details, desc.time].some(value => String(value).toLowerCase().includes(query));
+  });
+  $('activityCount').textContent = visible.length + ' of ' + recentActivityRows.length + ' recent events';
+  $('exportActivityBtn').disabled = visible.length === 0;
+  if (!visible.length) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
     td.colSpan = 3;
     td.className = 'empty';
-    td.textContent = 'No recent activity.';
+    td.textContent = recentActivityRows.length ? 'No recent events match these filters.' : 'No recent activity.';
     tr.appendChild(td);
     body.appendChild(tr);
     return;
   }
-  rows.forEach(item => {
+  visible.forEach(item => {
+    const desc = activityDescription(item);
     const tr = document.createElement('tr');
     const activity = document.createElement('td');
-    activity.textContent = ({
-      page_view:'Page visit',viewer_open:'Viewer opened',viewer_exit:'Viewer session ended',
-      viewer_feature:'Viewer feature',signup_completed:'New registration',session_start:'New session',
-      session_end:'Session ended'
-    })[item.event_name] || item.event_name;
+    activity.textContent = desc.activity;
     const details = document.createElement('td');
-    details.textContent = item.model_id ? modelLabel(item.model_id) : item.feature ? featureLabel(item.feature) : item.page || '—';
+    details.textContent = desc.details;
     const time = document.createElement('td');
-    time.textContent = timeLabel(item.created_at);
+    time.textContent = desc.time;
     tr.append(activity, details, time);
     body.appendChild(tr);
   });
 }
+function csvCell(value) {
+  let text = String(value ?? '');
+  if (/^[=+@\\-\\t\\r]/.test(text)) text = "'" + text;
+  return '"' + text.replaceAll('"','""') + '"';
+}
+function exportVisibleActivity() {
+  const query = ($('activitySearch')?.value || '').trim().toLowerCase();
+  const type = $('activityType')?.value || 'all';
+  const rows = recentActivityRows.filter(item => {
+    if (type !== 'all' && activityGroup(item) !== type) return false;
+    const desc = activityDescription(item);
+    return !query || [desc.activity, desc.details, desc.time].some(value => String(value).toLowerCase().includes(query));
+  });
+  if (!rows.length) return;
+  const lines = [['Activity','Details','Time'], ...rows.map(item => {
+    const desc = activityDescription(item);
+    return [desc.activity, desc.details, desc.time];
+  })].map(row => row.map(csvCell).join(','));
+  const blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], {type:'text/csv;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'modelmotion-recent-activity.csv';
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('activitySearch').addEventListener('input', () => renderActivity(recentActivityRows));
+$('activityType').addEventListener('change', () => renderActivity(recentActivityRows));
+$('exportActivityBtn').addEventListener('click', exportVisibleActivity);
 async function loadAnalytics() {
   $('loading').hidden = false;
   $('dashboard').hidden = true;
