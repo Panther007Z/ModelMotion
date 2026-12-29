@@ -3832,3 +3832,15 @@ to {
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Interactive showroom response: pointer light and a restrained model tilt. */
+.showroom-visual{position:relative;isolation:isolate;--showroom-pointer-x:50%;--showroom-pointer-y:50%;--showroom-tilt-x:0deg;--showroom-tilt-y:0deg;touch-action:pan-y}
+.showroom-visual::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--showroom-pointer-x) var(--showroom-pointer-y),color-mix(in srgb,var(--accent) 12%,transparent),transparent 68%);opacity:0;transition:opacity .28s ease}
+.showroom-visual:hover::before,.showroom-visual:focus-within::before{opacity:1}
+.showroom-slide .hero-image-frame{perspective:900px}
+.showroom-slide .hero-image-frame img{transform:perspective(900px) rotateX(var(--showroom-tilt-y)) rotateY(var(--showroom-tilt-x)) translateZ(8px) scale(1.015);transform-origin:center;transition:transform .38s cubic-bezier(.16,1,.3,1),filter .38s ease;will-change:transform}
+.showroom-visual:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 72%,white 8%);outline-offset:4px}
+.showroom-visual.is-dragging{cursor:grabbing;user-select:none}
+@media(hover:none){.showroom-visual::before{display:none}}
+@media(prefers-reduced-motion:reduce){.showroom-visual::before,.showroom-slide .hero-image-frame img{transition:none}}
