@@ -275,6 +275,10 @@
         const reduced = document.documentElement.dataset.mmMotion === 'reduced'
           || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         section.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+        accountNavigationTimer = window.setTimeout(() => {
+          accountNavigationTarget = null;
+          updateCurrentAccountSection();
+        }, 900);
         if (reduced) {
           accountNavigationTarget = null;
           updateCurrentAccountSection();
