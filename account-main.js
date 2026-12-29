@@ -245,16 +245,15 @@
       if (current) setCurrentAccountSection(current.id);
     }
 
+    function finishAccountNavigation() {
+      if (!accountNavigationTarget) return;
+      window.clearTimeout(accountNavigationTimer);
+      accountNavigationTarget = null;
+      updateCurrentAccountSection();
+    }
+
     function scheduleAccountSectionUpdate() {
-      if (accountNavigationTarget) {
-        window.clearTimeout(accountNavigationTimer);
-        accountNavigationTimer = window.setTimeout(() => {
-          accountNavigationTarget = null;
-          updateCurrentAccountSection();
-        }, 180);
-        return;
-      }
-      if (accountScrollQueued) return;
+      if (accountNavigationTarget || accountScrollQueued) return;
       accountScrollQueued = true;
       window.requestAnimationFrame(() => {
         accountScrollQueued = false;
@@ -275,18 +274,16 @@
         const reduced = document.documentElement.dataset.mmMotion === 'reduced'
           || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         section.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
-        accountNavigationTimer = window.setTimeout(() => {
-          accountNavigationTarget = null;
-          updateCurrentAccountSection();
-        }, 900);
         if (reduced) {
-          accountNavigationTarget = null;
-          updateCurrentAccountSection();
+          finishAccountNavigation();
+        } else {
+          accountNavigationTimer = window.setTimeout(finishAccountNavigation, 2200);
         }
       });
     });
 
     window.addEventListener('scroll', scheduleAccountSectionUpdate, { passive: true });
+    window.addEventListener('scrollend', finishAccountNavigation, { passive: true });
     window.addEventListener('resize', scheduleAccountSectionUpdate, { passive: true });
     window.addEventListener('hashchange', () => {
       accountNavigationTarget = null;
