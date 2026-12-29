@@ -1055,7 +1055,39 @@ h1 { font-size:clamp(24px,2.4vw,32px);letter-spacing:-.05em; }
 .stat-note { margin-top:5px;font-size:8px;line-height:1.35; }
 .dashboard-grid,.lower-grid { display:contents; }
 #dashboard .dashboard-grid > .panel:first-child { grid-area:traffic;min-height:326px; }
-#dashboard .dashboard-grid > .panel:last-child { grid-area:models;min-height:326px; }
+#dashboard .dashboard-grid > .panel:last-child {
+  grid-area:models;min-height:326px;display:flex;flex-direction:column;
+}
+#modelRanking {
+  flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;
+  counter-reset:model-rank;
+}
+#modelRanking .rank-row-wrap {
+  position:relative;display:flex;flex:1 1 0;min-height:54px;flex-direction:column;
+  justify-content:center;padding:11px 12px 10px 41px;
+  border:1px solid rgba(255,255,255,.075);border-radius:10px;
+  background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(8,9,12,.18));
+  counter-increment:model-rank;
+}
+#modelRanking .rank-row-wrap::before {
+  content:counter(model-rank,decimal-leading-zero);
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:22px;height:22px;border-radius:7px;
+  color:#aeb4bf;background:rgba(255,255,255,.055);
+  font-size:8px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+#modelRanking .rank-row-wrap:first-child {
+  border-color:color-mix(in srgb,var(--accent) 25%,rgba(255,255,255,.08));
+  background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 10%,#111319),rgba(9,10,13,.92));
+}
+#modelRanking .rank-row-wrap:first-child::before {
+  color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 96%,white 4%),color-mix(in srgb,var(--accent) 82%,black));
+  box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+#modelRanking .rank-name {font-size:11px;}
+#modelRanking .rank-value {font-size:13px;color:#fff;}
+#modelRanking .rank-track {height:4px;margin-top:9px;}
+#modelRanking .empty {flex:1;display:grid;place-items:center;min-height:90px;}
 #dashboard .lower-grid > .panel:first-child { grid-area:features; }
 #dashboard .lower-grid > .panel:last-child { grid-area:activity; }
 #dashboard .footer-note { grid-area:note; }
