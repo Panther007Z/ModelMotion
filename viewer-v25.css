@@ -2562,3 +2562,34 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   text-align: center !important;
   padding-inline: 1px !important;
 }
+
+
+/* Responsive top tray lane: measure the real space between the side panels. */
+@media (min-width:981px) {
+.viewer-stage .stage-header{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:48px!important;min-height:48px!important;pointer-events:none!important}
+.viewer-stage .stage-utility-actions,.viewer-stage .display-switch,.viewer-stage .stage-actions{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;margin:0!important;height:48px!important;min-height:48px!important;pointer-events:auto!important}
+.viewer-stage .stage-utility-actions{flex:0 1 190px!important;width:190px!important;min-width:0!important}
+.viewer-stage .display-switch{flex:0 0 252px!important;width:252px!important;min-width:252px!important}
+.viewer-stage .stage-actions{flex:0 1 190px!important;width:190px!important;min-width:0!important;max-width:190px!important}
+.viewer-stage .stage-actions #modePill,.viewer-stage .stage-actions #partSnapPill{flex:0 1 70px!important;width:70px!important;min-width:0!important;padding:0 4px!important;font-size:6.2px!important}
+}
+@media (min-width:981px) and (max-width:1239px){
+.viewer-stage .stage-header{gap:6px!important}
+.viewer-stage .stage-utility-actions{flex-basis:clamp(106px,13vw,146px)!important;width:clamp(106px,13vw,146px)!important;gap:3px!important;padding:3px 4px!important}
+.viewer-stage .unit-caption{display:none!important}.viewer-stage .unit-switch{max-width:66px!important}
+.viewer-stage .stage-utility-actions>#favoriteModelBtn,.viewer-stage .stage-utility-actions>#fullscreenBtn{flex-basis:24px!important;width:24px!important;min-width:24px!important;max-width:24px!important}
+.viewer-stage .display-switch{flex-basis:clamp(190px,19vw,218px)!important;width:clamp(190px,19vw,218px)!important;min-width:190px!important}
+.viewer-stage .stage-actions{flex-basis:clamp(100px,14vw,164px)!important;width:clamp(100px,14vw,164px)!important;max-width:164px!important;gap:3px!important;padding:4px 5px!important}
+.viewer-stage .stage-actions #modePill,.viewer-stage .stage-actions #partSnapPill{flex-basis:clamp(38px,5.1vw,62px)!important;width:clamp(38px,5.1vw,62px)!important;min-width:0!important;font-size:6px!important}
+.viewer-stage .stage-actions>#shortcutHelpBtn{flex-basis:24px!important;width:24px!important;min-width:24px!important}
+}
+@media (min-width:981px) and (max-width:1100px){
+.viewer-stage .stage-utility-actions{flex-basis:106px!important;width:106px!important;gap:2px!important;padding-inline:3px!important}
+.viewer-stage .stage-utility-actions>#favoriteModelBtn,.viewer-stage .stage-utility-actions>#fullscreenBtn{flex-basis:20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;font-size:13px!important}
+.viewer-stage .display-switch{flex-basis:190px!important;width:190px!important;min-width:190px!important}
+.viewer-stage .display-switch>button{padding-inline:4px!important;font-size:10px!important}
+.viewer-stage .stage-actions{flex-basis:100px!important;width:100px!important;max-width:100px!important;gap:2px!important;padding-inline:4px!important}
+.viewer-stage .stage-actions #modePill,.viewer-stage .stage-actions #partSnapPill{flex-basis:32px!important;width:32px!important;min-width:32px!important;height:30px!important;font-size:0!important;gap:0!important}
+.viewer-stage .stage-actions #modePill:after{content:"LOCK";font-size:6px}.viewer-stage .stage-actions #partSnapPill:after{content:"SNAP";font-size:6px}
+.viewer-stage .stage-actions>#shortcutHelpBtn{flex-basis:20px!important;width:20px!important;min-width:20px!important;height:28px!important}
+}
