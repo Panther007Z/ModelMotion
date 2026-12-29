@@ -3442,3 +3442,17 @@ body.account-page #accountTriggerBtn.active-account{
   color:#fff!important;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)!important;
 }
+
+/* Keep the account shortcuts readable at the actual content width. */
+@media(max-width:980px){
+  .account-keybind-toolbar{grid-template-columns:minmax(0,1fr);gap:10px}
+  .account-keybind-toolbar>.account-keybind-search{width:100%;max-width:none;box-sizing:border-box}
+}
+@media(max-width:940px){#keybinds .keybind-grid{grid-template-columns:minmax(0,1fr)}}
+.account-keybind-expand svg{flex-basis:16px;width:16px;height:16px}
+.account-rail-model-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.account-rail-model-action{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-rail-model-action>span{display:inline-block;font-size:1.05rem;line-height:1;transition:transform .2s ease}
+.account-rail-model:hover .account-rail-model-action>span,.account-rail-model:focus-visible .account-rail-model-action>span{transform:translateX(3px)}
+.account-rail-model-link:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 78%,white 8%);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.account-rail-model-action>span{transition:none!important}}
