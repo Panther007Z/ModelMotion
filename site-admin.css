@@ -1230,3 +1230,16 @@ html[data-mm-motion="reduced"] .period-switch span { transition:none; }
   background: color-mix(in srgb,var(--accent) 4%,#101115);
   box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent), 0 8px 24px rgba(0,0,0,.24);
 }
+
+/* Keep the compact admin header aligned with the shared site header. */
+@media(max-width:900px){
+  .topbar{height:70px;padding:0}
+  .topbar .nav-container{height:70px;padding:0 20px;display:flex;justify-content:space-between}
+  .topbar .nav-links,.topbar .search-pill{display:none}
+  .topbar .nav-actions{display:flex}
+}
+@media(max-width:640px){
+  .topbar{height:64px}
+  .topbar .nav-container{height:64px;padding:0 20px}
+  .topbar .brand-wordmark{font-size:1.18rem}
+}
