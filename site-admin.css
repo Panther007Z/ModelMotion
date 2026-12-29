@@ -1223,3 +1223,10 @@ html[data-mm-motion="reduced"] .period-switch span { transition:none; }
 #modelRanking .rank-row-wrap:first-child{border-color:rgba(255,255,255,.075);border-left:2px solid var(--accent);background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 6%,transparent),rgba(9,10,13,.92))}
 #modelRanking .rank-row-wrap:hover{border-color:color-mix(in srgb,var(--accent) 25%,rgba(255,255,255,.1));background:color-mix(in srgb,var(--accent) 5%,rgba(10,11,14,.9))}
 @media(min-width:1181px){#dashboard:not([hidden]){align-items:stretch}#dashboard .lower-grid>.panel{align-self:stretch}}
+
+/* Keep the global model search visibly focused on the admin page too. */
+.topbar .search-pill:focus-within {
+  border-color: color-mix(in srgb,var(--accent) 68%,rgba(255,255,255,.18));
+  background: color-mix(in srgb,var(--accent) 4%,#101115);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent), 0 8px 24px rgba(0,0,0,.24);
+}
