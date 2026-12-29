@@ -176,6 +176,7 @@ viewport.clientWidth/viewport.clientHeight,
 );
 
 camera.position.set(1.7,1.05,2.4);
+let lastCameraIsNarrow=viewport.clientWidth/Math.max(1,viewport.clientHeight)<.9;
 
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
@@ -958,7 +959,18 @@ const maxDim=Math.max(size.x,size.y,size.z);
 controls.target.copy(center);
 
 const viewDirection=new THREE.Vector3(.82,.52,1.12).normalize();
-const viewDistance=Math.max(size.length()*1.34,maxDim*1.58);
+let viewDistance=Math.max(size.length()*1.34,maxDim*1.58);
+if(camera.aspect<.9){
+const half=size.clone().multiplyScalar(.5);
+const forward=viewDirection.clone().negate();
+const right=new THREE.Vector3().crossVectors(forward,camera.up).normalize();
+const up=new THREE.Vector3().crossVectors(right,forward).normalize();
+const projected=axis=>Math.abs(axis.x)*half.x+Math.abs(axis.y)*half.y+Math.abs(axis.z)*half.z;
+const halfWidth=projected(right),halfHeight=projected(up),halfDepth=projected(viewDirection);
+const verticalFov=THREE.MathUtils.degToRad(camera.fov);
+const horizontalFov=2*Math.atan(Math.tan(verticalFov/2)*Math.max(camera.aspect,.1));
+viewDistance=halfDepth+Math.max(halfHeight/Math.tan(verticalFov/2),halfWidth/Math.tan(horizontalFov/2))*1.12;
+}
 camera.position.copy(center).add(viewDirection.multiplyScalar(viewDistance));
 
 camera.near=Math.max(maxDim/1000,.001);
@@ -2743,6 +2755,23 @@ URL.revokeObjectURL(url);
    RESIZE AND RENDER LOOP
 ------------------------------------------------------- */
 
+function syncStageHeaderLane(){
+const header=document.querySelector('.viewer-stage .stage-header');
+const stage=$('viewport');
+const left=document.querySelector('.viewer-workspace .panel.left');
+const right=document.querySelector('.viewer-workspace .panel.right');
+if(!header||!stage||window.innerWidth<981)return;
+const stageRect=stage.getBoundingClientRect();
+const leftRect=left?.getBoundingClientRect(),rightRect=right?.getBoundingClientRect();
+if(leftRect)header.style.left=Math.max(0,leftRect.right-stageRect.left+12)+'px';
+if(rightRect)header.style.right=Math.max(0,stageRect.right-rightRect.left+12)+'px';
+}
+function syncStageHeaderControls(){
+const header=document.querySelector('.viewer-stage .stage-header');
+if(!header||window.innerWidth<981)return;
+header.style.display='flex';header.style.alignItems='center';header.style.justifyContent='center';
+header.style.gap=window.innerWidth<1240?'6px':'8px';
+}
 const resizeObserver=new ResizeObserver(()=>{
 const width=viewport.clientWidth;
 const height=viewport.clientHeight;
@@ -2750,9 +2779,12 @@ const height=viewport.clientHeight;
 if(!width||!height)return;
 
 renderer.setSize(width,height,false);
-
+syncStageHeaderLane();
+syncStageHeaderControls();
 camera.aspect=width/height;
 camera.updateProjectionMatrix();
+const narrow=width/height<.9;
+if(narrow!==lastCameraIsNarrow&&gltfRoot){lastCameraIsNarrow=narrow;fitView();}
 });
 
 resizeObserver.observe(viewport);
