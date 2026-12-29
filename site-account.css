@@ -3437,8 +3437,8 @@ html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[d
 
 /* The account header destination is persistently highlighted while this page is open. */
 body.account-page #accountTriggerBtn.active-account{
-  border-color:var(--accent);
-  background:var(--accent);
-  color:#fff;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);
+  border-color:var(--accent)!important;
+  background:var(--accent)!important;
+  color:#fff!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)!important;
 }
