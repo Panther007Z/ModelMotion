@@ -3320,3 +3320,23 @@ html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[d
 .account-profile-tier .account-tier-kicker{color:#7d838d;font-size:.57rem;font-weight:800;letter-spacing:.13em}
 .account-profile-tier .badge{white-space:nowrap}
 @media(max-width:520px){.account-profile-tier{align-items:flex-start;text-align:left}}
+
+
+/* Account page review fixes: remove crowding and disclose extra shortcuts smoothly. */
+.account-profile-card .profile-header{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,220px)!important;align-items:center!important;gap:18px 24px!important}
+.account-profile-tier{min-width:0!important;max-width:220px!important}
+.account-profile-tier .badge{max-width:100%!important;white-space:normal!important;line-height:1.25!important;text-align:center!important}
+.account-tier-note{max-width:26ch!important;overflow-wrap:anywhere}
+.account-profile-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.account-keybind-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.account-keybind-toolbar>p{min-width:0;flex:1 1 280px}
+.keybind-grid{overflow:hidden;max-height:0;transition:max-height .42s cubic-bezier(.22,1,.36,1);will-change:max-height}
+.account-keybind-expand{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;margin-top:12px;padding:0 13px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.035);color:#d5d8de;font:700 .68rem var(--font-sans);cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.account-keybind-expand:hover{color:#fff;border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.account-keybind-expand span{color:var(--accent);font-size:.9rem;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.account-keybind-expand[aria-expanded="true"] span{transform:rotate(180deg)}
+.account-keybind-expand[hidden]{display:none!important}
+@media(max-width:980px){.account-profile-card .profile-header{grid-template-columns:minmax(0,1fr) minmax(130px,190px)!important}.account-profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.account-profile-card .profile-header{grid-template-columns:minmax(0,1fr)!important}.account-profile-tier{align-items:flex-start!important;text-align:left!important}.account-profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.account-profile-facts{grid-template-columns:minmax(0,1fr)}.account-page-hero>div:last-child{display:flex;width:100%;min-width:0;gap:8px;flex-wrap:wrap}.account-page-hero>div:last-child .btn{flex:1 1 150px;min-width:0;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.keybind-grid,.account-keybind-expand,.account-keybind-expand span{transition:none!important}}
