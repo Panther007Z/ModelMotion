@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./site-account.css?v=20261228-7">
+  <link rel="stylesheet" href="./site-account.css?v=20261229-1">
 
   <script>
     (function () {
@@ -205,15 +205,53 @@
     <!-- LOGGED IN DASHBOARD -->
     <div id="loggedInDashboard" style="display:none;">
 
-      <nav class="account-section-nav" aria-label="Account settings sections">
-        <span class="account-nav-label">WORKSPACE</span>
-        <a href="#profile-overview"><span class="account-nav-index">01</span> Overview</a>
-        <a href="#personalisation"><span class="account-nav-index">02</span> Personalisation</a>
-        <a href="#keybinds"><span class="account-nav-index">03</span> Keybinds</a>
-        <a href="#access-key"><span class="account-nav-index">04</span> Access key</a>
-        <a href="#viewer-preferences"><span class="account-nav-index">05</span> Viewer</a>
-        <a href="#saved-views"><span class="account-nav-index">06</span> Saved views</a>
-      </nav>
+      <div class="account-workspace-layout">
+        <aside class="account-settings-rail" aria-label="Account settings navigation">
+          <div class="account-rail-heading">
+            <span class="account-rail-kicker">CONTROL ROOM</span>
+            <strong>Workspace settings</strong>
+            <p>Personalise your inspection setup.</p>
+          </div>
+          <label class="account-nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-4-4"/></svg>
+            <input id="accountSectionSearch" type="search" placeholder="Find a setting..." autocomplete="off" aria-label="Find an account setting">
+            <kbd>/</kbd>
+          </label>
+          <nav class="account-section-nav" aria-label="Account settings sections">
+            <span class="account-nav-label">YOUR WORKSPACE</span>
+            <a href="#profile-overview"><span class="account-nav-index">01</span><span class="account-nav-copy"><strong>Overview</strong><small>Profile and access</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+            <a href="#personalisation"><span class="account-nav-index">02</span><span class="account-nav-copy"><strong>Appearance</strong><small>Name and global theme</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+            <a href="#viewer-preferences"><span class="account-nav-index">03</span><span class="account-nav-copy"><strong>Viewer setup</strong><small>Units, camera and motion</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+            <a href="#saved-views"><span class="account-nav-index">04</span><span class="account-nav-copy"><strong>Saved views</strong><small>Return to inspections</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+            <span class="account-nav-label account-nav-label-spaced">CONTROLS & SECURITY</span>
+            <a href="#keybinds"><span class="account-nav-index">05</span><span class="account-nav-copy"><strong>Keyboard controls</strong><small>Custom viewer shortcuts</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+            <a href="#access-key"><span class="account-nav-index">06</span><span class="account-nav-copy"><strong>Access key</strong><small>Update sign-in key</small></span><span class="account-nav-arrow" aria-hidden="true">↗</span></a>
+          </nav>
+          <div class="account-rail-model">
+            <div class="account-rail-model-art"><img src="mp4-4-car.png" alt="" loading="lazy"></div>
+            <span class="account-rail-kicker">READY TO INSPECT</span>
+            <strong>McLaren MP4/4</strong>
+            <span>1988 · Formula 1</span>
+            <a href="viewer.html?model=mclaren-mp4-4&autostart=1">Open the viewer <span aria-hidden="true">↗</span></a>
+          </div>
+        </aside>
+
+        <div class="account-settings-content">
+          <section class="account-workspace-overview" aria-labelledby="accountWorkspaceTitle">
+            <div class="account-overview-copy">
+              <span class="account-rail-kicker">YOUR MODELMOTION WORKSPACE</span>
+              <h2 id="accountWorkspaceTitle">Your setup, <em>your way.</em></h2>
+              <p>Keep your visual theme, viewer defaults and controls in sync wherever you inspect a model.</p>
+              <div class="account-overview-status"><i aria-hidden="true"></i><span>Workspace ready</span><span class="account-overview-divider"></span><span id="accountIdentitySummary">Signed in</span></div>
+            </div>
+            <div class="account-overview-stats">
+              <div class="account-overview-stat"><span>Default units</span><strong id="accountSummaryUnits">Millimeters</strong></div>
+              <div class="account-overview-stat"><span>Camera view</span><strong id="accountSummaryCamera">3/4 view</strong></div>
+              <div class="account-overview-stat"><span>Motion</span><strong id="accountSummaryMotion">System motion</strong></div>
+              <div class="account-overview-stat"><span>Saved views</span><strong id="accountSummarySavedViews">Loading</strong></div>
+              <a class="account-overview-edit" href="#viewer-preferences">Review viewer setup <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
 
       <div class="card account-profile-card" id="profile-overview">
 
@@ -228,8 +266,18 @@
             </div>
           </div>
 
-          <span class="badge">Pro Engineering Tier</span>
+          <div class="account-profile-tier">
+            <span class="account-tier-kicker">PLAN</span>
+            <span class="badge">Pro Engineering Tier</span>
+            <span class="account-tier-note">Full access to the ModelMotion viewer tools.</span>
+          </div>
 
+        </div>
+
+        <div class="account-profile-facts" aria-label="Account details">
+          <div><span>Account status</span><strong id="accountVerificationStatus">Checking…</strong></div>
+          <div><span>Sign-in method</span><strong id="accountSignInMethod">Checking…</strong></div>
+          <div><span>Member since</span><strong id="accountMemberSince">Checking…</strong></div>
         </div>
 
         <div class="profile-actions">
@@ -305,6 +353,13 @@
           </span>
         </div>
 
+        <div class="account-keybind-toolbar">
+          <p>Personalise the controls you use most. Search by action to find a shortcut quickly.</p>
+          <label class="account-keybind-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-4-4"/></svg>
+            <input id="keybindSearch" type="search" placeholder="Find a shortcut..." aria-label="Find a viewer shortcut">
+          </label>
+        </div>
         <div class="keybind-grid" id="keybindForm">
 
           <div class="keybind-row">
@@ -387,6 +442,7 @@
           </div>
 
         </div>
+        <p class="account-keybind-empty" id="keybindSearchEmpty" hidden>No shortcuts match that search.</p>
 
         <div style="display:flex; align-items:center; gap:12px; margin-top:8px; flex-wrap:wrap;">
           <button type="button"
@@ -553,6 +609,8 @@
         </div>
 
       </div>
+        </div>
+      </div>
 
     </div>
 
@@ -565,9 +623,9 @@
 
   </main>
 
-  <script type="module" src="./account-main.js?v=20261228-7"></script>
+  <script type="module" src="./account-main.js?v=20261229-1"></script>
 
   <script type="module" src="./analytics.js"></script>
-  <script defer src="./site-ui.js?v=20261228-6"></script>
+  <script defer src="./site-ui.js?v=20261228-7"></script>
 </body>
 </html>
