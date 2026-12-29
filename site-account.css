@@ -3340,3 +3340,15 @@ html[data-mm-motion="reduced"] *,html[data-mm-motion="reduced"] *::before,html[d
 @media(max-width:720px){.account-profile-card .profile-header{grid-template-columns:minmax(0,1fr)!important}.account-profile-tier{align-items:flex-start!important;text-align:left!important}.account-profile-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.account-profile-facts{grid-template-columns:minmax(0,1fr)}.account-page-hero>div:last-child{display:flex;width:100%;min-width:0;gap:8px;flex-wrap:wrap}.account-page-hero>div:last-child .btn{flex:1 1 150px;min-width:0;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.keybind-grid,.account-keybind-expand,.account-keybind-expand span{transition:none!important}}
+
+
+/* Final account layout and navigation corrections. */
+.account-profile-card::before{content:none!important;display:none!important}
+.account-profile-card .profile-header{grid-template-columns:minmax(0,1fr) minmax(0,220px)!important;align-items:center!important}
+.account-profile-tier{min-width:0!important;max-width:220px!important}
+.account-profile-tier .badge{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;white-space:normal!important;text-align:center;line-height:1.25}
+.account-settings-rail .account-rail-model{display:block}
+@media(max-width:720px){
+  .account-settings-rail .account-rail-model{display:block;margin-top:12px}
+  .account-rail-model-art{height:64px}
+}
