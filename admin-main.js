@@ -172,7 +172,7 @@ function renderActivity(rows) {
 }
 function csvCell(value) {
   let text = String(value ?? '');
-  if (/^[=+@\\-\\t\\r]/.test(text)) text = "'" + text;
+  if (/^[=+@]/.test(text) || text.startsWith('\t') || text.startsWith('\r')) text = "'" + text;
   return '"' + text.replaceAll('"','""') + '"';
 }
 function exportVisibleActivity() {
@@ -188,7 +188,7 @@ function exportVisibleActivity() {
     const desc = activityDescription(item);
     return [desc.activity, desc.details, desc.time];
   })].map(row => row.map(csvCell).join(','));
-  const blob = new Blob(['\\uFEFF' + lines.join('\\r\\n')], {type:'text/csv;charset=utf-8'});
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
