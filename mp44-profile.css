@@ -22064,3 +22064,18 @@ transform:none!important;
     font-size:.75rem
   }
 }
+
+
+/* Match the shared header wordmark and keep focus on the search pill itself. */
+.site-header .brand-wordmark{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1.35rem;
+  font-weight:800;
+  font-style:italic;
+  letter-spacing:-.04em;
+}
+.site-header .search-pill input:focus,
+.site-header .search-pill input:focus-visible{
+  outline:0!important;
+  box-shadow:none!important;
+}
