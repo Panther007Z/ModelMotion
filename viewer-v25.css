@@ -2621,3 +2621,11 @@ header #accountTriggerBtn { width:40px !important; height:40px !important; min-w
   outline:none !important;
   box-shadow:none !important;
 }
+
+
+/* Keep keyboard focus on the pill; avoid a second square input outline. */
+#headerSearchForm input:focus,
+#headerSearchForm input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
