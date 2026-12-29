@@ -1259,6 +1259,5 @@ html[data-mm-motion="reduced"] .period-switch span { transition:none; }
 .topbar .search-pill:focus-within{
   outline:2px solid color-mix(in srgb,var(--accent) 78%,white 8%);
   outline-offset:3px;
-  border-color:color-mix(in srgb,var(--accent) 72%,rgba(255,255,255,.2));
   box-shadow:0 8px 24px rgba(0,0,0,.24);
 }
