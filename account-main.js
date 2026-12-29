@@ -185,6 +185,44 @@
     const accountSections = accountSectionLinks
       .map(link => document.getElementById(link.hash.slice(1)))
       .filter(Boolean);
+    const accountSectionSearch = $('accountSectionSearch');
+
+    function filterAccountSections() {
+      if (!accountSectionSearch) return;
+      const query = accountSectionSearch.value.trim().toLowerCase();
+      accountSectionLinks.forEach(link => {
+        const matches = !query || link.textContent.toLowerCase().includes(query);
+        link.hidden = !matches;
+
+      });
+      accountSectionSearch.setAttribute('aria-controls', 'account-settings-nav');
+      accountNav?.setAttribute('id', 'account-settings-nav');
+      if (accountSectionSearch.dataset.enterBound !== 'true') {
+        accountSectionSearch.dataset.enterBound = 'true';
+        accountSectionSearch.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            accountSectionSearch.value = '';
+            filterAccountSections();
+          } else if (event.key === 'Enter') {
+            const firstVisibleLink = accountSectionLinks.find(link => !link.hidden);
+            if (!firstVisibleLink) return;
+            event.preventDefault();
+            firstVisibleLink.click();
+          }
+        });
+      }
+    }
+
+    accountSectionSearch?.addEventListener('input', filterAccountSections);
+    window.addEventListener('keydown', event => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && (target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(target.tagName))) return;
+      if (accountSectionSearch && !accountSectionSearch.closest('[hidden]')) {
+        event.preventDefault();
+        accountSectionSearch.focus();
+      }
+    });
     let accountScrollQueued = false;
 
     function setCurrentAccountSection(id, reveal = false) {
@@ -220,7 +258,8 @@
       if (!visibleSections.length) return;
       const current = visibleSections
         .filter(item => item.rect.top <= markerY)
-        .at(-1)?.section || visibleSections[0].section;
+        .sort((a, b) => a.rect.top - b.rect.top)
+        .at(-1)?.section || visibleSections.sort((a, b) => a.rect.top - b.rect.top)[0].section;
       setCurrentAccountSection(current.id);
     }
 
@@ -363,6 +402,22 @@
             : DEFAULT_KEYBINDS[action];
       });
     }
+
+    const keybindSearch = $('keybindSearch');
+    const keybindRows = [...document.querySelectorAll('#keybindForm .keybind-row')];
+    const keybindSearchEmpty = $('keybindSearchEmpty');
+    function filterKeybinds() {
+      if (!keybindSearch) return;
+      const query = keybindSearch.value.trim().toLowerCase();
+      let visible = 0;
+      keybindRows.forEach(row => {
+        const match = !query || row.textContent.toLowerCase().includes(query);
+        row.hidden = !match;
+        if (match) visible += 1;
+      });
+      if (keybindSearchEmpty) keybindSearchEmpty.hidden = visible > 0;
+    }
+    keybindSearch?.addEventListener('input', filterKeybinds);
 
     function validateKeybinds() {
       const keybinds = {};
@@ -654,6 +709,60 @@
       }
     }
 
+    function renderAccountSnapshot(user) {
+      const status = $('accountVerificationStatus');
+      const method = $('accountSignInMethod');
+      const since = $('accountMemberSince');
+      const identitySummary = $('accountIdentitySummary');
+      if (!user) return;
+
+      const identities = Array.isArray(user.identities) ? user.identities : [];
+      const verified = Boolean(
+        user.email_confirmed_at ||
+        user.confirmed_at ||
+        identities.some(identity => identity.identity_data?.email_verified === true)
+      );
+      const provider = user.app_metadata?.provider || identities[0]?.provider || 'email';
+      const providerLabels = {
+        email: 'Email',
+        google: 'Google',
+        github: 'GitHub',
+        apple: 'Apple',
+        discord: 'Discord'
+      };
+      const providerLabel = providerLabels[String(provider).toLowerCase()] || 'Connected account';
+      if (status) {
+        status.textContent = verified ? 'Verified' : 'Verification pending';
+        status.classList.toggle('is-pending', !verified);
+      }
+      if (method) method.textContent = providerLabel;
+      if (identitySummary) identitySummary.textContent = providerLabel + ' sign-in';
+
+      if (since) {
+        const created = user.created_at ? new Date(user.created_at) : null;
+        since.textContent = created && !Number.isNaN(created.getTime())
+          ? created.toLocaleDateString(undefined, { month: 'short', year: 'numeric' })
+          : 'Active workspace';
+      }
+    }
+
+    function renderViewerSummary() {
+      const units = $('prefUnits')?.value || 'mm';
+      const camera = $('prefCamera')?.value || '3quarter';
+      const motion = $('prefMotion')?.value || 'system';
+      const unitLabels = { mm: 'Millimeters', in: 'Inches', m: 'Meters' };
+      const cameraLabels = { '3quarter': '3/4 view', front: 'Front', side: 'Side', top: 'Top' };
+      const motionLabels = { system: 'System motion', reduced: 'Reduced motion' };
+      if ($('accountSummaryUnits')) $('accountSummaryUnits').textContent = unitLabels[units] || 'Millimeters';
+      if ($('accountSummaryCamera')) $('accountSummaryCamera').textContent = cameraLabels[camera] || '3/4 view';
+      if ($('accountSummaryMotion')) $('accountSummaryMotion').textContent = motionLabels[motion] || 'System motion';
+    }
+
+    function updateSavedViewSummary(count) {
+      const summary = $('accountSummarySavedViews');
+      if (summary) summary.textContent = count + (count === 1 ? ' view' : ' views');
+    }
+
     function showLoggedIn(user) {
       const normalizedUser = normalizeUser(user);
 
@@ -680,6 +789,7 @@
       $('profileName').textContent = savedName;
       $('profileEmail').textContent = email;
       $('profileInitials').textContent = getInitials(savedName);
+      renderAccountSnapshot(normalizedUser);
 
       $('customDisplayName').value = savedName;
 
@@ -695,6 +805,7 @@
 
       renderSavedInspectionViews(normalizedUser);
       loadPreferences(normalizedUser);
+      renderViewerSummary();
 
       updateAccountButton(normalizedUser);
     }
@@ -1139,8 +1250,12 @@
       $('prefCamera').value = ['3quarter', 'front', 'side', 'top'].includes(camera) ? camera : '3quarter';
       $('prefMotion').value = ['system', 'reduced'].includes(motion) ? motion : 'system';
       applyMotionPreference($('prefMotion').value);
+      renderViewerSummary();
     }
 
+    ['prefUnits', 'prefCamera', 'prefMotion'].forEach(id => {
+      $(id)?.addEventListener('change', renderViewerSummary);
+    });
     $('prefMotion').addEventListener('change', () => {
       applyMotionPreference($('prefMotion').value);
       $('prefsStatus').textContent = 'Motion preview updated. Save preferences to sync this choice to your account.';
@@ -1311,6 +1426,7 @@
       container.replaceChildren();
       if (!user?.id) return;
 
+      updateSavedViewSummary(0);
       const loading = document.createElement('p');
       loading.className = 'saved-views-empty';
       loading.textContent = 'Loading saved inspection views…';
@@ -1320,6 +1436,7 @@
         const views = await getInspectionBookmarks();
         if (currentUser?.id !== user.id) return;
         container.replaceChildren();
+        updateSavedViewSummary(views.length);
 
         if (!views.length) {
           const empty = document.createElement('p');
@@ -1362,6 +1479,7 @@
             const result = await deleteInspectionBookmark(view.id);
             if (result.success) {
               row.remove();
+              updateSavedViewSummary(container.querySelectorAll('.saved-view-row').length);
               if (!container.querySelector('.saved-view-row')) {
                 const empty = document.createElement('p');
                 empty.className = 'saved-views-empty';
