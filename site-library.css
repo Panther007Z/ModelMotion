@@ -2059,3 +2059,11 @@ transition-duration:.01ms!important;
 :root {
   --brand-red:var(--accent)
 }
+
+
+/* Keep keyboard focus on the pill; avoid a second square input outline. */
+.search-pill input:focus,
+.search-pill input:focus-visible {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
